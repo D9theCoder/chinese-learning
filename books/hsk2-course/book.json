@@ -1,0 +1,291 @@
+{
+  "schema_version": "1.0.0",
+  "id": "hsk2-course",
+  "title": {
+    "zh": "新HSK教程 2",
+    "en": "New HSK Course 2"
+  },
+  "edition": "2026年2月第1版 / 2026年2月第1次印刷",
+  "course_name": "New HSK Course 2",
+  "source_pdf": {
+    "filename": "hsk-course-2.pdf",
+    "physical_page_count": 164,
+    "sha256": "d4516234a4764946a050ec07856af1d4afa0f141ae7b9b2a1e9a6248f825e912",
+    "has_embedded_text_layer": true
+  },
+  "physical_page_count": 164,
+  "languages": [
+    "zh-Hans",
+    "en"
+  ],
+  "printed_page_mapping": {
+    "formula": "printed_page = pdf_page - 16",
+    "first_printed_page_pdf": 17,
+    "last_printed_page_pdf": 162,
+    "front_matter_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ]
+  },
+  "coverage_status": {
+    "total_planned_lessons_in_toc": 15,
+    "present_lessons_count": 15,
+    "present_lesson_ids": [
+      "hsk2-course-l01",
+      "hsk2-course-l02",
+      "hsk2-course-l03",
+      "hsk2-course-l04",
+      "hsk2-course-l05",
+      "hsk2-course-l06",
+      "hsk2-course-l07",
+      "hsk2-course-l08",
+      "hsk2-course-l09",
+      "hsk2-course-l10",
+      "hsk2-course-l11",
+      "hsk2-course-l12",
+      "hsk2-course-l13",
+      "hsk2-course-l14",
+      "hsk2-course-l15"
+    ],
+    "notes": "All 15 lessons and all appendices (PDF pages 17-162) are present, transcribed from the page images. Front matter (PDF pages 1-16) and back matter (PDF pages 163-164) are not transcribed. The book prints no answer key; AI-suggested word-bank answers are kept apart in answer-key-ai-draft.json. Printed pictures and bonus videos are not bundled."
+  },
+  "lessons": [
+    {
+      "lesson_number": 1,
+      "id": "hsk2-course-l01",
+      "file": "lessons/l01.json",
+      "title": {
+        "zh": "她请我们吃了北京烤鸭",
+        "en": "She treated us to Peking Duck"
+      },
+      "pdf_page_start": 17,
+      "pdf_page_end": 25,
+      "printed_page_start": 1,
+      "printed_page_end": 9
+    },
+    {
+      "lesson_number": 2,
+      "id": "hsk2-course-l02",
+      "file": "lessons/l02.json",
+      "title": {
+        "zh": "还是打车去北大吧",
+        "en": "Let's take a taxi to Peking University instead"
+      },
+      "pdf_page_start": 26,
+      "pdf_page_end": 34,
+      "printed_page_start": 10,
+      "printed_page_end": 18
+    },
+    {
+      "lesson_number": 3,
+      "id": "hsk2-course-l03",
+      "file": "lessons/l03.json",
+      "title": {
+        "zh": "我想去西安旅游",
+        "en": "I want to visit Xi'an"
+      },
+      "pdf_page_start": 35,
+      "pdf_page_end": 44,
+      "printed_page_start": 19,
+      "printed_page_end": 28
+    },
+    {
+      "lesson_number": 4,
+      "id": "hsk2-course-l04",
+      "file": "lessons/l04.json",
+      "title": {
+        "zh": "你穿红色的很好看",
+        "en": "You look pretty good in red"
+      },
+      "pdf_page_start": 45,
+      "pdf_page_end": 52,
+      "printed_page_start": 29,
+      "printed_page_end": 36
+    },
+    {
+      "lesson_number": 5,
+      "id": "hsk2-course-l05",
+      "file": "lessons/l05.json",
+      "title": {
+        "zh": "第一次去中国朋友家",
+        "en": "Visiting a Chinese friend's home for the first time"
+      },
+      "pdf_page_start": 53,
+      "pdf_page_end": 61,
+      "printed_page_start": 37,
+      "printed_page_end": 45
+    },
+    {
+      "lesson_number": 6,
+      "id": "hsk2-course-l06",
+      "file": "lessons/l06.json",
+      "title": {
+        "zh": "小雪，生日快乐！",
+        "en": "Happy birthday, Xiaoxue!"
+      },
+      "pdf_page_start": 62,
+      "pdf_page_end": 71,
+      "printed_page_start": 46,
+      "printed_page_end": 55
+    },
+    {
+      "lesson_number": 7,
+      "id": "hsk2-course-l07",
+      "file": "lessons/l07.json",
+      "title": {
+        "zh": "他篮球打得很好",
+        "en": "He plays basketball very well"
+      },
+      "pdf_page_start": 72,
+      "pdf_page_end": 79,
+      "printed_page_start": 56,
+      "printed_page_end": 63
+    },
+    {
+      "lesson_number": 8,
+      "id": "hsk2-course-l08",
+      "file": "lessons/l08.json",
+      "title": {
+        "zh": "虽然你忘了，但是我记得",
+        "en": "Even though you forgot, I remembered"
+      },
+      "pdf_page_start": 80,
+      "pdf_page_end": 88,
+      "printed_page_start": 64,
+      "printed_page_end": 72
+    },
+    {
+      "lesson_number": 9,
+      "id": "hsk2-course-l09",
+      "file": "lessons/l09.json",
+      "title": {
+        "zh": "我去买杯奶茶",
+        "en": "I'm going to buy a cup of bubble tea"
+      },
+      "pdf_page_start": 89,
+      "pdf_page_end": 99,
+      "printed_page_start": 73,
+      "printed_page_end": 83
+    },
+    {
+      "lesson_number": 10,
+      "id": "hsk2-course-l10",
+      "file": "lessons/l10.json",
+      "title": {
+        "zh": "就要考试了",
+        "en": "The exam is coming"
+      },
+      "pdf_page_start": 100,
+      "pdf_page_end": 108,
+      "printed_page_start": 84,
+      "printed_page_end": 92
+    },
+    {
+      "lesson_number": 11,
+      "id": "hsk2-course-l11",
+      "file": "lessons/l11.json",
+      "title": {
+        "zh": "我最喜欢吃中国菜",
+        "en": "I like Chinese food the most"
+      },
+      "pdf_page_start": 109,
+      "pdf_page_end": 117,
+      "printed_page_start": 93,
+      "printed_page_end": 101
+    },
+    {
+      "lesson_number": 12,
+      "id": "hsk2-course-l12",
+      "file": "lessons/l12.json",
+      "title": {
+        "zh": "这里比北京冷多了",
+        "en": "It's much colder here than in Beijing"
+      },
+      "pdf_page_start": 118,
+      "pdf_page_end": 127,
+      "printed_page_start": 102,
+      "printed_page_end": 111
+    },
+    {
+      "lesson_number": 13,
+      "id": "hsk2-course-l13",
+      "file": "lessons/l13.json",
+      "title": {
+        "zh": "我们爱上中文课",
+        "en": "We love attending Chinese class"
+      },
+      "pdf_page_start": 128,
+      "pdf_page_end": 136,
+      "printed_page_start": 112,
+      "printed_page_end": 120
+    },
+    {
+      "lesson_number": 14,
+      "id": "hsk2-course-l14",
+      "file": "lessons/l14.json",
+      "title": {
+        "zh": "一个人过年多没意思啊",
+        "en": "It's boring to celebrate the Spring Festival alone"
+      },
+      "pdf_page_start": 137,
+      "pdf_page_end": 145,
+      "printed_page_start": 121,
+      "printed_page_end": 129
+    },
+    {
+      "lesson_number": 15,
+      "id": "hsk2-course-l15",
+      "file": "lessons/l15.json",
+      "title": {
+        "zh": "我想再去一次中国",
+        "en": "I want to go to China again"
+      },
+      "pdf_page_start": 146,
+      "pdf_page_end": 156,
+      "printed_page_start": 130,
+      "printed_page_end": 140
+    }
+  ],
+  "appendices": [
+    {
+      "id": "hsk2-course-app-pos",
+      "file": "appendices/abbreviations-of-parts-of-speech.json",
+      "title": "词性对照表 / Abbreviations of Parts of Speech",
+      "pdf_page_start": 157,
+      "pdf_page_end": 157,
+      "printed_page_start": 141,
+      "printed_page_end": 141,
+      "completeness": "complete"
+    },
+    {
+      "id": "hsk2-course-app-vocab",
+      "file": "appendices/vocabulary.json",
+      "title": "词语表 / Vocabulary",
+      "pdf_page_start": 157,
+      "pdf_page_end": 162,
+      "printed_page_start": 141,
+      "printed_page_end": 146,
+      "completeness": "complete"
+    }
+  ],
+  "copyright_licensing": {
+    "status": "owner_confirmed_private_use",
+    "notice": "Purchased book owned by user.",
+    "commercial_use_permitted": false,
+    "distribution_policy": "Private use only."
+  }
+}

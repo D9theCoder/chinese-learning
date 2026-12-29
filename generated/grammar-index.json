@@ -1,6 +1,6 @@
 {
   "index_type": "grammar",
-  "total_count": 54,
+  "total_count": 162,
   "generated_at": "2026-10-10T10:00:00Z",
   "entries": [
     {
@@ -1078,6 +1078,4380 @@
         "source_id": "dc2-ec1-pdf",
         "pdf_page": 164,
         "printed_page": 161
+      }
+    },
+    {
+      "id": "hsk2-course-l01-g01",
+      "topic_zh": "语气助词“吧”（2）",
+      "topic_en": "Modal Particle “吧” (2)",
+      "explanation_zh": "语气助词“吧”用在疑问句末尾，表达揣测、估计的语气。例如：",
+      "explanation_en": "The modal particle “吧” is used at the end of an interrogative sentence to express a tone of speculation or estimation. For example:",
+      "table": null,
+      "examples": [
+        {
+          "id": "hsk2-course-l01-ge01",
+          "hanzi": "你们就是她的学生吧？",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l01-ge02",
+          "hanzi": "她唱歌很好听吧？",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l01-ge03",
+          "hanzi": "陈天中是泰国人吧？",
+          "pinyin": null,
+          "translation": null
+        }
+      ],
+      "book_id": "hsk2-course",
+      "lesson_id": "hsk2-course-l01",
+      "lesson_number": 1,
+      "lesson_title": "她请我们吃了北京烤鸭",
+      "section_id": "hsk2-course-l01-s06",
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 19,
+        "printed_page": 3
+      }
+    },
+    {
+      "id": "hsk2-course-l01-g02",
+      "topic_zh": "“是……的”句",
+      "topic_en": "“是……的” Sentence",
+      "explanation_zh": "“是……的”句用来强调事情发生的时间、地点、方式、动作者、目的等。肯定句和疑问句中可以省略“是”，否定句中不能省略“是”。例如：",
+      "explanation_en": "The “是……的” sentence can be used to emphasize the time, place, manner, agent, purpose, etc., of an event. In affirmative and interrogative sentences, “是” can be omitted, but it cannot be omitted in negative sentences. For example:",
+      "table": null,
+      "examples": [
+        {
+          "id": "hsk2-course-l01-ge04",
+          "hanzi": "我们是来旅游的。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l01-ge05",
+          "hanzi": "苹果在哪儿买的？",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l01-ge06",
+          "hanzi": "我们不是坐出租车去的。",
+          "pinyin": null,
+          "translation": null
+        }
+      ],
+      "book_id": "hsk2-course",
+      "lesson_id": "hsk2-course-l01",
+      "lesson_number": 1,
+      "lesson_title": "她请我们吃了北京烤鸭",
+      "section_id": "hsk2-course-l01-s11",
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 20,
+        "printed_page": 4
+      }
+    },
+    {
+      "id": "hsk2-course-l01-g03",
+      "topic_zh": "兼语句",
+      "topic_en": "Pivotal Sentences",
+      "explanation_zh": "兼语句的谓语由两个动词短语组成，前一个动词的宾语是第二个动词的主语。前一个动词是“请、让、叫”时，表示让某人做某事。基本结构：主语+请/让/叫+宾语（→主语）+动词或动词性短语。例如：",
+      "explanation_en": "A pivotal sentence consists of two verbal phrases, in which the object of the first verb serves as the subject of the second verb. When the preceding verb is “请”, “让”, or “叫”, it indicates asking or having someone do something. Basic structure: Subject+请/让/叫+Object (→Subject)+Verb or Verbal Phrase. For example:",
+      "table": null,
+      "examples": [
+        {
+          "id": "hsk2-course-l01-ge07",
+          "hanzi": "我想请你帮个忙。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l01-ge08",
+          "hanzi": "王老师让我们说中文。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l01-ge09",
+          "hanzi": "妈妈叫孩子们回家。",
+          "pinyin": null,
+          "translation": null
+        }
+      ],
+      "book_id": "hsk2-course",
+      "lesson_id": "hsk2-course-l01",
+      "lesson_number": 1,
+      "lesson_title": "她请我们吃了北京烤鸭",
+      "section_id": "hsk2-course-l01-s16",
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 22,
+        "printed_page": 6
+      }
+    },
+    {
+      "id": "hsk2-course-l02-g01",
+      "topic_zh": "固定格式“还是……吧”",
+      "topic_en": "Fixed Pattern “还是……吧”",
+      "explanation_zh": "固定格式“还是……吧”表示倾向性选择，有“这么办比较好”的意思。例如：",
+      "explanation_en": "The fixed pattern “还是……吧” is used to express a preferential choice, with the connotation that “this way is better”. For example:",
+      "table": null,
+      "examples": [
+        {
+          "id": "hsk2-course-l02-ge01",
+          "hanzi": "我们还是打车去吧。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l02-ge02",
+          "hanzi": "那件衣服很好看，还是买那件吧。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l02-ge03",
+          "hanzi": "你第一次去北京，还是找个人接你吧。",
+          "pinyin": null,
+          "translation": null
+        }
+      ],
+      "book_id": "hsk2-course",
+      "lesson_id": "hsk2-course-l02",
+      "lesson_number": 2,
+      "lesson_title": "还是打车去北大吧",
+      "section_id": "hsk2-course-l02-s06",
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 28,
+        "printed_page": 12
+      }
+    },
+    {
+      "id": "hsk2-course-l02-g02",
+      "topic_zh": "用“多”表达概数",
+      "topic_en": "Expressing Approximate Numbers with “多”",
+      "explanation_zh": "“多”用在数词或数量词后，表示有零头。当数字是10的整数倍时，“多”一般用在数词后面；当数字不是10的整数倍时，“多”一般用在量词后面。例如：",
+      "explanation_en": "Adding “多” after a number or a numeral phrase indicates that the quantity is slightly greater than the stated number. When the number is a multiple of ten, “多” is usually placed directly after the numeral. When the number is not a multiple of ten, “多” is usually placed after the measure word. For example:",
+      "table": null,
+      "examples": [
+        {
+          "id": "hsk2-course-l02-ge04",
+          "hanzi": "北京大学有四万多名学生呢！",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l02-ge05",
+          "hanzi": "教室里有二十多个学生。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l02-ge06",
+          "hanzi": "这两个苹果五块多钱。",
+          "pinyin": null,
+          "translation": null
+        }
+      ],
+      "book_id": "hsk2-course",
+      "lesson_id": "hsk2-course-l02",
+      "lesson_number": 2,
+      "lesson_title": "还是打车去北大吧",
+      "section_id": "hsk2-course-l02-s11",
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 30,
+        "printed_page": 14
+      }
+    },
+    {
+      "id": "hsk2-course-l02-g03",
+      "topic_zh": "动词或动词性短语、主谓短语作定语",
+      "topic_en": "Verbs, Verbal Phrases, and Subject-Predicate Phrases as Attributives",
+      "explanation_zh": "动词或动词性短语、主谓短语用在名词前面，表示名词的特征或状态。例如：",
+      "explanation_en": "Verbs, verbal phrases, or subject-predicate phrases can be placed before a noun to indicate the characteristics or state of that noun. For example:",
+      "table": null,
+      "examples": [
+        {
+          "id": "hsk2-course-l02-ge07",
+          "hanzi": "他们卖的电影票也很便宜。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l02-ge08",
+          "hanzi": "现在学中文的学生很多。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l02-ge09",
+          "hanzi": "这是朋友给我的杯子。",
+          "pinyin": null,
+          "translation": null
+        }
+      ],
+      "book_id": "hsk2-course",
+      "lesson_id": "hsk2-course-l02",
+      "lesson_number": 2,
+      "lesson_title": "还是打车去北大吧",
+      "section_id": "hsk2-course-l02-s16",
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 31,
+        "printed_page": 15
+      }
+    },
+    {
+      "id": "hsk2-course-l03-g01",
+      "topic_zh": "结果补语",
+      "topic_en": "Complement of Result",
+      "explanation_zh": "一些动词或者形容词用在动词后面，表示动作的结果。例如：\n否定形式是在动词前面加“没（有）”，同时要去掉“了”。例如：\n疑问形式有三种，分别是：（1）在句尾加“了吗”；（2）在句尾加“（了）没有”；（3）动词+没+动词+结果补语。例如：",
+      "explanation_en": "Some verbs or adjectives can be placed after a verb to indicate the result of the action. For example:\nThe negative form is formed by adding “没（有）” before the verb and removing “了”. For example:\nThere are three types of interrogative forms: (1) add “了吗” at the end of the sentence; (2) add “（了）没有” at the end of the sentence; and (3) Verb+没+Verb+Complement of Result. For example:",
+      "table": null,
+      "examples": [
+        {
+          "id": "hsk2-course-l03-ge01",
+          "hanzi": "菜都做好了。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l03-ge02",
+          "hanzi": "我吃完饭了。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l03-ge03",
+          "hanzi": "小雪今天来晚了。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l03-ge04",
+          "hanzi": "我没吃完饭。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l03-ge05",
+          "hanzi": "小雪没来晚。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l03-ge06",
+          "hanzi": "你吃完饭了吗？",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l03-ge07",
+          "hanzi": "小雪来晚了没有？",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l03-ge08",
+          "hanzi": "你学没学会？",
+          "pinyin": null,
+          "translation": null
+        }
+      ],
+      "book_id": "hsk2-course",
+      "lesson_id": "hsk2-course-l03",
+      "lesson_number": 3,
+      "lesson_title": "我想去西安旅游",
+      "section_id": "hsk2-course-l03-s06",
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 37,
+        "printed_page": 21
+      }
+    },
+    {
+      "id": "hsk2-course-l03-g02",
+      "topic_zh": "动词重叠（1）",
+      "topic_en": "Verb Reduplication (1)",
+      "explanation_zh": "动作性比较强、能重复或持续的动词重叠使用，表示时间短、数量少、尝试等意思，语气比较轻松、随意，多用于口语。\n单音节动词的重叠形式是“A（一）A”，双音节动词的重叠形式是“ABAB”，离合词的重叠形式是“AAB”。例如：",
+      "explanation_en": "Action verbs that are dynamic, repeatable or continuous may appear in a reduplicated form. Such reduplication usually indicates brief actions, limited repetitions, or simple attempts. It conveys a relaxed and casual tone and is mostly used in spoken Chinese.\nThe reduplicated form of a monosyllabic verb is “A (一) A”; that of a disyllabic verb is “ABAB”; and that of a separable word is “AAB”. For example:",
+      "table": null,
+      "examples": [
+        {
+          "id": "hsk2-course-l03-ge09",
+          "hanzi": "那你再想一想，你想好了，我来买票。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l03-ge10",
+          "hanzi": "我有点儿累，现在想休息休息。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l03-ge11",
+          "hanzi": "你能过来帮帮忙吗？",
+          "pinyin": null,
+          "translation": null
+        }
+      ],
+      "book_id": "hsk2-course",
+      "lesson_id": "hsk2-course-l03",
+      "lesson_number": 3,
+      "lesson_title": "我想去西安旅游",
+      "section_id": "hsk2-course-l03-s11",
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 38,
+        "printed_page": 22
+      }
+    },
+    {
+      "id": "hsk2-course-l03-g03",
+      "topic_zh": "动词重叠（2）",
+      "topic_en": "Verb Reduplication (2)",
+      "explanation_zh": "表达已经发生的情况时，单音节动词的重叠形式是“A了A”；双音节动词一般不能用重叠形式，只能用“AB了一下”；离合词的重叠形式是“A了AB”。例如：",
+      "explanation_en": "When describing an action that has already taken place, the reduplicated form of a monosyllabic verb is “A了A”. Generally, a disyllabic verb cannot be used in its reduplicated form; instead, “AB了一下” is used. The reduplicated form of a separable word is “A了AB”. For example:",
+      "table": null,
+      "examples": [
+        {
+          "id": "hsk2-course-l03-ge12",
+          "hanzi": "我看了看网上的介绍。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l03-ge13",
+          "hanzi": "我休息了一下，现在觉得不累了。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l03-ge14",
+          "hanzi": "他昨天来帮了帮忙。",
+          "pinyin": null,
+          "translation": null
+        }
+      ],
+      "book_id": "hsk2-course",
+      "lesson_id": "hsk2-course-l03",
+      "lesson_number": 3,
+      "lesson_title": "我想去西安旅游",
+      "section_id": "hsk2-course-l03-s16",
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 40,
+        "printed_page": 24
+      }
+    },
+    {
+      "id": "hsk2-course-l04-g01",
+      "topic_zh": "动态助词“过”",
+      "topic_en": "Aspect Particle “过”",
+      "explanation_zh": "动态助词“过”用在动词后面，表示动作曾在过去发生，但未持续到现在。基本结构：主语+动词+过+宾语。否定形式是在动词前面加“没（有）”。例如：\n疑问形式有三种：（1）在句尾加“吗”；（2）在句尾加“没有”；（3）动词+没+动词+过。例如：",
+      "explanation_en": "The aspect particle “过” is used after a verb to indicate that an action occurred in the past but has not continued to the present. Basic structure: Subject+Verb+过+Object. The negative form is constructed by adding “没（有）” before the verb.\nThere are three types of interrogative forms: (1) add “吗” at the end of the sentence; (2) add “没有” at the end of the sentence; and (3) Verb+没+Verb+过. For example:",
+      "table": null,
+      "examples": [
+        {
+          "id": "hsk2-course-l04-ge01",
+          "hanzi": "她去过中国。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l04-ge02",
+          "hanzi": "我吃过饺子，很好吃。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l04-ge03",
+          "hanzi": "她没去过中国。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l04-ge04",
+          "hanzi": "我们来过这家商场吗？",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l04-ge05",
+          "hanzi": "陈天中吃过饺子没有？",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l04-ge06",
+          "hanzi": "你看没看过那个电影？",
+          "pinyin": null,
+          "translation": null
+        }
+      ],
+      "book_id": "hsk2-course",
+      "lesson_id": "hsk2-course-l04",
+      "lesson_number": 4,
+      "lesson_title": "你穿红色的很好看",
+      "section_id": "hsk2-course-l04-s06",
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 47,
+        "printed_page": 31
+      }
+    },
+    {
+      "id": "hsk2-course-l04-g02",
+      "topic_zh": "因果复句“因为……，所以……”",
+      "topic_en": "Causal Complex Sentence “因为……，所以……”",
+      "explanation_zh": "“因为……所以……”构成因果关系复句。“因为”和“所以”可以成对使用，也可以只用其中的一个。例如：",
+      "explanation_en": "The structure “因为……所以……” forms a complex sentence expressing cause and effect. “因为” and “所以” can be used either together as a pair or individually. For example:",
+      "table": null,
+      "examples": [
+        {
+          "id": "hsk2-course-l04-ge07",
+          "hanzi": "就是因为没穿过，所以要试试啊！",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l04-ge08",
+          "hanzi": "因为我生病了，今天没去上班。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l04-ge09",
+          "hanzi": "我没去过他家，所以让他来车站接我。",
+          "pinyin": null,
+          "translation": null
+        }
+      ],
+      "book_id": "hsk2-course",
+      "lesson_id": "hsk2-course-l04",
+      "lesson_number": 4,
+      "lesson_title": "你穿红色的很好看",
+      "section_id": "hsk2-course-l04-s11",
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 48,
+        "printed_page": 32
+      }
+    },
+    {
+      "id": "hsk2-course-l04-g03",
+      "topic_zh": "“的”字短语",
+      "topic_en": "“的” Phrase",
+      "explanation_zh": "结构助词“的”用在名词、代词、动词、形容词等后面，组成“的”字短语，相当于名词性短语。例如：",
+      "explanation_en": "The structural particle “的” is used after nouns, pronouns, verbs, adjectives, etc., to form a “的” phrase, which functions as a noun phrase. For example:",
+      "table": null,
+      "examples": [
+        {
+          "id": "hsk2-course-l04-ge10",
+          "hanzi": "红色的、绿色的、黑色的，你想买哪个？（=红色的书包、绿色的书包、黑色的书包）",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l04-ge11",
+          "hanzi": "这个面包是爸爸买的，妈妈买的在那儿。（=买的面包）",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l04-ge12",
+          "hanzi": "这件衣服太贵了，还是买那件便宜的吧。（=便宜的衣服）",
+          "pinyin": null,
+          "translation": null
+        }
+      ],
+      "book_id": "hsk2-course",
+      "lesson_id": "hsk2-course-l04",
+      "lesson_number": 4,
+      "lesson_title": "你穿红色的很好看",
+      "section_id": "hsk2-course-l04-s16",
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 50,
+        "printed_page": 34
+      }
+    },
+    {
+      "id": "hsk2-course-l05-g01",
+      "topic_zh": "简单趋向补语（1）",
+      "topic_en": "Simple Complement of Direction (1)",
+      "explanation_zh": "简单趋向补语的基本结构是“动词+来/去”。其中，“来”表示动作朝着说话人的方向进行，“去”表示动作背离说话人的方向进行，最常用的动词有“上、下、进、出（chū, get out）、回、过”。例如：\n另外，“叫、开、买、拿、请、送、要、找、走”等动词也可以用在这个结构中。例如：\n“起来（qǐlái, get up）”是一种比较特殊的用法，它表示起床或动作向上的趋向。例如：",
+      "explanation_en": "The basic structure of simple complements of direction is “Verb+来/去”. Here, “来” indicates that the action is moving toward the speaker, while “去” indicates that the action is moving away from the speaker. In this structure, the most commonly used verbs include “上”, “下”, “进”, “出”, “回”, and “过”. For example:\nAdditionally, verbs such as “叫”, “开”, “买”, “拿”, “请”, “送”, “要”, “找”, and “走” can also be used in this structure. For example:\n“起来” is a special expression in Chinese that can either mean “to get up (from bed)”, or indicate an upward directional movement. For example:",
+      "table": null,
+      "examples": [
+        {
+          "id": "hsk2-course-l05-ge01",
+          "hanzi": "我不上去了，就在下面等你。（说话人在下边，听话人在上边）",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l05-ge02",
+          "hanzi": "家月到下边了，你下去接她吧。（说话人在上边，听话人在上边）",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l05-ge03",
+          "hanzi": "我在外边呢，你出来（chūlái, come out）吧。（说话人在外边，听话人在里边）",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l05-ge04",
+          "hanzi": "她拿来一本中文书。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l05-ge05",
+          "hanzi": "你别过来拿了，我给你送去。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l05-ge06",
+          "hanzi": "今天早上5点她就起来了。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l05-ge07",
+          "hanzi": "你起来吧，让小妹妹坐这儿。",
+          "pinyin": null,
+          "translation": null
+        }
+      ],
+      "book_id": "hsk2-course",
+      "lesson_id": "hsk2-course-l05",
+      "lesson_number": 5,
+      "lesson_title": "第一次去中国朋友家",
+      "section_id": "hsk2-course-l05-s06",
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 55,
+        "printed_page": 39
+      }
+    },
+    {
+      "id": "hsk2-course-l05-g02",
+      "topic_zh": "简单趋向补语（2）",
+      "topic_en": "Simple Complement of Direction (2)",
+      "explanation_zh": "动词既带简单趋向补语，又带宾语时，如果宾语是地点名词，放在“来/去”前面；宾语是事物名词，放在“来/去”前后都可以。例如：\n另外，动词“开、买、拿、请、送、要、找、走”等也可以加上“上、下、进、出、回、过”等简单趋向补语。这种情况下，动词一般带宾语，并且放在“上、下、进、出、回、过”后面。例如：",
+      "explanation_en": "When a verb takes both a simple complement of direction and an object: if the object is a location noun, place it before “来/去”; if the object is a thing noun, it can be placed either before or after “来/去”. For example:\nIn addition, verbs such as “开”, “买”, “拿”, “请”, “送”, “要”, “找”, and “走” can also combine with complements of direction like “上”, “下”, “进”, “出”, “回”, and “过”. In this case, the verb usually takes an object, which is placed after “上”, “下”, “进”, “出”, “回”, and “过”. For example:",
+      "table": null,
+      "examples": [
+        {
+          "id": "hsk2-course-l05-ge08",
+          "hanzi": "你们太客气了，还拿这么多礼物来！",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l05-ge09",
+          "hanzi": "家月给我送来了一本书。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l05-ge10",
+          "hanzi": "上课了，你们快进教室来吧。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l05-ge11",
+          "hanzi": "爸爸今天买回了很多水果。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l05-ge12",
+          "hanzi": "妈妈拿出了二十块钱，让小雪自己去买点儿吃的。",
+          "pinyin": null,
+          "translation": null
+        }
+      ],
+      "book_id": "hsk2-course",
+      "lesson_id": "hsk2-course-l05",
+      "lesson_number": 5,
+      "lesson_title": "第一次去中国朋友家",
+      "section_id": "hsk2-course-l05-s11",
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 57,
+        "printed_page": 41
+      }
+    },
+    {
+      "id": "hsk2-course-l05-g03",
+      "topic_zh": "固定格式“都……了”",
+      "topic_en": "Fixed Pattern “都……了”",
+      "explanation_zh": "固定格式“都……了”表示已经、达到，一般含有强调或者不满的语气。例如：",
+      "explanation_en": "The fixed pattern “都……了” conveys meanings such as “already” or “up to a certain point”, and generally carries a tone of emphasis or dissatisfaction. For example:",
+      "table": null,
+      "examples": [
+        {
+          "id": "hsk2-course-l05-ge13",
+          "hanzi": "都12点了，我们吃饭吧。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l05-ge14",
+          "hanzi": "都8点半了，你还不起床吗？",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l05-ge15",
+          "hanzi": "我都去过北京了，不想再去了。",
+          "pinyin": null,
+          "translation": null
+        }
+      ],
+      "book_id": "hsk2-course",
+      "lesson_id": "hsk2-course-l05",
+      "lesson_number": 5,
+      "lesson_title": "第一次去中国朋友家",
+      "section_id": "hsk2-course-l05-s16",
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 59,
+        "printed_page": 43
+      }
+    },
+    {
+      "id": "hsk2-course-l06-g01",
+      "topic_zh": "形容词重叠",
+      "topic_en": "Adjective Reduplication",
+      "explanation_zh": "单音节形容词“A”的重叠形式为“AA”，双音节形容词“AB”的重叠形式一般为“AABB”。形容词重叠表示程度深或者表达喜爱的情感。例如：",
+      "explanation_en": "The reduplicated form of a monosyllabic adjective “A” is “AA”, while the reduplicated form of a disyllabic adjective “AB” is generally “AABB”. Adjective reduplication is often used to intensify the degree of the adjective or to express feelings of fondness or affection. For example:",
+      "table": null,
+      "examples": [
+        {
+          "id": "hsk2-course-l06-ge01",
+          "hanzi": "我再给她买个大大的生日蛋糕。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l06-ge02",
+          "hanzi": "这只猫小小的，真让人喜欢。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l06-ge03",
+          "hanzi": "一雪的女儿每天都漂漂亮亮的。",
+          "pinyin": null,
+          "translation": null
+        }
+      ],
+      "book_id": "hsk2-course",
+      "lesson_id": "hsk2-course-l06",
+      "lesson_number": 6,
+      "lesson_title": "小雪，生日快乐！",
+      "section_id": "hsk2-course-l06-s06",
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 64,
+        "printed_page": 48
+      }
+    },
+    {
+      "id": "hsk2-course-l06-g02",
+      "topic_zh": "固定短语“什么的”",
+      "topic_en": "Set Phrase “什么的”",
+      "explanation_zh": "固定短语“什么的”表示“……之类”的意思。基本结构：……什么的。例如：",
+      "explanation_en": "The set phrase “什么的” indicates “and so on” or “and the like”. Basic structure: ……什么的. For example:",
+      "table": null,
+      "examples": [
+        {
+          "id": "hsk2-course-l06-ge04",
+          "hanzi": "画我们的家！有爸爸、妈妈、弟弟，还有黑色的狗、白色的猫什么的。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l06-ge05",
+          "hanzi": "桌子上有电脑、杯子、书和画笔什么的。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l06-ge06",
+          "hanzi": "她拿来了一些水、面包和苹果什么的。",
+          "pinyin": null,
+          "translation": null
+        }
+      ],
+      "book_id": "hsk2-course",
+      "lesson_id": "hsk2-course-l06",
+      "lesson_number": 6,
+      "lesson_title": "小雪，生日快乐！",
+      "section_id": "hsk2-course-l06-s11",
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 66,
+        "printed_page": 50
+      }
+    },
+    {
+      "id": "hsk2-course-l06-g03",
+      "topic_zh": "结构助词“地”",
+      "topic_en": "Structural Particle “地”",
+      "explanation_zh": "结构助词“地”一般用在形容词和动词中间，表示动作行为的状态或方式。例如：",
+      "explanation_en": "The structural particle “地” is generally placed between an adjective and a verb to indicate the manner or state in which an action is performed. For example:",
+      "table": null,
+      "examples": [
+        {
+          "id": "hsk2-course-l06-ge07",
+          "hanzi": "过生日就要吃好吃的，还要高高兴兴地玩。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l06-ge08",
+          "hanzi": "老师早早地到了教室。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l06-ge09",
+          "hanzi": "爸爸很快地吃完早饭，就去上班了。",
+          "pinyin": null,
+          "translation": null
+        }
+      ],
+      "book_id": "hsk2-course",
+      "lesson_id": "hsk2-course-l06",
+      "lesson_number": 6,
+      "lesson_title": "小雪，生日快乐！",
+      "section_id": "hsk2-course-l06-s16",
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 67,
+        "printed_page": 51
+      }
+    },
+    {
+      "id": "hsk2-course-l07-g01",
+      "topic_zh": "紧缩复句“一……就……”",
+      "topic_en": "Contracted Complex Sentence “一……就……”",
+      "explanation_zh": "紧缩复句“一……就……”表示后一动作紧跟着前一动作发生，也表示前一动作是条件和原因，后一动作是结果。主语相同时，主语在“一”或“就”前面；主语不同时，两个主语分别在“一”和“就”前面。例如：",
+      "explanation_en": "The contracted complex sentence “一…… 就……” indicates that the second action occurs immediately after the first; it also means the first action serves as the condition or cause, and the second as the result. When the subjects are the same, the subject is placed before “一” or “就”; when the subjects are different, the two subjects are placed before “一” and “就” respectively. For example:",
+      "table": null,
+      "examples": [
+        {
+          "id": "hsk2-course-l07-ge01",
+          "hanzi": "你怎么一下课就往外跑？",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l07-ge02",
+          "hanzi": "我一到家，妈妈就打来电话了。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l07-ge03",
+          "hanzi": "一到星期六，陈天中就跟同学去打篮球。",
+          "pinyin": null,
+          "translation": null
+        }
+      ],
+      "book_id": "hsk2-course",
+      "lesson_id": "hsk2-course-l07",
+      "lesson_number": 7,
+      "lesson_title": "他篮球打得很好",
+      "section_id": "hsk2-course-l07-s06",
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 74,
+        "printed_page": 58
+      }
+    },
+    {
+      "id": "hsk2-course-l07-g02",
+      "topic_zh": "状态补语（1）",
+      "topic_en": "Complement of State (1)",
+      "explanation_zh": "状态补语是在动词后边补充说明动作进行的状态的。基本结构：动词+得+形容词性短语。否定形式是在形容词的前面加“不”。例如：\n疑问形式有三种：（1）在句尾加“吗”；（2）动词+得+形容词+不+形容词；（3）动词+得+怎么样。例如：",
+      "explanation_en": "The complement of state follows a verb to supplement the state of the action. Basic structure: Verb+得+Adjectival Phrase. The negative form is to add “不” before the adjective. For example:\nThere are three interrogative forms: (1) add “吗” at the end of the sentence; (2) Verb+得+Adjective+不+Adjective; and (3) Verb+得+怎么样. For example:",
+      "table": null,
+      "examples": [
+        {
+          "id": "hsk2-course-l07-ge04",
+          "hanzi": "我踢得还可以。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l07-ge05",
+          "hanzi": "他们玩得很高兴。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l07-ge06",
+          "hanzi": "白家月跑得不快。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l07-ge07",
+          "hanzi": "你跑得快吗？",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l07-ge08",
+          "hanzi": "他来得早不早？",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l07-ge09",
+          "hanzi": "他们玩得怎么样？",
+          "pinyin": null,
+          "translation": null
+        }
+      ],
+      "book_id": "hsk2-course",
+      "lesson_id": "hsk2-course-l07",
+      "lesson_number": 7,
+      "lesson_title": "他篮球打得很好",
+      "section_id": "hsk2-course-l07-s11",
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 75,
+        "printed_page": 59
+      }
+    },
+    {
+      "id": "hsk2-course-l07-g03",
+      "topic_zh": "状态补语（2）",
+      "topic_en": "Complement of State (2)",
+      "explanation_zh": "带状态补语的句子中，如果动词是离合词，需要重复动词性语素。如果动词有宾语，可以把宾语提前，或者重复动词。例如：",
+      "explanation_en": "In sentences with a complement of state: if the verb is a separable word, the verbal morpheme needs to be repeated; if the verb takes an object, the object can be placed before the verb or the verb can be repeated. For example:",
+      "table": null,
+      "examples": [
+        {
+          "id": "hsk2-course-l07-ge10",
+          "hanzi": "我游泳游得不快。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l07-ge11",
+          "hanzi": "你篮球打得怎么样？",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l07-ge12",
+          "hanzi": "白家月写汉字写得很好看。",
+          "pinyin": null,
+          "translation": null
+        }
+      ],
+      "book_id": "hsk2-course",
+      "lesson_id": "hsk2-course-l07",
+      "lesson_number": 7,
+      "lesson_title": "他篮球打得很好",
+      "section_id": "hsk2-course-l07-s16",
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 77,
+        "printed_page": 61
+      }
+    },
+    {
+      "id": "hsk2-course-l08-g01",
+      "topic_zh": "比较句（1）",
+      "topic_en": "Comparative Sentences (1)",
+      "explanation_zh": "本课学习用介词“比”来比较性质和状态差别的比较句。基本结构：A 比 B+形容词或形容词性短语。例如：",
+      "explanation_en": "In this lesson, we learn to use the preposition “比” in comparative sentences to compare differences in nature and state. Basic structure: A 比 B+Adjective or Adjectival Phrase. For example:",
+      "table": null,
+      "examples": [
+        {
+          "id": "hsk2-course-l08-ge01",
+          "hanzi": "我也觉得左边的比右边的好看。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l08-ge02",
+          "hanzi": "今天比昨天冷。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l08-ge03",
+          "hanzi": "他觉得踢足球比打篮球有意思。",
+          "pinyin": null,
+          "translation": null
+        }
+      ],
+      "book_id": "hsk2-course",
+      "lesson_id": "hsk2-course-l08",
+      "lesson_number": 8,
+      "lesson_title": "虽然你忘了，但是我记得",
+      "section_id": "hsk2-course-l08-s06",
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 82,
+        "printed_page": 66
+      }
+    },
+    {
+      "id": "hsk2-course-l08-g02",
+      "topic_zh": "比较句（2）",
+      "topic_en": "Comparative Sentences (2)",
+      "explanation_zh": "在用“比”的比较句中，形容词前不能用“很”“非常”等程度副词，可以用“还”和“更”表示程度加深。例如：",
+      "explanation_en": "In comparative sentences with “比”, adverbs of degree such as “很” and “非常” cannot be used before the adjective, but “还” and “更” can be used to enhance the degree. For example:",
+      "table": null,
+      "examples": [
+        {
+          "id": "hsk2-course-l08-ge04",
+          "hanzi": "我看网上说这个电影比那个爱情片更有意思。（爱情片很有意思，这个电影更有意思）",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l08-ge05",
+          "hanzi": "今天比昨天更热。（昨天很热，今天更热）",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l08-ge06",
+          "hanzi": "我觉得奶茶比牛奶还好喝。（我觉得牛奶很好喝，奶茶更好喝）",
+          "pinyin": null,
+          "translation": null
+        }
+      ],
+      "book_id": "hsk2-course",
+      "lesson_id": "hsk2-course-l08",
+      "lesson_number": 8,
+      "lesson_title": "虽然你忘了，但是我记得",
+      "section_id": "hsk2-course-l08-s11",
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 84,
+        "printed_page": 68
+      }
+    },
+    {
+      "id": "hsk2-course-l08-g03",
+      "topic_zh": "转折复句“虽然……，但是……”",
+      "topic_en": "Adversative Complex Sentence “虽然……，但是……”",
+      "explanation_zh": "“虽然……，但是……”构成转折复句，“虽然”和“但是”可以成对使用，也可以只用其中一个。例如：",
+      "explanation_en": "“虽然……，但是……” forms an adversative complex sentence. The two words can be used in pairs or singly. For example:",
+      "table": null,
+      "examples": [
+        {
+          "id": "hsk2-course-l08-ge07",
+          "hanzi": "虽然你忘了，但是我记得。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l08-ge08",
+          "hanzi": "外边下雪了，但是不太冷。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l08-ge09",
+          "hanzi": "虽然觉得有点儿累，我还是走回家了。",
+          "pinyin": null,
+          "translation": null
+        }
+      ],
+      "book_id": "hsk2-course",
+      "lesson_id": "hsk2-course-l08",
+      "lesson_number": 8,
+      "lesson_title": "虽然你忘了，但是我记得",
+      "section_id": "hsk2-course-l08-s16",
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 85,
+        "printed_page": 69
+      }
+    },
+    {
+      "id": "hsk2-course-l09-g01",
+      "topic_zh": "比较句（3）",
+      "topic_en": "Comparative Sentences (3)",
+      "explanation_zh": "本课学习用“没有”表示比较的比较句，意思是“不如”“不及”。基本结构：A没有B+形容词或形容词性短语。形容词前面可以加“这么”或者“那么”，表示B的程度更高。例如：\n“没有”的肯定形式“有”常用在表示比较的疑问句中。例如：",
+      "explanation_en": "In this lesson, we learn to use “没有” in comparative sentences to express the meaning of “not as...as” or “inferior to”. Basic structure: A没有B+Adjective or Adjectival Phrase. The adjective can be preceded by “这么” or “那么” to indicate that B has a higher degree. For example:\nThe affirmative form of “没有”, which is “有”, is often used in interrogative sentences to indicate comparison. For example:",
+      "table": null,
+      "examples": [
+        {
+          "id": "hsk2-course-l09-ge01",
+          "hanzi": "儿子的个子没有他那么高。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l09-ge02",
+          "hanzi": "昨天没有今天这么冷。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l09-ge03",
+          "hanzi": "这块手表没有那块好看。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l09-ge04",
+          "hanzi": "妹妹有姐姐高吗？",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l09-ge05",
+          "hanzi": "那件衣服有这件好看吗？",
+          "pinyin": null,
+          "translation": null
+        }
+      ],
+      "book_id": "hsk2-course",
+      "lesson_id": "hsk2-course-l09",
+      "lesson_number": 9,
+      "lesson_title": "我去买杯奶茶",
+      "section_id": "hsk2-course-l09-s06",
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 91,
+        "printed_page": 75
+      }
+    },
+    {
+      "id": "hsk2-course-l09-g02",
+      "topic_zh": "动词“离”",
+      "topic_en": "Verb “离”",
+      "explanation_zh": "动词“离”表示处所、时间的距离。基本结构：A离B……。例如：",
+      "explanation_en": "The verb “离” is used to indicate spatial or temporal distance. Basic structure: A离B……. For example:",
+      "table": null,
+      "examples": [
+        {
+          "id": "hsk2-course-l09-ge06",
+          "hanzi": "咖啡店离这儿有点儿远。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l09-ge07",
+          "hanzi": "学校离医院不远。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l09-ge08",
+          "hanzi": "现在离我的生日还有三天。",
+          "pinyin": null,
+          "translation": null
+        }
+      ],
+      "book_id": "hsk2-course",
+      "lesson_id": "hsk2-course-l09",
+      "lesson_number": 9,
+      "lesson_title": "我去买杯奶茶",
+      "section_id": "hsk2-course-l09-s11",
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 93,
+        "printed_page": 77
+      }
+    },
+    {
+      "id": "hsk2-course-l09-g03",
+      "topic_zh": "时量补语（1）",
+      "topic_en": "Complement of Duration (1)",
+      "explanation_zh": "表示时间段的词语用在动词后面构成时量补语，说明动作或状态持续的时间。基本结构：主语+动词+时量补语。例如：\n动词后带宾语时，宾语的位置有两种情况：（1）宾语是事物名词，一般在时量补语后；（2）宾语是称呼或代词，一般在时量补语前。例如：\n动词带宾语时，也可以重复动词后再加时量补语。例如：\n动词是离合词时，需要重复动词性语素，再加时量补语。例如：\n动词后有“了”，句尾还有语气助词“了”，表示动作仍在进行。例如：",
+      "explanation_en": "Time expressions are used after verbs to form complements of duration, indicating the length of time an action or a state lasts. Basic structure: Subject+Verb+Complement of Duration. For example:\nWhen a verb is followed by an object, the position of the object can be in two cases: (1) if the object is a thing noun, it is usually placed after the complement of duration; (2) if the object is a term of address or a pronoun, it is usually placed before the complement of duration. For example:\nWhen a verb is followed by an object, the verb can be repeated before adding the complement of duration. For example:\nWhen the verb is a separable word, the verbal morpheme needs to be repeated before adding the complement of duration. For example:\nWhen “了” follows the verb and another “了” appears at the end of the sentence as a modal particle, it indicates that the action is still ongoing. For example:",
+      "table": null,
+      "examples": [
+        {
+          "id": "hsk2-course-l09-ge09",
+          "hanzi": "走半个多小时就到了。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l09-ge10",
+          "hanzi": "他们学了两年。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l09-ge11",
+          "hanzi": "我们休息十分钟。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l09-ge12",
+          "hanzi": "我看了一个晚上电视。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l09-ge13",
+          "hanzi": "李文等了她一个小时。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l09-ge14",
+          "hanzi": "我找了陈天中二十多分钟。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l09-ge15",
+          "hanzi": "他们学中文学了两年。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l09-ge16",
+          "hanzi": "李文等她等了一个小时。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l09-ge17",
+          "hanzi": "安妮游泳游了一个下午。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l09-ge18",
+          "hanzi": "陈天中跑步跑了两个小时。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l09-ge19",
+          "hanzi": "他写了半个小时汉字了。（他现在还在写汉字。）",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l09-ge20",
+          "hanzi": "陈天中跑步跑了两个小时了。（陈天中还在跑步。）",
+          "pinyin": null,
+          "translation": null
+        }
+      ],
+      "book_id": "hsk2-course",
+      "lesson_id": "hsk2-course-l09",
+      "lesson_number": 9,
+      "lesson_title": "我去买杯奶茶",
+      "section_id": "hsk2-course-l09-s16",
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 94,
+        "printed_page": 78
+      }
+    },
+    {
+      "id": "hsk2-course-l10-g01",
+      "topic_zh": "主谓谓语句",
+      "topic_en": "Sentences with a Subject-Predicate Phrase as the Predicate",
+      "explanation_zh": "主谓短语可以作谓语，对主语加以说明或描写，构成主谓谓语句。一般来说，主谓短语中的主语是全句主语的一部分或跟它相关。基本结构：主语+主谓短语。例如：",
+      "explanation_en": "A subject-predicate phrase can function as a predicate, providing an explanation or description of the subject, thereby forming a sentence with a subject-predicate phrase as the predicate. Generally speaking, the subject in the subject-predicate phrase is either a part of the whole sentence’s subject or related to it. Basic structure: Subject+Subject-Predicate Phrase. For example:",
+      "table": null,
+      "examples": [
+        {
+          "id": "hsk2-course-l10-ge01",
+          "hanzi": "我的书包你看见了吗？",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l10-ge02",
+          "hanzi": "弟弟手很小。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l10-ge03",
+          "hanzi": "这件事他知道。",
+          "pinyin": null,
+          "translation": null
+        }
+      ],
+      "book_id": "hsk2-course",
+      "lesson_id": "hsk2-course-l10",
+      "lesson_number": 10,
+      "lesson_title": "就要考试了",
+      "section_id": "hsk2-course-l10-s06",
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 102,
+        "printed_page": 86
+      }
+    },
+    {
+      "id": "hsk2-course-l10-g02",
+      "topic_zh": "选择问句",
+      "topic_en": "Alternative Questions",
+      "explanation_zh": "连词“还是”用在疑问句中，表示选择。基本结构：（是）A还是B。例如：",
+      "explanation_en": "The conjunction “还是” is used in interrogative sentences to indicate a choice. Basic structure:（是）A还是B. For example:",
+      "table": null,
+      "examples": [
+        {
+          "id": "hsk2-course-l10-ge04",
+          "hanzi": "妈妈，是您准备考试还是我准备考试？",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l10-ge05",
+          "hanzi": "你更喜欢打篮球、踢足球还是游泳？",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l10-ge06",
+          "hanzi": "我们什么时候去看电影？今天还是明天？",
+          "pinyin": null,
+          "translation": null
+        }
+      ],
+      "book_id": "hsk2-course",
+      "lesson_id": "hsk2-course-l10",
+      "lesson_number": 10,
+      "lesson_title": "就要考试了",
+      "section_id": "hsk2-course-l10-s11",
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 104,
+        "printed_page": 88
+      }
+    },
+    {
+      "id": "hsk2-course-l10-g03",
+      "topic_zh": "固定格式“要/快/快要/就要……了”",
+      "topic_en": "Fixed Pattern “要/快/快要/就要……了”",
+      "explanation_zh": "固定格式“要/快/快要/就要……了”表示某事将要发生。如果句子中有时间状语，一般用“就要……了”。例如：",
+      "explanation_en": "The fixed pattern “要/快/快要/就要……了” is used to indicate that something is about to happen. If the sentence includes a time adverbial, “就要……了” is typically used. For example:",
+      "table": null,
+      "examples": [
+        {
+          "id": "hsk2-course-l10-ge07",
+          "hanzi": "饭菜快要做好了。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l10-ge08",
+          "hanzi": "火车快开了。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l10-ge09",
+          "hanzi": "我们下星期就要考试了。",
+          "pinyin": null,
+          "translation": null
+        }
+      ],
+      "book_id": "hsk2-course",
+      "lesson_id": "hsk2-course-l10",
+      "lesson_number": 10,
+      "lesson_title": "就要考试了",
+      "section_id": "hsk2-course-l10-s16",
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 106,
+        "printed_page": 90
+      }
+    },
+    {
+      "id": "hsk2-course-l11-g01",
+      "topic_zh": "动态助词“着”（1）",
+      "topic_en": "Aspect Particle “着” (1)",
+      "explanation_zh": "动态助词“着”用在动词后面，表示动作或状态的持续，否定形式是在动词前面加“没（有）”。例如：",
+      "explanation_en": "The aspect particle “着” is used after a verb to indicate the continuation of an action or a state. The negative form is created by adding “没（有）” before the verb. For example:",
+      "table": null,
+      "examples": [
+        {
+          "id": "hsk2-course-l11-ge01",
+          "hanzi": "那你在这儿坐着。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l11-ge02",
+          "hanzi": "教室的门开着。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l11-ge03",
+          "hanzi": "教室的门没开着。",
+          "pinyin": null,
+          "translation": null
+        }
+      ],
+      "book_id": "hsk2-course",
+      "lesson_id": "hsk2-course-l11",
+      "lesson_number": 11,
+      "lesson_title": "我最喜欢吃中国菜",
+      "section_id": "hsk2-course-l11-s06",
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 111,
+        "printed_page": 95
+      }
+    },
+    {
+      "id": "hsk2-course-l11-g02",
+      "topic_zh": "动态助词“着”（2）",
+      "topic_en": "Aspect Particle “着” (2)",
+      "explanation_zh": "表示动作或状态持续的句子中，宾语要在动态助词“着”的后面。例如：\n疑问形式有三种：（1）在句尾加“吗”；（2）在句尾加“没有”；（3）动词+没+动词+着。例如：",
+      "explanation_en": "In sentences indicating the continuation of an action or a state, the object must be placed after the aspect particle “着”. For example:\nThere are three types of interrogative forms: (1) add “吗” at the end of the sentence; (2) add “没有” at the end of the sentence; and (3) Verb+没+Verb+着. For example:",
+      "table": null,
+      "examples": [
+        {
+          "id": "hsk2-course-l11-ge04",
+          "hanzi": "现在路上车多，还下着雪，我开慢一点儿。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l11-ge05",
+          "hanzi": "她穿着白色的裤子。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l11-ge06",
+          "hanzi": "陈天中没拿着咖啡。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l11-ge07",
+          "hanzi": "教室的门开着吗？",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l11-ge08",
+          "hanzi": "白家月坐着没有？",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l11-ge09",
+          "hanzi": "她拿没拿着手机？",
+          "pinyin": null,
+          "translation": null
+        }
+      ],
+      "book_id": "hsk2-course",
+      "lesson_id": "hsk2-course-l11",
+      "lesson_number": 11,
+      "lesson_title": "我最喜欢吃中国菜",
+      "section_id": "hsk2-course-l11-s11",
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 113,
+        "printed_page": 97
+      }
+    },
+    {
+      "id": "hsk2-course-l11-g03",
+      "topic_zh": "程度副词“最”",
+      "topic_en": "Adverb of Degree “最”",
+      "explanation_zh": "程度副词“最”用在形容词或心理动词前面，表示某种属性超过所有同类的人或事物。例如：",
+      "explanation_en": "The adverb of degree “最” is used before adjectives or psychological verbs to indicate that a certain attribute surpasses all similar people or things. For example:",
+      "table": null,
+      "examples": [
+        {
+          "id": "hsk2-course-l11-ge10",
+          "hanzi": "你最喜欢吃中国菜。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l11-ge11",
+          "hanzi": "在我们家，爸爸最高。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l11-ge12",
+          "hanzi": "你们班谁说中文说得最好？",
+          "pinyin": null,
+          "translation": null
+        }
+      ],
+      "book_id": "hsk2-course",
+      "lesson_id": "hsk2-course-l11",
+      "lesson_number": 11,
+      "lesson_title": "我最喜欢吃中国菜",
+      "section_id": "hsk2-course-l11-s16",
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 115,
+        "printed_page": 99
+      }
+    },
+    {
+      "id": "hsk2-course-l12-g01",
+      "topic_zh": "比较句（4）",
+      "topic_en": "Comparative Sentences (4)",
+      "explanation_zh": "用“比”表示的比较句中，“多了”或“得多”用在形容词后面，表示差别很大。基本结构：A比B+形容词+多了/得多。例如：",
+      "explanation_en": "In comparative sentences with “比”, “多了” or “得多” is placed after the adjective to indicate a significant difference. Basic structure: A比B+Adjective+多了/得多. For example:",
+      "table": null,
+      "examples": [
+        {
+          "id": "hsk2-course-l12-ge01",
+          "hanzi": "我这里比北京冷多了。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l12-ge02",
+          "hanzi": "坐飞机比坐火车快得多。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l12-ge03",
+          "hanzi": "他觉得红茶比绿茶好喝得多。",
+          "pinyin": null,
+          "translation": null
+        }
+      ],
+      "book_id": "hsk2-course",
+      "lesson_id": "hsk2-course-l12",
+      "lesson_number": 12,
+      "lesson_title": "这里比北京冷多了",
+      "section_id": "hsk2-course-l12-s06",
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 120,
+        "printed_page": 104
+      }
+    },
+    {
+      "id": "hsk2-course-l12-g02",
+      "topic_zh": "比较句（5）",
+      "topic_en": "Comparative Sentences (5)",
+      "explanation_zh": "用“比”表示的比较句中，如果动词带状态补语，“比”用在动词前后都可以。例如：",
+      "explanation_en": "In comparative sentences with “比”, if the verb is followed by a complement of state, “比” can be placed either before or after the verb. For example:",
+      "table": null,
+      "examples": [
+        {
+          "id": "hsk2-course-l12-ge04",
+          "hanzi": "昨天比今天下得大。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l12-ge05",
+          "hanzi": "妈妈比我睡得晚。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l12-ge06",
+          "hanzi": "李文跑得比白家月快。",
+          "pinyin": null,
+          "translation": null
+        }
+      ],
+      "book_id": "hsk2-course",
+      "lesson_id": "hsk2-course-l12",
+      "lesson_number": 12,
+      "lesson_title": "这里比北京冷多了",
+      "section_id": "hsk2-course-l12-s11",
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 122,
+        "printed_page": 106
+      }
+    },
+    {
+      "id": "hsk2-course-l12-g03",
+      "topic_zh": "比较句（6）",
+      "topic_en": "Comparative Sentences (6)",
+      "explanation_zh": "用“比”表示的比较句中，如果动词既带宾语，又带状态补语，可以把宾语提前，或者重复动词。如果动词是离合词，需要重复动词性语素。例如：",
+      "explanation_en": "In comparative sentences with “比”, if the verb takes both an object and a complement of state, the object can be moved to the beginning of the sentence or the verb can be repeated. If the verb is a separable word, the verbal morpheme needs to be repeated. For example:",
+      "table": null,
+      "examples": [
+        {
+          "id": "hsk2-course-l12-ge07",
+          "hanzi": "你跑步跑得比我快。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l12-ge08",
+          "hanzi": "白家月汉字写得比陈天中好。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l12-ge09",
+          "hanzi": "他踢足球比我踢得好。",
+          "pinyin": null,
+          "translation": null
+        }
+      ],
+      "book_id": "hsk2-course",
+      "lesson_id": "hsk2-course-l12",
+      "lesson_number": 12,
+      "lesson_title": "这里比北京冷多了",
+      "section_id": "hsk2-course-l12-s16",
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 124,
+        "printed_page": 108
+      }
+    },
+    {
+      "id": "hsk2-course-l13-g01",
+      "topic_zh": "双宾语句（2）",
+      "topic_en": "Double-Object Sentences (2)",
+      "explanation_zh": "双宾语句是一个动词带两个宾语的句子，一般前一个宾语指人，后一个宾语指事物。本课学习动词“拿、送、卖”加“给”构成的双宾语句。例如：",
+      "explanation_en": "A double-object sentence is a sentence in which a verb takes two objects. Generally, the first object refers to a person, while the second object refers to a thing. In this lesson, we will learn double-object sentences formed with the verbs “拿”, “送”, and “卖” combined with “给”. For example:",
+      "table": null,
+      "examples": [
+        {
+          "id": "hsk2-course-l13-ge01",
+          "hanzi": "王老师喜欢花，就送给她花吧。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l13-ge02",
+          "hanzi": "她拿给我一杯水。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l13-ge03",
+          "hanzi": "他卖给我一本中文书。",
+          "pinyin": null,
+          "translation": null
+        }
+      ],
+      "book_id": "hsk2-course",
+      "lesson_id": "hsk2-course-l13",
+      "lesson_number": 13,
+      "lesson_title": "我们爱上中文课",
+      "section_id": "hsk2-course-l13-s06",
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 130,
+        "printed_page": 114
+      }
+    },
+    {
+      "id": "hsk2-course-l13-g02",
+      "topic_zh": "比较句（7）",
+      "topic_en": "Comparative Sentences (7)",
+      "explanation_zh": "用“比”表示的比较句中，数量短语放在形容词后面，表示具体差别。基本结构：A比B+形容词+数量短语。例如：",
+      "explanation_en": "In comparative sentences using “比”, numeral-measure word phrases are placed after the adjective to indicate the specific difference. Basic structure: A比B+Adjective+Numeral-Measure Word Phrase. For example:",
+      "table": null,
+      "examples": [
+        {
+          "id": "hsk2-course-l13-ge04",
+          "hanzi": "今天的词比昨天多了十个。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l13-ge05",
+          "hanzi": "姐姐比我大三岁。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l13-ge06",
+          "hanzi": "坐飞机比坐火车快五个多小时。",
+          "pinyin": null,
+          "translation": null
+        }
+      ],
+      "book_id": "hsk2-course",
+      "lesson_id": "hsk2-course-l13",
+      "lesson_number": 13,
+      "lesson_title": "我们爱上中文课",
+      "section_id": "hsk2-course-l13-s11",
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 132,
+        "printed_page": 116
+      }
+    },
+    {
+      "id": "hsk2-course-l13-g03",
+      "topic_zh": "比较句（8）",
+      "topic_en": "Comparative Sentences (8)",
+      "explanation_zh": "用“比”表示的比较句中，“一点儿”或“一些”用在形容词后面，表示差别不大。基本结构：A比B+形容词+一点儿/一些。例如：",
+      "explanation_en": "In comparative sentences using “比”, “一点儿” or “一些” are placed after the adjective to indicate a small difference. Basic structure: A比B+Adjective+一点儿/一些. For example:",
+      "table": null,
+      "examples": [
+        {
+          "id": "hsk2-course-l13-ge07",
+          "hanzi": "比我们一起买的那个本子贵一点儿。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l13-ge08",
+          "hanzi": "姐姐比我高一点儿。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l13-ge09",
+          "hanzi": "那间教室比这间大一些。",
+          "pinyin": null,
+          "translation": null
+        }
+      ],
+      "book_id": "hsk2-course",
+      "lesson_id": "hsk2-course-l13",
+      "lesson_number": 13,
+      "lesson_title": "我们爱上中文课",
+      "section_id": "hsk2-course-l13-s16",
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 134,
+        "printed_page": 118
+      }
+    },
+    {
+      "id": "hsk2-course-l14-g01",
+      "topic_zh": "存现句（2）",
+      "topic_en": "Existential Sentences (2)",
+      "explanation_zh": "动态助词“着”用在动词后面可以构成存现句，动词前面是表示处所的短语，后面一般是不确指的人或事物。基本结构：处所+动词+着+人/事物。例如：",
+      "explanation_en": "The aspect particle “着” is placed after a verb to form an existential sentence. The phrase before the verb usually indicates a location, and the phrase after the verb generally refers to unspecified people or things. Basic structure: Location+Verb+着+People/Things. For example:",
+      "table": null,
+      "examples": [
+        {
+          "id": "hsk2-course-l14-ge01",
+          "hanzi": "你家楼下站着一个人。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l14-ge02",
+          "hanzi": "爸爸手里拿着一杯咖啡。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l14-ge03",
+          "hanzi": "那间教室里坐着不少学生。",
+          "pinyin": null,
+          "translation": null
+        }
+      ],
+      "book_id": "hsk2-course",
+      "lesson_id": "hsk2-course-l14",
+      "lesson_number": 14,
+      "lesson_title": "一个人过年多没意思啊",
+      "section_id": "hsk2-course-l14-s06",
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 139,
+        "printed_page": 123
+      }
+    },
+    {
+      "id": "hsk2-course-l14-g02",
+      "topic_zh": "程度副词“多”",
+      "topic_en": "Adverb of Degree “多”",
+      "explanation_zh": "“多”用在感叹句中，表示程度很高。例如：",
+      "explanation_en": "“多” is used in exclamatory sentences to express a high degree. For example:",
+      "table": null,
+      "examples": [
+        {
+          "id": "hsk2-course-l14-ge04",
+          "hanzi": "你一个人在这儿多没意思啊！",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l14-ge05",
+          "hanzi": "我们一起去多好啊！",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l14-ge06",
+          "hanzi": "多好看啊！买这件吧。",
+          "pinyin": null,
+          "translation": null
+        }
+      ],
+      "book_id": "hsk2-course",
+      "lesson_id": "hsk2-course-l14",
+      "lesson_number": 14,
+      "lesson_title": "一个人过年多没意思啊",
+      "section_id": "hsk2-course-l14-s11",
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 141,
+        "printed_page": 125
+      }
+    },
+    {
+      "id": "hsk2-course-l14-g03",
+      "topic_zh": "复合趋向补语",
+      "topic_en": "Compound Complement of Direction",
+      "explanation_zh": "“上、下、进、出、回、过”加上“来/去”，以及“起来”，用在动词后，可以构成复合趋向补语，表示动作的方向。例如：\n当动词带宾语时，有两种情况：（1）宾语是地点名词，放在“来/去”前面；（2）宾语是事物名词，放在“来/去”前后都可以。例如：",
+      "explanation_en": "Verbs “上”, “下”, “进”, “出”, “回”, and “过”, combined with “来”, “去”, and “起来” are used after a verb to form compound complements of direction, indicating the direction of an action. For example:\nWhen the verb takes an object, there are two cases: (1) if the object is a location noun, it is placed before “来/去”; (2) if the object is a thing noun, it can be placed either before or after “来/去”. For example:",
+      "table": null,
+      "examples": [
+        {
+          "id": "hsk2-course-l14-ge07",
+          "hanzi": "她经常跑上来找我玩。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l14-ge08",
+          "hanzi": "楼不高，我们走上去吧。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l14-ge09",
+          "hanzi": "一听到老师叫他的名字，他就站起来了。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l14-ge10",
+          "hanzi": "同学们都走出教室去了。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l14-ge11",
+          "hanzi": "妈妈让我买回一些菜来。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l14-ge12",
+          "hanzi": "白家月从书包里找出来一个漂亮的本子。",
+          "pinyin": null,
+          "translation": null
+        }
+      ],
+      "book_id": "hsk2-course",
+      "lesson_id": "hsk2-course-l14",
+      "lesson_number": 14,
+      "lesson_title": "一个人过年多没意思啊",
+      "section_id": "hsk2-course-l14-s16",
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 143,
+        "printed_page": 127
+      }
+    },
+    {
+      "id": "hsk2-course-l15-g01",
+      "topic_zh": "动量补语（1）",
+      "topic_en": "Complement of Frequency (1)",
+      "explanation_zh": "“数词+次”用在动词后面，构成动量补语，表示动作发生的次数。动词同时带宾语时，如果宾语是人名或地名，放在动量补语前后都可以。例如：",
+      "explanation_en": "“Numeral+次” is used after a verb to form a complement of frequency, indicating the number of times an action occurs. When the verb is followed by an object, if the object is a person’s name or a place name, it can be placed either before or after the complement of frequency. For example:",
+      "table": null,
+      "examples": [
+        {
+          "id": "hsk2-course-l15-ge01",
+          "hanzi": "我想去中国，虽然去过一次，但是很想再去一次。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l15-ge02",
+          "hanzi": "安妮去过一次北京。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l15-ge03",
+          "hanzi": "李文见了杨同乐两次。",
+          "pinyin": null,
+          "translation": null
+        }
+      ],
+      "book_id": "hsk2-course",
+      "lesson_id": "hsk2-course-l15",
+      "lesson_number": 15,
+      "lesson_title": "我想再去一次中国",
+      "section_id": "hsk2-course-l15-s06",
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 148,
+        "printed_page": 132
+      }
+    },
+    {
+      "id": "hsk2-course-l15-g02",
+      "topic_zh": "动量补语（2）",
+      "topic_en": "Complement of Frequency (2)",
+      "explanation_zh": "动词既带动量补语，又带宾语时，如果宾语是事物名词，一般放在动量补语后面；如果宾语是代词，放在动量补语前面。例如：",
+      "explanation_en": "When a verb is followed by both a complement of frequency and an object; if the object is a thing noun, it is generally placed after the complement of frequency; if the object is a pronoun, it is placed before the complement of frequency. For example:",
+      "table": null,
+      "examples": [
+        {
+          "id": "hsk2-course-l15-ge04",
+          "hanzi": "因为我想再吃一次烤鸭，再喝一次奶茶。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l15-ge05",
+          "hanzi": "我想找他一次。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l15-ge06",
+          "hanzi": "安妮来过这儿两次。",
+          "pinyin": null,
+          "translation": null
+        }
+      ],
+      "book_id": "hsk2-course",
+      "lesson_id": "hsk2-course-l15",
+      "lesson_number": 15,
+      "lesson_title": "我想再去一次中国",
+      "section_id": "hsk2-course-l15-s11",
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 150,
+        "printed_page": 134
+      }
+    },
+    {
+      "id": "hsk2-course-l15-g03",
+      "topic_zh": "“有”字句（2）",
+      "topic_en": "“有” Sentence (2)",
+      "explanation_zh": "“有+数量短语”表示达到一定的数量。例如：",
+      "explanation_en": "“有+Numeral-Measure Word Phrase” indicates reaching a certain quantity. For example:",
+      "table": null,
+      "examples": [
+        {
+          "id": "hsk2-course-l15-ge07",
+          "hanzi": "你有一年没回国了吧？",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l15-ge08",
+          "hanzi": "你女儿今年有10岁了吗？",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk2-course-l15-ge09",
+          "hanzi": "我有一个月没给家里打电话了。",
+          "pinyin": null,
+          "translation": null
+        }
+      ],
+      "book_id": "hsk2-course",
+      "lesson_id": "hsk2-course-l15",
+      "lesson_number": 15,
+      "lesson_title": "我想再去一次中国",
+      "section_id": "hsk2-course-l15-s16",
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 152,
+        "printed_page": 136
+      }
+    },
+    {
+      "id": "hsk3-course-l01-g01",
+      "topic_zh": "固定短语“看上去/看起来”",
+      "topic_en": "Set Phrases “看上去/看起来”",
+      "explanation_zh": "固定短语“看上去”与“看起来”，可用来描述某人或某物的外观或状态。例如：",
+      "explanation_en": "The set phrases “看上去” and “看起来” can be used to describe the appearance or condition of a person or an object. For example:",
+      "table": null,
+      "examples": [
+        {
+          "id": "hsk3-course-l01-ge01",
+          "hanzi": "他们看上去有点儿像。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l01-ge02",
+          "hanzi": "这些菜看起来都很好吃。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l01-ge03",
+          "hanzi": "那个新来的老师看上去很年轻。",
+          "pinyin": null,
+          "translation": null
+        }
+      ],
+      "book_id": "hsk3-course",
+      "lesson_id": "hsk3-course-l01",
+      "lesson_number": 1,
+      "lesson_title": "我们去机场接你们",
+      "section_id": "hsk3-course-l01-s06",
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 15,
+        "printed_page": 3
+      }
+    },
+    {
+      "id": "hsk3-course-l01-g02",
+      "topic_zh": "疑问代词的非疑问用法（1）",
+      "topic_en": "Non-Interrogative Use of Interrogative Pronouns (1)",
+      "explanation_zh": "疑问代词“哪儿、什么、谁、哪”等用在陈述句中，表示不知道或不需要指明的地点、事物或人等。例如：",
+      "explanation_en": "Interrogative pronouns such as “哪儿”, “什么”, “谁”, and “哪” can be used in declarative sentences to indicate unspecified places, things, or people. For example:",
+      "table": null,
+      "examples": [
+        {
+          "id": "hsk3-course-l01-ge04",
+          "hanzi": "我好像在哪儿看到过这个箱子。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l01-ge05",
+          "hanzi": "你吃点儿什么再走吧。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l01-ge06",
+          "hanzi": "我们哪天一起去踢足球吧。",
+          "pinyin": null,
+          "translation": null
+        }
+      ],
+      "book_id": "hsk3-course",
+      "lesson_id": "hsk3-course-l01",
+      "lesson_number": 1,
+      "lesson_title": "我们去机场接你们",
+      "section_id": "hsk3-course-l01-s11",
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 16,
+        "printed_page": 4
+      }
+    },
+    {
+      "id": "hsk3-course-l01-g03",
+      "topic_zh": "多项定语",
+      "topic_en": "Multiple Attributives",
+      "explanation_zh": "名词性中心语的前面可以同时有多个定语，这些定语一般按照时间/处所、动作/状态、特点的顺序进行排列，数量短语或指量短语位置比较灵活，可以放在表示动作或状态的定语的前面或者后面。例如：",
+      "explanation_en": "A nominal head can be modified by multiple attributives simultaneously. They are generally arranged in the order of time/location, action/state, and characteristic. The position of numeral-measure word phrases or demonstrative-measure word phrases is relatively flexible; they can be placed either before or after the attributive indicating an action or state. For example:",
+      "table": null,
+      "examples": [
+        {
+          "id": "hsk3-course-l01-ge07",
+          "hanzi": "李文是那个穿着黑衣服的短头发的年轻人吗？",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l01-ge08",
+          "hanzi": "昨天和家月一起看电影的两个人是我的朋友。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l01-ge09",
+          "hanzi": "我那件新买的白色的衣服在哪儿？",
+          "pinyin": null,
+          "translation": null
+        }
+      ],
+      "book_id": "hsk3-course",
+      "lesson_id": "hsk3-course-l01",
+      "lesson_number": 1,
+      "lesson_title": "我们去机场接你们",
+      "section_id": "hsk3-course-l01-s16",
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 18,
+        "printed_page": 6
+      }
+    },
+    {
+      "id": "hsk3-course-l02-g01",
+      "topic_zh": "并列复句“又……又……”",
+      "topic_en": "Coordinate Complex Sentence “又……又……”",
+      "explanation_zh": "并列复句“又……又……”与形容词搭配使用，表示人或者事物同时具有两个特点。基本结构：又+形容词₁+又+形容词₂。例如：",
+      "explanation_en": "The coordinate complex sentence “又……又……” is used before adjectives to indicate that a person or thing possesses two characteristics at the same time. Basic structure: 又+Adjective₁+又+Adjective₂. For example:",
+      "table": null,
+      "examples": [
+        {
+          "id": "hsk3-course-l02-ge01",
+          "hanzi": "我现在还真是又饿又渴。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l02-ge02",
+          "hanzi": "那个女孩儿又高又漂亮。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l02-ge03",
+          "hanzi": "这个饭馆的菜又便宜又好吃。",
+          "pinyin": null,
+          "translation": null
+        }
+      ],
+      "book_id": "hsk3-course",
+      "lesson_id": "hsk3-course-l02",
+      "lesson_number": 2,
+      "lesson_title": "你们想吃什么就点什么",
+      "section_id": "hsk3-course-l02-s06",
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 24,
+        "printed_page": 12
+      }
+    },
+    {
+      "id": "hsk3-course-l02-g02",
+      "topic_zh": "疑问代词的非疑问用法（2）",
+      "topic_en": "Non-Interrogative Use of Interrogative Pronouns (2)",
+      "explanation_zh": "疑问代词“哪、哪儿、什么、谁、怎么”等还可以用来表示任指，比如“谁”指任何一个人，“什么”指任何一件东西，句中常用副词“都”与之呼应。例如：",
+      "explanation_en": "Interrogative pronouns such as “哪”, “哪儿”, “什么”, “谁”, and “怎么” can also be used to express general reference. For example, “谁” refers to any person, while “什么” refers to any thing. The adverb “都” is often used in these sentences in combination with them. For example:",
+      "table": null,
+      "examples": [
+        {
+          "id": "hsk3-course-l02-ge04",
+          "hanzi": "哪个菜都好吃。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l02-ge05",
+          "hanzi": "这次旅游，我去哪儿都可以。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l02-ge06",
+          "hanzi": "我下午有时间，你想什么时候来都没问题。",
+          "pinyin": null,
+          "translation": null
+        }
+      ],
+      "book_id": "hsk3-course",
+      "lesson_id": "hsk3-course-l02",
+      "lesson_number": 2,
+      "lesson_title": "你们想吃什么就点什么",
+      "section_id": "hsk3-course-l02-s11",
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 25,
+        "printed_page": 13
+      }
+    },
+    {
+      "id": "hsk3-course-l02-g03",
+      "topic_zh": "疑问代词的非疑问用法（3）",
+      "topic_en": "Non-Interrogative Use of Interrogative Pronouns (3)",
+      "explanation_zh": "两个相同的疑问代词可以表示任指，前后呼应，指同一个人、同一件事、同一种方式、同一个时间、同一个地点等。当前后两个分句的主语相同时，后一分句的主语可以省略。当前后两个分句的主语不同时，第二个主语要放在“就”的前面。例如：",
+      "explanation_en": "Two identical interrogative pronouns can be used for general reference. They echo each other and refer to the same person, the same thing, the same manner, the same time, or the same place. When the subjects of the two clauses are the same, the subject of the second clause may be omitted. When the subjects of the two clauses are different, the second subject should be placed before “就”. For example:",
+      "table": null,
+      "examples": [
+        {
+          "id": "hsk3-course-l02-ge07",
+          "hanzi": "你们想吃什么就点什么。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l02-ge08",
+          "hanzi": "你觉得哪个好看就买哪个。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l02-ge09",
+          "hanzi": "你想去哪儿，我们就去哪儿。",
+          "pinyin": null,
+          "translation": null
+        }
+      ],
+      "book_id": "hsk3-course",
+      "lesson_id": "hsk3-course-l02",
+      "lesson_number": 2,
+      "lesson_title": "你们想吃什么就点什么",
+      "section_id": "hsk3-course-l02-s16",
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 27,
+        "printed_page": 15
+      }
+    },
+    {
+      "id": "hsk3-course-l03-g01",
+      "topic_zh": "程度副词“挺”",
+      "topic_en": "Adverb of Degree “挺”",
+      "explanation_zh": "程度副词“挺”用在形容词或心理动词前，表示程度较高，常用于口语中。基本结构：挺+形容词/心理动词+的。例如：",
+      "explanation_en": "The adverb of degree “挺” is used before adjectives or psychological verbs to indicate a relatively high degree. It is often used in colloquial speech. Basic structure: 挺+Adjective/Psychological Verb+的. For example:",
+      "table": null,
+      "examples": [
+        {
+          "id": "hsk3-course-l03-ge01",
+          "hanzi": "这个小区环境挺好的。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l03-ge02",
+          "hanzi": "这家饭馆的菜挺好吃的。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l03-ge03",
+          "hanzi": "买这个吧，我挺喜欢这个颜色的。",
+          "pinyin": null,
+          "translation": null
+        }
+      ],
+      "book_id": "hsk3-course",
+      "lesson_id": "hsk3-course-l03",
+      "lesson_number": 3,
+      "lesson_title": "这个小区挺好的",
+      "section_id": "hsk3-course-l03-s06",
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 33,
+        "printed_page": 21
+      }
+    },
+    {
+      "id": "hsk3-course-l03-g02",
+      "topic_zh": "程度补语（1）",
+      "topic_en": "Complement of Degree (1)",
+      "explanation_zh": "程度补语“坏了”用在形容词的后面，表示程度非常高，带有夸张的语气，常用在负面的情况中。例如：",
+      "explanation_en": "The complement of degree “坏了” is used after adjectives to indicate an extremely high degree, often with an exaggerated tone. It is typically used in negative situations. For example:",
+      "table": null,
+      "examples": [
+        {
+          "id": "hsk3-course-l03-ge04",
+          "hanzi": "我这几天忙坏了。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l03-ge05",
+          "hanzi": "我渴坏了，哪里能买水？",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l03-ge06",
+          "hanzi": "这几天非常忙，大家都累坏了。",
+          "pinyin": null,
+          "translation": null
+        }
+      ],
+      "book_id": "hsk3-course",
+      "lesson_id": "hsk3-course-l03",
+      "lesson_number": 3,
+      "lesson_title": "这个小区挺好的",
+      "section_id": "hsk3-course-l03-s11",
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 34,
+        "printed_page": 22
+      }
+    },
+    {
+      "id": "hsk3-course-l03-g03",
+      "topic_zh": "“就”和“才”",
+      "topic_en": "Comparison of “就” and “才”",
+      "explanation_zh": "副词“就”和“才”用在动词前面作状语，“就”表示说话人认为动作发生得早，进行得快、顺利；“才”表示说话人认为动作发生得晚，进行得慢、不顺利。例如：",
+      "explanation_en": "The adverbs “就” and “才” are used as adverbials before verbs. “就” indicates that the speaker perceives the action as happening early, or progressing quickly and smoothly, while “才” indicates that the speaker perceives the action as happening late, progressing slowly, or not going smoothly. For example:",
+      "table": null,
+      "examples": [
+        {
+          "id": "hsk3-course-l03-ge07",
+          "hanzi": "中国银行很近，走路几分钟就能到。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l03-ge08",
+          "hanzi": "我下午要去医院，很晚才能回来。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l03-ge09",
+          "hanzi": "我早上五点就起床了。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l03-ge10",
+          "hanzi": "坐火车去北京，五个小时才能到。",
+          "pinyin": null,
+          "translation": null
+        }
+      ],
+      "book_id": "hsk3-course",
+      "lesson_id": "hsk3-course-l03",
+      "lesson_number": 3,
+      "lesson_title": "这个小区挺好的",
+      "section_id": "hsk3-course-l03-s16",
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 36,
+        "printed_page": 24
+      }
+    },
+    {
+      "id": "hsk3-course-l04-g01",
+      "topic_zh": "固定格式“一……也/都+不/没……”",
+      "topic_en": "Fixed Pattern “一……也/都+不/没……”",
+      "explanation_zh": "固定格式“一……也/都+不/没……”表示完全否定。例如：\n有时候，上面的“一+量词”还可以用“一点儿”来表示。例如：\n当谓语是形容词时，通常用“一点儿也/都+不/没+形容词”表示完全否定。例如：",
+      "explanation_en": "The fixed pattern “一……也/都+不/没……” expresses complete negation. For example:\nSometimes, “一+Measure Word” can be replaced by “一点儿”. For example:\nWhen the predicate is an adjective, the pattern “一点儿也/都+不/没+Adjective” is commonly used to express complete negation. For example:",
+      "table": null,
+      "examples": [
+        {
+          "id": "hsk3-course-l04-ge01",
+          "hanzi": "她一件衣服都不想买。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l04-ge02",
+          "hanzi": "我一个中国电影也没看过。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l04-ge03",
+          "hanzi": "我一点儿东西也不想吃。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l04-ge04",
+          "hanzi": "他对打球一点儿兴趣（xìngqù, interest）都没有。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l04-ge05",
+          "hanzi": "草原一点儿也不冷。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l04-ge06",
+          "hanzi": "他们一点儿也没着急。",
+          "pinyin": null,
+          "translation": null
+        }
+      ],
+      "book_id": "hsk3-course",
+      "lesson_id": "hsk3-course-l04",
+      "lesson_number": 4,
+      "lesson_title": "这家宾馆跟别的都不一样",
+      "section_id": "hsk3-course-l04-s06",
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 43,
+        "printed_page": 31
+      }
+    },
+    {
+      "id": "hsk3-course-l04-g02",
+      "topic_zh": "比较句（9）",
+      "topic_en": "Comparative Sentences (9)",
+      "explanation_zh": "比较句“A跟B一样”表示A和B比较后，结果相同。“一样”的后面可以用形容词表示比较的某一方面，基本结构：A跟B一样+形容词。否定形式是在“一样”的前面加“不”。例如：",
+      "explanation_en": "The comparative sentence “A跟B一样” indicates that A and B are the same after comparison. The word “一样” can be followed by an adjective to specify the aspect being compared. Basic structure: A跟B一样+Adjective. In the negative form, “不” is placed before “一样”. For example:",
+      "table": null,
+      "examples": [
+        {
+          "id": "hsk3-course-l04-ge07",
+          "hanzi": "这家宾馆跟别的都不一样。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l04-ge08",
+          "hanzi": "他买的新手机跟我的一样。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l04-ge09",
+          "hanzi": "这个房间跟那个房间一样大。",
+          "pinyin": null,
+          "translation": null
+        }
+      ],
+      "book_id": "hsk3-course",
+      "lesson_id": "hsk3-course-l04",
+      "lesson_number": 4,
+      "lesson_title": "这家宾馆跟别的都不一样",
+      "section_id": "hsk3-course-l04-s11",
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 44,
+        "printed_page": 32
+      }
+    },
+    {
+      "id": "hsk3-course-l04-g03",
+      "topic_zh": "固定格式“除了……（以外），……都/还/也……”",
+      "topic_en": "Fixed Pattern “除了……（以外），……都/还/也……”",
+      "explanation_zh": "“除了……（以外），……都……”表示在一个范围内，排除一部分，其他的都存在相同的情况，其中“以外”可以省略。例如：\n“除了……（以外），……还/也……”表示排除一部分，补充其他的。句子的主语放在句首，或者放在“还/也”的前面。例如：",
+      "explanation_en": "The pattern “除了……（以外），……都……” indicates that within a certain scope, a part is excluded, while all the others share the same situation. The word “以外” can be omitted. For example:\nThe pattern “除了……（以外），……还/也……” indicates excluding a part and adding others. The subject is placed at the beginning of the sentence or before “还/也”. For example:",
+      "table": null,
+      "examples": [
+        {
+          "id": "hsk3-course-l04-ge10",
+          "hanzi": "除了我以外，大家都在玩手机。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l04-ge11",
+          "hanzi": "除了这个汉字，别的汉字我都会写。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l04-ge12",
+          "hanzi": "除了这个行李箱以外，还有别的东西吗？",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l04-ge13",
+          "hanzi": "除了唱歌以外，他也喜欢跳舞。",
+          "pinyin": null,
+          "translation": null
+        }
+      ],
+      "book_id": "hsk3-course",
+      "lesson_id": "hsk3-course-l04",
+      "lesson_number": 4,
+      "lesson_title": "这家宾馆跟别的都不一样",
+      "section_id": "hsk3-course-l04-s16",
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 46,
+        "printed_page": 34
+      }
+    },
+    {
+      "id": "hsk3-course-l05-g01",
+      "topic_zh": "程度补语（2）",
+      "topic_en": "Complement of Degree (2)",
+      "explanation_zh": "程度补语“得很”用在形容词的后面，表示程度高，一般用在口语中。例如：",
+      "explanation_en": "The complement of degree “得很” is used after an adjective to indicate a high degree. It is commonly used in colloquial speech. For example:",
+      "table": null,
+      "examples": [
+        {
+          "id": "hsk3-course-l05-ge01",
+          "hanzi": "现在天气好得很。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l05-ge02",
+          "hanzi": "房间里面热得很。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l05-ge03",
+          "hanzi": "我觉得爬山累得很。",
+          "pinyin": null,
+          "translation": null
+        }
+      ],
+      "book_id": "hsk3-course",
+      "lesson_id": "hsk3-course-l05",
+      "lesson_number": 5,
+      "lesson_title": "这样的照片才好看",
+      "section_id": "hsk3-course-l05-s06",
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 52,
+        "printed_page": 40
+      }
+    },
+    {
+      "id": "hsk3-course-l05-g02",
+      "topic_zh": "量词重叠",
+      "topic_en": "Reduplication of Measure Words",
+      "explanation_zh": "汉语中很多量词可以重叠，用来强调在某个范围内的每个成员都具有某种特征，后面一般用“都”。例如：",
+      "explanation_en": "In Chinese, many measure words can be reduplicated to emphasize that each member within a certain scope has a certain characteristic. The word “都” is usually used after them. For example:",
+      "table": null,
+      "examples": [
+        {
+          "id": "hsk3-course-l05-ge04",
+          "hanzi": "这些照片张张都非常好看。（=每张照片都非常好看。）",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l05-ge05",
+          "hanzi": "这些苹果个个都很大。（=每个苹果都很大。）",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l05-ge06",
+          "hanzi": "我想出去拍照，但是天天下雨。（=每天都下雨。）",
+          "pinyin": null,
+          "translation": null
+        }
+      ],
+      "book_id": "hsk3-course",
+      "lesson_id": "hsk3-course-l05",
+      "lesson_number": 5,
+      "lesson_title": "这样的照片才好看",
+      "section_id": "hsk3-course-l05-s11",
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 53,
+        "printed_page": 41
+      }
+    },
+    {
+      "id": "hsk3-course-l05-g03",
+      "topic_zh": "存现句（3）",
+      "topic_en": "Existential Sentences (3)",
+      "explanation_zh": "汉语中，叙述某个处所有人、事物出现或消失，可以用存现句。基本结构：处所词语+动词+趋向补语/结果补语+（动态助词）+数量短语+人/物。",
+      "explanation_en": "In Chinese, existential sentences are used to describe the appearance or disappearance of people or things in a certain place. Basic structure: Locative Word/Phrase+Verb+Complement of Direction/Complement of Result+(Aspect Particle)+Numeral-Measure Word Phrase+Person/Thing.",
+      "table": null,
+      "examples": [
+        {
+          "id": "hsk3-course-l05-ge07",
+          "hanzi": "后边走过去两个人。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l05-ge08",
+          "hanzi": "前面开过来很多车。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l05-ge09",
+          "hanzi": "楼上下来了几个人。",
+          "pinyin": null,
+          "translation": null
+        }
+      ],
+      "book_id": "hsk3-course",
+      "lesson_id": "hsk3-course-l05",
+      "lesson_number": 5,
+      "lesson_title": "这样的照片才好看",
+      "section_id": "hsk3-course-l05-s16",
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 55,
+        "printed_page": 43
+      }
+    },
+    {
+      "id": "hsk3-course-l05-g04",
+      "topic_zh": "紧缩复句“……了……就……”",
+      "topic_en": "Contracted Complex Sentence “……了……就……”",
+      "explanation_zh": "紧缩复句“……了……就……”表示两个动作行为紧接着发生。如果第二个动作行为也已经完成，则需要在句尾再加一个“了”。基本结构：动词₁+了……就+动词₂……。例如：",
+      "explanation_en": "The contracted complex sentence “……了……就……” indicates that two actions occur in immediate succession. If the second action is also completed, another “了” should be added at the end of the sentence. Basic structure: Verb₁+了……就+Verb₂……. For example:",
+      "table": null,
+      "examples": [
+        {
+          "id": "hsk3-course-l05-ge10",
+          "hanzi": "你听完了音乐会就来我家吃饭。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l05-ge11",
+          "hanzi": "我吃了早饭就去学校了。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l05-ge12",
+          "hanzi": "昨天我们下了课就回家了。",
+          "pinyin": null,
+          "translation": null
+        }
+      ],
+      "book_id": "hsk3-course",
+      "lesson_id": "hsk3-course-l05",
+      "lesson_number": 5,
+      "lesson_title": "这样的照片才好看",
+      "section_id": "hsk3-course-l05-s21",
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 56,
+        "printed_page": 44
+      }
+    },
+    {
+      "id": "hsk3-course-l06-g01",
+      "topic_zh": "固定格式“该……了”",
+      "topic_en": "Fixed Pattern “该……了”",
+      "explanation_zh": "固定格式“该……了”表示到了需要做某事的时候，多在口语中使用。例如：",
+      "explanation_en": "The fixed pattern “该……了” indicates that it is time to do something, and it is often used in colloquial speech. For example:",
+      "table": null,
+      "examples": [
+        {
+          "id": "hsk3-course-l06-ge01",
+          "hanzi": "咱们该买去上海的票了。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l06-ge02",
+          "hanzi": "八点了，该上课了。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l06-ge03",
+          "hanzi": "已经很晚了，我该睡觉了。",
+          "pinyin": null,
+          "translation": null
+        }
+      ],
+      "book_id": "hsk3-course",
+      "lesson_id": "hsk3-course-l06",
+      "lesson_number": 6,
+      "lesson_title": "高铁上还可以点外卖",
+      "section_id": "hsk3-course-l06-s06",
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 61,
+        "printed_page": 49
+      }
+    },
+    {
+      "id": "hsk3-course-l06-g02",
+      "topic_zh": "假设复句“如果……，就……”",
+      "topic_en": "Hypothetical Complex Sentence “如果……，就……”",
+      "explanation_zh": "假设复句“如果……，就……”中，“如果”后面的分句是一个假设，“就”后面的分句是在这种假设情况下产生的结果。注意，第二个分句的主语要放在“就”的前面。例如：",
+      "explanation_en": "In the hypothetical complex sentence “如果……，就……”, the clause following “如果” is a hypothesis, while the clause following “就” is the result under that condition. Note that the subject of the second clause is placed before “就”. For example:",
+      "table": null,
+      "examples": [
+        {
+          "id": "hsk3-course-l06-ge04",
+          "hanzi": "如果没走错，二十分钟以前就到了。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l06-ge05",
+          "hanzi": "如果你需要帮忙，就给我打电话。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l06-ge06",
+          "hanzi": "如果有时间，我就去上海玩几天。",
+          "pinyin": null,
+          "translation": null
+        }
+      ],
+      "book_id": "hsk3-course",
+      "lesson_id": "hsk3-course-l06",
+      "lesson_number": 6,
+      "lesson_title": "高铁上还可以点外卖",
+      "section_id": "hsk3-course-l06-s11",
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 62,
+        "printed_page": 50
+      }
+    },
+    {
+      "id": "hsk3-course-l06-g03",
+      "topic_zh": "固定短语“越来越”",
+      "topic_en": "Set Phrase “越来越”",
+      "explanation_zh": "固定短语“越来越”的后面加上形容词或心理动词，表示随着时间的推移而在程度上发生变化。形容词或心理动词前都不能再加程度副词。例如：",
+      "explanation_en": "The set phrase “越来越” is followed by an adjective or a psychological verb, indicating a change in degree over time. No adverb of degree can be added before the adjective or psychological verb. For example:",
+      "table": null,
+      "examples": [
+        {
+          "id": "hsk3-course-l06-ge07",
+          "hanzi": "前面的人越来越多。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l06-ge08",
+          "hanzi": "我越来越喜欢这里的生活（shēnghuó, life）了。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l06-ge09",
+          "hanzi": "她越来越高，也越来越漂亮了。",
+          "pinyin": null,
+          "translation": null
+        }
+      ],
+      "book_id": "hsk3-course",
+      "lesson_id": "hsk3-course-l06",
+      "lesson_number": 6,
+      "lesson_title": "高铁上还可以点外卖",
+      "section_id": "hsk3-course-l06-s16",
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 64,
+        "printed_page": 52
+      }
+    },
+    {
+      "id": "hsk3-course-l07-g01",
+      "topic_zh": "连动句（2）",
+      "topic_en": "Serial Verb Sentences (2)",
+      "explanation_zh": "动态助词“着”用于连动句的第一个动词后面，表示进行第二个动作时的状态或方式。基本结构：动词₁+着+（宾语₁）+动词₂+（宾语₂）。例如：",
+      "explanation_en": "The aspect particle “着” is used after the first verb in a serial verb sentence to indicate the state or manner of the second action. Basic structure: Verb₁+着+(Object₁)+Verb₂+(Object₂). For example:",
+      "table": null,
+      "examples": [
+        {
+          "id": "hsk3-course-l07-ge01",
+          "hanzi": "咱们可以走着去。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l07-ge02",
+          "hanzi": "弟弟吃着苹果写作业。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l07-ge03",
+          "hanzi": "他们坐着看电视。",
+          "pinyin": null,
+          "translation": null
+        }
+      ],
+      "book_id": "hsk3-course",
+      "lesson_id": "hsk3-course-l07",
+      "lesson_number": 7,
+      "lesson_title": "那条裙子比短裤更好看",
+      "section_id": "hsk3-course-l07-s06",
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 71,
+        "printed_page": 59
+      }
+    },
+    {
+      "id": "hsk3-course-l07-g02",
+      "topic_zh": "比较句（10）",
+      "topic_en": "Comparative Sentences (10)",
+      "explanation_zh": "“A不比B+形容词”的意思是A和B差不多。这个结构通常用于强调两者情况接近，或反驳别人说法的语境中。例如：",
+      "explanation_en": "The pattern “A不比B+Adjective” means that A and B are about the same. It is often used to emphasize that the two situations are close, or to refute someone else’s statement. For example:",
+      "table": null,
+      "examples": [
+        {
+          "id": "hsk3-course-l07-ge04",
+          "hanzi": "裙子不比短裤贵多少。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l07-ge05",
+          "hanzi": "他的中文不比你好。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l07-ge06",
+          "hanzi": "他跑得不比我快多少。",
+          "pinyin": null,
+          "translation": null
+        }
+      ],
+      "book_id": "hsk3-course",
+      "lesson_id": "hsk3-course-l07",
+      "lesson_number": 7,
+      "lesson_title": "那条裙子比短裤更好看",
+      "section_id": "hsk3-course-l07-s11",
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 73,
+        "printed_page": 61
+      }
+    },
+    {
+      "id": "hsk3-course-l07-g03",
+      "topic_zh": "程度补语（3）",
+      "topic_en": "Complement of Degree (3)",
+      "explanation_zh": "程度补语“极了”用在形容词或心理动词后面，表示人或事物的性质或者状态，或人的心理感受达到很高的程度。例如：",
+      "explanation_en": "The complement of degree “极了” is used after an adjective or a psychological verb to indicate that the nature or state of a person or thing, or a person’s psychological feeling, reaches a very high degree. For example:",
+      "table": null,
+      "examples": [
+        {
+          "id": "hsk3-course-l07-ge07",
+          "hanzi": "这块冰西瓜甜极了。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l07-ge08",
+          "hanzi": "今年夏天热极了。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l07-ge09",
+          "hanzi": "这本书我喜欢极了。",
+          "pinyin": null,
+          "translation": null
+        }
+      ],
+      "book_id": "hsk3-course",
+      "lesson_id": "hsk3-course-l07",
+      "lesson_number": 7,
+      "lesson_title": "那条裙子比短裤更好看",
+      "section_id": "hsk3-course-l07-s16",
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 74,
+        "printed_page": 62
+      }
+    },
+    {
+      "id": "hsk3-course-l07-g04",
+      "topic_zh": "递进复句“不但……，而且……”",
+      "topic_en": "Progressive Complex Sentence “不但……，而且……”",
+      "explanation_zh": "递进复句“不但……，而且……”连接两个分句，表示递进关系。如果两个分句的主语相同，那么“不但”要放在第一个主语后面；如果两个分句的主语不同，那么“不但”要放在第一个主语的前面。例如：",
+      "explanation_en": "The progressive complex sentence “不但……，而且……” connects two clauses to indicate a progressive relationship. If the subjects of the two clauses are the same, “不但” is placed after the first subject. If the subjects of the two clauses are different, “不但” should be placed before the first subject. For example:",
+      "table": null,
+      "examples": [
+        {
+          "id": "hsk3-course-l07-ge10",
+          "hanzi": "现在的电视不但便宜，而且用着非常方便。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l07-ge11",
+          "hanzi": "家月不但喜欢唱歌，而且唱得很好听。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l07-ge12",
+          "hanzi": "不但家月会说汉语，而且天中也会说汉语。",
+          "pinyin": null,
+          "translation": null
+        }
+      ],
+      "book_id": "hsk3-course",
+      "lesson_id": "hsk3-course-l07",
+      "lesson_number": 7,
+      "lesson_title": "那条裙子比短裤更好看",
+      "section_id": "hsk3-course-l07-s21",
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 76,
+        "printed_page": 64
+      }
+    },
+    {
+      "id": "hsk3-course-l08-g01",
+      "topic_zh": "趋向补语的引申用法（1）",
+      "topic_en": "Extended Use of the Complement of Direction (1)",
+      "explanation_zh": "趋向补语“下去”用在动词或形容词后面，表示已经开始的动作或者状态还要继续。例如：",
+      "explanation_en": "When the complement of direction “下去” is used after a verb or an adjective, it indicates that an action or a state that has already started is to continue. For example:",
+      "table": null,
+      "examples": [
+        {
+          "id": "hsk3-course-l08-ge01",
+          "hanzi": "我今年胖了十多斤，不能再胖下去了。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l08-ge02",
+          "hanzi": "她读完了第一个问题，后面的你读下去。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l08-ge03",
+          "hanzi": "这几天太热了，如果再热下去就不能出门了。",
+          "pinyin": null,
+          "translation": null
+        }
+      ],
+      "book_id": "hsk3-course",
+      "lesson_id": "hsk3-course-l08",
+      "lesson_number": 8,
+      "lesson_title": "今天我出院了",
+      "section_id": "hsk3-course-l08-s06",
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 81,
+        "printed_page": 69
+      }
+    },
+    {
+      "id": "hsk3-course-l08-g02",
+      "topic_zh": "离合词（2）",
+      "topic_en": "Separable Words (2)",
+      "explanation_zh": "离合词一般不能直接加宾语。使用离合词的句子中如果有补语，一般都放在离合词的中间。例如：",
+      "explanation_en": "Separable words generally cannot directly take an object. If there is a complement in a sentence with a separable word, it is generally placed between the two parts of the separable word. For example:",
+      "table": null,
+      "examples": [
+        {
+          "id": "hsk3-course-l08-ge04",
+          "hanzi": "昨天游完泳以后，我的耳朵一直有点儿疼。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l08-ge05",
+          "hanzi": "今年夏天只下了两次雨。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l08-ge06",
+          "hanzi": "小张下个月跟他女朋友结婚。",
+          "pinyin": null,
+          "translation": null
+        }
+      ],
+      "book_id": "hsk3-course",
+      "lesson_id": "hsk3-course-l08",
+      "lesson_number": 8,
+      "lesson_title": "今天我出院了",
+      "section_id": "hsk3-course-l08-s11",
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 82,
+        "printed_page": 70
+      }
+    },
+    {
+      "id": "hsk3-course-l08-g03",
+      "topic_zh": "时量补语（2）",
+      "topic_en": "Complement of Duration (2)",
+      "explanation_zh": "时量补语用在动词的后面，表示动作或者状态持续时间的长短。有些动词不能持续，这时动词后的时量补语表示动作从完成到说话时过了多长时间。例如：",
+      "explanation_en": "The complement of duration is used after a verb to indicate the duration of actions or states. For non-durative verbs, the complement of duration following the verb indicates how long it has been from the completion of the action up to the moment of speaking. For example:",
+      "table": null,
+      "examples": [
+        {
+          "id": "hsk3-course-l08-ge07",
+          "hanzi": "我上次来医院已经过去差不多两年了。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l08-ge08",
+          "hanzi": "她回家两个月了。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l08-ge09",
+          "hanzi": "开学已经三个多星期了。",
+          "pinyin": null,
+          "translation": null
+        }
+      ],
+      "book_id": "hsk3-course",
+      "lesson_id": "hsk3-course-l08",
+      "lesson_number": 8,
+      "lesson_title": "今天我出院了",
+      "section_id": "hsk3-course-l08-s16",
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 84,
+        "printed_page": 72
+      }
+    },
+    {
+      "id": "hsk3-course-l08-g04",
+      "topic_zh": "固定格式“……以前/以后/前/后”",
+      "topic_en": "Fixed Pattern “……以前/以后/前/后”",
+      "explanation_zh": "“时间/事件+以前/前”表示某个时间或事件之前；“时间/事件+以后/后”表示某个时间或事件之后。例如：",
+      "explanation_en": "“Time/Event+以前/前” indicates the time before a certain time or event. “Time/Event+以后/后” indicates the time after a certain time or event. For example:",
+      "table": null,
+      "examples": [
+        {
+          "id": "hsk3-course-l08-ge10",
+          "hanzi": "这种药需要每天睡前吃一次。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l08-ge11",
+          "hanzi": "我们决定下班后一起去看个电影。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l08-ge12",
+          "hanzi": "考完试以后，咱们一起去旅游吧。",
+          "pinyin": null,
+          "translation": null
+        }
+      ],
+      "book_id": "hsk3-course",
+      "lesson_id": "hsk3-course-l08",
+      "lesson_number": 8,
+      "lesson_title": "今天我出院了",
+      "section_id": "hsk3-course-l08-s21",
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 85,
+        "printed_page": 73
+      }
+    },
+    {
+      "id": "hsk3-course-l09-g01",
+      "topic_zh": "目的复句“为了……，……”",
+      "topic_en": "Purpose Complex Sentence “为了……，……”",
+      "explanation_zh": "目的复句“为了……，……”中，“为了”后面的小句表示目的，另一个小句表示为了达到目的采取的行动。例如：",
+      "explanation_en": "In the purpose complex sentence “为了……，……”, the clause following “为了” indicates the purpose, while the other clause indicates the action taken to achieve that purpose. For example:",
+      "table": null,
+      "examples": [
+        {
+          "id": "hsk3-course-l09-ge01",
+          "hanzi": "听说为了准备运动会，你们几个男生每天都练球。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l09-ge02",
+          "hanzi": "为了考上大学，她每天努力（nǔlì, hard-working）学习。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l09-ge03",
+          "hanzi": "为了早点儿到家，我打算坐飞机回去。",
+          "pinyin": null,
+          "translation": null
+        }
+      ],
+      "book_id": "hsk3-course",
+      "lesson_id": "hsk3-course-l09",
+      "lesson_number": 9,
+      "lesson_title": "打不好没关系",
+      "section_id": "hsk3-course-l09-s06",
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 90,
+        "printed_page": 78
+      }
+    },
+    {
+      "id": "hsk3-course-l09-g02",
+      "topic_zh": "可能补语",
+      "topic_en": "Complement of Potentiality",
+      "explanation_zh": "在动词和结果补语或趋向补语之间插入“得”或“不”构成可能补语，表示条件是否容许实现某种结果或趋向。肯定形式是“动词+得+补语”，否定形式是“动词+不+补语”，疑问形式是“动词+得+补语+动词+不+补语”或者“动词+得+补语+吗”。例如：",
+      "explanation_en": "Inserting “得” or “不” between a verb and a complement of result or complement of direction forms a complement of potentiality. This indicates whether a condition allows a particular result or direction to be realized. The affirmative form is “Verb+得+Complement”, the negative form is “Verb+不+Complement”, and the interrogative forms are “Verb+得+Complement+Verb+不+Complement” or “Verb+得+Complement+吗”. For example:",
+      "table": null,
+      "examples": [
+        {
+          "id": "hsk3-course-l09-ge04",
+          "hanzi": "打不好没关系。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l09-ge05",
+          "hanzi": "这本书你看得懂看不懂？",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l09-ge06",
+          "hanzi": "你只有一个星期的时间，学得会游泳吗？",
+          "pinyin": null,
+          "translation": null
+        }
+      ],
+      "book_id": "hsk3-course",
+      "lesson_id": "hsk3-course-l09",
+      "lesson_number": 9,
+      "lesson_title": "打不好没关系",
+      "section_id": "hsk3-course-l09-s11",
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 91,
+        "printed_page": 79
+      }
+    },
+    {
+      "id": "hsk3-course-l09-g03",
+      "topic_zh": "固定格式“越A越B”",
+      "topic_en": "Fixed Pattern “越A越B”",
+      "explanation_zh": "固定格式“越A越B”的句子中，A和B可以都是动词性短语或形容词性短语，也可以一个是动词性短语，另一个是形容词性短语，表示B随着A的变化而变化。例如：",
+      "explanation_en": "In the fixed pattern “越A越B”, A and B can both be verbal phrases or adjectival phrases; or one can be a verbal phrase and the other an adjectival phrase. This pattern indicates that B changes along with the change of A. For example:",
+      "table": null,
+      "examples": [
+        {
+          "id": "hsk3-course-l09-ge07",
+          "hanzi": "今天的足球比赛我越看越着急。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l09-ge08",
+          "hanzi": "妈妈越说，他越不高兴。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l09-ge09",
+          "hanzi": "我想认识中国朋友，越多越好。",
+          "pinyin": null,
+          "translation": null
+        }
+      ],
+      "book_id": "hsk3-course",
+      "lesson_id": "hsk3-course-l09",
+      "lesson_number": 9,
+      "lesson_title": "打不好没关系",
+      "section_id": "hsk3-course-l09-s16",
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 93,
+        "printed_page": 81
+      }
+    },
+    {
+      "id": "hsk3-course-l10-g01",
+      "topic_zh": "“把”字句（1）",
+      "topic_en": "“把” Sentence (1)",
+      "explanation_zh": "“把”字句表示对确定的人或事物做出相应的动作，使其发生位置上的改变，否定副词“不/没”和能愿动词应该放在“把”字的前面。基本结构：主语+（不/没/能愿动词）+把+宾语+动词+在/到+地点。例如：",
+      "explanation_en": "The “把” sentence indicates performing an action on a definite person or thing, resulting in a change in position. Adverbs of negation “不/没” and modal verbs should be placed before “把” in a sentence. Basic structure: Subject+(不/没/Modal Verb)+把+Object+Verb+在/到+Location. For example:",
+      "table": null,
+      "examples": [
+        {
+          "id": "hsk3-course-l10-ge01",
+          "hanzi": "我会把这些题都记在本子上。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l10-ge02",
+          "hanzi": "老师把作业本放到桌子上了。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l10-ge03",
+          "hanzi": "你不能把名字写在这里。",
+          "pinyin": null,
+          "translation": null
+        }
+      ],
+      "book_id": "hsk3-course",
+      "lesson_id": "hsk3-course-l10",
+      "lesson_number": 10,
+      "lesson_title": "你明天再把书还给我",
+      "section_id": "hsk3-course-l10-s06",
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 100,
+        "printed_page": 88
+      }
+    },
+    {
+      "id": "hsk3-course-l10-g02",
+      "topic_zh": "固定格式“在……上/中/下”",
+      "topic_en": "Fixed Pattern “在……上/中/下”",
+      "explanation_zh": "介词“在”和方位词“上”“中”“下”组成的“在……上/中/下”格式可表示范围、时间、条件等。\n“在+名词/名词性短语+上”表示范围、方面。例如：\n“在……中”表示动作发生或状态存在的环境、时间等。例如：\n“在+有定语的双音节动词+下”表示条件。例如：",
+      "explanation_en": "The fixed pattern “在……上/中/下”, formed by the preposition “在” and the positional words “上”, “中”, and “下”, can indicate scope, time, condition, and so on.\nThe pattern “在+Noun/Nominal Phrase+上” indicates scope or aspect. For example:\nThe pattern “在……中” indicates the environment or time in which an action takes place or a state exists. For example:\nThe pattern “在+Disyllabic Verbs with Attributives+下” indicates a condition. For example:",
+      "table": null,
+      "examples": [
+        {
+          "id": "hsk3-course-l10-ge04",
+          "hanzi": "在学习上，遇到什么问题都可以问我。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l10-ge05",
+          "hanzi": "在工作上，他总是能给我很多帮助。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l10-ge06",
+          "hanzi": "在比赛中，他得分最高。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l10-ge07",
+          "hanzi": "在假期中，我认识了几个新朋友。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l10-ge08",
+          "hanzi": "在她的影响下，我开始喜欢拍照。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l10-ge09",
+          "hanzi": "在老师的帮助下，我的成绩提高很快。",
+          "pinyin": null,
+          "translation": null
+        }
+      ],
+      "book_id": "hsk3-course",
+      "lesson_id": "hsk3-course-l10",
+      "lesson_number": 10,
+      "lesson_title": "你明天再把书还给我",
+      "section_id": "hsk3-course-l10-s11",
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 101,
+        "printed_page": 89
+      }
+    },
+    {
+      "id": "hsk3-course-l10-g03",
+      "topic_zh": "“把”字句（2）",
+      "topic_en": "“把” Sentence (2)",
+      "explanation_zh": "“把”字句表示通过动作使确定的事物发生关系上的转移。基本结构：主语+把+宾语₁+动词+给+宾语₂。例如：",
+      "explanation_en": "The “把” sentence indicates the relational transfer of a definite thing through an action. Basic structure: Subject+把+Object₁+Verb+给+Object₂. For example:",
+      "table": null,
+      "examples": [
+        {
+          "id": "hsk3-course-l10-ge10",
+          "hanzi": "你明天再把书还给我。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l10-ge11",
+          "hanzi": "我把礼物送给她了。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l10-ge12",
+          "hanzi": "请你把这本书带给老师。",
+          "pinyin": null,
+          "translation": null
+        }
+      ],
+      "book_id": "hsk3-course",
+      "lesson_id": "hsk3-course-l10",
+      "lesson_number": 10,
+      "lesson_title": "你明天再把书还给我",
+      "section_id": "hsk3-course-l10-s16",
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 103,
+        "printed_page": 91
+      }
+    },
+    {
+      "id": "hsk3-course-l11-g01",
+      "topic_zh": "“还是”和“或者”",
+      "topic_en": "Comparison of “还是” and “或者”",
+      "explanation_zh": "“还是”一般用在疑问句中，提出两个或多个选项，希望对方从中做出选择。例如：\n“或者”主要用在陈述句中，不能用在疑问句中。例如：",
+      "explanation_en": "“还是” is typically used in interrogative sentences to present two or more options, asking the listener to choose one. For example:\n“或者” is usually used in declarative sentences, not in interrogative ones. For example:",
+      "table": null,
+      "examples": [
+        {
+          "id": "hsk3-course-l11-ge01",
+          "hanzi": "我们用会议室的电脑还是自己的笔记本电脑？",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l11-ge02",
+          "hanzi": "我们今天去、明天去还是后天去？",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l11-ge03",
+          "hanzi": "会议室的电脑或者自己的电脑都可以。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l11-ge04",
+          "hanzi": "你可以坐地铁或者打车去学校。",
+          "pinyin": null,
+          "translation": null
+        }
+      ],
+      "book_id": "hsk3-course",
+      "lesson_id": "hsk3-course-l11",
+      "lesson_number": 11,
+      "lesson_title": "看来我没办法解决这个问题",
+      "section_id": "hsk3-course-l11-s06",
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 109,
+        "printed_page": 97
+      }
+    },
+    {
+      "id": "hsk3-course-l11-g02",
+      "topic_zh": "固定短语“看来”",
+      "topic_en": "Set Phrase “看来”",
+      "explanation_zh": "固定短语“看来”后面加上一个结论，表示说话人通过观察、思考后，对当前情况的分析或推测。例如：",
+      "explanation_en": "The set phrase “看来” is used to introduce a conclusion expressing the speaker’s analysis or inference of the current situation, based on observation or reflection. For example:",
+      "table": null,
+      "examples": [
+        {
+          "id": "hsk3-course-l11-ge05",
+          "hanzi": "看来我没办法解决这个问题。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l11-ge06",
+          "hanzi": "这么晚了，看来他今天不会来了。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l11-ge07",
+          "hanzi": "电梯坏了，看来咱们只能走下去了。",
+          "pinyin": null,
+          "translation": null
+        }
+      ],
+      "book_id": "hsk3-course",
+      "lesson_id": "hsk3-course-l11",
+      "lesson_number": 11,
+      "lesson_title": "看来我没办法解决这个问题",
+      "section_id": "hsk3-course-l11-s11",
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 110,
+        "printed_page": 98
+      }
+    },
+    {
+      "id": "hsk3-course-l11-g03",
+      "topic_zh": "“把”字句（3）",
+      "topic_en": "“把” Sentence (3)",
+      "explanation_zh": "“把”字句表示动作对确定的人或事物产生某种结果。基本结构：“主语+把+宾语+动词+结果补语”。例如：",
+      "explanation_en": "The “把” sentence is used to indicate that an action performed on a definite person or thing produces a certain result. Basic structure: Subject+把+Object+Verb+Complement of Result. For example:",
+      "table": null,
+      "examples": [
+        {
+          "id": "hsk3-course-l11-ge08",
+          "hanzi": "我跟您一起把这些工作做完。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l11-ge09",
+          "hanzi": "妈妈把衣服洗干净了。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l11-ge10",
+          "hanzi": "他还没把笔记本电脑接好呢。",
+          "pinyin": null,
+          "translation": null
+        }
+      ],
+      "book_id": "hsk3-course",
+      "lesson_id": "hsk3-course-l11",
+      "lesson_number": 11,
+      "lesson_title": "看来我没办法解决这个问题",
+      "section_id": "hsk3-course-l11-s16",
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 112,
+        "printed_page": 100
+      }
+    },
+    {
+      "id": "hsk3-course-l11-g04",
+      "topic_zh": "固定格式“对……来说”",
+      "topic_en": "Fixed Pattern “对……来说”",
+      "explanation_zh": "固定格式“对……来说”指明观点、感受或情况所属的对象。例如：",
+      "explanation_en": "The fixed pattern “对……来说” indicates the person or group to whom a viewpoint, feeling, or situation applies. For example:",
+      "table": null,
+      "examples": [
+        {
+          "id": "hsk3-course-l11-ge11",
+          "hanzi": "对我来说，生活也很重要，我不愿意为工作或学习离开家人。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l11-ge12",
+          "hanzi": "对她来说，学习汉语很有意思。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l11-ge13",
+          "hanzi": "对孩子来说，玩也是一种学习。",
+          "pinyin": null,
+          "translation": null
+        }
+      ],
+      "book_id": "hsk3-course",
+      "lesson_id": "hsk3-course-l11",
+      "lesson_number": 11,
+      "lesson_title": "看来我没办法解决这个问题",
+      "section_id": "hsk3-course-l11-s21",
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 113,
+        "printed_page": 101
+      }
+    },
+    {
+      "id": "hsk3-course-l12-g01",
+      "topic_zh": "选择复句“或者……，或者……”",
+      "topic_en": "Alternative Complex Sentence “或者……，或者……”",
+      "explanation_zh": "选择复句“或者……，或者……”表示在两个或多个可能的选项中选择一个，多用于口语。例如：",
+      "explanation_en": "The alternative complex sentence “或者……，或者……” indicates a choice between two or more possibilities. It is commonly used in colloquial speech. For example:",
+      "table": null,
+      "examples": [
+        {
+          "id": "hsk3-course-l12-ge01",
+          "hanzi": "或者明天去，或者后天去，我给你打电话。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l12-ge02",
+          "hanzi": "我们或者今天去电影院看电影，或者明天在家看电影。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l12-ge03",
+          "hanzi": "晚饭你自己选，或者吃中国菜，或者吃日本菜，或者吃泰国菜。",
+          "pinyin": null,
+          "translation": null
+        }
+      ],
+      "book_id": "hsk3-course",
+      "lesson_id": "hsk3-course-l12",
+      "lesson_number": 12,
+      "lesson_title": "这个季节天气变化很快",
+      "section_id": "hsk3-course-l12-s06",
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 118,
+        "printed_page": 106
+      }
+    },
+    {
+      "id": "hsk3-course-l12-g02",
+      "topic_zh": "趋向补语的引申用法（2）",
+      "topic_en": "Extended Use of the Complement of Direction (2)",
+      "explanation_zh": "趋向补语“起来”用在动词或形容词后，表示动作开始进行或进入一个新的状态。如果动词带宾语，宾语应该在“起”和“来”的中间。例如：",
+      "explanation_en": "The complement of direction “起来” is used after a verb or an adjective to indicate the start of an action or the entry into a new state. If the verb takes an object, the object should be placed between “起” and “来”. For example:",
+      "table": null,
+      "examples": [
+        {
+          "id": "hsk3-course-l12-ge04",
+          "hanzi": "雨已经下起来了。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l12-ge05",
+          "hanzi": "最近天气热起来了。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l12-ge06",
+          "hanzi": "怎么突然刮起风来了？",
+          "pinyin": null,
+          "translation": null
+        }
+      ],
+      "book_id": "hsk3-course",
+      "lesson_id": "hsk3-course-l12",
+      "lesson_number": 12,
+      "lesson_title": "这个季节天气变化很快",
+      "section_id": "hsk3-course-l12-s11",
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 119,
+        "printed_page": 107
+      }
+    },
+    {
+      "id": "hsk3-course-l12-g03",
+      "topic_zh": "范围副词“就”",
+      "topic_en": "Adverb of Scope “就”",
+      "explanation_zh": "范围副词“就”用在带有数量词的动词前面，表示说话人认为数量少、程度轻、时间短等意义。例如：\n“就”用在名词或名词性主语前，表示例外情况。例如：",
+      "explanation_en": "The adverb of scope “就” is used before a verb accompanied by a numeral-measure word to indicate that the speaker considers the quantity to be small, the degree low, or the duration short. For example:\n“就” is placed before a noun or a nominal subject to indicate an exception. For example:",
+      "table": null,
+      "examples": [
+        {
+          "id": "hsk3-course-l12-ge07",
+          "hanzi": "北京常常下雪，但听说今年就下了一次。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l12-ge08",
+          "hanzi": "他昨天就看了十分钟书。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l12-ge09",
+          "hanzi": "我每天书包里都放着雨伞，就今天没带。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l12-ge10",
+          "hanzi": "你们点的菜都挺好吃的，就我点的这个菜不太好吃。",
+          "pinyin": null,
+          "translation": null
+        }
+      ],
+      "book_id": "hsk3-course",
+      "lesson_id": "hsk3-course-l12",
+      "lesson_number": 12,
+      "lesson_title": "这个季节天气变化很快",
+      "section_id": "hsk3-course-l12-s16",
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 121,
+        "printed_page": 109
+      }
+    },
+    {
+      "id": "hsk3-course-l12-g04",
+      "topic_zh": "趋向补语的引申用法（3）",
+      "topic_en": "Extended Use of the Complement of Direction (3)",
+      "explanation_zh": "趋向补语“下来”用在动词后，表示完成一个费时、费力、需要克服一定困难的动作行为。例如：",
+      "explanation_en": "The complement of direction “下来” is used after a verb to indicate the completion of an action requiring considerable time, effort, or the overcoming of difficulties. For example:",
+      "table": null,
+      "examples": [
+        {
+          "id": "hsk3-course-l12-ge11",
+          "hanzi": "这一年多住下来，我还是更喜欢北京的四季。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l12-ge12",
+          "hanzi": "这半年练下来，他画画的水平提高了不少。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l12-ge13",
+          "hanzi": "5000米的长跑比赛，没想到我跑下来了。",
+          "pinyin": null,
+          "translation": null
+        }
+      ],
+      "book_id": "hsk3-course",
+      "lesson_id": "hsk3-course-l12",
+      "lesson_number": 12,
+      "lesson_title": "这个季节天气变化很快",
+      "section_id": "hsk3-course-l12-s21",
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 122,
+        "printed_page": 110
+      }
+    },
+    {
+      "id": "hsk3-course-l13-g01",
+      "topic_zh": "假设复句“……的话，就……”",
+      "topic_en": "Hypothetical Complex Sentence “……的话，就……”",
+      "explanation_zh": "假设复句“……的话，就……”中，前一分句表示假设的情况，后一分句表示产生的结果或得出的结论，多用于口语。例如：",
+      "explanation_en": "In the hypothetical complex sentence “……的话，就……”, the first clause presents a hypothetical situation, while the second clause expresses the result or conclusion. It is mainly used in colloquial speech. For example:",
+      "table": null,
+      "examples": [
+        {
+          "id": "hsk3-course-l13-ge01",
+          "hanzi": "你们有时间的话，就来我家做客。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l13-ge02",
+          "hanzi": "你觉得满意的话，咱们就买。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l13-ge03",
+          "hanzi": "明天天气好的话，我就去爬山。",
+          "pinyin": null,
+          "translation": null
+        }
+      ],
+      "book_id": "hsk3-course",
+      "lesson_id": "hsk3-course-l13",
+      "lesson_number": 13,
+      "lesson_title": "我的新邻居来自英国",
+      "section_id": "hsk3-course-l13-s06",
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 129,
+        "printed_page": 117
+      }
+    },
+    {
+      "id": "hsk3-course-l13-g02",
+      "topic_zh": "把字句（4）",
+      "topic_en": "“把” Sentence (4)",
+      "explanation_zh": "“把”字句的动词后使用趋向补语或状态补语，表示动作对确定的人或事物产生位置或者状态变化的影响。基本结构：主语+把+宾语+动词+趋向补语/状态补语。例如：",
+      "explanation_en": "In a “把” sentence, a complement of direction or a complement of state is used after the verb to indicate that the action causes a change in the position or state of a definite person or thing. Basic structure: Subject+把+Object+Verb+Complement of Direction/Complement of State. For example:",
+      "table": null,
+      "examples": [
+        {
+          "id": "hsk3-course-l13-ge04",
+          "hanzi": "你把声音开得太大了。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l13-ge05",
+          "hanzi": "他把球踢进去了吗？",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l13-ge06",
+          "hanzi": "你把字写得太小了，我看不清楚。",
+          "pinyin": null,
+          "translation": null
+        }
+      ],
+      "book_id": "hsk3-course",
+      "lesson_id": "hsk3-course-l13",
+      "lesson_number": 13,
+      "lesson_title": "我的新邻居来自英国",
+      "section_id": "hsk3-course-l13-s11",
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 130,
+        "printed_page": 118
+      }
+    },
+    {
+      "id": "hsk3-course-l13-g03",
+      "topic_zh": "并列复句“一边……，一边……”",
+      "topic_en": "Coordinate Complex Sentence “一边……，一边……”",
+      "explanation_zh": "并列复句“一边……，一边……”表示两个动作同时进行，可以紧缩为“边……边……”。例如：",
+      "explanation_en": "The coordinate complex sentence “一边……，一边……” indicates that two actions take place simultaneously. It can be shortened to “边……边……”. For example:",
+      "table": null,
+      "examples": [
+        {
+          "id": "hsk3-course-l13-ge07",
+          "hanzi": "咱们一边吃蛋糕，一边聊天儿吧。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l13-ge08",
+          "hanzi": "我喜欢一边跑步，一边听音乐。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l13-ge09",
+          "hanzi": "你不应该边开车边打电话。",
+          "pinyin": null,
+          "translation": null
+        }
+      ],
+      "book_id": "hsk3-course",
+      "lesson_id": "hsk3-course-l13",
+      "lesson_number": 13,
+      "lesson_title": "我的新邻居来自英国",
+      "section_id": "hsk3-course-l13-s16",
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 132,
+        "printed_page": 120
+      }
+    },
+    {
+      "id": "hsk3-course-l14-g01",
+      "topic_zh": "被动句（1）",
+      "topic_en": "Passive Sentences (1)",
+      "explanation_zh": "汉语中用带“被”字的句子表达被动意义，突出主语受到了某个动作的影响，语气常带有被动、无奈、负面等色彩。副词和能愿动词放在“被”字前面，“被”字后面的宾语可以省略。基本结构：主语+被+宾语+动词+其他成分。例如：",
+      "explanation_en": "In Chinese, sentences with “被” express the passive voice, emphasizing that the subject is affected by an action. These sentences often convey a sense of passivity, helplessness, or negativity. Adverbs and modal verbs are placed before “被”, and the object following “被” can be omitted. Basic structure: Subject+被+Object+Verb+Other Elements. For example:",
+      "table": null,
+      "examples": [
+        {
+          "id": "hsk3-course-l14-ge01",
+          "hanzi": "这本书被别人借走了。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l14-ge02",
+          "hanzi": "水果可能被弟弟吃了。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l14-ge03",
+          "hanzi": "我们俩经常被叫错名字。",
+          "pinyin": null,
+          "translation": null
+        }
+      ],
+      "book_id": "hsk3-course",
+      "lesson_id": "hsk3-course-l14",
+      "lesson_number": 14,
+      "lesson_title": "这本书被别人借走了",
+      "section_id": "hsk3-course-l14-s06",
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 138,
+        "printed_page": 126
+      }
+    },
+    {
+      "id": "hsk3-course-l14-g02",
+      "topic_zh": "承接复句“先……，再/然后……”",
+      "topic_en": "Successive Complex Sentence “先……，再/然后……”",
+      "explanation_zh": "承接复句“先……，再/然后……”中，两个分句表示动作的先后顺序。例如：",
+      "explanation_en": "In a successive complex sentence “先……，再/然后……”, the clauses indicate the chronological order of actions. For example:",
+      "table": null,
+      "examples": [
+        {
+          "id": "hsk3-course-l14-ge04",
+          "hanzi": "我要先去图书馆借书，然后去游泳。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l14-ge05",
+          "hanzi": "你先去买门票，再来这里找我。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l14-ge06",
+          "hanzi": "你们先回房间休息一会儿，然后再出来吃晚饭。",
+          "pinyin": null,
+          "translation": null
+        }
+      ],
+      "book_id": "hsk3-course",
+      "lesson_id": "hsk3-course-l14",
+      "lesson_number": 14,
+      "lesson_title": "这本书被别人借走了",
+      "section_id": "hsk3-course-l14-s11",
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 139,
+        "printed_page": 127
+      }
+    },
+    {
+      "id": "hsk3-course-l14-g03",
+      "topic_zh": "固定格式“×什么（啊）”",
+      "topic_en": "Fixed Pattern “×什么（啊）”",
+      "explanation_zh": "固定格式“×什么（啊）”通常用于否定对方的担忧、疑问或强调事实，带有反驳或安慰的语气。例如：",
+      "explanation_en": "The fixed pattern “×什么（啊）” is often used to dismiss someone’s concerns or doubts, or to emphasize a fact. It carries a tone of refutation or reassurance. For example:",
+      "table": null,
+      "examples": [
+        {
+          "id": "hsk3-course-l14-ge07",
+          "hanzi": "A：一想到要在校长、老师和那么多同学面前表演，我就有些紧张。\nB：紧张什么啊，我们都喜欢听你唱歌，你要相信自己。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l14-ge08",
+          "hanzi": "A：我最近胖了很多，不想拍照了。\nB：胖什么啊，你看起来不胖也不瘦。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l14-ge09",
+          "hanzi": "A：还有十分钟，快点儿走吧。\nB：急什么啊，马上就到了。",
+          "pinyin": null,
+          "translation": null
+        }
+      ],
+      "book_id": "hsk3-course",
+      "lesson_id": "hsk3-course-l14",
+      "lesson_number": 14,
+      "lesson_title": "这本书被别人借走了",
+      "section_id": "hsk3-course-l14-s16",
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 141,
+        "printed_page": 129
+      }
+    },
+    {
+      "id": "hsk3-course-l15-g01",
+      "topic_zh": "介词“根据”",
+      "topic_en": "Preposition “根据”",
+      "explanation_zh": "介词“根据”在句子中引出事情的依据或理由。例如：",
+      "explanation_en": "The preposition “根据” is used to introduce the basis or reason for an action in a sentence. For example:",
+      "table": null,
+      "examples": [
+        {
+          "id": "hsk3-course-l15-ge01",
+          "hanzi": "这几年小区根据他们的需要，有了很多变化。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l15-ge02",
+          "hanzi": "根据要求，我们必须参加明天的会议。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l15-ge03",
+          "hanzi": "老师根据每个学生的兴趣，选择了不一样的书。",
+          "pinyin": null,
+          "translation": null
+        }
+      ],
+      "book_id": "hsk3-course",
+      "lesson_id": "hsk3-course-l15",
+      "lesson_number": 15,
+      "lesson_title": "我是半个南京人",
+      "section_id": "hsk3-course-l15-s06",
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 147,
+        "printed_page": 135
+      }
+    },
+    {
+      "id": "hsk3-course-l15-g02",
+      "topic_zh": "数量重叠“数词+量词+数词+量词”",
+      "topic_en": "Reduplication of Numeral-Measure Word Phrases “Numeral+Measure Word+Numeral+Measure Word”",
+      "explanation_zh": "数量短语可以重叠，重叠后可作状语，一般表示动作的方式，有形象化的作用。基本结构：数词+量词+数词+量词+（地）+动词。例如：",
+      "explanation_en": "Numeral-measure word phrases can be reduplicated and used as adverbials. The reduplication usually indicates the manner of an action and adds a vivid, descriptive effect. Basic structure: Numeral+Measure Word+Numeral+Measure Word+(地)+Verb. For example:",
+      "table": null,
+      "examples": [
+        {
+          "id": "hsk3-course-l15-ge04",
+          "hanzi": "我得一点儿一点儿给您讲。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l15-ge05",
+          "hanzi": "学生们的汉语水平一天一天地提高了。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l15-ge06",
+          "hanzi": "他们两个两个地走进去了。",
+          "pinyin": null,
+          "translation": null
+        }
+      ],
+      "book_id": "hsk3-course",
+      "lesson_id": "hsk3-course-l15",
+      "lesson_number": 15,
+      "lesson_title": "我是半个南京人",
+      "section_id": "hsk3-course-l15-s11",
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 148,
+        "printed_page": 136
+      }
+    },
+    {
+      "id": "hsk3-course-l15-g03",
+      "topic_zh": "固定短语“在……看来”",
+      "topic_en": "Set Phrase “在……看来”",
+      "explanation_zh": "固定短语“在……看来”表示个人或某个群体的观点。例如：",
+      "explanation_en": "The set phrase “在……看来” is used to express the viewpoint of an individual or a group. For example:",
+      "table": null,
+      "examples": [
+        {
+          "id": "hsk3-course-l15-ge07",
+          "hanzi": "在我们中国人看来，黄河像妈妈一样，养了我们几千年。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l15-ge08",
+          "hanzi": "在同事们看来，她工作非常认真。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l15-ge09",
+          "hanzi": "在我看来，每天读书是一种很好的习惯。",
+          "pinyin": null,
+          "translation": null
+        }
+      ],
+      "book_id": "hsk3-course",
+      "lesson_id": "hsk3-course-l15",
+      "lesson_number": 15,
+      "lesson_title": "我是半个南京人",
+      "section_id": "hsk3-course-l15-s16",
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 150,
+        "printed_page": 138
+      }
+    },
+    {
+      "id": "hsk3-course-l15-g04",
+      "topic_zh": "固定短语“不一会儿”",
+      "topic_en": "Set Phrase “不一会儿”",
+      "explanation_zh": "固定短语“不一会儿”表示很短的时间，在句中作状语，多用于口语。例如：",
+      "explanation_en": "The set phrase “不一会儿” means “in a short while”. It functions as an adverbial in sentences and is commonly used in colloquial speech. For example:",
+      "table": null,
+      "examples": [
+        {
+          "id": "hsk3-course-l15-ge10",
+          "hanzi": "难过的事情不一会儿就忘了。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l15-ge11",
+          "hanzi": "不一会儿，张校长就来了。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l15-ge12",
+          "hanzi": "两个小时看起来长，但是不一会儿就过去了。",
+          "pinyin": null,
+          "translation": null
+        }
+      ],
+      "book_id": "hsk3-course",
+      "lesson_id": "hsk3-course-l15",
+      "lesson_number": 15,
+      "lesson_title": "我是半个南京人",
+      "section_id": "hsk3-course-l15-s21",
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 152,
+        "printed_page": 140
+      }
+    },
+    {
+      "id": "hsk3-course-l16-g01",
+      "topic_zh": "并列复句“一会儿……，一会儿……”",
+      "topic_en": "Coordinate Complex Sentence “一会儿……，一会儿……”",
+      "explanation_zh": "并列复句“一会儿……，一会儿……”表示短时间内发生的不同动作，或者一种对立的情况。例如：",
+      "explanation_en": "The coordinate complex sentence “一会儿……，一会儿……” indicates different actions occurring within a short period, or alternating states. For example:",
+      "table": null,
+      "examples": [
+        {
+          "id": "hsk3-course-l16-ge01",
+          "hanzi": "它一会儿在你脚边睡觉，一会儿在你身上爬。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l16-ge02",
+          "hanzi": "他一会儿进来，一会儿出去，忙得很。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l16-ge03",
+          "hanzi": "最近天气变化很快，一会儿冷，一会儿热。",
+          "pinyin": null,
+          "translation": null
+        }
+      ],
+      "book_id": "hsk3-course",
+      "lesson_id": "hsk3-course-l16",
+      "lesson_number": 16,
+      "lesson_title": "我听说有的熊猫出国了",
+      "section_id": "hsk3-course-l16-s06",
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 158,
+        "printed_page": 146
+      }
+    },
+    {
+      "id": "hsk3-course-l16-g02",
+      "topic_zh": "介词“关于”",
+      "topic_en": "Preposition “关于”",
+      "explanation_zh": "介词“关于”后面加名词，引出涉及的对象。例如：",
+      "explanation_en": "The preposition “关于” is typically followed by a noun to introduce a topic or subject. For example:",
+      "table": null,
+      "examples": [
+        {
+          "id": "hsk3-course-l16-ge04",
+          "hanzi": "关于这个问题，我得慢慢给你讲。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l16-ge05",
+          "hanzi": "关于他的要求，我们还要开会以后再决定。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l16-ge06",
+          "hanzi": "关于比赛的时间，我明天一定告诉大家。",
+          "pinyin": null,
+          "translation": null
+        }
+      ],
+      "book_id": "hsk3-course",
+      "lesson_id": "hsk3-course-l16",
+      "lesson_number": 16,
+      "lesson_title": "我听说有的熊猫出国了",
+      "section_id": "hsk3-course-l16-s11",
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 160,
+        "printed_page": 148
+      }
+    },
+    {
+      "id": "hsk3-course-l16-g03",
+      "topic_zh": "固定短语“一般来说”",
+      "topic_en": "Set Phrase “一般来说”",
+      "explanation_zh": "“一般来说”是一个固定短语，意思是大多数情况下是这样，常用于句子的开头。例如：",
+      "explanation_en": "“一般来说” is a set phrase that means “generally speaking” or “in most cases”. It is often used at the beginning of a sentence. For example:",
+      "table": null,
+      "examples": [
+        {
+          "id": "hsk3-course-l16-ge07",
+          "hanzi": "一般来说，熊猫每天要睡很多次觉。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l16-ge08",
+          "hanzi": "一般来说，这种树每年开一次花。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l16-ge09",
+          "hanzi": "一般来说，学习外语需要多练习。",
+          "pinyin": null,
+          "translation": null
+        }
+      ],
+      "book_id": "hsk3-course",
+      "lesson_id": "hsk3-course-l16",
+      "lesson_number": 16,
+      "lesson_title": "我听说有的熊猫出国了",
+      "section_id": "hsk3-course-l16-s16",
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 161,
+        "printed_page": 149
+      }
+    },
+    {
+      "id": "hsk3-course-l16-g04",
+      "topic_zh": "比较句（11）",
+      "topic_en": "Comparative Sentences (11)",
+      "explanation_zh": "用“比”表示的比较句中，谓语为一般动词时，前面可以用“多、少、早、晚”，表示两者在数量或时间上的差异。基本结构：A比B+多/少/早/晚+动词+数量短语。例如：",
+      "explanation_en": "In comparative sentences using “比”, when the predicate is a general verb, “多”, “少”, “早”, or “晚” can be placed before the verb to indicate a difference in quantity or time between two things. Basic structure: A比B+多/少/早/晚+Verb+Numeral-Measure Word Phrase. For example:",
+      "table": null,
+      "examples": [
+        {
+          "id": "hsk3-course-l16-ge10",
+          "hanzi": "冬天比夏天早关门一个小时。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l16-ge11",
+          "hanzi": "哥哥比弟弟多吃了三个饺子。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l16-ge12",
+          "hanzi": "我比他晚到了十分钟。",
+          "pinyin": null,
+          "translation": null
+        }
+      ],
+      "book_id": "hsk3-course",
+      "lesson_id": "hsk3-course-l16",
+      "lesson_number": 16,
+      "lesson_title": "我听说有的熊猫出国了",
+      "section_id": "hsk3-course-l16-s21",
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 163,
+        "printed_page": 151
+      }
+    },
+    {
+      "id": "hsk3-course-l17-g01",
+      "topic_zh": "介词“向”",
+      "topic_en": "Preposition “向”",
+      "explanation_zh": "介词“向”后加代词、名词或名词性短语，表示动作的方向或对象。例如：",
+      "explanation_en": "The preposition “向” is followed by a pronoun, noun, or nominal phrase to indicate the direction or target of an action. For example:",
+      "table": null,
+      "examples": [
+        {
+          "id": "hsk3-course-l17-ge01",
+          "hanzi": "别再向前走了。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l17-ge02",
+          "hanzi": "以后我要多向认真的人学习。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l17-ge03",
+          "hanzi": "孩子一看见妈妈，就向她跑过去了。",
+          "pinyin": null,
+          "translation": null
+        }
+      ],
+      "book_id": "hsk3-course",
+      "lesson_id": "hsk3-course-l17",
+      "lesson_number": 17,
+      "lesson_title": "我要多向认真的人学习",
+      "section_id": "hsk3-course-l17-s06",
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 168,
+        "printed_page": 156
+      }
+    },
+    {
+      "id": "hsk3-course-l17-g02",
+      "topic_zh": "反问句“不是……吗？”",
+      "topic_en": "Rhetorical Question “不是……吗？”",
+      "explanation_zh": "反问句“不是……吗？”一般用来表达说话人的不理解或者不满，有时候也表示提醒或确认等。否定形式表达肯定的意思。例如：",
+      "explanation_en": "The rhetorical question “不是……吗？” is generally used to express the speaker’s confusion or dissatisfaction, and sometimes to remind or confirm. It is negative in form but expresses an affirmative meaning. For example:",
+      "table": null,
+      "examples": [
+        {
+          "id": "hsk3-course-l17-ge04",
+          "hanzi": "你不是喜欢玩电脑吗？你可以去看看跟电脑有关系的书。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l17-ge05",
+          "hanzi": "你不是说今天有事吗？为什么来了？",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l17-ge06",
+          "hanzi": "考试不是下个月吗？你怎么今天就开始复习了？",
+          "pinyin": null,
+          "translation": null
+        }
+      ],
+      "book_id": "hsk3-course",
+      "lesson_id": "hsk3-course-l17",
+      "lesson_number": 17,
+      "lesson_title": "我要多向认真的人学习",
+      "section_id": "hsk3-course-l17-s11",
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 169,
+        "printed_page": 157
+      }
+    },
+    {
+      "id": "hsk3-course-l17-g03",
+      "topic_zh": "递进复句“……，更……”",
+      "topic_en": "Progressive Complex Sentence “……，更……”",
+      "explanation_zh": "递进复句“……，更……”中，第二个分句表示程度上更深一层。例如：",
+      "explanation_en": "In a progressive complex sentence “……，更……”, the second clause expresses a deeper degree of meaning. For example:",
+      "table": null,
+      "examples": [
+        {
+          "id": "hsk3-course-l17-ge07",
+          "hanzi": "我还没想好学什么，更没想好去哪个国家。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l17-ge08",
+          "hanzi": "想提高中文水平要多听多看，更要多说多练。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l17-ge09",
+          "hanzi": "来中国学习，我学会了中文，更了解了中国文化。",
+          "pinyin": null,
+          "translation": null
+        }
+      ],
+      "book_id": "hsk3-course",
+      "lesson_id": "hsk3-course-l17",
+      "lesson_number": 17,
+      "lesson_title": "我要多向认真的人学习",
+      "section_id": "hsk3-course-l17-s16",
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 171,
+        "printed_page": 159
+      }
+    },
+    {
+      "id": "hsk3-course-l17-g04",
+      "topic_zh": "条件复句“只有……，才……”",
+      "topic_en": "Conditional Complex Sentence “只有……，才……”",
+      "explanation_zh": "条件复句“只有……，才……”中，“只有”后面是实现结果的唯一条件，没有这个条件就不会产生“才”后面的结果。例如：",
+      "explanation_en": "In a conditional complex sentence “只有……，才……”, the clause following “只有” presents the sole condition for the result. Without this condition, the result after “才” cannot occur. For example:",
+      "table": null,
+      "examples": [
+        {
+          "id": "hsk3-course-l17-ge10",
+          "hanzi": "只有想清楚自己真正喜欢什么，才能做出最合适的选择。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l17-ge11",
+          "hanzi": "只有每天锻炼身体，才会越来越健康。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l17-ge12",
+          "hanzi": "只有多听、多说、多看，你的中文水平才能提高。",
+          "pinyin": null,
+          "translation": null
+        }
+      ],
+      "book_id": "hsk3-course",
+      "lesson_id": "hsk3-course-l17",
+      "lesson_number": 17,
+      "lesson_title": "我要多向认真的人学习",
+      "section_id": "hsk3-course-l17-s21",
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 172,
+        "printed_page": 160
+      }
+    },
+    {
+      "id": "hsk3-course-l18-g01",
+      "topic_zh": "概数表达法",
+      "topic_en": "Approximate Numbers",
+      "explanation_zh": "汉语中相邻的两个数字连用，表示不确定的数量。例如：",
+      "explanation_en": "In Chinese, two adjacent numbers used together indicate an approximate quantity. For example:",
+      "table": null,
+      "examples": [
+        {
+          "id": "hsk3-course-l18-ge01",
+          "hanzi": "春节大概放七八天假。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l18-ge02",
+          "hanzi": "教室里来了五六个学生。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l18-ge03",
+          "hanzi": "这些照片是三四年前照的吧？",
+          "pinyin": null,
+          "translation": null
+        }
+      ],
+      "book_id": "hsk3-course",
+      "lesson_id": "hsk3-course-l18",
+      "lesson_number": 18,
+      "lesson_title": "我学会了包饺子",
+      "section_id": "hsk3-course-l18-s06",
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 177,
+        "printed_page": 165
+      }
+    },
+    {
+      "id": "hsk3-course-l18-g02",
+      "topic_zh": "“刚才”和“刚刚”",
+      "topic_en": "Comparison of “刚才” and “刚刚”",
+      "explanation_zh": "“刚才”是时间名词，表示很短的时间以前，一般来说就是几分钟以前。“刚才”可以放在句首，也可以放在主语后面，动词前面。例如：\n“刚刚”是时间副词，表示对说话人来说事情发生的时间不长，可能是几分钟、几天甚至几个月。“刚刚”应该放在主语后面，动词前面。例如：",
+      "explanation_en": "“刚才” is a time noun that refers to the immediate past, usually just a few minutes ago. It can be placed at the beginning of a sentence, or between the subject and the verb. For example:\n“刚刚” is an adverb of time indicating that an event happened not long ago from the speaker’s perspective. It could be minutes, days, or even months ago. It is placed after the subject, before the verb. For example:",
+      "table": null,
+      "examples": [
+        {
+          "id": "hsk3-course-l18-ge04",
+          "hanzi": "刚才的电话是我妈妈打来的。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l18-ge05",
+          "hanzi": "我刚才看过一遍，不想再看了。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l18-ge06",
+          "hanzi": "我刚刚看视频学会了包饺子。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l18-ge07",
+          "hanzi": "他刚刚来北京两个月。",
+          "pinyin": null,
+          "translation": null
+        }
+      ],
+      "book_id": "hsk3-course",
+      "lesson_id": "hsk3-course-l18",
+      "lesson_number": 18,
+      "lesson_title": "我学会了包饺子",
+      "section_id": "hsk3-course-l18-s11",
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 178,
+        "printed_page": 166
+      }
+    },
+    {
+      "id": "hsk3-course-l18-g03",
+      "topic_zh": "条件复句“只要……，就……”",
+      "topic_en": "Conditional Complex Sentence “只要……，就……”",
+      "explanation_zh": "“只要……，就……”中，“只要”后面是所需要的充分条件，有这个条件就能产生“就”后面的结果。主语可以放在“只要”前，也可以放在“只要”后。如果句子有两个主语，第二个主语要放在“就”前面。例如：",
+      "explanation_en": "In the conditional complex sentence “只要……，就……”, the clause after “只要” presents a sufficient condition that guarantees the result following “就”. The subject can be placed either before or after “只要”. If there are two subjects, the second subject must be placed before “就”. For example:",
+      "table": null,
+      "examples": [
+        {
+          "id": "hsk3-course-l18-ge08",
+          "hanzi": "我只要几天不跟他视频，就很想他。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l18-ge09",
+          "hanzi": "只要你同意，我们就这么决定了。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l18-ge10",
+          "hanzi": "只要你坚持每天早睡，身体就一定会好起来。",
+          "pinyin": null,
+          "translation": null
+        }
+      ],
+      "book_id": "hsk3-course",
+      "lesson_id": "hsk3-course-l18",
+      "lesson_number": 18,
+      "lesson_title": "我学会了包饺子",
+      "section_id": "hsk3-course-l18-s16",
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 180,
+        "printed_page": 168
+      }
+    },
+    {
+      "id": "hsk3-course-l18-g04",
+      "topic_zh": "固定格式“从……起”",
+      "topic_en": "Fixed Pattern “从……起”",
+      "explanation_zh": "固定格式“从……起”有“从……开始”的意思，多表示时间。常用在句首，作状语。例如：",
+      "explanation_en": "The fixed pattern “从……起” means “从……开始” (starting from...) and is often used to indicate time. It is usually placed at the beginning of a sentence as an adverbial. For example:",
+      "table": null,
+      "examples": [
+        {
+          "id": "hsk3-course-l18-ge11",
+          "hanzi": "他从那时起就努力学习。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l18-ge12",
+          "hanzi": "从那天起，我们就变成了好朋友。",
+          "pinyin": null,
+          "translation": null
+        },
+        {
+          "id": "hsk3-course-l18-ge13",
+          "hanzi": "从那次旅游起，我对中国文化更有兴趣了。",
+          "pinyin": null,
+          "translation": null
+        }
+      ],
+      "book_id": "hsk3-course",
+      "lesson_id": "hsk3-course-l18",
+      "lesson_number": 18,
+      "lesson_title": "我学会了包饺子",
+      "section_id": "hsk3-course-l18-s21",
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 182,
+        "printed_page": 170
       }
     }
   ]

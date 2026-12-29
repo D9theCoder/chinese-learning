@@ -1,0 +1,2086 @@
+{
+  "schema_version": "1.0.0",
+  "id": "hsk2-course-l08",
+  "book_id": "hsk2-course",
+  "lesson_number": 8,
+  "title": {
+    "zh": "虽然你忘了，但是我记得",
+    "en": "Even though you forgot, I remembered",
+    "pinyin": "Suīrán nǐ wàng le, dànshì wǒ jìde"
+  },
+  "source": {
+    "source_id": "hsk2-course-pdf",
+    "pdf_page_start": 80,
+    "pdf_page_end": 88,
+    "printed_page_start": 64,
+    "printed_page_end": 72
+  },
+  "extraction": {
+    "status": "completed",
+    "method": "ai_transcription_from_rendered_pages",
+    "extracted_date": "2026-12-29"
+  },
+  "sections": [
+    {
+      "id": "hsk2-course-l08-s01",
+      "type": "other",
+      "order": 1,
+      "title": {
+        "zh": "目标",
+        "en": "Objectives"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 80,
+        "printed_page": 64
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "objectives": [
+          {
+            "number": 1,
+            "zh": "能听懂并谈论生日的庆祝活动。",
+            "en": "Be able to understand and talk about birthday celebrations."
+          },
+          {
+            "number": 2,
+            "zh": "能听懂并使用“比”描述事物之间的差别。",
+            "en": "Be able to understand and use “比” to describe differences between things."
+          },
+          {
+            "number": 3,
+            "zh": "掌握转折复句“虽然……，但是……”的用法，能表达语义的转折。",
+            "en": "Master the use of the adversative complex sentence “虽然……，但是……” to express semantic contrast."
+          },
+          {
+            "number": 4,
+            "zh": "了解中国人对一些数字的喜好。",
+            "en": "Understand Chinese people’s preferences for certain numbers."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l08-s02",
+      "type": "exercise",
+      "order": 2,
+      "title": {
+        "zh": "热身",
+        "en": "Warm-Up"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 80,
+        "printed_page": 64
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk2-course-l08-ex01",
+            "number": 1,
+            "prompt_zh": "给下面的词语选择对应的图片。",
+            "prompt_en": "Match the words with the pictures.",
+            "exercise_type": "picture_matching",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 80,
+              "printed_page": 64
+            },
+            "visual": {
+              "available": false,
+              "note": "The printed pictures are not bundled."
+            },
+            "word_bank": [
+              {
+                "label": "A",
+                "hanzi": "左边",
+                "pinyin": "zuǒbian"
+              },
+              {
+                "label": "B",
+                "hanzi": "右边",
+                "pinyin": "yòubian"
+              },
+              {
+                "label": "C",
+                "hanzi": "妻子",
+                "pinyin": "qīzi"
+              },
+              {
+                "label": "D",
+                "hanzi": "丈夫",
+                "pinyin": "zhàngfu"
+              }
+            ]
+          },
+          {
+            "id": "hsk2-course-l08-ex02",
+            "number": 2,
+            "prompt_zh": "说说下列词语的反义词。",
+            "prompt_en": "Give the antonyms of the following words.",
+            "exercise_type": "fill_in_the_blank",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk2-course-l08-ex02-i01",
+                "number": 1,
+                "prompt_zh": "贵____"
+              },
+              {
+                "id": "hsk2-course-l08-ex02-i02",
+                "number": 2,
+                "prompt_zh": "大____"
+              },
+              {
+                "id": "hsk2-course-l08-ex02-i03",
+                "number": 3,
+                "prompt_zh": "热____"
+              },
+              {
+                "id": "hsk2-course-l08-ex02-i04",
+                "number": 4,
+                "prompt_zh": "多____"
+              },
+              {
+                "id": "hsk2-course-l08-ex02-i05",
+                "number": 5,
+                "prompt_zh": "早____"
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 80,
+              "printed_page": 64
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l08-s03",
+      "type": "exercise",
+      "order": 3,
+      "title": {
+        "zh": "课文1",
+        "en": "Text 1"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 81,
+        "printed_page": 65
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk2-course-l08-ex03",
+            "number": 1,
+            "prompt_zh": "听两遍对话，选择正确答案。",
+            "prompt_en": "Listen to the dialogue twice and choose the correct answer.",
+            "exercise_type": "multiple_choice",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk2-course-l08-ex03-i01",
+                "number": 1,
+                "prompt_zh": "王一雪和刘明在看什么？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "钱"
+                  },
+                  {
+                    "label": "B",
+                    "text": "手表"
+                  },
+                  {
+                    "label": "C",
+                    "text": "裤子"
+                  }
+                ]
+              },
+              {
+                "id": "hsk2-course-l08-ex03-i02",
+                "number": 2,
+                "prompt_zh": "王一雪和刘明看的东西多少钱？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "5800元"
+                  },
+                  {
+                    "label": "B",
+                    "text": "6800元"
+                  },
+                  {
+                    "label": "C",
+                    "text": "8800元"
+                  }
+                ]
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 81,
+              "printed_page": 65
+            },
+            "audio": {
+              "track_indicator": "8-1",
+              "available": true,
+              "asset_uri": "assets/audio/hsk2-course/lesson-08/8-1.mp3"
+            }
+          }
+        ],
+        "context": {
+          "zh": "在商场，王一雪和刘明在购物。",
+          "en": "In the mall, Wang Yixue and Liu Ming were shopping."
+        }
+      }
+    },
+    {
+      "id": "hsk2-course-l08-s04",
+      "type": "text",
+      "order": 4,
+      "title": {
+        "zh": "课文1",
+        "en": "Text 1"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 81,
+        "printed_page": 65
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "subtype": "dialogue",
+        "context": {
+          "zh": "在商场，王一雪和刘明在购物。",
+          "en": "In the mall, Wang Yixue and Liu Ming were shopping."
+        },
+        "track_indicator": "8-1",
+        "audio": {
+          "track_indicator": "8-1",
+          "available": true,
+          "asset_uri": "assets/audio/hsk2-course/lesson-08/8-1.mp3"
+        },
+        "lines": [
+          {
+            "id": "hsk2-course-l08-t001",
+            "speaker": "王一雪",
+            "hanzi": "你看，这两块手表怎么样？",
+            "pinyin": "Nǐ kàn, zhè liǎng kuài shǒubiǎo zěnmeyàng?",
+            "translation": "Look, what do you think of these two watches?",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 81,
+              "printed_page": 65
+            }
+          },
+          {
+            "id": "hsk2-course-l08-t002",
+            "speaker": "刘明",
+            "hanzi": "都不错！",
+            "pinyin": "Dōu búcuò!",
+            "translation": "They’re nice!",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 81,
+              "printed_page": 65
+            }
+          },
+          {
+            "id": "hsk2-course-l08-t003",
+            "speaker": "王一雪",
+            "hanzi": "我喜欢左边这个。",
+            "pinyin": "Wǒ xǐhuan zuǒbian zhège.",
+            "translation": "I prefer the one on the left.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 81,
+              "printed_page": 65
+            }
+          },
+          {
+            "id": "hsk2-course-l08-t004",
+            "speaker": "刘明",
+            "hanzi": "我也觉得左边的比右边的好看。",
+            "pinyin": "Wǒ yě juéde zuǒbian de bǐ yòubian de hǎokàn.",
+            "translation": "I think the one on the left looks better than the one on the right, too.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 81,
+              "printed_page": 65
+            }
+          },
+          {
+            "id": "hsk2-course-l08-t005",
+            "speaker": "王一雪",
+            "hanzi": "你看看要多少钱！",
+            "pinyin": "Nǐ kànkan yào duōshao qián!",
+            "translation": "Check the price!",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 81,
+              "printed_page": 65
+            }
+          },
+          {
+            "id": "hsk2-course-l08-t006",
+            "speaker": "刘明",
+            "hanzi": "真不便宜！八千八！",
+            "pinyin": "Zhēn bù piányi! Bā qiān bā!",
+            "translation": "It’s not cheap! 8800 yuan!",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 81,
+              "printed_page": 65
+            }
+          }
+        ],
+        "comprehension_questions": [
+          {
+            "id": "hsk2-course-l08-q01",
+            "number": 1,
+            "question_zh": "王一雪和刘明觉得哪块手表好看？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 82,
+              "printed_page": 66
+            }
+          },
+          {
+            "id": "hsk2-course-l08-q02",
+            "number": 2,
+            "question_zh": "王一雪和刘明觉得手表贵不贵？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 82,
+              "printed_page": 66
+            }
+          }
+        ],
+        "comprehension_prompt": {
+          "zh": "分角色朗读对话，读后回答问题。",
+          "en": "Role-play the dialogue and then answer the questions."
+        }
+      }
+    },
+    {
+      "id": "hsk2-course-l08-s05",
+      "type": "vocabulary",
+      "order": 5,
+      "title": {
+        "zh": "生词",
+        "en": "New Words"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 81,
+        "printed_page": 65
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "8-2",
+        "audio": {
+          "track_indicator": "8-2",
+          "available": true,
+          "asset_uri": "assets/audio/hsk2-course/lesson-08/8-2.mp3"
+        },
+        "entries": [
+          {
+            "id": "hsk2-course-l08-v001",
+            "item_number": 1,
+            "hanzi": "手表",
+            "pinyin": "shǒubiǎo",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "(wrist) watch"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 81,
+              "printed_page": 65
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l08-v002",
+            "item_number": 2,
+            "hanzi": "左边",
+            "pinyin": "zuǒbian",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "left; left side"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 81,
+              "printed_page": 65
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l08-v003",
+            "item_number": 2,
+            "hanzi": "左",
+            "pinyin": "zuǒ",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "left"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 81,
+              "printed_page": 65
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l08-v004",
+            "item_number": 3,
+            "hanzi": "比",
+            "pinyin": "bǐ",
+            "part_of_speech": [
+              "prep.",
+              "v."
+            ],
+            "definitions": {
+              "en": "than; compare"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 81,
+              "printed_page": 65
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l08-v005",
+            "item_number": 4,
+            "hanzi": "右边",
+            "pinyin": "yòubian",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "right; right side"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 81,
+              "printed_page": 65
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l08-v006",
+            "item_number": 4,
+            "hanzi": "右",
+            "pinyin": "yòu",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "right"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 81,
+              "printed_page": 65
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l08-s06",
+      "type": "grammar",
+      "order": 6,
+      "title": {
+        "zh": "小语讲堂",
+        "en": "Xiaoyu’s Classroom"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 82,
+        "printed_page": 66
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "points": [
+          {
+            "id": "hsk2-course-l08-g01",
+            "number": 1,
+            "topic_zh": "比较句（1）",
+            "topic_en": "Comparative Sentences (1)",
+            "explanation_zh": "本课学习用介词“比”来比较性质和状态差别的比较句。基本结构：A 比 B+形容词或形容词性短语。例如：",
+            "explanation_en": "In this lesson, we learn to use the preposition “比” in comparative sentences to compare differences in nature and state. Basic structure: A 比 B+Adjective or Adjectival Phrase. For example:",
+            "examples": [
+              {
+                "id": "hsk2-course-l08-ge01",
+                "number": 1,
+                "hanzi": "我也觉得左边的比右边的好看。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 82,
+                  "printed_page": 66
+                }
+              },
+              {
+                "id": "hsk2-course-l08-ge02",
+                "number": 2,
+                "hanzi": "今天比昨天冷。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 82,
+                  "printed_page": 66
+                }
+              },
+              {
+                "id": "hsk2-course-l08-ge03",
+                "number": 3,
+                "hanzi": "他觉得踢足球比打篮球有意思。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 82,
+                  "printed_page": 66
+                }
+              }
+            ],
+            "table": null,
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 82,
+              "printed_page": 66
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l08-s07",
+      "type": "exercise",
+      "order": 7,
+      "title": {
+        "zh": "完成对话",
+        "en": "Complete the dialogues"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 82,
+        "printed_page": 66
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk2-course-l08-ex04",
+            "number": 1,
+            "prompt_zh": "完成对话。",
+            "prompt_en": "Complete the dialogues.",
+            "exercise_type": "dialogue_completion",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk2-course-l08-ex04-i01",
+                "number": 1,
+                "prompt_zh": "A：这家饭店有包子、饺子和面条儿。你想吃什么？\nB：饺子吧，我觉得____。"
+              },
+              {
+                "id": "hsk2-course-l08-ex04-i02",
+                "number": 2,
+                "prompt_zh": "A：这家书店____。\nB：对，前边那家书店太小了。"
+              },
+              {
+                "id": "hsk2-course-l08-ex04-i03",
+                "number": 3,
+                "prompt_zh": "A：这条黑色的裤子____。\nB：是，我也觉得有点儿长，还是买那条白色的吧。"
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 82,
+              "printed_page": 66
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l08-s08",
+      "type": "exercise",
+      "order": 8,
+      "title": {
+        "zh": "课文2",
+        "en": "Text 2"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 82,
+        "printed_page": 66
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk2-course-l08-ex05",
+            "number": 1,
+            "prompt_zh": "听两遍对话，选择正确答案。",
+            "prompt_en": "Listen to the dialogue twice and choose the correct answer.",
+            "exercise_type": "multiple_choice",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk2-course-l08-ex05-i01",
+                "number": 1,
+                "prompt_zh": "王一雪和刘明要去做什么？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "去吃饭"
+                  },
+                  {
+                    "label": "B",
+                    "text": "看电影"
+                  },
+                  {
+                    "label": "C",
+                    "text": "买东西"
+                  }
+                ]
+              },
+              {
+                "id": "hsk2-course-l08-ex05-i02",
+                "number": 2,
+                "prompt_zh": "王一雪要在哪儿买票？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "网上"
+                  },
+                  {
+                    "label": "B",
+                    "text": "电影院"
+                  },
+                  {
+                    "label": "C",
+                    "text": "商场里"
+                  }
+                ]
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 82,
+              "printed_page": 66
+            },
+            "audio": {
+              "track_indicator": "8-3",
+              "available": true,
+              "asset_uri": "assets/audio/hsk2-course/lesson-08/8-3.mp3"
+            }
+          }
+        ],
+        "context": {
+          "zh": "在电影院外面，王一雪和刘明在聊天儿。",
+          "en": "Outside the cinema, Wang Yixue and Liu Ming were chatting."
+        }
+      }
+    },
+    {
+      "id": "hsk2-course-l08-s09",
+      "type": "text",
+      "order": 9,
+      "title": {
+        "zh": "课文2",
+        "en": "Text 2"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 83,
+        "printed_page": 67
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "subtype": "dialogue",
+        "context": {
+          "zh": "在电影院外面，王一雪和刘明在聊天儿。",
+          "en": "Outside the cinema, Wang Yixue and Liu Ming were chatting."
+        },
+        "track_indicator": "8-3",
+        "audio": {
+          "track_indicator": "8-3",
+          "available": true,
+          "asset_uri": "assets/audio/hsk2-course/lesson-08/8-3.mp3"
+        },
+        "lines": [
+          {
+            "id": "hsk2-course-l08-t007",
+            "speaker": "刘明",
+            "hanzi": "今天有不少电影，我们看个电影吧。",
+            "pinyin": "Jīntiān yǒu bù shǎo diànyǐng, wǒmen kàn gè diànyǐng ba.",
+            "translation": "There are quite a few movies showing today. Let’s watch one.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 83,
+              "printed_page": 67
+            }
+          },
+          {
+            "id": "hsk2-course-l08-t008",
+            "speaker": "王一雪",
+            "hanzi": "好啊！我们看哪个？",
+            "pinyin": "Hǎo a! Wǒmen kàn nǎge?",
+            "translation": "Great! Which one should we watch?",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 83,
+              "printed_page": 67
+            }
+          },
+          {
+            "id": "hsk2-course-l08-t009",
+            "speaker": "刘明",
+            "hanzi": "我记得你喜欢看爱情片，我们看那个爱情片，怎么样？",
+            "pinyin": "Wǒ jìde nǐ xǐhuan kàn àiqíngpiàn, wǒmen kàn nàge àiqíngpiàn, zěnmeyàng?",
+            "translation": "I remember you like romantic movies. How about that romantic one?",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 83,
+              "printed_page": 67
+            }
+          },
+          {
+            "id": "hsk2-course-l08-t010",
+            "speaker": "王一雪",
+            "hanzi": "还是看这个吧，我看网上说这个电影比那个爱情片更有意思。",
+            "pinyin": "Háishi kàn zhège ba, wǒ kàn wǎngshang shuō zhège diànyǐng bǐ nàge àiqíngpiàn gèng yǒu yìsi.",
+            "translation": "Let’s watch this one instead. I read online that it’s more interesting than that romantic one.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 83,
+              "printed_page": 67
+            }
+          },
+          {
+            "id": "hsk2-course-l08-t011",
+            "speaker": "刘明",
+            "hanzi": "好。我去买票。",
+            "pinyin": "Hǎo. Wǒ qù mǎi piào.",
+            "translation": "Okay. I’ll go buy the tickets.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 83,
+              "printed_page": 67
+            }
+          },
+          {
+            "id": "hsk2-course-l08-t012",
+            "speaker": "王一雪",
+            "hanzi": "到网上买吧，网上买比在这里买便宜。",
+            "pinyin": "Dào wǎngshang mǎi ba, wǎngshang mǎi bǐ zài zhèlǐ mǎi piányi.",
+            "translation": "Buy them online. It’s cheaper to buy tickets online than here.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 83,
+              "printed_page": 67
+            }
+          }
+        ],
+        "comprehension_questions": [
+          {
+            "id": "hsk2-course-l08-q03",
+            "number": 1,
+            "question_zh": "王一雪喜欢看什么电影？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 83,
+              "printed_page": 67
+            }
+          },
+          {
+            "id": "hsk2-course-l08-q04",
+            "number": 2,
+            "question_zh": "王一雪为什么要到网上买票？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 83,
+              "printed_page": 67
+            }
+          }
+        ],
+        "comprehension_prompt": {
+          "zh": "分角色朗读对话，读后回答问题。",
+          "en": "Role-play the dialogue and then answer the questions."
+        }
+      }
+    },
+    {
+      "id": "hsk2-course-l08-s10",
+      "type": "vocabulary",
+      "order": 10,
+      "title": {
+        "zh": "生词",
+        "en": "New Words"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 83,
+        "printed_page": 67
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "8-4",
+        "audio": {
+          "track_indicator": "8-4",
+          "available": true,
+          "asset_uri": "assets/audio/hsk2-course/lesson-08/8-4.mp3"
+        },
+        "entries": [
+          {
+            "id": "hsk2-course-l08-v007",
+            "item_number": 5,
+            "hanzi": "记得",
+            "pinyin": "jìde",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "remember"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 83,
+              "printed_page": 67
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l08-v008",
+            "item_number": 6,
+            "hanzi": "爱情片",
+            "pinyin": "àiqíngpiàn",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "romantic movie"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 83,
+              "printed_page": 67
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l08-v009",
+            "item_number": 7,
+            "hanzi": "有意思",
+            "pinyin": "yǒu yìsi",
+            "part_of_speech": [],
+            "definitions": {
+              "en": "interesting"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 83,
+              "printed_page": 67
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l08-s11",
+      "type": "grammar",
+      "order": 11,
+      "title": {
+        "zh": "小语讲堂",
+        "en": "Xiaoyu’s Classroom"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 84,
+        "printed_page": 68
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "points": [
+          {
+            "id": "hsk2-course-l08-g02",
+            "number": 2,
+            "topic_zh": "比较句（2）",
+            "topic_en": "Comparative Sentences (2)",
+            "explanation_zh": "在用“比”的比较句中，形容词前不能用“很”“非常”等程度副词，可以用“还”和“更”表示程度加深。例如：",
+            "explanation_en": "In comparative sentences with “比”, adverbs of degree such as “很” and “非常” cannot be used before the adjective, but “还” and “更” can be used to enhance the degree. For example:",
+            "examples": [
+              {
+                "id": "hsk2-course-l08-ge04",
+                "number": 1,
+                "hanzi": "我看网上说这个电影比那个爱情片更有意思。（爱情片很有意思，这个电影更有意思）",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 84,
+                  "printed_page": 68
+                }
+              },
+              {
+                "id": "hsk2-course-l08-ge05",
+                "number": 2,
+                "hanzi": "今天比昨天更热。（昨天很热，今天更热）",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 84,
+                  "printed_page": 68
+                }
+              },
+              {
+                "id": "hsk2-course-l08-ge06",
+                "number": 3,
+                "hanzi": "我觉得奶茶比牛奶还好喝。（我觉得牛奶很好喝，奶茶更好喝）",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 84,
+                  "printed_page": 68
+                }
+              }
+            ],
+            "table": null,
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 84,
+              "printed_page": 68
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l08-s12",
+      "type": "exercise",
+      "order": 12,
+      "title": {
+        "zh": "完成对话",
+        "en": "Complete the dialogues"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 84,
+        "printed_page": 68
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk2-course-l08-ex06",
+            "number": 1,
+            "prompt_zh": "完成对话。",
+            "prompt_en": "Complete the dialogues.",
+            "exercise_type": "dialogue_completion",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk2-course-l08-ex06-i01",
+                "number": 1,
+                "prompt_zh": "A：你想不想喝红茶？我家的红茶很好喝。\nB：我喜欢绿茶，____。"
+              },
+              {
+                "id": "hsk2-course-l08-ex06-i02",
+                "number": 2,
+                "prompt_zh": "A：今天晚上真冷啊！\nB：____，你明天早上起床后多穿点儿。"
+              },
+              {
+                "id": "hsk2-course-l08-ex06-i03",
+                "number": 3,
+                "prompt_zh": "A：妈妈，您的床____。\nB：你觉得我的床更舒服，那你就在这儿睡吧。"
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 84,
+              "printed_page": 68
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l08-s13",
+      "type": "exercise",
+      "order": 13,
+      "title": {
+        "zh": "课文3",
+        "en": "Text 3"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 84,
+        "printed_page": 68
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk2-course-l08-ex07",
+            "number": 1,
+            "prompt_zh": "听两遍对话，选择正确答案。",
+            "prompt_en": "Listen to the dialogue twice and choose the correct answer.",
+            "exercise_type": "multiple_choice",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk2-course-l08-ex07-i01",
+                "number": 1,
+                "prompt_zh": "今天是几月几号？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "1月21号"
+                  },
+                  {
+                    "label": "B",
+                    "text": "1月27号"
+                  },
+                  {
+                    "label": "C",
+                    "text": "8月27号"
+                  }
+                ]
+              },
+              {
+                "id": "hsk2-course-l08-ex07-i02",
+                "number": 2,
+                "prompt_zh": "刘明给王一雪买了什么礼物？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "手表"
+                  },
+                  {
+                    "label": "B",
+                    "text": "电影票"
+                  },
+                  {
+                    "label": "C",
+                    "text": "好吃的"
+                  }
+                ]
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 84,
+              "printed_page": 68
+            },
+            "audio": {
+              "track_indicator": "8-5",
+              "available": true,
+              "asset_uri": "assets/audio/hsk2-course/lesson-08/8-5.mp3"
+            }
+          }
+        ],
+        "context": {
+          "zh": "在饭馆，王一雪和刘明在点菜。",
+          "en": "At the restaurant, Wang Yixue and Liu Ming were ordering food."
+        }
+      }
+    },
+    {
+      "id": "hsk2-course-l08-s14",
+      "type": "text",
+      "order": 14,
+      "title": {
+        "zh": "课文3",
+        "en": "Text 3"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 85,
+        "printed_page": 69
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "subtype": "dialogue",
+        "context": {
+          "zh": "在饭馆，王一雪和刘明在点菜。",
+          "en": "At the restaurant, Wang Yixue and Liu Ming were ordering food."
+        },
+        "track_indicator": "8-5",
+        "audio": {
+          "track_indicator": "8-5",
+          "available": true,
+          "asset_uri": "assets/audio/hsk2-course/lesson-08/8-5.mp3"
+        },
+        "lines": [
+          {
+            "id": "hsk2-course-l08-t013",
+            "speaker": "刘明",
+            "hanzi": "您好！就要这几个菜吧，谢谢！",
+            "pinyin": "Nín hǎo! Jiù yào zhè jǐ gè cài ba, xièxie!",
+            "translation": "Hello! We’ll have these dishes, thank you!",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 85,
+              "printed_page": 69
+            }
+          },
+          {
+            "id": "hsk2-course-l08-t014",
+            "speaker": "王一雪",
+            "hanzi": "怎么点这么多菜？",
+            "pinyin": "Zěnme diǎn zhème duō cài?",
+            "translation": "Why did you order so much?",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 85,
+              "printed_page": 69
+            }
+          },
+          {
+            "id": "hsk2-course-l08-t015",
+            "speaker": "刘明",
+            "hanzi": "你想想，今天是几月几号？",
+            "pinyin": "Nǐ xiǎngxiang, jīntiān shì jǐ yuè jǐ hào?",
+            "translation": "Think about it—what’s the date today?",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 85,
+              "printed_page": 69
+            }
+          },
+          {
+            "id": "hsk2-course-l08-t016",
+            "speaker": "王一雪",
+            "hanzi": "8月27号。啊！我的生日！",
+            "pinyin": "Bā yuè èrshíqī hào. À! Wǒ de shēngrì!",
+            "translation": "August 27th. Ah! My birthday!",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 85,
+              "printed_page": 69
+            }
+          },
+          {
+            "id": "hsk2-course-l08-t017",
+            "speaker": "刘明",
+            "hanzi": "生日快乐！虽然你忘了，但是我记得。看看这是什么？",
+            "pinyin": "Shēngrì kuàilè! Suīrán nǐ wàng le, dànshì wǒ jìde. Kànkan zhè shì shénme?",
+            "translation": "Happy birthday! Even though you forgot, I remembered. Look, what’s this?",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 85,
+              "printed_page": 69
+            }
+          },
+          {
+            "id": "hsk2-course-l08-t018",
+            "speaker": "王一雪",
+            "hanzi": "手表！吃饭、看电影、买手表，今天花了不少钱吧？",
+            "pinyin": "Shǒubiǎo! Chī fàn, kàn diànyǐng, mǎi shǒubiǎo, jīntiān huāle bù shǎo qián ba?",
+            "translation": "The watch! Having a dinner, watching a movie, and buying the watch. You must have spent quite a lot today, right?",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 85,
+              "printed_page": 69
+            }
+          },
+          {
+            "id": "hsk2-course-l08-t019",
+            "speaker": "刘明",
+            "hanzi": "虽然花了一些钱，但是我们过了一个快乐的生日。",
+            "pinyin": "Suīrán huāle yìxiē qián, dànshì wǒmen guòle yí gè kuàilè de shēngrì.",
+            "translation": "Although we spent some money, we celebrated a happy birthday.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 85,
+              "printed_page": 69
+            }
+          }
+        ],
+        "comprehension_questions": [
+          {
+            "id": "hsk2-course-l08-q05",
+            "number": 1,
+            "question_zh": "刘明为什么点很多菜？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 85,
+              "printed_page": 69
+            }
+          },
+          {
+            "id": "hsk2-course-l08-q06",
+            "number": 2,
+            "question_zh": "王一雪记得今天是自己的生日吗？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 85,
+              "printed_page": 69
+            }
+          }
+        ],
+        "comprehension_prompt": {
+          "zh": "分角色朗读对话，读后回答问题。",
+          "en": "Role-play the dialogue and then answer the questions."
+        }
+      }
+    },
+    {
+      "id": "hsk2-course-l08-s15",
+      "type": "vocabulary",
+      "order": 15,
+      "title": {
+        "zh": "生词",
+        "en": "New Words"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 85,
+        "printed_page": 69
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "8-6",
+        "audio": {
+          "track_indicator": "8-6",
+          "available": true,
+          "asset_uri": "assets/audio/hsk2-course/lesson-08/8-6.mp3"
+        },
+        "entries": [
+          {
+            "id": "hsk2-course-l08-v010",
+            "item_number": 8,
+            "hanzi": "点",
+            "pinyin": "diǎn",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "select"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 85,
+              "printed_page": 69
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l08-v011",
+            "item_number": 9,
+            "hanzi": "虽然",
+            "pinyin": "suīrán",
+            "part_of_speech": [
+              "conj."
+            ],
+            "definitions": {
+              "en": "though; although"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 85,
+              "printed_page": 69
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l08-v012",
+            "item_number": 10,
+            "hanzi": "但是",
+            "pinyin": "dànshì",
+            "part_of_speech": [
+              "conj."
+            ],
+            "definitions": {
+              "en": "but; yet"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 85,
+              "printed_page": 69
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l08-v013",
+            "item_number": 11,
+            "hanzi": "花",
+            "pinyin": "huā",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "spend"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 85,
+              "printed_page": 69
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l08-s16",
+      "type": "grammar",
+      "order": 16,
+      "title": {
+        "zh": "小语讲堂",
+        "en": "Xiaoyu’s Classroom"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 85,
+        "printed_page": 69
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "points": [
+          {
+            "id": "hsk2-course-l08-g03",
+            "number": 3,
+            "topic_zh": "转折复句“虽然……，但是……”",
+            "topic_en": "Adversative Complex Sentence “虽然……，但是……”",
+            "explanation_zh": "“虽然……，但是……”构成转折复句，“虽然”和“但是”可以成对使用，也可以只用其中一个。例如：",
+            "explanation_en": "“虽然……，但是……” forms an adversative complex sentence. The two words can be used in pairs or singly. For example:",
+            "examples": [
+              {
+                "id": "hsk2-course-l08-ge07",
+                "number": 1,
+                "hanzi": "虽然你忘了，但是我记得。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 86,
+                  "printed_page": 70
+                }
+              },
+              {
+                "id": "hsk2-course-l08-ge08",
+                "number": 2,
+                "hanzi": "外边下雪了，但是不太冷。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 86,
+                  "printed_page": 70
+                }
+              },
+              {
+                "id": "hsk2-course-l08-ge09",
+                "number": 3,
+                "hanzi": "虽然觉得有点儿累，我还是走回家了。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 86,
+                  "printed_page": 70
+                }
+              }
+            ],
+            "table": null,
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 85,
+              "printed_page": 69
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l08-s17",
+      "type": "exercise",
+      "order": 17,
+      "title": {
+        "zh": "完成对话",
+        "en": "Complete the dialogues"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 86,
+        "printed_page": 70
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk2-course-l08-ex08",
+            "number": 1,
+            "prompt_zh": "完成对话。",
+            "prompt_en": "Complete the dialogues.",
+            "exercise_type": "dialogue_completion",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk2-course-l08-ex08-i01",
+                "number": 1,
+                "prompt_zh": "A：这儿有到学校的公交车吗？\nB：虽然有，但是____。"
+              },
+              {
+                "id": "hsk2-course-l08-ex08-i02",
+                "number": 2,
+                "prompt_zh": "A：你喜欢打篮球吗？\nB：____，但是打得不太好。"
+              },
+              {
+                "id": "hsk2-course-l08-ex08-i03",
+                "number": 3,
+                "prompt_zh": "A：你觉得这条白色的裤子怎么样？\nB：____。"
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 86,
+              "printed_page": 70
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l08-s18",
+      "type": "exercise",
+      "order": 18,
+      "title": {
+        "zh": "课文4",
+        "en": "Text 4"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 86,
+        "printed_page": 70
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk2-course-l08-ex09",
+            "number": 1,
+            "prompt_zh": "听两遍课文，判断正误。",
+            "prompt_en": "Listen to the text twice and decide if the statements are true or false.",
+            "exercise_type": "true_false",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk2-course-l08-ex09-i01",
+                "number": 1,
+                "prompt_zh": "丈夫忘了妻子的生日。（ ）"
+              },
+              {
+                "id": "hsk2-course-l08-ex09-i02",
+                "number": 2,
+                "prompt_zh": "妻子给丈夫买了一块手表。（ ）"
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 86,
+              "printed_page": 70
+            },
+            "audio": {
+              "track_indicator": "8-7",
+              "available": true,
+              "asset_uri": "assets/audio/hsk2-course/lesson-08/8-7.mp3"
+            }
+          }
+        ],
+        "context": {
+          "zh": "小语在讲述王一雪和刘明的一天。",
+          "en": "Xiaoyu was telling the story of Wang Yixue and Liu Ming’s day."
+        }
+      }
+    },
+    {
+      "id": "hsk2-course-l08-s19",
+      "type": "text",
+      "order": 19,
+      "title": {
+        "zh": "课文4",
+        "en": "Text 4"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 86,
+        "printed_page": 70
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "subtype": "passage",
+        "context": {
+          "zh": "小语在讲述王一雪和刘明的一天。",
+          "en": "Xiaoyu was telling the story of Wang Yixue and Liu Ming’s day."
+        },
+        "track_indicator": "8-7",
+        "audio": {
+          "track_indicator": "8-7",
+          "available": true,
+          "asset_uri": "assets/audio/hsk2-course/lesson-08/8-7.mp3"
+        },
+        "lines": [
+          {
+            "id": "hsk2-course-l08-t020",
+            "speaker": null,
+            "hanzi": "虽然妻子忘了今天是自己的生日，但是丈夫记得。",
+            "pinyin": "Suīrán qīzi wàngle jīntiān shì zìjǐ de shēngrì, dànshì zhàngfu jìde.",
+            "translation": "Although the wife forgot that today was her birthday, the husband still remembered.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 86,
+              "printed_page": 70
+            }
+          },
+          {
+            "id": "hsk2-course-l08-t021",
+            "speaker": null,
+            "hanzi": "丈夫请妻子去饭馆吃饭、去电影院看电影，还给妻子买了一块非常漂亮的手表。",
+            "pinyin": "Zhàngfu qǐng qīzi qù fànguǎn chī fàn, qù diànyǐngyuàn kàn diànyǐng, hái gěi qīzi mǎile yí kuài fēicháng piàoliang de shǒubiǎo.",
+            "translation": "He took her to a restaurant, watched a movie, and even bought her a beautiful watch.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 86,
+              "printed_page": 70
+            }
+          },
+          {
+            "id": "hsk2-course-l08-t022",
+            "speaker": null,
+            "hanzi": "妻子觉得今天很快乐。",
+            "pinyin": "Qīzi juéde jīntiān hěn kuàilè.",
+            "translation": "She felt truly happy today.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 86,
+              "printed_page": 70
+            }
+          }
+        ],
+        "comprehension_questions": [
+          {
+            "id": "hsk2-course-l08-q07",
+            "number": 1,
+            "question_zh": "妻子忘了什么？（ ）",
+            "question_pinyin": null,
+            "options": [
+              {
+                "label": "A",
+                "text": "自己的生日"
+              },
+              {
+                "label": "B",
+                "text": "丈夫的生日"
+              },
+              {
+                "label": "C",
+                "text": "孩子的生日"
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 87,
+              "printed_page": 71
+            }
+          },
+          {
+            "id": "hsk2-course-l08-q08",
+            "number": 2,
+            "question_zh": "丈夫没请妻子做什么？（ ）",
+            "question_pinyin": null,
+            "options": [
+              {
+                "label": "A",
+                "text": "去吃饭"
+              },
+              {
+                "label": "B",
+                "text": "看电影"
+              },
+              {
+                "label": "C",
+                "text": "去唱歌"
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 87,
+              "printed_page": 71
+            }
+          }
+        ],
+        "notes": [
+          {
+            "zh": "这里“请”是“请客”的意思。",
+            "en": "Here, “请” means “to treat someone to a meal or something similar”."
+          }
+        ],
+        "comprehension_prompt": {
+          "zh": "朗读课文，读后选择正确答案。",
+          "en": "Read the text and then choose the correct answer."
+        }
+      }
+    },
+    {
+      "id": "hsk2-course-l08-s20",
+      "type": "vocabulary",
+      "order": 20,
+      "title": {
+        "zh": "生词",
+        "en": "New Words"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 86,
+        "printed_page": 70
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "8-8",
+        "audio": {
+          "track_indicator": "8-8",
+          "available": true,
+          "asset_uri": "assets/audio/hsk2-course/lesson-08/8-8.mp3"
+        },
+        "entries": [
+          {
+            "id": "hsk2-course-l08-v014",
+            "item_number": 12,
+            "hanzi": "妻子",
+            "pinyin": "qīzi",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "wife"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 86,
+              "printed_page": 70
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l08-v015",
+            "item_number": 13,
+            "hanzi": "丈夫",
+            "pinyin": "zhàngfu",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "husband"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 86,
+              "printed_page": 70
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l08-v016",
+            "item_number": 14,
+            "hanzi": "饭馆",
+            "pinyin": "fànguǎn",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "restaurant"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 86,
+              "printed_page": 70
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l08-s21",
+      "type": "exercise",
+      "order": 21,
+      "title": {
+        "zh": "综合练习",
+        "en": "Comprehensive Exercises"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 87,
+        "printed_page": 71
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk2-course-l08-ex10",
+            "number": 1,
+            "prompt_zh": "选词填空。",
+            "prompt_en": "Choose the proper words to fill in the blanks.",
+            "exercise_type": "fill_in_the_blank",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk2-course-l08-ex10-i01",
+                "number": 1,
+                "prompt_zh": "我的____在哪儿？你看见了吗？"
+              },
+              {
+                "id": "hsk2-course-l08-ex10-i02",
+                "number": 2,
+                "prompt_zh": "我____那个超市卖画笔，我们过去看看。"
+              },
+              {
+                "id": "hsk2-course-l08-ex10-i03",
+                "number": 3,
+                "prompt_zh": "我们在商场买了很多东西，____了很多钱。"
+              },
+              {
+                "id": "hsk2-course-l08-ex10-i04",
+                "number": 4,
+                "prompt_zh": "A：我昨天看的那个电影很____。\nB：有时间我也去看看。"
+              },
+              {
+                "id": "hsk2-course-l08-ex10-i05",
+                "number": 5,
+                "prompt_zh": "A：____这个人是你妹妹吗？\nB：是我姐姐，她比我大。"
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 87,
+              "printed_page": 71
+            },
+            "word_bank": [
+              {
+                "label": "A",
+                "hanzi": "左边"
+              },
+              {
+                "label": "B",
+                "hanzi": "记得"
+              },
+              {
+                "label": "C",
+                "hanzi": "手表"
+              },
+              {
+                "label": "D",
+                "hanzi": "有意思"
+              },
+              {
+                "label": "E",
+                "hanzi": "花"
+              }
+            ]
+          },
+          {
+            "id": "hsk2-course-l08-ex11",
+            "number": 2,
+            "prompt_zh": "用本课新学的词语和语言点描述图片。",
+            "prompt_en": "Describe the pictures using the newly-learned words and language points in this lesson.",
+            "exercise_type": "picture_description",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk2-course-l08-ex11-i01",
+                "number": 1,
+                "prompt_zh": "虽然他____，但是都吃完了。"
+              },
+              {
+                "id": "hsk2-course-l08-ex11-i02",
+                "number": 2,
+                "prompt_zh": "____很晚了，____他还在教室里学习。"
+              },
+              {
+                "id": "hsk2-course-l08-ex11-i03",
+                "number": 3,
+                "prompt_zh": "这两件衣服都不错，但是我觉得黑色的____白色的____好看。"
+              },
+              {
+                "id": "hsk2-course-l08-ex11-i04",
+                "number": 4,
+                "prompt_zh": "我觉得你做的菜____饭馆的菜还好吃。"
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 87,
+              "printed_page": 71
+            },
+            "visual": {
+              "available": false,
+              "note": "The printed pictures are not bundled."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l08-s22",
+      "type": "classroom_activity",
+      "order": 22,
+      "title": {
+        "zh": "课堂活动",
+        "en": "Classroom Activity"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 88,
+        "printed_page": 72
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "activity_title_zh": "角色扮演",
+        "activity_title_en": "Role-Play",
+        "instructions_zh": "三人一组，一人扮演服务员，另外两人扮演客人。客人来饭馆吃饭。点菜时，他们询问菜的价格、味道，并对比饭馆的菜和自己家里做的菜，等等。尽可能使用本课所学生词和语法。",
+        "instructions_en": "Work in groups of three. One student plays the waiter/waitress, and the other two play customers. The customers come to the restaurant for a meal. While ordering, they ask about the prices and tastes of the dishes, compare the restaurant’s food with the dishes they cook at home, and so on. Try to use the vocabulary and grammar learned in this lesson as much as possible.",
+        "example": "A：你好！我们点菜。\nB：好的。你们想吃点儿什么？\n……"
+      }
+    },
+    {
+      "id": "hsk2-course-l08-s23",
+      "type": "other",
+      "order": 23,
+      "title": {
+        "zh": "小语的彩蛋",
+        "en": "Xiaoyu’s Bonus Content"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 88,
+        "printed_page": 72
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "topic_zh": "中国人对数字的喜好",
+        "topic_en": "Chinese People’s Preference for Numbers",
+        "video": {
+          "track_indicator": "8-1",
+          "available": false,
+          "asset_uri": null,
+          "note": "The printed page links to a video that is not bundled."
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,2138 @@
+{
+  "schema_version": "1.0.0",
+  "id": "hsk2-course-l15",
+  "book_id": "hsk2-course",
+  "lesson_number": 15,
+  "title": {
+    "zh": "我想再去一次中国",
+    "en": "I want to go to China again",
+    "pinyin": "Wǒ xiǎng zài qù yí cì Zhōngguó"
+  },
+  "source": {
+    "source_id": "hsk2-course-pdf",
+    "pdf_page_start": 146,
+    "pdf_page_end": 156,
+    "printed_page_start": 130,
+    "printed_page_end": 140
+  },
+  "extraction": {
+    "status": "completed",
+    "method": "ai_transcription_from_rendered_pages",
+    "extracted_date": "2026-12-29"
+  },
+  "sections": [
+    {
+      "id": "hsk2-course-l15-s01",
+      "type": "other",
+      "order": 1,
+      "title": {
+        "zh": "目标",
+        "en": "Objectives"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 146,
+        "printed_page": 130
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "objectives": [
+          {
+            "number": 1,
+            "zh": "能听懂并谈论旅游的计划。",
+            "en": "Be able to understand and talk about travel plans."
+          },
+          {
+            "number": 2,
+            "zh": "能听懂并使用动量补语表达动作或事情发生的次数。",
+            "en": "Be able to understand and use complements of frequency to express the number of times an action or an event occurs."
+          },
+          {
+            "number": 3,
+            "zh": "掌握“有”字句（2）的用法，能说明达到了一定的数量。",
+            "en": "Master the use of “有” sentence (2) to indicate reaching a certain quantity."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l15-s02",
+      "type": "exercise",
+      "order": 2,
+      "title": {
+        "zh": "热身",
+        "en": "Warm-Up"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 146,
+        "printed_page": 130
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk2-course-l15-ex01",
+            "number": 1,
+            "prompt_zh": "给下面的词语选择对应的图片。",
+            "prompt_en": "Match the words with the pictures.",
+            "exercise_type": "picture_matching",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 146,
+              "printed_page": 130
+            },
+            "visual": {
+              "available": false,
+              "note": "The printed pictures are not bundled."
+            },
+            "word_bank": [
+              {
+                "label": "A",
+                "hanzi": "路",
+                "pinyin": "lù"
+              },
+              {
+                "label": "B",
+                "hanzi": "鸟",
+                "pinyin": "niǎo"
+              },
+              {
+                "label": "C",
+                "hanzi": "机场",
+                "pinyin": "jīchǎng"
+              },
+              {
+                "label": "D",
+                "hanzi": "出门",
+                "pinyin": "chūmén"
+              }
+            ]
+          },
+          {
+            "id": "hsk2-course-l15-ex02",
+            "number": 2,
+            "prompt_zh": "根据自己的实际情况，说说下列行为发生的频率。",
+            "prompt_en": "Based on your own situation, talk about the frequency of the following actions.",
+            "exercise_type": "speaking",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 146,
+              "printed_page": 130
+            },
+            "table": {
+              "columns": [
+                null,
+                "时间",
+                "次数"
+              ],
+              "rows": [
+                [
+                  "运动",
+                  "一个星期",
+                  "____次"
+                ],
+                [
+                  "看电影",
+                  "一个月",
+                  "____次"
+                ],
+                [
+                  "去旅游",
+                  "一年",
+                  "____次"
+                ]
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l15-s03",
+      "type": "exercise",
+      "order": 3,
+      "title": {
+        "zh": "课文1",
+        "en": "Text 1"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 147,
+        "printed_page": 131
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk2-course-l15-ex03",
+            "number": 1,
+            "prompt_zh": "听两遍对话，选择正确答案。",
+            "prompt_en": "Listen to the dialogue twice and choose the correct answer.",
+            "exercise_type": "multiple_choice",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk2-course-l15-ex03-i01",
+                "number": 1,
+                "prompt_zh": "同学们要开始做什么？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "学习"
+                  },
+                  {
+                    "label": "B",
+                    "text": "考试"
+                  },
+                  {
+                    "label": "C",
+                    "text": "跑步"
+                  }
+                ]
+              },
+              {
+                "id": "hsk2-course-l15-ex03-i02",
+                "number": 2,
+                "prompt_zh": "白家月去过几次中国？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "一次"
+                  },
+                  {
+                    "label": "B",
+                    "text": "两次"
+                  },
+                  {
+                    "label": "C",
+                    "text": "七次"
+                  }
+                ]
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 147,
+              "printed_page": 131
+            },
+            "audio": {
+              "track_indicator": "15-1",
+              "available": true,
+              "asset_uri": "assets/audio/hsk2-course/lesson-15/15-1.mp3"
+            }
+          }
+        ],
+        "context": {
+          "zh": "在教室，同学们在考试。",
+          "en": "In the classroom, the students were taking an exam."
+        }
+      }
+    },
+    {
+      "id": "hsk2-course-l15-s04",
+      "type": "text",
+      "order": 4,
+      "title": {
+        "zh": "课文1",
+        "en": "Text 1"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 147,
+        "printed_page": 131
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "subtype": "dialogue",
+        "context": {
+          "zh": "在教室，同学们在考试。",
+          "en": "In the classroom, the students were taking an exam."
+        },
+        "track_indicator": "15-1",
+        "audio": {
+          "track_indicator": "15-1",
+          "available": true,
+          "asset_uri": "assets/audio/hsk2-course/lesson-15/15-1.mp3"
+        },
+        "lines": [
+          {
+            "id": "hsk2-course-l15-t001",
+            "speaker": "王一飞",
+            "hanzi": "考试就要开始了，请大家写上姓名，写好后就可以做题了。",
+            "pinyin": "Kǎoshì jiù yào kāishǐ le, qǐng dàjiā xiě shàng xìngmíng, xiěhǎo hòu jiù kěyǐ zuò tí le.",
+            "translation": "The exam is about to begin. Please write down your name, and once you’re done, you can start answering the questions.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 147,
+              "printed_page": 131
+            }
+          },
+          {
+            "id": "hsk2-course-l15-t002",
+            "speaker": null,
+            "hanzi": "……",
+            "pinyin": null,
+            "translation": "…",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 147,
+              "printed_page": 131
+            }
+          },
+          {
+            "id": "hsk2-course-l15-t003",
+            "speaker": "白家月",
+            "hanzi": "老师，我做完了。",
+            "pinyin": "Lǎoshī, wǒ zuòwán le.",
+            "translation": "Teacher, I’m finished.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 147,
+              "printed_page": 131
+            }
+          },
+          {
+            "id": "hsk2-course-l15-t004",
+            "speaker": "陈天中",
+            "hanzi": "老师，我也做完了。",
+            "pinyin": "Lǎoshī, wǒ yě zuòwán le.",
+            "translation": "Teacher, I’m finished too.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 147,
+              "printed_page": 131
+            }
+          },
+          {
+            "id": "hsk2-course-l15-t005",
+            "speaker": "王一飞",
+            "hanzi": "……对了，你们考完试想做什么？",
+            "pinyin": "… Duìle, nǐmen kǎowán shì xiǎng zuò shénme?",
+            "translation": "… Oh, what are you going to do after the exam?",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 147,
+              "printed_page": 131
+            }
+          },
+          {
+            "id": "hsk2-course-l15-t006",
+            "speaker": "白家月",
+            "hanzi": "我很想去中国，虽然去过一次，但是很想再去一次。",
+            "pinyin": "Wǒ hěn xiǎng qù Zhōngguó, suīrán qùguo yí cì, dànshì hěn xiǎng zài qù yí cì.",
+            "translation": "I want to go to China. I’ve been there once, but I really want to go again.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 147,
+              "printed_page": 131
+            }
+          },
+          {
+            "id": "hsk2-course-l15-t007",
+            "speaker": "王一飞",
+            "hanzi": "不错，到中国后你就可以经常说中文了。",
+            "pinyin": "Búcuò, dào Zhōngguó hòu nǐ jiù kěyǐ jīngcháng shuō Zhōngwén le.",
+            "translation": "Good, you can often speak Chinese in China.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 147,
+              "printed_page": 131
+            }
+          }
+        ],
+        "comprehension_questions": [
+          {
+            "id": "hsk2-course-l15-q01",
+            "number": 1,
+            "question_zh": "考试开始前，王一飞让同学们做什么？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 148,
+              "printed_page": 132
+            }
+          },
+          {
+            "id": "hsk2-course-l15-q02",
+            "number": 2,
+            "question_zh": "王一飞说到中国后可以经常做什么？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 148,
+              "printed_page": 132
+            }
+          }
+        ],
+        "comprehension_prompt": {
+          "zh": "分角色朗读对话，读后回答问题。",
+          "en": "Role-play the dialogue and then answer the questions."
+        }
+      }
+    },
+    {
+      "id": "hsk2-course-l15-s05",
+      "type": "vocabulary",
+      "order": 5,
+      "title": {
+        "zh": "生词",
+        "en": "New Words"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 147,
+        "printed_page": 131
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "15-2",
+        "audio": {
+          "track_indicator": "15-2",
+          "available": true,
+          "asset_uri": "assets/audio/hsk2-course/lesson-15/15-2.mp3"
+        },
+        "entries": [
+          {
+            "id": "hsk2-course-l15-v001",
+            "item_number": 1,
+            "hanzi": "姓名",
+            "pinyin": "xìngmíng",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "name"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 147,
+              "printed_page": 131
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l15-s06",
+      "type": "grammar",
+      "order": 6,
+      "title": {
+        "zh": "小语讲堂",
+        "en": "Xiaoyu’s Classroom"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 148,
+        "printed_page": 132
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "points": [
+          {
+            "id": "hsk2-course-l15-g01",
+            "number": 1,
+            "topic_zh": "动量补语（1）",
+            "topic_en": "Complement of Frequency (1)",
+            "explanation_zh": "“数词+次”用在动词后面，构成动量补语，表示动作发生的次数。动词同时带宾语时，如果宾语是人名或地名，放在动量补语前后都可以。例如：",
+            "explanation_en": "“Numeral+次” is used after a verb to form a complement of frequency, indicating the number of times an action occurs. When the verb is followed by an object, if the object is a person’s name or a place name, it can be placed either before or after the complement of frequency. For example:",
+            "examples": [
+              {
+                "id": "hsk2-course-l15-ge01",
+                "number": 1,
+                "hanzi": "我想去中国，虽然去过一次，但是很想再去一次。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 148,
+                  "printed_page": 132
+                }
+              },
+              {
+                "id": "hsk2-course-l15-ge02",
+                "number": 2,
+                "hanzi": "安妮去过一次北京。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 148,
+                  "printed_page": 132
+                }
+              },
+              {
+                "id": "hsk2-course-l15-ge03",
+                "number": 3,
+                "hanzi": "李文见了杨同乐两次。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 148,
+                  "printed_page": 132
+                }
+              }
+            ],
+            "table": null,
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 148,
+              "printed_page": 132
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l15-s07",
+      "type": "exercise",
+      "order": 7,
+      "title": {
+        "zh": "完成对话",
+        "en": "Complete the dialogues"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 148,
+        "printed_page": 132
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk2-course-l15-ex04",
+            "number": 1,
+            "prompt_zh": "完成对话。",
+            "prompt_en": "Complete the dialogues.",
+            "exercise_type": "dialogue_completion",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk2-course-l15-ex04-i01",
+                "number": 1,
+                "prompt_zh": "A：你去过____上海，觉得怎么样？\nB：很不错，吃得好，玩得好。"
+              },
+              {
+                "id": "hsk2-course-l15-ex04-i02",
+                "number": 2,
+                "prompt_zh": "A：安妮来过____我们家，她知道怎么走。\nB：好，我跟安妮一起过去。"
+              },
+              {
+                "id": "hsk2-course-l15-ex04-i03",
+                "number": 3,
+                "prompt_zh": "A：你吃过北京烤鸭吗？\nB：我吃过____，很好吃。"
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 148,
+              "printed_page": 132
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l15-s08",
+      "type": "exercise",
+      "order": 8,
+      "title": {
+        "zh": "课文2",
+        "en": "Text 2"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 148,
+        "printed_page": 132
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk2-course-l15-ex05",
+            "number": 1,
+            "prompt_zh": "听两遍对话，选择正确答案。",
+            "prompt_en": "Listen to the dialogue twice and choose the correct answer.",
+            "exercise_type": "multiple_choice",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk2-course-l15-ex05-i01",
+                "number": 1,
+                "prompt_zh": "白家月要去哪儿？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "北京"
+                  },
+                  {
+                    "label": "B",
+                    "text": "学校"
+                  },
+                  {
+                    "label": "C",
+                    "text": "同学家"
+                  }
+                ]
+              },
+              {
+                "id": "hsk2-course-l15-ex05-i02",
+                "number": 2,
+                "prompt_zh": "李文的高中同学在哪儿工作？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "饭店"
+                  },
+                  {
+                    "label": "B",
+                    "text": "电影院"
+                  },
+                  {
+                    "label": "C",
+                    "text": "颐和园"
+                  }
+                ]
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 148,
+              "printed_page": 132
+            },
+            "audio": {
+              "track_indicator": "15-3",
+              "available": true,
+              "asset_uri": "assets/audio/hsk2-course/lesson-15/15-3.mp3"
+            }
+          }
+        ],
+        "context": {
+          "zh": "在咖啡店，李文和白家月在聊天儿。",
+          "en": "In the café, Li Wen and Bai Jiayue were chatting."
+        }
+      }
+    },
+    {
+      "id": "hsk2-course-l15-s09",
+      "type": "text",
+      "order": 9,
+      "title": {
+        "zh": "课文2",
+        "en": "Text 2"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 149,
+        "printed_page": 133
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "subtype": "dialogue",
+        "context": {
+          "zh": "在咖啡店，李文和白家月在聊天儿。",
+          "en": "In the café, Li Wen and Bai Jiayue were chatting."
+        },
+        "track_indicator": "15-3",
+        "audio": {
+          "track_indicator": "15-3",
+          "available": true,
+          "asset_uri": "assets/audio/hsk2-course/lesson-15/15-3.mp3"
+        },
+        "lines": [
+          {
+            "id": "hsk2-course-l15-t008",
+            "speaker": "白家月",
+            "hanzi": "考完试了，我现在可以出国旅游了。",
+            "pinyin": "Kǎowán shì le, wǒ xiànzài kěyǐ chūguó lǚyóu le.",
+            "translation": "The exam is over, so now I can travel abroad.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 149,
+              "printed_page": 133
+            }
+          },
+          {
+            "id": "hsk2-course-l15-t009",
+            "speaker": "李文",
+            "hanzi": "你要去哪儿？",
+            "pinyin": "Nǐ yào qù nǎr?",
+            "translation": "Where are you planning to go?",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 149,
+              "printed_page": 133
+            }
+          },
+          {
+            "id": "hsk2-course-l15-t010",
+            "speaker": "白家月",
+            "hanzi": "我要再去一次北京。",
+            "pinyin": "Wǒ yào zài qù yí cì Běijīng.",
+            "translation": "I want to go to Beijing again.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 149,
+              "printed_page": 133
+            }
+          },
+          {
+            "id": "hsk2-course-l15-t011",
+            "speaker": "李文",
+            "hanzi": "为什么还去北京？",
+            "pinyin": "Wèi shénme hái qù Běijīng?",
+            "translation": "Why Beijing again?",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 149,
+              "printed_page": 133
+            }
+          },
+          {
+            "id": "hsk2-course-l15-t012",
+            "speaker": "白家月",
+            "hanzi": "因为我想再吃一次烤鸭，再喝一次奶茶，再去北京大学看一次电影……",
+            "pinyin": "Yīnwèi wǒ xiǎng zài chī yí cì kǎoyā, zài hē yí cì nǎichá, zài qù Běijīng Dàxué kàn yí cì diànyǐng…",
+            "translation": "Because I want to eat Peking Duck again, drink bubble tea again, and watch a movie at Peking University again...",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 149,
+              "printed_page": 133
+            }
+          },
+          {
+            "id": "hsk2-course-l15-t013",
+            "speaker": "李文",
+            "hanzi": "你想做的事情很多啊！",
+            "pinyin": "Nǐ xiǎng zuò de shìqing hěn duō a!",
+            "translation": "You want to do a lot of things!",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 149,
+              "printed_page": 133
+            }
+          },
+          {
+            "id": "hsk2-course-l15-t014",
+            "speaker": "白家月",
+            "hanzi": "是啊，你看，我还在网上买好颐和园的门票了呢。",
+            "pinyin": "Shì a, nǐ kàn, wǒ hái zài wǎngshang mǎihǎo Yíhé Yuán de ménpiào le ne.",
+            "translation": "Yes, look, I’ve already bought a ticket for the Summer Palace online.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 149,
+              "printed_page": 133
+            }
+          },
+          {
+            "id": "hsk2-course-l15-t015",
+            "speaker": "李文",
+            "hanzi": "我的高中同学就在颐和园上班，可以让他给你好好介绍介绍。",
+            "pinyin": "Wǒ de gāozhōng tóngxué jiù zài Yíhé Yuán shàngbān, kěyǐ ràng tā gěi nǐ hǎohǎo jièshào jièshào.",
+            "translation": "One of my high school classmates works at the Summer Palace, and he can give you a great tour.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 149,
+              "printed_page": 133
+            }
+          },
+          {
+            "id": "hsk2-course-l15-t016",
+            "speaker": "白家月",
+            "hanzi": "太好了！出门旅游，多个朋友多条路。",
+            "pinyin": "Tài hǎo le! Chūmén lǚyóu, duō gè péngyou duō tiáo lù.",
+            "translation": "That’s amazing! When you travel, the more friends you have, the more paths you have.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 149,
+              "printed_page": 133
+            }
+          }
+        ],
+        "comprehension_questions": [
+          {
+            "id": "hsk2-course-l15-q03",
+            "number": 1,
+            "question_zh": "白家月为什么还要去北京？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 150,
+              "printed_page": 134
+            }
+          },
+          {
+            "id": "hsk2-course-l15-q04",
+            "number": 2,
+            "question_zh": "白家月在哪儿买的门票？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 150,
+              "printed_page": 134
+            }
+          }
+        ],
+        "comprehension_prompt": {
+          "zh": "分角色朗读对话，读后回答问题。",
+          "en": "Role-play the dialogue and then answer the questions."
+        }
+      }
+    },
+    {
+      "id": "hsk2-course-l15-s10",
+      "type": "vocabulary",
+      "order": 10,
+      "title": {
+        "zh": "生词",
+        "en": "New Words"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 149,
+        "printed_page": 133
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "15-4",
+        "audio": {
+          "track_indicator": "15-4",
+          "available": true,
+          "asset_uri": "assets/audio/hsk2-course/lesson-15/15-4.mp3"
+        },
+        "entries": [
+          {
+            "id": "hsk2-course-l15-v002",
+            "item_number": 2,
+            "hanzi": "出国",
+            "pinyin": "chūguó",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "go abroad"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 149,
+              "printed_page": 133
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l15-v003",
+            "item_number": 3,
+            "hanzi": "门票",
+            "pinyin": "ménpiào",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "entrance ticket"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 149,
+              "printed_page": 133
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l15-v004",
+            "item_number": 4,
+            "hanzi": "高中",
+            "pinyin": "gāozhōng",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "high school"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 149,
+              "printed_page": 133
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l15-v005",
+            "item_number": 5,
+            "hanzi": "出门",
+            "pinyin": "chūmén",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "leave home"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 149,
+              "printed_page": 133
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l15-v006",
+            "item_number": 6,
+            "hanzi": "路",
+            "pinyin": "lù",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "road; way"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 149,
+              "printed_page": 133
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l15-v007",
+            "item_number": 1,
+            "hanzi": "颐和园",
+            "pinyin": "Yíhé Yuán",
+            "part_of_speech": [],
+            "definitions": {
+              "en": "Summer Palace (in Beijing)"
+            },
+            "group": "proper_name",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 149,
+              "printed_page": 133
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l15-s11",
+      "type": "grammar",
+      "order": 11,
+      "title": {
+        "zh": "小语讲堂",
+        "en": "Xiaoyu’s Classroom"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 150,
+        "printed_page": 134
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "points": [
+          {
+            "id": "hsk2-course-l15-g02",
+            "number": 2,
+            "topic_zh": "动量补语（2）",
+            "topic_en": "Complement of Frequency (2)",
+            "explanation_zh": "动词既带动量补语，又带宾语时，如果宾语是事物名词，一般放在动量补语后面；如果宾语是代词，放在动量补语前面。例如：",
+            "explanation_en": "When a verb is followed by both a complement of frequency and an object; if the object is a thing noun, it is generally placed after the complement of frequency; if the object is a pronoun, it is placed before the complement of frequency. For example:",
+            "examples": [
+              {
+                "id": "hsk2-course-l15-ge04",
+                "number": 1,
+                "hanzi": "因为我想再吃一次烤鸭，再喝一次奶茶。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 150,
+                  "printed_page": 134
+                }
+              },
+              {
+                "id": "hsk2-course-l15-ge05",
+                "number": 2,
+                "hanzi": "我想找他一次。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 150,
+                  "printed_page": 134
+                }
+              },
+              {
+                "id": "hsk2-course-l15-ge06",
+                "number": 3,
+                "hanzi": "安妮来过这儿两次。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 150,
+                  "printed_page": 134
+                }
+              }
+            ],
+            "table": null,
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 150,
+              "printed_page": 134
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l15-s12",
+      "type": "exercise",
+      "order": 12,
+      "title": {
+        "zh": "完成对话",
+        "en": "Complete the dialogues"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 150,
+        "printed_page": 134
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk2-course-l15-ex06",
+            "number": 1,
+            "prompt_zh": "完成对话。",
+            "prompt_en": "Complete the dialogues.",
+            "exercise_type": "dialogue_completion",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk2-course-l15-ex06-i01",
+                "number": 1,
+                "prompt_zh": "A：你们去北京的时候见到一雪姐姐了吗？\nB：我们见了____两次，还去了一次她家。"
+              },
+              {
+                "id": "hsk2-course-l15-ex06-i02",
+                "number": 2,
+                "prompt_zh": "A：____？\nB：我每个星期给家里打两次电话。"
+              },
+              {
+                "id": "hsk2-course-l15-ex06-i03",
+                "number": 3,
+                "prompt_zh": "A：____？\nB：就下过一次雪。我觉得今年没有去年冷。"
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 150,
+              "printed_page": 134
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l15-s13",
+      "type": "exercise",
+      "order": 13,
+      "title": {
+        "zh": "课文3",
+        "en": "Text 3"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 150,
+        "printed_page": 134
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk2-course-l15-ex07",
+            "number": 1,
+            "prompt_zh": "听两遍对话，选择正确答案。",
+            "prompt_en": "Listen to the dialogue twice and choose the correct answer.",
+            "exercise_type": "multiple_choice",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk2-course-l15-ex07-i01",
+                "number": 1,
+                "prompt_zh": "李文多长时间没回国了？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "一年"
+                  },
+                  {
+                    "label": "B",
+                    "text": "六个月"
+                  },
+                  {
+                    "label": "C",
+                    "text": "不到一年"
+                  }
+                ]
+              },
+              {
+                "id": "hsk2-course-l15-ex07-i02",
+                "number": 2,
+                "prompt_zh": "白家月这次买的机票怎么样？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "很贵"
+                  },
+                  {
+                    "label": "B",
+                    "text": "很便宜"
+                  },
+                  {
+                    "label": "C",
+                    "text": "有点儿贵"
+                  }
+                ]
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 150,
+              "printed_page": 134
+            },
+            "audio": {
+              "track_indicator": "15-5",
+              "available": true,
+              "asset_uri": "assets/audio/hsk2-course/lesson-15/15-5.mp3"
+            }
+          }
+        ],
+        "context": {
+          "zh": "在咖啡店，李文和白家月在聊天儿。",
+          "en": "In the café, Li Wen and Bai Jiayue were chatting."
+        }
+      }
+    },
+    {
+      "id": "hsk2-course-l15-s14",
+      "type": "text",
+      "order": 14,
+      "title": {
+        "zh": "课文3",
+        "en": "Text 3"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 151,
+        "printed_page": 135
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "subtype": "dialogue",
+        "context": {
+          "zh": "在咖啡店，李文和白家月在聊天儿。",
+          "en": "In the café, Li Wen and Bai Jiayue were chatting."
+        },
+        "track_indicator": "15-5",
+        "audio": {
+          "track_indicator": "15-5",
+          "available": true,
+          "asset_uri": "assets/audio/hsk2-course/lesson-15/15-5.mp3"
+        },
+        "lines": [
+          {
+            "id": "hsk2-course-l15-t017",
+            "speaker": "白家月",
+            "hanzi": "李文，你有一年没回国了吧？",
+            "pinyin": "Lǐ Wén, nǐ yǒu yì nián méi huí guó le ba?",
+            "translation": "Li Wen, you haven’t been back to China for a year, right?",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 151,
+              "printed_page": 135
+            }
+          },
+          {
+            "id": "hsk2-course-l15-t018",
+            "speaker": "李文",
+            "hanzi": "不到一年。我六月的时候回去了一次。",
+            "pinyin": "Bú dào yì nián. Wǒ Liùyuè de shíhou huíqùle yí cì.",
+            "translation": "Not quite a year. I went back once this June.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 151,
+              "printed_page": 135
+            }
+          },
+          {
+            "id": "hsk2-course-l15-t019",
+            "speaker": "白家月",
+            "hanzi": "我怎么忘了？还是我送你去的机场呢。",
+            "pinyin": "Wǒ zěnme wàng le? Hái shì wǒ sòng nǐ qù de jīchǎng ne.",
+            "translation": "How could I forget? I was the one who took you to the airport.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 151,
+              "printed_page": 135
+            }
+          },
+          {
+            "id": "hsk2-course-l15-t020",
+            "speaker": "李文",
+            "hanzi": "是啊。",
+            "pinyin": "Shì a.",
+            "translation": "Yes.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 151,
+              "printed_page": 135
+            }
+          },
+          {
+            "id": "hsk2-course-l15-t021",
+            "speaker": "白家月",
+            "hanzi": "我记得你那次的机票很便宜。",
+            "pinyin": "Wǒ jìde nǐ nà cì de jīpiào hěn piányi.",
+            "translation": "I remember your air ticket was very cheap.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 151,
+              "printed_page": 135
+            }
+          },
+          {
+            "id": "hsk2-course-l15-t022",
+            "speaker": "李文",
+            "hanzi": "没错，可能因为那个时候去北京的人不多吧。",
+            "pinyin": "Méi cuò, kěnéng yīnwèi nàge shíhou qù Běijīng de rén bù duō ba.",
+            "translation": "Exactly. Maybe it was because there weren’t many people going to Beijing at that time.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 151,
+              "printed_page": 135
+            }
+          },
+          {
+            "id": "hsk2-course-l15-t023",
+            "speaker": "白家月",
+            "hanzi": "这次的机票虽然有点儿贵，但想到就要飞北京了，我还是很高兴的。",
+            "pinyin": "Zhè cì de jīpiào suīrán yǒudiǎnr guì, dàn xiǎngdào jiù yào fēi Běijīng le, wǒ hái shì hěn gāoxìng de.",
+            "translation": "The air ticket is a little expensive this time, but I am so happy thinking about going to Beijing.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 151,
+              "printed_page": 135
+            }
+          }
+        ],
+        "comprehension_questions": [
+          {
+            "id": "hsk2-course-l15-q05",
+            "number": 1,
+            "question_zh": "上次回国，是谁送李文去机场的？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 151,
+              "printed_page": 135
+            }
+          },
+          {
+            "id": "hsk2-course-l15-q06",
+            "number": 2,
+            "question_zh": "白家月为什么很高兴？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 151,
+              "printed_page": 135
+            }
+          }
+        ],
+        "comprehension_prompt": {
+          "zh": "分角色朗读对话，读后回答问题。",
+          "en": "Role-play the dialogue and then answer the questions."
+        }
+      }
+    },
+    {
+      "id": "hsk2-course-l15-s15",
+      "type": "vocabulary",
+      "order": 15,
+      "title": {
+        "zh": "生词",
+        "en": "New Words"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 151,
+        "printed_page": 135
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "15-6",
+        "audio": {
+          "track_indicator": "15-6",
+          "available": true,
+          "asset_uri": "assets/audio/hsk2-course/lesson-15/15-6.mp3"
+        },
+        "entries": [
+          {
+            "id": "hsk2-course-l15-v008",
+            "item_number": 7,
+            "hanzi": "机场",
+            "pinyin": "jīchǎng",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "airport"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 151,
+              "printed_page": 135
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l15-v009",
+            "item_number": 8,
+            "hanzi": "机票",
+            "pinyin": "jīpiào",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "air ticket"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 151,
+              "printed_page": 135
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l15-v010",
+            "item_number": 9,
+            "hanzi": "飞",
+            "pinyin": "fēi",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "fly"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 151,
+              "printed_page": 135
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l15-s16",
+      "type": "grammar",
+      "order": 16,
+      "title": {
+        "zh": "小语讲堂",
+        "en": "Xiaoyu’s Classroom"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 152,
+        "printed_page": 136
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "points": [
+          {
+            "id": "hsk2-course-l15-g03",
+            "number": 3,
+            "topic_zh": "“有”字句（2）",
+            "topic_en": "“有” Sentence (2)",
+            "explanation_zh": "“有+数量短语”表示达到一定的数量。例如：",
+            "explanation_en": "“有+Numeral-Measure Word Phrase” indicates reaching a certain quantity. For example:",
+            "examples": [
+              {
+                "id": "hsk2-course-l15-ge07",
+                "number": 1,
+                "hanzi": "你有一年没回国了吧？",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 152,
+                  "printed_page": 136
+                }
+              },
+              {
+                "id": "hsk2-course-l15-ge08",
+                "number": 2,
+                "hanzi": "你女儿今年有10岁了吗？",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 152,
+                  "printed_page": 136
+                }
+              },
+              {
+                "id": "hsk2-course-l15-ge09",
+                "number": 3,
+                "hanzi": "我有一个月没给家里打电话了。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 152,
+                  "printed_page": 136
+                }
+              }
+            ],
+            "table": null,
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 152,
+              "printed_page": 136
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l15-s17",
+      "type": "exercise",
+      "order": 17,
+      "title": {
+        "zh": "完成对话",
+        "en": "Complete the dialogues"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 152,
+        "printed_page": 136
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk2-course-l15-ex08",
+            "number": 1,
+            "prompt_zh": "完成对话。",
+            "prompt_en": "Complete the dialogues.",
+            "exercise_type": "dialogue_completion",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk2-course-l15-ex08-i01",
+                "number": 1,
+                "prompt_zh": "A：飞北京的机票____8000块钱吗？\nB：没有，现在机票便宜。"
+              },
+              {
+                "id": "hsk2-course-l15-ex08-i02",
+                "number": 2,
+                "prompt_zh": "A：你男朋友____？\nB：没有，他今年29岁，比我还小一岁呢。"
+              },
+              {
+                "id": "hsk2-course-l15-ex08-i03",
+                "number": 3,
+                "prompt_zh": "A：我们两个____？\nB：是啊，一年没见，你还是那样。"
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 152,
+              "printed_page": 136
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l15-s18",
+      "type": "exercise",
+      "order": 18,
+      "title": {
+        "zh": "课文4",
+        "en": "Text 4"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 152,
+        "printed_page": 136
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk2-course-l15-ex09",
+            "number": 1,
+            "prompt_zh": "听两遍课文，判断正误。",
+            "prompt_en": "Listen to the text twice and decide if the statements are true or false.",
+            "exercise_type": "true_false",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk2-course-l15-ex09-i01",
+                "number": 1,
+                "prompt_zh": "李文经常回北京，所以不想家。（ ）"
+              },
+              {
+                "id": "hsk2-course-l15-ex09-i02",
+                "number": 2,
+                "prompt_zh": "李文、白家月跟鸟一起回北京。（ ）"
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 152,
+              "printed_page": 136
+            },
+            "audio": {
+              "track_indicator": "15-7",
+              "available": true,
+              "asset_uri": "assets/audio/hsk2-course/lesson-15/15-7.mp3"
+            }
+          }
+        ],
+        "context": {
+          "zh": "在房间，李文在写日记。",
+          "en": "In the room, Li Wen was writing in his diary."
+        }
+      }
+    },
+    {
+      "id": "hsk2-course-l15-s19",
+      "type": "text",
+      "order": 19,
+      "title": {
+        "zh": "课文4",
+        "en": "Text 4"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 152,
+        "printed_page": 136
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "subtype": "passage",
+        "context": {
+          "zh": "在房间，李文在写日记。",
+          "en": "In the room, Li Wen was writing in his diary."
+        },
+        "track_indicator": "15-7",
+        "audio": {
+          "track_indicator": "15-7",
+          "available": true,
+          "asset_uri": "assets/audio/hsk2-course/lesson-15/15-7.mp3"
+        },
+        "lines": [
+          {
+            "id": "hsk2-course-l15-t024",
+            "speaker": null,
+            "hanzi": "我六月的时候回过一次北京，现在有半年多没回去了，我有点儿想家。",
+            "pinyin": "Wǒ Liùyuè de shíhou huíguo yí cì Běijīng, xiànzài yǒu bàn nián duō méi huíqù le, wǒ yǒudiǎnr xiǎng jiā.",
+            "translation": "I went back to Beijing once this June, and now it has been over six months since I last went back. I miss home a bit.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 152,
+              "printed_page": 136
+            }
+          },
+          {
+            "id": "hsk2-course-l15-t025",
+            "speaker": null,
+            "hanzi": "就要过年了，我要回家过年。",
+            "pinyin": "Jiù yào guònián le, wǒ yào huí jiā guònián.",
+            "translation": "The Spring Festival is coming, and I’ll be going back to celebrate it.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 152,
+              "printed_page": 136
+            }
+          },
+          {
+            "id": "hsk2-course-l15-t026",
+            "speaker": null,
+            "hanzi": "家月这次也要去北京，我们都是星期五的飞机。",
+            "pinyin": "Jiāyuè zhè cì yě yào qù Běijīng, wǒmen dōu shì Xīngqīwǔ de fēijī.",
+            "translation": "Jiayue is also going to Beijing—we’re both on the same flight this Friday.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 152,
+              "printed_page": 136
+            }
+          },
+          {
+            "id": "hsk2-course-l15-t027",
+            "speaker": null,
+            "hanzi": "家月说我们好像小鸟，一起飞到北京，再一起飞回这里。",
+            "pinyin": "Jiāyuè shuō wǒmen hǎoxiàng xiǎoniǎo, yìqǐ fēidào Běijīng, zài yìqǐ fēihuí zhèlǐ.",
+            "translation": "Jiayue said we are like little birds, flying to Beijing together and then flying back here together.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 152,
+              "printed_page": 136
+            }
+          }
+        ],
+        "comprehension_questions": [
+          {
+            "id": "hsk2-course-l15-q07",
+            "number": 1,
+            "question_zh": "李文坐什么时候的飞机？（ ）",
+            "question_pinyin": null,
+            "options": [
+              {
+                "label": "A",
+                "text": "星期五"
+              },
+              {
+                "label": "B",
+                "text": "星期六"
+              },
+              {
+                "label": "C",
+                "text": "星期天"
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 153,
+              "printed_page": 137
+            }
+          },
+          {
+            "id": "hsk2-course-l15-q08",
+            "number": 2,
+            "question_zh": "白家月要做什么？（ ）",
+            "question_pinyin": null,
+            "options": [
+              {
+                "label": "A",
+                "text": "回国"
+              },
+              {
+                "label": "B",
+                "text": "去北京"
+              },
+              {
+                "label": "C",
+                "text": "去朋友家"
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 153,
+              "printed_page": 137
+            }
+          }
+        ],
+        "comprehension_prompt": {
+          "zh": "朗读课文，读后选择正确答案。",
+          "en": "Read the text and then choose the correct answer."
+        }
+      }
+    },
+    {
+      "id": "hsk2-course-l15-s20",
+      "type": "vocabulary",
+      "order": 20,
+      "title": {
+        "zh": "生词",
+        "en": "New Words"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 153,
+        "printed_page": 137
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "15-8",
+        "audio": {
+          "track_indicator": "15-8",
+          "available": true,
+          "asset_uri": "assets/audio/hsk2-course/lesson-15/15-8.mp3"
+        },
+        "entries": [
+          {
+            "id": "hsk2-course-l15-v011",
+            "item_number": 10,
+            "hanzi": "好像",
+            "pinyin": "hǎoxiàng",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "be like"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 153,
+              "printed_page": 137
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l15-v012",
+            "item_number": 11,
+            "hanzi": "鸟",
+            "pinyin": "niǎo",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "bird"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 153,
+              "printed_page": 137
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l15-s21",
+      "type": "exercise",
+      "order": 21,
+      "title": {
+        "zh": "综合练习",
+        "en": "Comprehensive Exercises"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 153,
+        "printed_page": 137
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk2-course-l15-ex10",
+            "number": 1,
+            "prompt_zh": "选词填空。",
+            "prompt_en": "Choose the proper words to fill in the blanks.",
+            "exercise_type": "fill_in_the_blank",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk2-course-l15-ex10-i01",
+                "number": 1,
+                "prompt_zh": "你看，那只小____多漂亮啊！"
+              },
+              {
+                "id": "hsk2-course-l15-ex10-i02",
+                "number": 2,
+                "prompt_zh": "我记得这里的____不到10块钱，现在怎么这么贵了？"
+              },
+              {
+                "id": "hsk2-course-l15-ex10-i03",
+                "number": 3,
+                "prompt_zh": "儿子就要____上大学了，你给他准备了什么东西啊？"
+              },
+              {
+                "id": "hsk2-course-l15-ex10-i04",
+                "number": 4,
+                "prompt_zh": "A：你买的是什么时候的____？\nB：明天早上的，下午就到北京了。"
+              },
+              {
+                "id": "hsk2-course-l15-ex10-i05",
+                "number": 5,
+                "prompt_zh": "A：请您说一下他的____，我看看有没有这个人。\nB：王大明。\nA：不好意思，他没住在我们酒店。"
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 153,
+              "printed_page": 137
+            },
+            "word_bank": [
+              {
+                "label": "A",
+                "hanzi": "出国"
+              },
+              {
+                "label": "B",
+                "hanzi": "姓名"
+              },
+              {
+                "label": "C",
+                "hanzi": "门票"
+              },
+              {
+                "label": "D",
+                "hanzi": "鸟"
+              },
+              {
+                "label": "E",
+                "hanzi": "机票"
+              }
+            ]
+          },
+          {
+            "id": "hsk2-course-l15-ex11",
+            "number": 2,
+            "prompt_zh": "用本课新学的词语和语言点描述图片。",
+            "prompt_en": "Describe the pictures using the newly-learned words and language points in this lesson.",
+            "exercise_type": "picture_description",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk2-course-l15-ex11-i01",
+                "number": 1,
+                "prompt_zh": "她一个星期____三次法国。"
+              },
+              {
+                "id": "hsk2-course-l15-ex11-i02",
+                "number": 2,
+                "prompt_zh": "你的____同学有50个人吗？"
+              },
+              {
+                "id": "hsk2-course-l15-ex11-i03",
+                "number": 3,
+                "prompt_zh": "我走过这条到____的____。"
+              },
+              {
+                "id": "hsk2-course-l15-ex11-i04",
+                "number": 4,
+                "prompt_zh": "他们喜欢踢球，每个星期踢____次。"
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 154,
+              "printed_page": 138
+            },
+            "visual": {
+              "available": false,
+              "note": "The printed pictures are not bundled."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l15-s22",
+      "type": "classroom_activity",
+      "order": 22,
+      "title": {
+        "zh": "课堂活动",
+        "en": "Classroom Activity"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 154,
+        "printed_page": 138
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "activity_title_zh": "双人活动",
+        "activity_title_en": "Pair Work",
+        "instructions_zh": "两人一组，谈论旅游经历，介绍去过哪里、去过几次、吃得怎么样、玩得怎么样以及旅游的感受，等等。尽可能使用本课所学生词和语法。",
+        "instructions_en": "Work in pairs. Discuss your travel experiences, including where you’ve been, how many times you’ve visited, how the food was, how the activities were, and your overall impressions of the trip, and so on. Try to use the vocabulary and grammar learned in this lesson as much as possible.",
+        "example": "A：你去过北京吗？\nB：去过。\n……"
+      }
+    },
+    {
+      "id": "hsk2-course-l15-s23",
+      "type": "other",
+      "order": 23,
+      "title": {
+        "zh": "小语的彩蛋",
+        "en": "Xiaoyu’s Bonus Content"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 155,
+        "printed_page": 139
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "topic_zh": "中国240小时过境免签政策",
+        "topic_en": "240-Hour Visa-Free Transit Policy of China",
+        "video": {
+          "track_indicator": "15-1",
+          "available": false,
+          "asset_uri": null,
+          "note": "The printed page links to a video that is not bundled."
+        }
+      }
+    },
+    {
+      "id": "hsk2-course-l15-s24",
+      "type": "summary",
+      "order": 24,
+      "title": {
+        "zh": "学习小结",
+        "en": "Learning Summary"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 155,
+        "printed_page": 139
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "intro_zh": "13~15课我的学习情况：",
+        "intro_en": "My learning performance from Lessons 13–15:",
+        "vocabulary_learning": {
+          "title_zh": "词语学习",
+          "title_en": "Vocabulary Learning",
+          "rows": [
+            {
+              "zh": "我已经记住并会使用的词语",
+              "en": "The words I have remembered and can use"
+            },
+            {
+              "zh": "我还没记住的词语",
+              "en": "The words I haven’t remembered"
+            }
+          ]
+        },
+        "checklist_title_zh": "我理解并会用",
+        "checklist_title_en": "I Understand and Can Use",
+        "checklist_columns": [
+          {
+            "zh": "理解",
+            "en": "I understand"
+          },
+          {
+            "zh": "会用",
+            "en": "I can use"
+          }
+        ],
+        "items": [
+          {
+            "zh": "双宾语句（2）",
+            "en": "Double-Object Sentences (2)",
+            "example": "我送给她一本书。"
+          },
+          {
+            "zh": "比较句（7）",
+            "en": "Comparative Sentences (7)",
+            "example": "我哥哥比我大两岁。"
+          },
+          {
+            "zh": "比较句（8）",
+            "en": "Comparative Sentences (8)",
+            "example": "姐姐比我高一点儿。"
+          },
+          {
+            "zh": "存现句（2）",
+            "en": "Existential Sentences (2)",
+            "example": "楼下站着很多人。"
+          },
+          {
+            "zh": "程度副词“多”",
+            "en": "Adverb of Degree “多”",
+            "example": "她的汉语说得多好啊！"
+          },
+          {
+            "zh": "复合趋向补语",
+            "en": "Compound Complement of Direction",
+            "example": "我们走回家去吧。"
+          },
+          {
+            "zh": "动量补语（1）",
+            "en": "Complement of Frequency (1)",
+            "example": "我去过两次北京。"
+          },
+          {
+            "zh": "动量补语（2）",
+            "en": "Complement of Frequency (2)",
+            "example": "我来过这儿两次。"
+          },
+          {
+            "zh": "“有”字句（2）",
+            "en": "“有” Sentence (2)",
+            "example": "你的老师有三十岁吗？"
+          }
+        ],
+        "improve_title_zh": "我需要努力的",
+        "improve_title_en": "Points I Need to Improve"
+      }
+    }
+  ]
+}

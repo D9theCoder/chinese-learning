@@ -9,16 +9,16 @@ const corpus = resolve(process.env.CHINESE_CORPUS_ROOT || ".");
 const manifest = JSON.parse(
   await readFile(resolve(corpus, "manifest.json"), "utf8"),
 );
-const bookPath = resolve(
-  corpus,
-  manifest.books.find((book) => book.id === "dc2-ec1").path,
-);
-const book = JSON.parse(await readFile(bookPath, "utf8"));
 const characters = new Set();
-for (const reference of book.lessons) {
-  const lesson = JSON.parse(
-    await readFile(resolve(dirname(bookPath), reference.file), "utf8"),
-  );
+const lessonFiles = [];
+for (const { path } of manifest.books) {
+  const bookPath = resolve(corpus, path);
+  const book = JSON.parse(await readFile(bookPath, "utf8"));
+  for (const { file } of book.lessons)
+    lessonFiles.push(resolve(dirname(bookPath), file));
+}
+for (const file of lessonFiles) {
+  const lesson = JSON.parse(await readFile(file, "utf8"));
   for (const section of lesson.sections) {
     const words =
       section.type === "vocabulary"

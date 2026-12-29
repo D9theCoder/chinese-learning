@@ -138,6 +138,7 @@ class MultiBookTests(unittest.TestCase):
         self.book, self.lesson = second_book()
         self.write_second()
         manifest = read(os.path.join(self.root, "manifest.json"))
+        manifest["books"] = [book for book in manifest["books"] if book["id"] == "dc2-ec1"]
         manifest["books"].append(
             {
                 "id": SECOND,

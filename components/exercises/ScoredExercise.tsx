@@ -500,6 +500,11 @@ function ScoredForm({
 
   return (
     <div className="exercise-scored grid gap-3.5 mt-3.5 mb-1">
+      {definition.answerProvenance === "derived" ? (
+        <p className="small muted m-0">
+          <T>The book prints no answer key. These answers are AI-suggested.</T>
+        </p>
+      ) : null}
       <div className="flex items-center justify-between gap-2 text-(length:--type-label) font-semibold text-muted-foreground tabular-nums">
         <span>
           <span>

@@ -44,6 +44,7 @@ import {
   useReaderSmoothScroll,
 } from "./use-fragment-navigation";
 import { useActiveSection } from "./use-active-section";
+import { lessonIdFor, lessonPath } from "@/lib/corpus/ids";
 
 const readerLayoutClass =
   "min-w-0 min-[1100px]:grid min-[1100px]:[grid-template-columns:minmax(0,_1fr)_248px] min-[1100px]:gap-7 min-[1100px]:items-start";
@@ -190,7 +191,7 @@ function LessonReaderContent({
   );
   const currentSlide = slides[currentSlideIndex];
   const lastSlide = currentSlideIndex >= slides.length - 1;
-  const nextLessonNumber = Number(lesson.lesson_number) + 1;
+  const nextLessonHref = lessonPath(lessonIdFor(lesson.lesson_number + 1, lesson.book_id));
 
   async function saveSection(id: string, complete = false) {
     setActiveSectionId(id);
@@ -274,7 +275,7 @@ function LessonReaderContent({
     navigationReady
       ? {
           id: "lesson",
-          href: `/lessons/${lesson.lesson_number}${layout === "full" ? "?view=source" : ""}`,
+          href: `${lessonPath(lesson.id)}${layout === "full" ? "?view=source" : ""}`,
           label: lesson.title.zh ? `Lesson ${lesson.lesson_number} · ${lesson.title.zh}` : `Lesson ${lesson.lesson_number}`,
           itemId: selectedSectionId || undefined,
         }
@@ -331,7 +332,6 @@ function LessonReaderContent({
       partCount={slide.partCount}
       sectionAudio={slide.sectionAudio}
       section={slide.section}
-      lessonNumber={lesson.lesson_number}
       layout="paged"
       revision={revision}
       translations={meanings ? translations : undefined}
@@ -352,7 +352,6 @@ function LessonReaderContent({
     <LessonSection
       key={`full:${section.id}`}
       section={section}
-      lessonNumber={lesson.lesson_number}
       layout="full"
       revision={revision}
       translations={meanings ? translations : undefined}
@@ -440,7 +439,7 @@ function LessonReaderContent({
               </p>
               {lastSlide && hasNextLesson ? (
                 <Button asChild className="max-md:flex-auto">
-                  <Link href={`/lessons/${nextLessonNumber}`}>
+                  <Link href={nextLessonHref}>
                     <T>Next lesson</T>
                     <Icon name="next" />
                   </Link>

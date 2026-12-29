@@ -21,6 +21,8 @@ import { useT } from "@/lib/i18n/LanguageProvider";
 import { StudyEmpty } from "@/components/ui/StudyEmpty";
 import { FloatingFunFact } from "@/components/express/FloatingFunFact";
 import { PageHeading } from "@/components/navigation/PageHeading";
+import { lessonPath } from "@/lib/corpus/ids";
+import { lessonLabel } from "@/lib/lessons/books";
 
 export function StudyHome({ lessons }: { lessons: LessonSummary[] }) {
   const t = useT();
@@ -54,7 +56,7 @@ export function StudyHome({ lessons }: { lessons: LessonSummary[] }) {
   const review = reviewCards ? summarizeReviewCards(reviewCards, now) : null;
   const current =
     (recent && recent !== "unavailable" && recent.id === "lesson"
-      ? lessons.find((lesson) => recent.href.split("?")[0] === `/lessons/${lesson.lesson_number}`)
+      ? lessons.find((lesson) => recent.href.split("?")[0] === lessonPath(lesson.id))
       : undefined) ??
     lessons.find((lesson) => lesson.id === progress?.lessonId) ??
     lessons[0];
@@ -108,7 +110,7 @@ export function StudyHome({ lessons }: { lessons: LessonSummary[] }) {
             ) : null}
             <p className="m-0 text-(length:--type-title) text-on-night">{current.title.en}</p>
             <p className="mt-1 mb-0 text-(length:--type-label) text-on-night-muted">
-              {t("Lesson {number}", { number: current.lesson_number })}
+              {lessonLabel(t, current.id)}
             </p>
             <Button
               asChild
@@ -120,7 +122,7 @@ export function StudyHome({ lessons }: { lessons: LessonSummary[] }) {
                 href={
                   recent && recent !== "unavailable" && recent.id === "lesson"
                     ? resumeStudyHref(recent.href)
-                    : `/lessons/${current.lesson_number}${progress ? "?resume=1" : ""}`
+                    : `${lessonPath(current.id)}${progress ? "?resume=1" : ""}`
                 }
               >
                 {progress

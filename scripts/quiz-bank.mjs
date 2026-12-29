@@ -24,8 +24,12 @@ export function answerForms(hanzi) {
   return [trimmed];
 }
 
+/** The one textbook the question bank is written for; lesson numbers repeat in the others. */
+const bankBookId = "dc2-ec1";
+
 export async function loadCorpus(root = ".") {
-  const read = async (name) => JSON.parse(await readFile(resolve(root, "generated", name), "utf8")).entries;
+  const read = async (name) => JSON.parse(await readFile(resolve(root, "generated", name), "utf8")).entries
+    .filter((entry) => entry.book_id === bankBookId);
   return { vocabulary: await read("vocabulary-index.json"), sentences: await read("sentence-index.json") };
 }
 

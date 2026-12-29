@@ -20,6 +20,8 @@ import { PinyinText } from "@/components/ui/pinyin-text";
 import { HanziCells } from "@/components/ui/hanzi-cells";
 import { LessonEntry, LessonRow, lessonRowArrowClass } from "@/components/lessons/LessonRow";
 import { T } from "@/components/ui/T";
+import { lessonPath } from "@/lib/corpus/ids";
+import { lessonLabel } from "@/lib/lessons/books";
 
 type LessonCatalogProps = {
   lessons?: LessonSummary[];
@@ -52,6 +54,7 @@ export function LessonCatalog({ lessons, levels }: LessonCatalogProps) {
   const progressByLesson = new Map((lessonProgress ?? []).map((progress) => [progress.lessonId, progress]));
   const marksLoadingState = lessonProgress === undefined || marksLoading;
   const marksUnavailable = marksLoadingState || Boolean(marksError);
+  const publishedLevels = levels?.filter((level) => level.status === "published") ?? [];
 
   function renderLesson(lesson: LessonSummary) {
     const sectionPrefix = `${lesson.id}-s`;
@@ -67,7 +70,7 @@ export function LessonCatalog({ lessons, levels }: LessonCatalogProps) {
         key={lesson.id}
         started={studiedCount > 0 && !marksUnavailable}
       >
-        <LessonRow href={`/lessons/${lesson.lesson_number}`}>
+        <LessonRow href={lessonPath(lesson.id)}>
           <div className="min-w-0 flex-1">
             <div className="zh mb-1.5!">
               <HanziCells text={lesson.title.zh} />
@@ -79,7 +82,7 @@ export function LessonCatalog({ lessons, levels }: LessonCatalogProps) {
             ) : null}
             <div className="text-(length:--type-label) text-muted-foreground">
               <span className="mr-2 border-r border-border pr-2 font-semibold tabular-nums text-primary">
-                {t("Lesson {number}", { number: lesson.lesson_number })}
+                {levels ? t("Lesson {number}", { number: lesson.lesson_number }) : lessonLabel(t, lesson.id)}
               </span>
               {lesson.title.en ?? t("English title not supplied")}
             </div>
@@ -127,6 +130,15 @@ export function LessonCatalog({ lessons, levels }: LessonCatalogProps) {
             {t("Loading saved study marks…")}
           </p>
         ) : null}
+        {publishedLevels.length > 1 ? (
+          <nav aria-label={t("HSK levels")} className="flex flex-wrap gap-2">
+            {publishedLevels.map((level) => (
+              <Button key={level.id} asChild variant="secondary" size="sm">
+                <a href={`#hsk-level-${level.hskLevel}`}>{t("HSK {level}", { level: level.hskLevel })}</a>
+              </Button>
+            ))}
+          </nav>
+        ) : null}
         {levels ? (
           groupLevelRuns(levels).map((run, runIndex) => {
             if (run.kind === "published") {
@@ -136,7 +148,7 @@ export function LessonCatalog({ lessons, levels }: LessonCatalogProps) {
               return (
                 <section key={level.id} aria-labelledby={headingId} className="mt-4 mb-8">
                   <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2 border-b border-border pb-2">
-                    <h2 id={headingId} className="m-0">
+                    <h2 id={headingId} className="m-0 scroll-mt-24">
                       {t("HSK {level}", { level: level.hskLevel })}
                     </h2>
                     <span className="text-(length:--type-label) text-muted-foreground tabular-nums">
@@ -159,17 +171,21 @@ export function LessonCatalog({ lessons, levels }: LessonCatalogProps) {
                       {book.appendices?.length ? (
                         <>
                           <div className="mt-7 mb-1.5 flex flex-wrap items-center justify-between gap-3">
-                            <h3 className="m-0 text-(length:--type-title)">{t("Language points")}</h3>
+                            <h3 className="m-0 text-(length:--type-title)">{t("Appendices")}</h3>
                           </div>
                           {book.appendices.map((appendix) => (
                             <LessonEntry key={appendix.id}>
                               <LessonRow href={`/appendices/${appendix.id}`}>
                                 <div className="min-w-0 flex-1">
                                   <div lang="zh-Hans">{appendix.title}</div>
-                                  <StatusMark state="partial">{appendix.completeness}</StatusMark>
-                                  <p className="text-(length:--type-label) text-muted-foreground">
-                                    {t("The source includes the beginning of this summary.")}
-                                  </p>
+                                  {appendix.completeness === "partial" ? (
+                                    <>
+                                      <StatusMark state="partial">{appendix.completeness}</StatusMark>
+                                      <p className="text-(length:--type-label) text-muted-foreground">
+                                        {t("The source includes the beginning of this summary.")}
+                                      </p>
+                                    </>
+                                  ) : null}
                                 </div>
                                 <Icon name="arrow" className={lessonRowArrowClass} />
                               </LessonRow>

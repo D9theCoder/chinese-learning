@@ -2,6 +2,7 @@ import * as fc from "fast-check";
 import { describe, expect, it, vi } from "vitest";
 import { hasPlaceholders } from "./placeholders";
 import catalog from "@/lib/i18n/messages.id.json";
+import { lessonIdFor, lessonBookIds } from "@/lib/corpus/ids";
 import { translate } from "@/lib/i18n";
 import { createDeviceSpeech, mandarinVoice, mandarinVoices, preferredVoice, type SpeechState } from "@/lib/express/speech";
 import { defaultVoiceSettings } from "@/lib/express/voice-settings";
@@ -78,13 +79,15 @@ describe("writing progress", () => {
 });
 
 describe("review queue", () => {
-  const word = fc.record({ id: fc.integer({ min: 1, max: 30 }).map((n) => `w${n}`), hanzi: fc.constantFrom("你好", "学习", "好", "再见", "中"), lessonNumber: fc.integer({ min: 1, max: 5 }), kind: fc.constantFrom("vocab" as const, "grammar" as const), sectionId: fc.constantFrom("s1", "s2") });
+  // The same lesson number exists in every book, so the lessons differ by book too.
+  const lessonIds = lessonBookIds.flatMap((book) => [1, 2].map((number) => lessonIdFor(number, book)));
+  const word = fc.record({ id: fc.integer({ min: 1, max: 30 }).map((n) => `w${n}`), hanzi: fc.constantFrom("你好", "学习", "好", "再见", "中"), lessonId: fc.constantFrom(...lessonIds), kind: fc.constantFrom("vocab" as const, "grammar" as const), sectionId: fc.constantFrom("s1", "s2") });
   const words = fc.uniqueArray(word, { selector: ({ id }) => id, maxLength: 20 }) as fc.Arbitrary<QueueWord[]>;
   const some = (values: string[]) => fc.subarray(values).map((list) => new Set(list));
   const ids = Array.from({ length: 30 }, (_, index) => `w${index + 1}`);
   const signals = fc.record({
     missed: fc.dictionary(fc.constantFrom(...ids), fc.nat(6)), missedExercises: fc.array(fc.constantFrom(...ids), { maxLength: 8 }), flagged: some(ids),
-    mistakeCharacters: some(["你", "学", "中"]), studiedLessons: fc.subarray([1, 2, 3, 4, 5]).map((list) => new Set(list)), studiedSections: some(["s1", "s2"]),
+    mistakeCharacters: some(["你", "学", "中"]), studiedLessons: some(lessonIds), studiedSections: some(["s1", "s2"]),
   });
 
   it("offers each word once, never one already enrolled or one without a reason, best first", async () => {
@@ -103,11 +106,11 @@ describe("review queue", () => {
   });
 
   it("maps a missed answer only to words of its own lesson that it contains", async () => {
-    await fc.assert(fc.property(words, fc.array(fc.constantFrom("你好", "我学习中文", "x"), { maxLength: 3 }), fc.option(fc.integer({ min: 1, max: 5 })), (list, texts, lesson) => {
+    await fc.assert(fc.property(words, fc.array(fc.constantFrom("你好", "我学习中文", "x"), { maxLength: 3 }), fc.option(fc.constantFrom(...lessonIds)), (list, texts, lesson) => {
       const found = exerciseMissWordIds([{ exerciseId: "e", texts }], list, () => lesson);
       for (const id of found) {
         const entry = list.find((item) => item.id === id)!;
-        expect([entry.kind, entry.lessonNumber]).toEqual(["vocab", lesson]);
+        expect([entry.kind, entry.lessonId]).toEqual(["vocab", lesson]);
         expect(texts.some((text) => text.includes(entry.hanzi))).toBe(true);
       }
       if (lesson === null) expect(found).toEqual([]);

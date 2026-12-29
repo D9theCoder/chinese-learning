@@ -1,3 +1,4 @@
+import { sectionAudioOf } from "@/lib/corpus/section-audio";
 import { object, text, type SourceObject } from "@/lib/corpus/content";
 import type { Section } from "@/lib/corpus/lesson.generated";
 
@@ -176,13 +177,7 @@ export function buildLessonSlides(sections: readonly Section[]): LessonSlide[] {
   const slides: LessonSlide[] = [];
   for (const section of sections) {
     const contentSlices = makeContentSlices(section);
-    const parentAudio =
-      section.content &&
-      typeof section.content.audio === "object" &&
-      section.content.audio !== null &&
-      !Array.isArray(section.content.audio)
-        ? (section.content.audio as SourceObject)
-        : undefined;
+    const parentAudio = sectionAudioOf(section.content);
     contentSlices.forEach((content, partIndex) => {
       const id = partIndex === 0 ? section.id : `${section.id}--${partIndex + 1}`;
       const anchors = new Set<string>([id]);

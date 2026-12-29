@@ -25,10 +25,11 @@ import { StrokePractice } from "@/components/writing/StrokePracticeLazy";
 import { cn } from "cn";
 import { useT } from "@/lib/i18n/LanguageProvider";
 import { T } from "@/components/ui/T";
-import { lessonSourceHref } from "@/lib/corpus/ids";
+import { lessonIdOf, lessonSourceHref } from "@/lib/corpus/ids";
 import { partOfSpeechName } from "@/lib/corpus/part-of-speech";
 import { prefetchExamples, VocabularyExamples } from "@/components/source/VocabularyExamples";
 import { useCompactSheet, useSheetOverflow, useTrimmedExamples, wordSheetClass, wordSheetCloseClass, wordSheetWritingClass } from "@/components/source/sheet-layout";
+import { lessonLabel } from "@/lib/lessons/books";
 
 function DockTitle({ className, ...props }: ComponentProps<"h2">) {
   return <h2 className={className} {...props} />;
@@ -43,10 +44,9 @@ const vocabularyEntryClass =
 const vocabularyStackedClass = "flex items-center gap-2 border-b border-b-vocabulary-border last:border-b-0";
 
 /** The word's own lesson, which its examples are picked from first. */
-function lessonNumberOf(entry: SourceObject | null | undefined) {
-  if (entry?.lesson_number !== undefined) return Number(entry.lesson_number);
-  const first = records(entry?.source_occurrences)[0];
-  return first ? Number(first.lesson_number) : undefined;
+function lessonOf(entry: SourceObject | null | undefined) {
+  const id = text(entry?.id) ?? text(records(entry?.source_occurrences)[0]?.id);
+  return (id && lessonIdOf(id)) || undefined;
 }
 
 export type VocabularyProgress = {
@@ -231,10 +231,10 @@ function VocabularyRows({
   const selectedMeasureWords = strings(selected?.measure_words);
   const selectedPartsOfSpeech = strings(selected?.part_of_speech).map((value) => partOfSpeechName(value, t));
   const selectedOccurrences = records(selected?.source_occurrences);
-  const selectedLessonNumber = lessonNumberOf(selected);
+  const selectedLessonId = lessonOf(selected);
   const selectedLessonHref = selected
     ? (sourceLinks[String(selected.id)] ??
-      (selectedOccurrences[0] ? lessonSourceHref(Number(selectedOccurrences[0].lesson_number), String(selectedOccurrences[0].id)) : null))
+      (selectedOccurrences[0] ? lessonSourceHref(String(selectedOccurrences[0].id)) : null))
     : null;
   const progressError = writing.error ?? study.error;
   const DetailTitle = docked ? DockTitle : SheetTitle;
@@ -299,7 +299,7 @@ function VocabularyRows({
           {text(selected?.hanzi) ? (
             <VocabularyExamples
               hanzi={String(selected?.hanzi)}
-              lessonNumber={selectedLessonNumber}
+              lessonId={selectedLessonId}
               pronunciation={Boolean(pronunciation)}
               hidden={compact && page !== "examples"}
               tight={compact}
@@ -370,14 +370,14 @@ function VocabularyRows({
                   <Button asChild variant="link" key={String(occurrence.id)}>
                     <Link
                       prefetch={false}
-                      href={lessonSourceHref(Number(occurrence.lesson_number), String(occurrence.id))}
+                      href={lessonSourceHref(String(occurrence.id))}
                     >
                       {title ? (
                         <>
-                          <span lang="zh-Hans">{title}</span> <T params={{ number: String(occurrence.lesson_number) }}>{"· Lesson {number}"}</T>
+                          <span lang="zh-Hans">{title}</span> · {lessonLabel(t, String(occurrence.id))}
                         </>
                       ) : (
-                        <T params={{ number: String(occurrence.lesson_number) }}>{"Lesson {number}"}</T>
+                        lessonLabel(t, String(occurrence.id))
                       )}
                     </Link>
                   </Button>
@@ -442,7 +442,7 @@ function VocabularyRows({
                   if (node && String(entry.id) === activeId) trigger.current = node;
                 }}
                 aria-current={docked && String(entry.id) === activeId ? "true" : undefined}
-                onPointerDown={() => prefetchExamples(text(entry.hanzi), lessonNumberOf(entry))}
+                onPointerDown={() => prefetchExamples(text(entry.hanzi), lessonOf(entry))}
                 onClick={(event) => {
                   trigger.current = event.currentTarget;
                   if (docked) setSelected(entry);

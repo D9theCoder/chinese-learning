@@ -1,0 +1,2066 @@
+{
+  "schema_version": "1.0.0",
+  "id": "hsk2-course-l12",
+  "book_id": "hsk2-course",
+  "lesson_number": 12,
+  "title": {
+    "zh": "这里比北京冷多了",
+    "en": "It's much colder here than in Beijing",
+    "pinyin": "Zhèlǐ bǐ Běijīng lěngduō le"
+  },
+  "source": {
+    "source_id": "hsk2-course-pdf",
+    "pdf_page_start": 118,
+    "pdf_page_end": 127,
+    "printed_page_start": 102,
+    "printed_page_end": 111
+  },
+  "extraction": {
+    "status": "completed",
+    "method": "ai_transcription_from_rendered_pages",
+    "extracted_date": "2026-12-29"
+  },
+  "sections": [
+    {
+      "id": "hsk2-course-l12-s01",
+      "type": "other",
+      "order": 1,
+      "title": {
+        "zh": "目标",
+        "en": "Objectives"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 118,
+        "printed_page": 102
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "objectives": [
+          {
+            "number": 1,
+            "zh": "能听懂并谈论天气情况。",
+            "en": "Be able to understand and talk about weather conditions."
+          },
+          {
+            "number": 2,
+            "zh": "能听懂并描述动作状态之间的差别。",
+            "en": "Be able to understand and describe the differences between states of an action."
+          },
+          {
+            "number": 3,
+            "zh": "掌握比较句的用法，能说明事物之间的差别很大。",
+            "en": "Master the use of comparative sentences to explain significant differences between things."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l12-s02",
+      "type": "exercise",
+      "order": 2,
+      "title": {
+        "zh": "热身",
+        "en": "Warm-Up"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 118,
+        "printed_page": 102
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk2-course-l12-ex01",
+            "number": 1,
+            "prompt_zh": "给下面的词语选择对应的图片。",
+            "prompt_en": "Match the words with the pictures.",
+            "exercise_type": "picture_matching",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 118,
+              "printed_page": 102
+            },
+            "visual": {
+              "available": false,
+              "note": "The printed pictures are not bundled."
+            },
+            "word_bank": [
+              {
+                "label": "A",
+                "hanzi": "晴",
+                "pinyin": "qíng"
+              },
+              {
+                "label": "B",
+                "hanzi": "楼",
+                "pinyin": "lóu"
+              },
+              {
+                "label": "C",
+                "hanzi": "地铁",
+                "pinyin": "dìtiě"
+              },
+              {
+                "label": "D",
+                "hanzi": "阴",
+                "pinyin": "yīn"
+              }
+            ]
+          },
+          {
+            "id": "hsk2-course-l12-ex02",
+            "number": 2,
+            "prompt_zh": "小调查：四人一组，完成下面的表格。",
+            "prompt_en": "Mini survey: Work in groups of four to complete the table below.",
+            "exercise_type": "table_completion",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 118,
+              "printed_page": 102
+            },
+            "table": {
+              "columns": [
+                null,
+                "我",
+                "A：____",
+                "B：____",
+                "C：____"
+              ],
+              "rows": [
+                [
+                  "几点起床？",
+                  null,
+                  null,
+                  null,
+                  null
+                ],
+                [
+                  "几点睡觉？",
+                  null,
+                  null,
+                  null,
+                  null
+                ],
+                [
+                  "跑步快不快？",
+                  null,
+                  null,
+                  null,
+                  null
+                ]
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l12-s03",
+      "type": "exercise",
+      "order": 3,
+      "title": {
+        "zh": "课文1",
+        "en": "Text 1"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 119,
+        "printed_page": 103
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk2-course-l12-ex03",
+            "number": 1,
+            "prompt_zh": "听两遍对话，选择正确答案。",
+            "prompt_en": "Listen to the dialogue twice and choose the correct answer.",
+            "exercise_type": "multiple_choice",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk2-course-l12-ex03-i01",
+                "number": 1,
+                "prompt_zh": "白家月今天什么时候有课？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "上午"
+                  },
+                  {
+                    "label": "B",
+                    "text": "下午"
+                  },
+                  {
+                    "label": "C",
+                    "text": "晚上"
+                  }
+                ]
+              },
+              {
+                "id": "hsk2-course-l12-ex03-i02",
+                "number": 2,
+                "prompt_zh": "北京天气怎么样？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "不是晴天"
+                  },
+                  {
+                    "label": "B",
+                    "text": "正下着雪"
+                  },
+                  {
+                    "label": "C",
+                    "text": "有点儿冷"
+                  }
+                ]
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 119,
+              "printed_page": 103
+            },
+            "audio": {
+              "track_indicator": "12-1",
+              "available": true,
+              "asset_uri": "assets/audio/hsk2-course/lesson-12/12-1.mp3"
+            }
+          }
+        ],
+        "context": {
+          "zh": "在房间，王一雪接到白家月的电话。",
+          "en": "In the room, Wang Yixue was receiving a call from Bai Jiayue."
+        }
+      }
+    },
+    {
+      "id": "hsk2-course-l12-s04",
+      "type": "text",
+      "order": 4,
+      "title": {
+        "zh": "课文1",
+        "en": "Text 1"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 119,
+        "printed_page": 103
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "subtype": "dialogue",
+        "context": {
+          "zh": "在房间，王一雪接到白家月的电话。",
+          "en": "In the room, Wang Yixue was receiving a call from Bai Jiayue."
+        },
+        "track_indicator": "12-1",
+        "audio": {
+          "track_indicator": "12-1",
+          "available": true,
+          "asset_uri": "assets/audio/hsk2-course/lesson-12/12-1.mp3"
+        },
+        "lines": [
+          {
+            "id": "hsk2-course-l12-t001",
+            "speaker": "王一雪",
+            "hanzi": "喂，家月，是你啊！有什么事情吗？",
+            "pinyin": "Wèi, Jiāyuè, shì nǐ a! Yǒu shénme shìqing ma?",
+            "translation": "Hello, Jiayue, it’s you! Is there anything you need?",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 119,
+              "printed_page": 103
+            }
+          },
+          {
+            "id": "hsk2-course-l12-t002",
+            "speaker": "白家月",
+            "hanzi": "没什么事，就想跟您说说话。",
+            "pinyin": "Méi shénme shì, jiù xiǎng gēn nín shuōshuo huà.",
+            "translation": "Nothing important. I just want to talk to you.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 119,
+              "printed_page": 103
+            }
+          },
+          {
+            "id": "hsk2-course-l12-t003",
+            "speaker": "王一雪",
+            "hanzi": "好啊。你今天没课吗？",
+            "pinyin": "Hǎo a. Nǐ jīntiān méi kè ma?",
+            "translation": "Alright. Don’t you have class today?",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 119,
+              "printed_page": 103
+            }
+          },
+          {
+            "id": "hsk2-course-l12-t004",
+            "speaker": "白家月",
+            "hanzi": "下午有课。您那里天气怎么样？",
+            "pinyin": "Xiàwǔ yǒu kè. Nín nàlǐ tiānqì zěnmeyàng?",
+            "translation": "The class is in the afternoon. How’s the weather in your place?",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 119,
+              "printed_page": 103
+            }
+          },
+          {
+            "id": "hsk2-course-l12-t005",
+            "speaker": "王一雪",
+            "hanzi": "北京这几天虽然是晴天，但是有点儿冷。",
+            "pinyin": "Běijīng zhè jǐ tiān suīrán shì qíng tiān, dànshì yǒudiǎnr lěng.",
+            "translation": "Although it’s sunny in Beijing these days, it’s a bit cold.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 119,
+              "printed_page": 103
+            }
+          },
+          {
+            "id": "hsk2-course-l12-t006",
+            "speaker": "白家月",
+            "hanzi": "我这里比北京冷多了，外边还正下着雪呢！",
+            "pinyin": "Wǒ zhèlǐ bǐ Běijīng lěngduō le, wàibian hái zhèng xiàzhe xuě ne!",
+            "translation": "It’s much colder here than in Beijing, and it’s snowing outside right now!",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 119,
+              "printed_page": 103
+            }
+          }
+        ],
+        "comprehension_questions": [
+          {
+            "id": "hsk2-course-l12-q01",
+            "number": 1,
+            "question_zh": "白家月为什么打电话？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 120,
+              "printed_page": 104
+            }
+          },
+          {
+            "id": "hsk2-course-l12-q02",
+            "number": 2,
+            "question_zh": "白家月那里的天气怎么样？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 120,
+              "printed_page": 104
+            }
+          }
+        ],
+        "comprehension_prompt": {
+          "zh": "分角色朗读对话，读后回答问题。",
+          "en": "Role-play the dialogue and then answer the questions."
+        }
+      }
+    },
+    {
+      "id": "hsk2-course-l12-s05",
+      "type": "vocabulary",
+      "order": 5,
+      "title": {
+        "zh": "生词",
+        "en": "New Words"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 119,
+        "printed_page": 103
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "12-2",
+        "audio": {
+          "track_indicator": "12-2",
+          "available": true,
+          "asset_uri": "assets/audio/hsk2-course/lesson-12/12-2.mp3"
+        },
+        "entries": [
+          {
+            "id": "hsk2-course-l12-v001",
+            "item_number": 1,
+            "hanzi": "事情",
+            "pinyin": "shìqing",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "affair; matter"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 119,
+              "printed_page": 103
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l12-v002",
+            "item_number": 2,
+            "hanzi": "晴",
+            "pinyin": "qíng",
+            "part_of_speech": [
+              "adj."
+            ],
+            "definitions": {
+              "en": "sunny"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 119,
+              "printed_page": 103
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l12-v003",
+            "item_number": 3,
+            "hanzi": "正",
+            "pinyin": "zhèng",
+            "part_of_speech": [
+              "adv."
+            ],
+            "definitions": {
+              "en": "indicating an action just happening or a state just continuing"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 119,
+              "printed_page": 103
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l12-s06",
+      "type": "grammar",
+      "order": 6,
+      "title": {
+        "zh": "小语讲堂",
+        "en": "Xiaoyu’s Classroom"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 120,
+        "printed_page": 104
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "points": [
+          {
+            "id": "hsk2-course-l12-g01",
+            "number": 1,
+            "topic_zh": "比较句（4）",
+            "topic_en": "Comparative Sentences (4)",
+            "explanation_zh": "用“比”表示的比较句中，“多了”或“得多”用在形容词后面，表示差别很大。基本结构：A比B+形容词+多了/得多。例如：",
+            "explanation_en": "In comparative sentences with “比”, “多了” or “得多” is placed after the adjective to indicate a significant difference. Basic structure: A比B+Adjective+多了/得多. For example:",
+            "examples": [
+              {
+                "id": "hsk2-course-l12-ge01",
+                "number": 1,
+                "hanzi": "我这里比北京冷多了。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 120,
+                  "printed_page": 104
+                }
+              },
+              {
+                "id": "hsk2-course-l12-ge02",
+                "number": 2,
+                "hanzi": "坐飞机比坐火车快得多。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 120,
+                  "printed_page": 104
+                }
+              },
+              {
+                "id": "hsk2-course-l12-ge03",
+                "number": 3,
+                "hanzi": "他觉得红茶比绿茶好喝得多。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 120,
+                  "printed_page": 104
+                }
+              }
+            ],
+            "table": null,
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 120,
+              "printed_page": 104
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l12-s07",
+      "type": "exercise",
+      "order": 7,
+      "title": {
+        "zh": "完成对话",
+        "en": "Complete the dialogues"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 120,
+        "printed_page": 104
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk2-course-l12-ex04",
+            "number": 1,
+            "prompt_zh": "完成对话。",
+            "prompt_en": "Complete the dialogues.",
+            "exercise_type": "dialogue_completion",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk2-course-l12-ex04-i01",
+                "number": 1,
+                "prompt_zh": "A：左边这块手表好看还是右边那块好看？\nB：左边这块，但是它____。"
+              },
+              {
+                "id": "hsk2-course-l12-ex04-i02",
+                "number": 2,
+                "prompt_zh": "A：走，我请你喝咖啡。\nB：喝奶茶吧，奶茶店____。我有点儿累，不想走太远。"
+              },
+              {
+                "id": "hsk2-course-l12-ex04-i03",
+                "number": 3,
+                "prompt_zh": "A：几年没见你女儿了，她个子很高了吧？\nB：是啊，个子____。"
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 120,
+              "printed_page": 104
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l12-s08",
+      "type": "exercise",
+      "order": 8,
+      "title": {
+        "zh": "课文2",
+        "en": "Text 2"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 121,
+        "printed_page": 105
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk2-course-l12-ex05",
+            "number": 1,
+            "prompt_zh": "听两遍对话，选择正确答案。",
+            "prompt_en": "Listen to the dialogue twice and choose the correct answer.",
+            "exercise_type": "multiple_choice",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk2-course-l12-ex05-i01",
+                "number": 1,
+                "prompt_zh": "王一飞那里的天气怎么样？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "晴"
+                  },
+                  {
+                    "label": "B",
+                    "text": "阴"
+                  },
+                  {
+                    "label": "C",
+                    "text": "下雪"
+                  }
+                ]
+              },
+              {
+                "id": "hsk2-course-l12-ex05-i02",
+                "number": 2,
+                "prompt_zh": "王一飞现在要去做什么？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "上课"
+                  },
+                  {
+                    "label": "B",
+                    "text": "穿衣服"
+                  },
+                  {
+                    "label": "C",
+                    "text": "买吃的"
+                  }
+                ]
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 121,
+              "printed_page": 105
+            },
+            "audio": {
+              "track_indicator": "12-3",
+              "available": true,
+              "asset_uri": "assets/audio/hsk2-course/lesson-12/12-3.mp3"
+            }
+          }
+        ],
+        "context": {
+          "zh": "在客厅，王一雪给王一飞打电话。",
+          "en": "In the living room, Wang Yixue was making a call to Wang Yifei."
+        }
+      }
+    },
+    {
+      "id": "hsk2-course-l12-s09",
+      "type": "text",
+      "order": 9,
+      "title": {
+        "zh": "课文2",
+        "en": "Text 2"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 121,
+        "printed_page": 105
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "subtype": "dialogue",
+        "context": {
+          "zh": "在客厅，王一雪给王一飞打电话。",
+          "en": "In the living room, Wang Yixue was making a call to Wang Yifei."
+        },
+        "track_indicator": "12-3",
+        "audio": {
+          "track_indicator": "12-3",
+          "available": true,
+          "asset_uri": "assets/audio/hsk2-course/lesson-12/12-3.mp3"
+        },
+        "lines": [
+          {
+            "id": "hsk2-course-l12-t007",
+            "speaker": "王一雪",
+            "hanzi": "喂，一飞，听家月说你那边下雪了，下得大不大？",
+            "pinyin": "Wèi, Yīfēi, tīng Jiāyuè shuō nǐ nàbiān xià xuě le, xià de dà bu dà?",
+            "translation": "Hello, Yifei! I heard from Jiayue that it was snowing over there. Is it heavy?",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 121,
+              "printed_page": 105
+            }
+          },
+          {
+            "id": "hsk2-course-l12-t008",
+            "speaker": "王一飞",
+            "hanzi": "今天不大，昨天比今天下得大。",
+            "pinyin": "Jīntiān bú dà, zuótiān bǐ jīntiān xià de dà.",
+            "translation": "Not heavy today. Yesterday’s snow was heavier than today’s.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 121,
+              "printed_page": 105
+            }
+          },
+          {
+            "id": "hsk2-course-l12-t009",
+            "speaker": "王一雪",
+            "hanzi": "天气不好，你去外面的时候多穿点儿衣服。",
+            "pinyin": "Tiānqì bù hǎo, nǐ qù wàimiàn de shíhou duō chuān diǎnr yīfu.",
+            "translation": "The weather isn’t good. Wear more clothes when you go outside.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 121,
+              "printed_page": 105
+            }
+          },
+          {
+            "id": "hsk2-course-l12-t010",
+            "speaker": "王一飞",
+            "hanzi": "这几天我在网上上课，没出去过。",
+            "pinyin": "Zhè jǐ tiān wǒ zài wǎngshang shàngkè, méi chūqùguo.",
+            "translation": "I’ve been teaching online these days, so I haven’t gone out.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 121,
+              "printed_page": 105
+            }
+          },
+          {
+            "id": "hsk2-course-l12-t011",
+            "speaker": "王一雪",
+            "hanzi": "那就好，有事记得给我打电话。",
+            "pinyin": "Nà jiù hǎo, yǒu shì jìde gěi wǒ dǎ diànhuà.",
+            "translation": "Alright, call me if you need any help.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 121,
+              "printed_page": 105
+            }
+          },
+          {
+            "id": "hsk2-course-l12-t012",
+            "speaker": "王一飞",
+            "hanzi": "好的。现在不下雪了，我出去买点儿吃的。",
+            "pinyin": "Hǎo de. Xiànzài bú xià xuě le, wǒ chūqù mǎi diǎnr chī de.",
+            "translation": "Alright. It’s not snowing now, so I’ll go out to buy some food.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 121,
+              "printed_page": 105
+            }
+          },
+          {
+            "id": "hsk2-course-l12-t013",
+            "speaker": "王一雪",
+            "hanzi": "一次多买点儿，阴天下雪什么的就少出去吧。",
+            "pinyin": "Yí cì duō mǎi diǎnr, yīn tiān xià xuě shénmede jiù shǎo chūqù ba.",
+            "translation": "Buy more at once, and try to go out less when it’s cloudy or snowy.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 121,
+              "printed_page": 105
+            }
+          }
+        ],
+        "comprehension_questions": [
+          {
+            "id": "hsk2-course-l12-q03",
+            "number": 1,
+            "question_zh": "王一飞这几天怎么给学生们上课？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 122,
+              "printed_page": 106
+            }
+          },
+          {
+            "id": "hsk2-course-l12-q04",
+            "number": 2,
+            "question_zh": "王一雪为什么让王一飞多买点儿吃的？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 122,
+              "printed_page": 106
+            }
+          }
+        ],
+        "comprehension_prompt": {
+          "zh": "分角色朗读对话，读后回答问题。",
+          "en": "Role-play the dialogue and then answer the questions."
+        }
+      }
+    },
+    {
+      "id": "hsk2-course-l12-s10",
+      "type": "vocabulary",
+      "order": 10,
+      "title": {
+        "zh": "生词",
+        "en": "New Words"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 121,
+        "printed_page": 105
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "12-4",
+        "audio": {
+          "track_indicator": "12-4",
+          "available": true,
+          "asset_uri": "assets/audio/hsk2-course/lesson-12/12-4.mp3"
+        },
+        "entries": [
+          {
+            "id": "hsk2-course-l12-v004",
+            "item_number": 4,
+            "hanzi": "外面",
+            "pinyin": "wàimiàn",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "outside"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 121,
+              "printed_page": 105
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l12-v005",
+            "item_number": 5,
+            "hanzi": "阴",
+            "pinyin": "yīn",
+            "part_of_speech": [
+              "adj."
+            ],
+            "definitions": {
+              "en": "cloudy"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 121,
+              "printed_page": 105
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l12-s11",
+      "type": "grammar",
+      "order": 11,
+      "title": {
+        "zh": "小语讲堂",
+        "en": "Xiaoyu’s Classroom"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 122,
+        "printed_page": 106
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "points": [
+          {
+            "id": "hsk2-course-l12-g02",
+            "number": 2,
+            "topic_zh": "比较句（5）",
+            "topic_en": "Comparative Sentences (5)",
+            "explanation_zh": "用“比”表示的比较句中，如果动词带状态补语，“比”用在动词前后都可以。例如：",
+            "explanation_en": "In comparative sentences with “比”, if the verb is followed by a complement of state, “比” can be placed either before or after the verb. For example:",
+            "examples": [
+              {
+                "id": "hsk2-course-l12-ge04",
+                "number": 1,
+                "hanzi": "昨天比今天下得大。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 122,
+                  "printed_page": 106
+                }
+              },
+              {
+                "id": "hsk2-course-l12-ge05",
+                "number": 2,
+                "hanzi": "妈妈比我睡得晚。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 122,
+                  "printed_page": 106
+                }
+              },
+              {
+                "id": "hsk2-course-l12-ge06",
+                "number": 3,
+                "hanzi": "李文跑得比白家月快。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 122,
+                  "printed_page": 106
+                }
+              }
+            ],
+            "table": null,
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 122,
+              "printed_page": 106
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l12-s12",
+      "type": "exercise",
+      "order": 12,
+      "title": {
+        "zh": "完成对话",
+        "en": "Complete the dialogues"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 122,
+        "printed_page": 106
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk2-course-l12-ex06",
+            "number": 1,
+            "prompt_zh": "完成对话。",
+            "prompt_en": "Complete the dialogues.",
+            "exercise_type": "dialogue_completion",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk2-course-l12-ex06-i01",
+                "number": 1,
+                "prompt_zh": "A：家月，你今天来得真早！\nB：老师，天中____，他去外面跑步了。"
+              },
+              {
+                "id": "hsk2-course-l12-ex06-i02",
+                "number": 2,
+                "prompt_zh": "A：小明，你中午没吃饭吧？晚上吃得这么多！\nB：多吗？您看看姐姐，她____。"
+              },
+              {
+                "id": "hsk2-course-l12-ex06-i03",
+                "number": 3,
+                "prompt_zh": "A：一飞，这些汉字是外国人写的吗？\nB：是啊！\nA：真好看！我觉得____。"
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 122,
+              "printed_page": 106
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l12-s13",
+      "type": "exercise",
+      "order": 13,
+      "title": {
+        "zh": "课文3",
+        "en": "Text 3"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 122,
+        "printed_page": 106
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk2-course-l12-ex07",
+            "number": 1,
+            "prompt_zh": "听两遍对话，选择正确答案。",
+            "prompt_en": "Listen to the dialogue twice and choose the correct answer.",
+            "exercise_type": "multiple_choice",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk2-course-l12-ex07-i01",
+                "number": 1,
+                "prompt_zh": "李文找白家月做什么？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "一起去跑步"
+                  },
+                  {
+                    "label": "B",
+                    "text": "一起坐地铁"
+                  },
+                  {
+                    "label": "C",
+                    "text": "一起见朋友"
+                  }
+                ]
+              },
+              {
+                "id": "hsk2-course-l12-ex07-i02",
+                "number": 2,
+                "prompt_zh": "李文怎么去找白家月？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "跑步"
+                  },
+                  {
+                    "label": "B",
+                    "text": "打车"
+                  },
+                  {
+                    "label": "C",
+                    "text": "坐地铁"
+                  }
+                ]
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 122,
+              "printed_page": 106
+            },
+            "audio": {
+              "track_indicator": "12-5",
+              "available": true,
+              "asset_uri": "assets/audio/hsk2-course/lesson-12/12-5.mp3"
+            }
+          }
+        ],
+        "context": {
+          "zh": "在房间，李文给白家月打电话。",
+          "en": "In the room, Li Wen was making a call to Bai Jiayue."
+        }
+      }
+    },
+    {
+      "id": "hsk2-course-l12-s14",
+      "type": "text",
+      "order": 14,
+      "title": {
+        "zh": "课文3",
+        "en": "Text 3"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 123,
+        "printed_page": 107
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "subtype": "dialogue",
+        "context": {
+          "zh": "在房间，李文给白家月打电话。",
+          "en": "In the room, Li Wen was making a call to Bai Jiayue."
+        },
+        "track_indicator": "12-5",
+        "audio": {
+          "track_indicator": "12-5",
+          "available": true,
+          "asset_uri": "assets/audio/hsk2-course/lesson-12/12-5.mp3"
+        },
+        "lines": [
+          {
+            "id": "hsk2-course-l12-t014",
+            "speaker": "李文",
+            "hanzi": "喂，家月，今天天气不错，我们去跑步吧！",
+            "pinyin": "Wèi, Jiāyuè, jīntiān tiānqì búcuò, wǒmen qù pǎobù ba!",
+            "translation": "Hello, Jiayue! The weather is nice today. Let’s go for a run!",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 123,
+              "printed_page": 107
+            }
+          },
+          {
+            "id": "hsk2-course-l12-t015",
+            "speaker": "白家月",
+            "hanzi": "你跑步跑得比我快，我们能一起跑吗？",
+            "pinyin": "Nǐ pǎobù pǎo de bǐ wǒ kuài, wǒmen néng yìqǐ pǎo ma?",
+            "translation": "You run faster than me. Can we run together?",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 123,
+              "printed_page": 107
+            }
+          },
+          {
+            "id": "hsk2-course-l12-t016",
+            "speaker": "李文",
+            "hanzi": "可以的，我慢慢跑，等着你。",
+            "pinyin": "Kěyǐ de, wǒ mànmàn pǎo, děngzhe nǐ.",
+            "translation": "It’s OK. I’ll run slowly and wait for you.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 123,
+              "printed_page": 107
+            }
+          },
+          {
+            "id": "hsk2-course-l12-t017",
+            "speaker": "白家月",
+            "hanzi": "好吧。你真爱跑步啊！",
+            "pinyin": "Hǎo ba. Nǐ zhēn ài pǎobù a!",
+            "translation": "Alright. You really love running!",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 123,
+              "printed_page": 107
+            }
+          },
+          {
+            "id": "hsk2-course-l12-t018",
+            "speaker": "李文",
+            "hanzi": "我从小就经常跟爸爸跑步，跑步能让人快乐！",
+            "pinyin": "Wǒ cóngxiǎo jiù jīngcháng gēn bàba pǎobù, pǎobù néng ràng rén kuàilè!",
+            "translation": "I’ve been running with my dad since I was a child. Running makes people happy!",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 123,
+              "printed_page": 107
+            }
+          },
+          {
+            "id": "hsk2-course-l12-t019",
+            "speaker": "白家月",
+            "hanzi": "好，那我准备一下。",
+            "pinyin": "Hǎo, nà wǒ zhǔnbèi yíxià.",
+            "translation": "Okay, I’ll get ready.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 123,
+              "printed_page": 107
+            }
+          },
+          {
+            "id": "hsk2-course-l12-t020",
+            "speaker": "李文",
+            "hanzi": "我现在坐地铁去找你，一会儿楼下见。",
+            "pinyin": "Wǒ xiànzài zuò dìtiě qù zhǎo nǐ, yíhuìr lóu xià jiàn.",
+            "translation": "I’m taking the subway to meet you now. See you downstairs in a bit.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 123,
+              "printed_page": 107
+            }
+          }
+        ],
+        "comprehension_questions": [
+          {
+            "id": "hsk2-course-l12-q05",
+            "number": 1,
+            "question_zh": "李文是从什么时候开始跑步的？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 123,
+              "printed_page": 107
+            }
+          },
+          {
+            "id": "hsk2-course-l12-q06",
+            "number": 2,
+            "question_zh": "李文和白家月在哪儿见？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 123,
+              "printed_page": 107
+            }
+          }
+        ],
+        "comprehension_prompt": {
+          "zh": "分角色朗读对话，读后回答问题。",
+          "en": "Role-play the dialogue and then answer the questions."
+        }
+      }
+    },
+    {
+      "id": "hsk2-course-l12-s15",
+      "type": "vocabulary",
+      "order": 15,
+      "title": {
+        "zh": "生词",
+        "en": "New Words"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 123,
+        "printed_page": 107
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "12-6",
+        "audio": {
+          "track_indicator": "12-6",
+          "available": true,
+          "asset_uri": "assets/audio/hsk2-course/lesson-12/12-6.mp3"
+        },
+        "entries": [
+          {
+            "id": "hsk2-course-l12-v006",
+            "item_number": 6,
+            "hanzi": "从小",
+            "pinyin": "cóngxiǎo",
+            "part_of_speech": [
+              "adv."
+            ],
+            "definitions": {
+              "en": "since childhood"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 123,
+              "printed_page": 107
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l12-v007",
+            "item_number": 7,
+            "hanzi": "地铁",
+            "pinyin": "dìtiě",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "subway"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 123,
+              "printed_page": 107
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l12-v008",
+            "item_number": 8,
+            "hanzi": "楼",
+            "pinyin": "lóu",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "building"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 123,
+              "printed_page": 107
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l12-s16",
+      "type": "grammar",
+      "order": 16,
+      "title": {
+        "zh": "小语讲堂",
+        "en": "Xiaoyu’s Classroom"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 124,
+        "printed_page": 108
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "points": [
+          {
+            "id": "hsk2-course-l12-g03",
+            "number": 3,
+            "topic_zh": "比较句（6）",
+            "topic_en": "Comparative Sentences (6)",
+            "explanation_zh": "用“比”表示的比较句中，如果动词既带宾语，又带状态补语，可以把宾语提前，或者重复动词。如果动词是离合词，需要重复动词性语素。例如：",
+            "explanation_en": "In comparative sentences with “比”, if the verb takes both an object and a complement of state, the object can be moved to the beginning of the sentence or the verb can be repeated. If the verb is a separable word, the verbal morpheme needs to be repeated. For example:",
+            "examples": [
+              {
+                "id": "hsk2-course-l12-ge07",
+                "number": 1,
+                "hanzi": "你跑步跑得比我快。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 124,
+                  "printed_page": 108
+                }
+              },
+              {
+                "id": "hsk2-course-l12-ge08",
+                "number": 2,
+                "hanzi": "白家月汉字写得比陈天中好。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 124,
+                  "printed_page": 108
+                }
+              },
+              {
+                "id": "hsk2-course-l12-ge09",
+                "number": 3,
+                "hanzi": "他踢足球比我踢得好。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 124,
+                  "printed_page": 108
+                }
+              }
+            ],
+            "table": null,
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 124,
+              "printed_page": 108
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l12-s17",
+      "type": "exercise",
+      "order": 17,
+      "title": {
+        "zh": "完成对话",
+        "en": "Complete the dialogues"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 124,
+        "printed_page": 108
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk2-course-l12-ex08",
+            "number": 1,
+            "prompt_zh": "完成对话。",
+            "prompt_en": "Complete the dialogues.",
+            "exercise_type": "dialogue_completion",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk2-course-l12-ex08-i01",
+                "number": 1,
+                "prompt_zh": "A：你们几个谁打篮球打得好？\nB：李文，他____。"
+              },
+              {
+                "id": "hsk2-course-l12-ex08-i02",
+                "number": 2,
+                "prompt_zh": "A：你会做菜吗？\nB：会，但____，所以我更喜欢吃妈妈做的菜。"
+              },
+              {
+                "id": "hsk2-course-l12-ex08-i03",
+                "number": 3,
+                "prompt_zh": "A：你唱歌唱得怎么样？\nB：还可以，但家月____。"
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 124,
+              "printed_page": 108
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l12-s18",
+      "type": "exercise",
+      "order": 18,
+      "title": {
+        "zh": "课文4",
+        "en": "Text 4"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 124,
+        "printed_page": 108
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk2-course-l12-ex09",
+            "number": 1,
+            "prompt_zh": "听两遍课文，判断正误。",
+            "prompt_en": "Listen to the text twice and decide if the statements are true or false.",
+            "exercise_type": "true_false",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk2-course-l12-ex09-i01",
+                "number": 1,
+                "prompt_zh": "今天是个晴天，白家月去外面跑步了。（ ）"
+              },
+              {
+                "id": "hsk2-course-l12-ex09-i02",
+                "number": 2,
+                "prompt_zh": "白家月很喜欢跟李文一起跑步。（ ）"
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 124,
+              "printed_page": 108
+            },
+            "audio": {
+              "track_indicator": "12-7",
+              "available": true,
+              "asset_uri": "assets/audio/hsk2-course/lesson-12/12-7.mp3"
+            }
+          }
+        ],
+        "context": {
+          "zh": "在房间，白家月在写日记。",
+          "en": "In the room, Bai Jiayue was writing in her diary."
+        }
+      }
+    },
+    {
+      "id": "hsk2-course-l12-s19",
+      "type": "text",
+      "order": 19,
+      "title": {
+        "zh": "课文4",
+        "en": "Text 4"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 124,
+        "printed_page": 108
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "subtype": "passage",
+        "context": {
+          "zh": "在房间，白家月在写日记。",
+          "en": "In the room, Bai Jiayue was writing in her diary."
+        },
+        "track_indicator": "12-7",
+        "audio": {
+          "track_indicator": "12-7",
+          "available": true,
+          "asset_uri": "assets/audio/hsk2-course/lesson-12/12-7.mp3"
+        },
+        "lines": [
+          {
+            "id": "hsk2-course-l12-t021",
+            "speaker": null,
+            "hanzi": "前几天天气不好，我没走路，每天坐两站地铁去学校。",
+            "pinyin": "Qián jǐ tiān tiānqì bù hǎo, wǒ méi zǒulù, měi tiān zuò liǎng zhàn dìtiě qù xuéxiào.",
+            "translation": "The weather had been bad over the past few days, so I didn’t walk to school; I took the subway for two stops to school every day.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 124,
+              "printed_page": 108
+            }
+          },
+          {
+            "id": "hsk2-course-l12-t022",
+            "speaker": null,
+            "hanzi": "今天是个大晴天，李文让我跟他去外面跑步。",
+            "pinyin": "Jīntiān shì gè dà qíng tiān, Lǐ Wén ràng wǒ gēn tā qù wàimiàn pǎobù.",
+            "translation": "Today was a sunny day, and Li Wen asked me to go running outside with him.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 124,
+              "printed_page": 108
+            }
+          },
+          {
+            "id": "hsk2-course-l12-t023",
+            "speaker": null,
+            "hanzi": "他小时候经常跑步，跑得比我快，但是他会等我。",
+            "pinyin": "Tā xiǎoshíhou jīngcháng pǎobù, pǎo de bǐ wǒ kuài, dànshì tā huì děng wǒ.",
+            "translation": "He often ran when he was a child. He ran faster than me, but he waited for me.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 124,
+              "printed_page": 108
+            }
+          },
+          {
+            "id": "hsk2-course-l12-t024",
+            "speaker": null,
+            "hanzi": "跟李文一起跑步，我好高兴啊！",
+            "pinyin": "Gēn Lǐ Wén yìqǐ pǎobù, wǒ hǎo gāoxìng a!",
+            "translation": "Running with Li Wen made me so happy!",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 124,
+              "printed_page": 108
+            }
+          }
+        ],
+        "comprehension_questions": [
+          {
+            "id": "hsk2-course-l12-q07",
+            "number": 1,
+            "question_zh": "这几天白家月是怎么去学校的？（ ）",
+            "question_pinyin": null,
+            "options": [
+              {
+                "label": "A",
+                "text": "跑步"
+              },
+              {
+                "label": "B",
+                "text": "走路"
+              },
+              {
+                "label": "C",
+                "text": "坐地铁"
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 125,
+              "printed_page": 109
+            }
+          },
+          {
+            "id": "hsk2-course-l12-q08",
+            "number": 2,
+            "question_zh": "李文让白家月跟他去做什么？（ ）",
+            "question_pinyin": null,
+            "options": [
+              {
+                "label": "A",
+                "text": "跑步"
+              },
+              {
+                "label": "B",
+                "text": "坐地铁"
+              },
+              {
+                "label": "C",
+                "text": "等朋友"
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 125,
+              "printed_page": 109
+            }
+          }
+        ],
+        "notes": [
+          {
+            "zh": "“大晴天”的意思是天气很晴朗。",
+            "en": "The term “大晴天” means the weather is very sunny."
+          }
+        ],
+        "comprehension_prompt": {
+          "zh": "朗读课文，读后选择正确答案。",
+          "en": "Read the text and then choose the correct answer."
+        }
+      }
+    },
+    {
+      "id": "hsk2-course-l12-s20",
+      "type": "vocabulary",
+      "order": 20,
+      "title": {
+        "zh": "生词",
+        "en": "New Words"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 125,
+        "printed_page": 109
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "12-8",
+        "audio": {
+          "track_indicator": "12-8",
+          "available": true,
+          "asset_uri": "assets/audio/hsk2-course/lesson-12/12-8.mp3"
+        },
+        "entries": [
+          {
+            "id": "hsk2-course-l12-v009",
+            "item_number": 9,
+            "hanzi": "站",
+            "pinyin": "zhàn",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "stop; station"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 125,
+              "printed_page": 109
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l12-v010",
+            "item_number": 10,
+            "hanzi": "小时候",
+            "pinyin": "xiǎoshíhou",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "childhood"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 125,
+              "printed_page": 109
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l12-v011",
+            "item_number": 11,
+            "hanzi": "好",
+            "pinyin": "hǎo",
+            "part_of_speech": [
+              "adv."
+            ],
+            "definitions": {
+              "en": "very; quite"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 125,
+              "printed_page": 109
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l12-s21",
+      "type": "exercise",
+      "order": 21,
+      "title": {
+        "zh": "综合练习",
+        "en": "Comprehensive Exercises"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 125,
+        "printed_page": 109
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk2-course-l12-ex10",
+            "number": 1,
+            "prompt_zh": "选词填空。",
+            "prompt_en": "Choose the proper words to fill in the blanks.",
+            "exercise_type": "fill_in_the_blank",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk2-course-l12-ex10-i01",
+                "number": 1,
+                "prompt_zh": "你看，前边的那个人____高啊！"
+              },
+              {
+                "id": "hsk2-course-l12-ex10-i02",
+                "number": 2,
+                "prompt_zh": "今天的天气没有昨天好，____正下着雨呢。"
+              },
+              {
+                "id": "hsk2-course-l12-ex10-i03",
+                "number": 3,
+                "prompt_zh": "对不起，公司这几天____很多，太忙了，所以忘了你的生日。"
+              },
+              {
+                "id": "hsk2-course-l12-ex10-i04",
+                "number": 4,
+                "prompt_zh": "A：我____就爱动，经常跟朋友一起踢球、跑步。\nB：所以你身体这么好！"
+              },
+              {
+                "id": "hsk2-course-l12-ex10-i05",
+                "number": 5,
+                "prompt_zh": "A：小雪在做什么呢？\nB：快要考试了，她____看书呢。"
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 125,
+              "printed_page": 109
+            },
+            "word_bank": [
+              {
+                "label": "A",
+                "hanzi": "事情"
+              },
+              {
+                "label": "B",
+                "hanzi": "正"
+              },
+              {
+                "label": "C",
+                "hanzi": "从小"
+              },
+              {
+                "label": "D",
+                "hanzi": "外面"
+              },
+              {
+                "label": "E",
+                "hanzi": "好"
+              }
+            ]
+          },
+          {
+            "id": "hsk2-course-l12-ex11",
+            "number": 2,
+            "prompt_zh": "用本课新学的词语和语言点描述图片。",
+            "prompt_en": "Describe the pictures using the newly-learned words and language points in this lesson.",
+            "exercise_type": "picture_description",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk2-course-l12-ex11-i01",
+                "number": 1,
+                "prompt_zh": "____我比弟弟高多了，但现在没有他高了。"
+              },
+              {
+                "id": "hsk2-course-l12-ex11-i02",
+                "number": 2,
+                "prompt_zh": "明天的天气会____今天____得多。"
+              },
+              {
+                "id": "hsk2-course-l12-ex11-i03",
+                "number": 3,
+                "prompt_zh": "弟弟跑得____姐姐____。"
+              },
+              {
+                "id": "hsk2-course-l12-ex11-i04",
+                "number": 4,
+                "prompt_zh": "她____唱得____。"
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 126,
+              "printed_page": 110
+            },
+            "visual": {
+              "available": false,
+              "note": "The printed pictures are not bundled."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l12-s22",
+      "type": "classroom_activity",
+      "order": 22,
+      "title": {
+        "zh": "课堂活动",
+        "en": "Classroom Activity"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 126,
+        "printed_page": 110
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "activity_title_zh": "双人活动",
+        "activity_title_en": "Pair Work",
+        "instructions_zh": "两人一组，打电话谈论天气情况，并对比不同地方的天气差异，等等。尽可能使用本课所学生词和语法。",
+        "instructions_en": "Work in pairs. Make a phone call to talk about the weather conditions, compare the weather in different places, and so on. Try to use the vocabulary and grammar learned in this lesson as much as possible.",
+        "example": "A：喂，家月，你在做什么呢？\nB：我在家休息呢。\n……"
+      }
+    },
+    {
+      "id": "hsk2-course-l12-s23",
+      "type": "summary",
+      "order": 23,
+      "title": {
+        "zh": "学习小结",
+        "en": "Learning Summary"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 127,
+        "printed_page": 111
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "intro_zh": "10~12课我的学习情况：",
+        "intro_en": "My learning performance from Lessons 10–12:",
+        "vocabulary_learning": {
+          "title_zh": "词语学习",
+          "title_en": "Vocabulary Learning",
+          "rows": [
+            {
+              "zh": "我已经记住并会使用的词语",
+              "en": "The words I have remembered and can use"
+            },
+            {
+              "zh": "我还没记住的词语",
+              "en": "The words I haven’t remembered"
+            }
+          ]
+        },
+        "checklist_title_zh": "我理解并会用",
+        "checklist_title_en": "I Understand and Can Use",
+        "checklist_columns": [
+          {
+            "zh": "理解",
+            "en": "I understand"
+          },
+          {
+            "zh": "会用",
+            "en": "I can use"
+          }
+        ],
+        "items": [
+          {
+            "zh": "主谓谓语句",
+            "en": "Sentences with a Subject-Predicate Phrase as the Predicate",
+            "example": "他学习很好。"
+          },
+          {
+            "zh": "选择问句",
+            "en": "Alternative Questions",
+            "example": "你喝咖啡还是茶？"
+          },
+          {
+            "zh": "固定格式“要/快/快要/就要……了”",
+            "en": "Fixed Pattern “要/快/快要/就要……了”",
+            "example": "我要回国了。"
+          },
+          {
+            "zh": "动态助词“着”（1）",
+            "en": "Aspect Particle “着” (1)",
+            "example": "他在那儿坐着。"
+          },
+          {
+            "zh": "动态助词“着”（2）",
+            "en": "Aspect Particle “着” (2)",
+            "example": "她穿着白色的裤子。"
+          },
+          {
+            "zh": "程度副词“最”",
+            "en": "Adverb of Degree “最”",
+            "example": "在我们家，爸爸最高。"
+          },
+          {
+            "zh": "比较句（4）",
+            "en": "Comparative Sentences (4)",
+            "example": "今天比昨天热多了。"
+          },
+          {
+            "zh": "比较句（5）",
+            "en": "Comparative Sentences (5)",
+            "example": "我写得比他快。"
+          },
+          {
+            "zh": "比较句（6）",
+            "en": "Comparative Sentences (6)",
+            "example": "他踢足球比我踢得好。"
+          }
+        ],
+        "improve_title_zh": "我需要努力的",
+        "improve_title_en": "Points I Need to Improve"
+      }
+    }
+  ]
+}

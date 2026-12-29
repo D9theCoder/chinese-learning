@@ -1,4 +1,5 @@
 // @vitest-environment jsdom
+import { readFileSync } from "node:fs";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { cleanup, render, screen, waitFor } from "@testing-library/react";
 import { AppendixReader } from "@/app/appendices/[appendixId]/AppendixReader";
@@ -44,6 +45,24 @@ afterEach(() => {
 });
 
 describe("AppendixReader", () => {
+  it("lists every word of a book's word list with links to its lessons", () => {
+    const content = JSON.parse(readFileSync("books/hsk3-course/appendices/vocabulary.json", "utf8")) as AppendixRecord;
+    const { container } = render(<AppendixReader appendix={content} />);
+    const printed = [content.content.entries, (content.content.proper_nouns as { entries: unknown[] }).entries].flat() as { hanzi: string; beyond_syllabus: boolean }[];
+    expect([...container.querySelectorAll("tbody td:first-child")].map((cell) => cell.textContent)).toEqual(
+      printed.map((entry) => `${entry.beyond_syllabus ? "★" : ""}${entry.hanzi}`),
+    );
+    expect(container.querySelector("tbody a")?.getAttribute("href")).toBe("/lessons/hsk3-course-l18");
+  });
+
+  it("prints every translated line of a book's texts", () => {
+    const content = JSON.parse(readFileSync("books/hsk3-course/appendices/english-translations-of-the-texts.json", "utf8")) as AppendixRecord;
+    const { container } = render(<AppendixReader appendix={content} />);
+    const lines = (content.content.lessons as { texts: { lines: { translation: string }[] }[] }[]).flatMap((lesson) => lesson.texts.flatMap((entry) => entry.lines));
+    for (const line of lines) expect(container.textContent).toContain(line.translation);
+    expect(container.textContent).not.toContain("hsk3-course-l01");
+  });
+
   it("applies reading preferences (hide-pinyin, hide-meanings, font-large) to the article", async () => {
     await db.preferences.bulkPut([
       { id: "pinyin", value: false },

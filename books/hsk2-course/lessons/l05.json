@@ -1,0 +1,2248 @@
+{
+  "schema_version": "1.0.0",
+  "id": "hsk2-course-l05",
+  "book_id": "hsk2-course",
+  "lesson_number": 5,
+  "title": {
+    "zh": "第一次去中国朋友家",
+    "en": "Visiting a Chinese friend's home for the first time",
+    "pinyin": "Dì-yī cì qù Zhōngguó péngyou jiā"
+  },
+  "source": {
+    "source_id": "hsk2-course-pdf",
+    "pdf_page_start": 53,
+    "pdf_page_end": 61,
+    "printed_page_start": 37,
+    "printed_page_end": 45
+  },
+  "extraction": {
+    "status": "completed",
+    "method": "ai_transcription_from_rendered_pages",
+    "extracted_date": "2026-12-29"
+  },
+  "sections": [
+    {
+      "id": "hsk2-course-l05-s01",
+      "type": "other",
+      "order": 1,
+      "title": {
+        "zh": "目标",
+        "en": "Objectives"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 53,
+        "printed_page": 37
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "objectives": [
+          {
+            "number": 1,
+            "zh": "能听懂并使用趋向补语表达动作的方向。",
+            "en": "Be able to understand and use complements of direction to express the direction of an action."
+          },
+          {
+            "number": 2,
+            "zh": "掌握固定格式“都……了”，能表达已经或者达到的意思。",
+            "en": "Master the use of the fixed pattern “都…… 了” to express the meaning of “already” or “up to a certain point”."
+          },
+          {
+            "number": 3,
+            "zh": "了解中国人见面时的称呼方式。",
+            "en": "Understand how Chinese people address each other when they meet."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l05-s02",
+      "type": "exercise",
+      "order": 2,
+      "title": {
+        "zh": "热身",
+        "en": "Warm-Up"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 53,
+        "printed_page": 37
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk2-course-l05-ex01",
+            "number": 1,
+            "prompt_zh": "给下面的词语选择对应的图片。",
+            "prompt_en": "Match the words with the pictures.",
+            "exercise_type": "picture_matching",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 53,
+              "printed_page": 37
+            },
+            "visual": {
+              "available": false,
+              "note": "The printed pictures are not bundled."
+            },
+            "word_bank": [
+              {
+                "label": "A",
+                "hanzi": "爷爷",
+                "pinyin": "yéye"
+              },
+              {
+                "label": "B",
+                "hanzi": "奶奶",
+                "pinyin": "nǎinai"
+              },
+              {
+                "label": "C",
+                "hanzi": "礼物",
+                "pinyin": "lǐwù"
+              },
+              {
+                "label": "D",
+                "hanzi": "酒店",
+                "pinyin": "jiǔdiàn"
+              }
+            ]
+          },
+          {
+            "id": "hsk2-course-l05-ex02",
+            "number": 2,
+            "prompt_zh": "给下面的词语选择对应的图片。",
+            "prompt_en": "Match the words with the pictures.",
+            "exercise_type": "picture_matching",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 53,
+              "printed_page": 37
+            },
+            "visual": {
+              "available": false,
+              "note": "The printed pictures are not bundled."
+            },
+            "word_bank": [
+              {
+                "label": "A",
+                "hanzi": "过来",
+                "pinyin": "guòlái"
+              },
+              {
+                "label": "B",
+                "hanzi": "过去",
+                "pinyin": "guòqù"
+              },
+              {
+                "label": "C",
+                "hanzi": "进来",
+                "pinyin": "jìnlái"
+              },
+              {
+                "label": "D",
+                "hanzi": "进去",
+                "pinyin": "jìnqù"
+              },
+              {
+                "label": "E",
+                "hanzi": "下来",
+                "pinyin": "xiàlái"
+              },
+              {
+                "label": "F",
+                "hanzi": "下去",
+                "pinyin": "xiàqù"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l05-s03",
+      "type": "exercise",
+      "order": 3,
+      "title": {
+        "zh": "课文1",
+        "en": "Text 1"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 54,
+        "printed_page": 38
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk2-course-l05-ex03",
+            "number": 1,
+            "prompt_zh": "听两遍对话，选择正确答案。",
+            "prompt_en": "Listen to the dialogue twice and choose the correct answer.",
+            "exercise_type": "multiple_choice",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk2-course-l05-ex03-i01",
+                "number": 1,
+                "prompt_zh": "白家月要去哪儿？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "安妮家"
+                  },
+                  {
+                    "label": "B",
+                    "text": "男朋友家"
+                  },
+                  {
+                    "label": "C",
+                    "text": "中国朋友家"
+                  }
+                ]
+              },
+              {
+                "id": "hsk2-course-l05-ex03-i02",
+                "number": 2,
+                "prompt_zh": "王一雪让她们什么时候到？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "1点前"
+                  },
+                  {
+                    "label": "B",
+                    "text": "10点前"
+                  },
+                  {
+                    "label": "C",
+                    "text": "11点前"
+                  }
+                ]
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 54,
+              "printed_page": 38
+            },
+            "audio": {
+              "track_indicator": "5-1",
+              "available": true,
+              "asset_uri": "assets/audio/hsk2-course/lesson-05/5-1.mp3"
+            }
+          }
+        ],
+        "context": {
+          "zh": "在宾馆楼下，安妮给白家月打电话。",
+          "en": "Downstairs in the hotel, Annie was calling Bai Jiayue."
+        }
+      }
+    },
+    {
+      "id": "hsk2-course-l05-s04",
+      "type": "text",
+      "order": 4,
+      "title": {
+        "zh": "课文1",
+        "en": "Text 1"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 54,
+        "printed_page": 38
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "subtype": "dialogue",
+        "context": {
+          "zh": "在宾馆楼下，安妮给白家月打电话。",
+          "en": "Downstairs in the hotel, Annie was calling Bai Jiayue."
+        },
+        "track_indicator": "5-1",
+        "audio": {
+          "track_indicator": "5-1",
+          "available": true,
+          "asset_uri": "assets/audio/hsk2-course/lesson-05/5-1.mp3"
+        },
+        "lines": [
+          {
+            "id": "hsk2-course-l05-t001",
+            "speaker": "安妮",
+            "hanzi": "家月，快下来吧，第一次去中国朋友家，别晚了。",
+            "pinyin": "Jiāyuè, kuài xiàlái ba, dì-yī cì qù Zhōngguó péngyou jiā, bié wǎn le.",
+            "translation": "Jiayue, come down quickly. It’s our first time visiting a Chinese friend’s home. Don’t be late.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 54,
+              "printed_page": 38
+            }
+          },
+          {
+            "id": "hsk2-course-l05-t002",
+            "speaker": "白家月",
+            "hanzi": "还有时间，你上来吧。",
+            "pinyin": "Hái yǒu shíjiān, nǐ shànglái ba.",
+            "translation": "We still have time. Why don’t you come up?",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 54,
+              "printed_page": 38
+            }
+          },
+          {
+            "id": "hsk2-course-l05-t003",
+            "speaker": "安妮",
+            "hanzi": "我不上去了，就在下面等你。",
+            "pinyin": "Wǒ bú shàngqù le, jiù zài xiàmiàn děng nǐ.",
+            "translation": "I’m not going up. I’ll wait for you downstairs.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 54,
+              "printed_page": 38
+            }
+          },
+          {
+            "id": "hsk2-course-l05-t004",
+            "speaker": "白家月",
+            "hanzi": "那我一会儿就下去。",
+            "pinyin": "Nà wǒ yíhuìr jiù xiàqù.",
+            "translation": "Okay, I’ll come down in a few minutes.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 54,
+              "printed_page": 38
+            }
+          },
+          {
+            "id": "hsk2-course-l05-t005",
+            "speaker": "安妮",
+            "hanzi": "你快点儿吧。",
+            "pinyin": "Nǐ kuài diǎnr ba.",
+            "translation": "Hurry up.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 54,
+              "printed_page": 38
+            }
+          },
+          {
+            "id": "hsk2-course-l05-t006",
+            "speaker": "白家月",
+            "hanzi": "没事，一雪姐说11点前到就可以。",
+            "pinyin": "Méishì, Yīxuě jiě shuō shíyī diǎn qián dào jiù kěyǐ.",
+            "translation": "It’s fine. Sister Yixue said we just need to get there before 11 o’clock.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 54,
+              "printed_page": 38
+            }
+          }
+        ],
+        "comprehension_questions": [
+          {
+            "id": "hsk2-course-l05-q01",
+            "number": 1,
+            "question_zh": "安妮在等谁？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 55,
+              "printed_page": 39
+            }
+          },
+          {
+            "id": "hsk2-course-l05-q02",
+            "number": 2,
+            "question_zh": "安妮为什么让白家月快点儿？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 55,
+              "printed_page": 39
+            }
+          }
+        ],
+        "comprehension_prompt": {
+          "zh": "分角色朗读对话，读后回答问题。",
+          "en": "Role-play the dialogue and then answer the questions."
+        }
+      }
+    },
+    {
+      "id": "hsk2-course-l05-s05",
+      "type": "vocabulary",
+      "order": 5,
+      "title": {
+        "zh": "生词",
+        "en": "New Words"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 54,
+        "printed_page": 38
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "5-2",
+        "audio": {
+          "track_indicator": "5-2",
+          "available": true,
+          "asset_uri": "assets/audio/hsk2-course/lesson-05/5-2.mp3"
+        },
+        "entries": [
+          {
+            "id": "hsk2-course-l05-v001",
+            "item_number": 1,
+            "hanzi": "快",
+            "pinyin": "kuài",
+            "part_of_speech": [
+              "adv.",
+              "adj."
+            ],
+            "definitions": {
+              "en": "hurry up; fast"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 54,
+              "printed_page": 38
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l05-v002",
+            "item_number": 2,
+            "hanzi": "下来",
+            "pinyin": "xiàlái",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "come down"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 54,
+              "printed_page": 38
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l05-v003",
+            "item_number": 3,
+            "hanzi": "上来",
+            "pinyin": "shànglái",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "come up"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 54,
+              "printed_page": 38
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l05-v004",
+            "item_number": 4,
+            "hanzi": "上去",
+            "pinyin": "shàngqù",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "go up"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 54,
+              "printed_page": 38
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l05-v005",
+            "item_number": 5,
+            "hanzi": "下面",
+            "pinyin": "xiàmiàn",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "downstairs"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 54,
+              "printed_page": 38
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l05-v006",
+            "item_number": 5,
+            "hanzi": "面",
+            "pinyin": "miàn",
+            "part_of_speech": [
+              "suf."
+            ],
+            "definitions": {
+              "en": "used to form a noun of locality"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 54,
+              "printed_page": 38
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l05-v007",
+            "item_number": 6,
+            "hanzi": "等",
+            "pinyin": "děng",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "wait for"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 54,
+              "printed_page": 38
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l05-v008",
+            "item_number": 7,
+            "hanzi": "一会儿",
+            "pinyin": "yíhuìr",
+            "part_of_speech": [
+              "num.-m."
+            ],
+            "definitions": {
+              "en": "soon"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 54,
+              "printed_page": 38
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l05-v009",
+            "item_number": 8,
+            "hanzi": "下去",
+            "pinyin": "xiàqù",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "go down"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 54,
+              "printed_page": 38
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l05-s06",
+      "type": "grammar",
+      "order": 6,
+      "title": {
+        "zh": "小语讲堂",
+        "en": "Xiaoyu’s Classroom"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 55,
+        "printed_page": 39
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "points": [
+          {
+            "id": "hsk2-course-l05-g01",
+            "number": 1,
+            "topic_zh": "简单趋向补语（1）",
+            "topic_en": "Simple Complement of Direction (1)",
+            "explanation_zh": "简单趋向补语的基本结构是“动词+来/去”。其中，“来”表示动作朝着说话人的方向进行，“去”表示动作背离说话人的方向进行，最常用的动词有“上、下、进、出（chū, get out）、回、过”。例如：\n另外，“叫、开、买、拿、请、送、要、找、走”等动词也可以用在这个结构中。例如：\n“起来（qǐlái, get up）”是一种比较特殊的用法，它表示起床或动作向上的趋向。例如：",
+            "explanation_en": "The basic structure of simple complements of direction is “Verb+来/去”. Here, “来” indicates that the action is moving toward the speaker, while “去” indicates that the action is moving away from the speaker. In this structure, the most commonly used verbs include “上”, “下”, “进”, “出”, “回”, and “过”. For example:\nAdditionally, verbs such as “叫”, “开”, “买”, “拿”, “请”, “送”, “要”, “找”, and “走” can also be used in this structure. For example:\n“起来” is a special expression in Chinese that can either mean “to get up (from bed)”, or indicate an upward directional movement. For example:",
+            "examples": [
+              {
+                "id": "hsk2-course-l05-ge01",
+                "number": 1,
+                "hanzi": "我不上去了，就在下面等你。（说话人在下边，听话人在上边）",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 55,
+                  "printed_page": 39
+                }
+              },
+              {
+                "id": "hsk2-course-l05-ge02",
+                "number": 2,
+                "hanzi": "家月到下边了，你下去接她吧。（说话人在上边，听话人在上边）",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 55,
+                  "printed_page": 39
+                }
+              },
+              {
+                "id": "hsk2-course-l05-ge03",
+                "number": 3,
+                "hanzi": "我在外边呢，你出来（chūlái, come out）吧。（说话人在外边，听话人在里边）",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 55,
+                  "printed_page": 39
+                }
+              },
+              {
+                "id": "hsk2-course-l05-ge04",
+                "number": 1,
+                "hanzi": "她拿来一本中文书。",
+                "pinyin": null,
+                "translation": null,
+                "group": 2,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 55,
+                  "printed_page": 39
+                }
+              },
+              {
+                "id": "hsk2-course-l05-ge05",
+                "number": 2,
+                "hanzi": "你别过来拿了，我给你送去。",
+                "pinyin": null,
+                "translation": null,
+                "group": 2,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 55,
+                  "printed_page": 39
+                }
+              },
+              {
+                "id": "hsk2-course-l05-ge06",
+                "number": 1,
+                "hanzi": "今天早上5点她就起来了。",
+                "pinyin": null,
+                "translation": null,
+                "group": 3,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 55,
+                  "printed_page": 39
+                }
+              },
+              {
+                "id": "hsk2-course-l05-ge07",
+                "number": 2,
+                "hanzi": "你起来吧，让小妹妹坐这儿。",
+                "pinyin": null,
+                "translation": null,
+                "group": 3,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 55,
+                  "printed_page": 39
+                }
+              }
+            ],
+            "table": null,
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 55,
+              "printed_page": 39
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l05-s07",
+      "type": "exercise",
+      "order": 7,
+      "title": {
+        "zh": "完成对话",
+        "en": "Complete the dialogues"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 55,
+        "printed_page": 39
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk2-course-l05-ex04",
+            "number": 1,
+            "prompt_zh": "完成对话。",
+            "prompt_en": "Complete the dialogues.",
+            "exercise_type": "dialogue_completion",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk2-course-l05-ex04-i01",
+                "number": 1,
+                "prompt_zh": "A：这就是我家，____看看吧。\nB：你家真漂亮！"
+              },
+              {
+                "id": "hsk2-course-l05-ex04-i02",
+                "number": 2,
+                "prompt_zh": "A：这些人都是你____的吗？\nB：对，他们都是我的朋友，你有事可以让他们帮忙。"
+              },
+              {
+                "id": "hsk2-course-l05-ex04-i03",
+                "number": 3,
+                "prompt_zh": "A：喂！刘小雪，你什么时候____？我们都在下面等你呢。\nB：不好意思，我现在就____。"
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 55,
+              "printed_page": 39
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l05-s08",
+      "type": "exercise",
+      "order": 8,
+      "title": {
+        "zh": "课文2",
+        "en": "Text 2"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 56,
+        "printed_page": 40
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk2-course-l05-ex05",
+            "number": 1,
+            "prompt_zh": "听两遍对话，选择正确答案。",
+            "prompt_en": "Listen to the dialogue twice and choose the correct answer.",
+            "exercise_type": "multiple_choice",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk2-course-l05-ex05-i01",
+                "number": 1,
+                "prompt_zh": "王一雪给白家月和安妮介绍谁了？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "她的孩子们"
+                  },
+                  {
+                    "label": "B",
+                    "text": "孩子们的爸爸"
+                  },
+                  {
+                    "label": "C",
+                    "text": "孩子们的爷爷和奶奶"
+                  }
+                ]
+              },
+              {
+                "id": "hsk2-course-l05-ex05-i02",
+                "number": 2,
+                "prompt_zh": "王一雪觉得白家月和安妮怎么样？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "很漂亮"
+                  },
+                  {
+                    "label": "B",
+                    "text": "很客气"
+                  },
+                  {
+                    "label": "C",
+                    "text": "很不好意思"
+                  }
+                ]
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 56,
+              "printed_page": 40
+            },
+            "audio": {
+              "track_indicator": "5-3",
+              "available": true,
+              "asset_uri": "assets/audio/hsk2-course/lesson-05/5-3.mp3"
+            }
+          }
+        ],
+        "context": {
+          "zh": "在王一雪家，白家月和安妮来做客。",
+          "en": "Bai Jiayue and Annie were visiting Wang Yixue at home."
+        }
+      }
+    },
+    {
+      "id": "hsk2-course-l05-s09",
+      "type": "text",
+      "order": 9,
+      "title": {
+        "zh": "课文2",
+        "en": "Text 2"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 56,
+        "printed_page": 40
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "subtype": "dialogue",
+        "context": {
+          "zh": "在王一雪家，白家月和安妮来做客。",
+          "en": "Bai Jiayue and Annie were visiting Wang Yixue at home."
+        },
+        "track_indicator": "5-3",
+        "audio": {
+          "track_indicator": "5-3",
+          "available": true,
+          "asset_uri": "assets/audio/hsk2-course/lesson-05/5-3.mp3"
+        },
+        "lines": [
+          {
+            "id": "hsk2-course-l05-t007",
+            "speaker": "王一雪",
+            "hanzi": "家月、安妮，快进来！我给你们介绍一下，这是孩子们的爷爷、奶奶。",
+            "pinyin": "Jiāyuè, Ānnī, kuài jìnlái! Wǒ gěi nǐmen jièshào yíxià, zhè shì háizimen de yéye, nǎinai.",
+            "translation": "Jiayue, Annie, come on in! Let me introduce everyone. These are the children’s grandfather and grandmother.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 56,
+              "printed_page": 40
+            }
+          },
+          {
+            "id": "hsk2-course-l05-t008",
+            "speaker": "白家月、安妮",
+            "hanzi": "你们好！",
+            "pinyin": "Nǐmen hǎo!",
+            "translation": "Hello!",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 56,
+              "printed_page": 40
+            }
+          },
+          {
+            "id": "hsk2-course-l05-t009",
+            "speaker": "王一雪",
+            "hanzi": "爸，妈，这是白家月，这是安妮。她们都是一飞的学生。",
+            "pinyin": "Bà, mā, zhè shì Bái Jiāyuè, zhè shì Ānnī. Tāmen dōu shì Yīfēi de xuéshēng.",
+            "translation": "Dad, Mom, this is Bai Jiayue, and this is Annie. They’re both Yifei’s students.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 56,
+              "printed_page": 40
+            }
+          },
+          {
+            "id": "hsk2-course-l05-t010",
+            "speaker": "刘爷爷",
+            "hanzi": "家月、安妮，你们好！",
+            "pinyin": "Jiāyuè, Ānnī, nǐmen hǎo!",
+            "translation": "Hello, Jiayue! Hello, Annie!",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 56,
+              "printed_page": 40
+            }
+          },
+          {
+            "id": "hsk2-course-l05-t011",
+            "speaker": "白家月",
+            "hanzi": "这是送你们的礼物。",
+            "pinyin": "Zhè shì sòng nǐmen de lǐwù.",
+            "translation": "These gifts are for you.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 56,
+              "printed_page": 40
+            }
+          },
+          {
+            "id": "hsk2-course-l05-t012",
+            "speaker": "刘爷爷",
+            "hanzi": "你们太客气了，还拿这么多礼物来！",
+            "pinyin": "Nǐmen tài kèqi le, hái ná zhème duō lǐwù lái!",
+            "translation": "You’re too kind! You didn’t have to bring so many gifts.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 56,
+              "printed_page": 40
+            }
+          },
+          {
+            "id": "hsk2-course-l05-t013",
+            "speaker": "白家月",
+            "hanzi": "一雪姐，这是给孩子们准备的礼物。",
+            "pinyin": "Yīxuě jiě, zhè shì gěi háizimen zhǔnbèi de lǐwù.",
+            "translation": "Sister Yixue, here’s the gift we prepared for the children.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 56,
+              "printed_page": 40
+            }
+          },
+          {
+            "id": "hsk2-course-l05-t014",
+            "speaker": "王一雪",
+            "hanzi": "谢谢！你们别客气，快坐吧！",
+            "pinyin": "Xièxie! Nǐmen bié kèqi, kuài zuò ba!",
+            "translation": "Thank you very much! Please make yourselves at home and have a seat!",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 56,
+              "printed_page": 40
+            }
+          }
+        ],
+        "comprehension_questions": [
+          {
+            "id": "hsk2-course-l05-q03",
+            "number": 1,
+            "question_zh": "白家月和安妮准备什么了？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 57,
+              "printed_page": 41
+            }
+          },
+          {
+            "id": "hsk2-course-l05-q04",
+            "number": 2,
+            "question_zh": "刘爷爷觉得白家月和安妮怎么样？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 57,
+              "printed_page": 41
+            }
+          }
+        ],
+        "comprehension_prompt": {
+          "zh": "分角色朗读对话，读后回答问题。",
+          "en": "Role-play the dialogue and then answer the questions."
+        }
+      }
+    },
+    {
+      "id": "hsk2-course-l05-s10",
+      "type": "vocabulary",
+      "order": 10,
+      "title": {
+        "zh": "生词",
+        "en": "New Words"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 56,
+        "printed_page": 40
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "5-4",
+        "audio": {
+          "track_indicator": "5-4",
+          "available": true,
+          "asset_uri": "assets/audio/hsk2-course/lesson-05/5-4.mp3"
+        },
+        "entries": [
+          {
+            "id": "hsk2-course-l05-v010",
+            "item_number": 9,
+            "hanzi": "进来",
+            "pinyin": "jìnlái",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "come/get in"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 56,
+              "printed_page": 40
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l05-v011",
+            "item_number": 10,
+            "hanzi": "爷爷",
+            "pinyin": "yéye",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "grandfather"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 56,
+              "printed_page": 40
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l05-v012",
+            "item_number": 11,
+            "hanzi": "奶奶",
+            "pinyin": "nǎinai",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "grandmother"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 56,
+              "printed_page": 40
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l05-v013",
+            "item_number": 12,
+            "hanzi": "礼物",
+            "pinyin": "lǐwù",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "gift; present"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 56,
+              "printed_page": 40
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l05-v014",
+            "item_number": 13,
+            "hanzi": "准备",
+            "pinyin": "zhǔnbèi",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "prepare"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 56,
+              "printed_page": 40
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l05-s11",
+      "type": "grammar",
+      "order": 11,
+      "title": {
+        "zh": "小语讲堂",
+        "en": "Xiaoyu’s Classroom"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 57,
+        "printed_page": 41
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "points": [
+          {
+            "id": "hsk2-course-l05-g02",
+            "number": 2,
+            "topic_zh": "简单趋向补语（2）",
+            "topic_en": "Simple Complement of Direction (2)",
+            "explanation_zh": "动词既带简单趋向补语，又带宾语时，如果宾语是地点名词，放在“来/去”前面；宾语是事物名词，放在“来/去”前后都可以。例如：\n另外，动词“开、买、拿、请、送、要、找、走”等也可以加上“上、下、进、出、回、过”等简单趋向补语。这种情况下，动词一般带宾语，并且放在“上、下、进、出、回、过”后面。例如：",
+            "explanation_en": "When a verb takes both a simple complement of direction and an object: if the object is a location noun, place it before “来/去”; if the object is a thing noun, it can be placed either before or after “来/去”. For example:\nIn addition, verbs such as “开”, “买”, “拿”, “请”, “送”, “要”, “找”, and “走” can also combine with complements of direction like “上”, “下”, “进”, “出”, “回”, and “过”. In this case, the verb usually takes an object, which is placed after “上”, “下”, “进”, “出”, “回”, and “过”. For example:",
+            "examples": [
+              {
+                "id": "hsk2-course-l05-ge08",
+                "number": 1,
+                "hanzi": "你们太客气了，还拿这么多礼物来！",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 57,
+                  "printed_page": 41
+                }
+              },
+              {
+                "id": "hsk2-course-l05-ge09",
+                "number": 2,
+                "hanzi": "家月给我送来了一本书。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 57,
+                  "printed_page": 41
+                }
+              },
+              {
+                "id": "hsk2-course-l05-ge10",
+                "number": 3,
+                "hanzi": "上课了，你们快进教室来吧。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 57,
+                  "printed_page": 41
+                }
+              },
+              {
+                "id": "hsk2-course-l05-ge11",
+                "number": 1,
+                "hanzi": "爸爸今天买回了很多水果。",
+                "pinyin": null,
+                "translation": null,
+                "group": 2,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 57,
+                  "printed_page": 41
+                }
+              },
+              {
+                "id": "hsk2-course-l05-ge12",
+                "number": 2,
+                "hanzi": "妈妈拿出了二十块钱，让小雪自己去买点儿吃的。",
+                "pinyin": null,
+                "translation": null,
+                "group": 2,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 57,
+                  "printed_page": 41
+                }
+              }
+            ],
+            "table": null,
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 57,
+              "printed_page": 41
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l05-s12",
+      "type": "exercise",
+      "order": 12,
+      "title": {
+        "zh": "完成对话",
+        "en": "Complete the dialogues"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 57,
+        "printed_page": 41
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk2-course-l05-ex06",
+            "number": 1,
+            "prompt_zh": "完成对话。",
+            "prompt_en": "Complete the dialogues.",
+            "exercise_type": "dialogue_completion",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk2-course-l05-ex06-i01",
+                "number": 1,
+                "prompt_zh": "A：小李没来吃饭吗？\nB：他吃完了，已经____公司____了。（回）"
+              },
+              {
+                "id": "hsk2-course-l05-ex06-i02",
+                "number": 2,
+                "prompt_zh": "A：这么多水果是谁____的？（送）\nB：家月和李文。你现在想吃吗？我去洗一洗。"
+              },
+              {
+                "id": "hsk2-course-l05-ex06-i03",
+                "number": 3,
+                "prompt_zh": "A：你看见天中了吗？\nB：我看见他____书店了。（走）"
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 57,
+              "printed_page": 41
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l05-s13",
+      "type": "exercise",
+      "order": 13,
+      "title": {
+        "zh": "课文3",
+        "en": "Text 3"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 58,
+        "printed_page": 42
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk2-course-l05-ex07",
+            "number": 1,
+            "prompt_zh": "听两遍对话，选择正确答案。",
+            "prompt_en": "Listen to the dialogue twice and choose the correct answer.",
+            "exercise_type": "multiple_choice",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk2-course-l05-ex07-i01",
+                "number": 1,
+                "prompt_zh": "今天的菜是谁做的？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "爷爷"
+                  },
+                  {
+                    "label": "B",
+                    "text": "奶奶"
+                  },
+                  {
+                    "label": "C",
+                    "text": "王一雪"
+                  }
+                ]
+              },
+              {
+                "id": "hsk2-course-l05-ex07-i02",
+                "number": 2,
+                "prompt_zh": "爷爷买什么了？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "奶茶"
+                  },
+                  {
+                    "label": "B",
+                    "text": "绿茶"
+                  },
+                  {
+                    "label": "C",
+                    "text": "牛奶"
+                  }
+                ]
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 58,
+              "printed_page": 42
+            },
+            "audio": {
+              "track_indicator": "5-5",
+              "available": true,
+              "asset_uri": "assets/audio/hsk2-course/lesson-05/5-5.mp3"
+            }
+          }
+        ],
+        "context": {
+          "zh": "在王一雪家，白家月和安妮在吃饭。",
+          "en": "At Wang Yixue’s home, Bai Jiayue and Annie were having a meal."
+        }
+      }
+    },
+    {
+      "id": "hsk2-course-l05-s14",
+      "type": "text",
+      "order": 14,
+      "title": {
+        "zh": "课文3",
+        "en": "Text 3"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 58,
+        "printed_page": 42
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "subtype": "dialogue",
+        "context": {
+          "zh": "在王一雪家，白家月和安妮在吃饭。",
+          "en": "At Wang Yixue’s home, Bai Jiayue and Annie were having a meal."
+        },
+        "track_indicator": "5-5",
+        "audio": {
+          "track_indicator": "5-5",
+          "available": true,
+          "asset_uri": "assets/audio/hsk2-course/lesson-05/5-5.mp3"
+        },
+        "lines": [
+          {
+            "id": "hsk2-course-l05-t015",
+            "speaker": "王一雪",
+            "hanzi": "都12点了，我们吃饭吧。",
+            "pinyin": "Dōu shí’èr diǎn le, wǒmen chī fàn ba.",
+            "translation": "It’s already 12 o’clock. Let’s eat.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 58,
+              "printed_page": 42
+            }
+          },
+          {
+            "id": "hsk2-course-l05-t016",
+            "speaker": "白家月",
+            "hanzi": "这么多好吃的，您太客气了！",
+            "pinyin": "Zhème duō hǎochī de, nín tài kèqi le!",
+            "translation": "There are so many delicious dishes. You’re really too kind!",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 58,
+              "printed_page": 42
+            }
+          },
+          {
+            "id": "hsk2-course-l05-t017",
+            "speaker": "王一雪",
+            "hanzi": "都是我自己做的，你们多吃点儿。",
+            "pinyin": "Dōu shì wǒ zìjǐ zuò de, nǐmen duō chī diǎnr.",
+            "translation": "I cooked all of these myself. Please help yourselves and eat as much as you like.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 58,
+              "printed_page": 42
+            }
+          },
+          {
+            "id": "hsk2-course-l05-t018",
+            "speaker": "白家月",
+            "hanzi": "奶茶也很好喝，是您自己做的吗？",
+            "pinyin": "Nǎichá yě hěn hǎohē, shì nín zìjǐ zuò de ma?",
+            "translation": "The bubble tea tastes amazing. Did you make it yourself?",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 58,
+              "printed_page": 42
+            }
+          },
+          {
+            "id": "hsk2-course-l05-t019",
+            "speaker": "王一雪",
+            "hanzi": "不是，奶茶是爷爷买的。",
+            "pinyin": "Bú shì, nǎichá shì yéye mǎi de.",
+            "translation": "No, Grandpa bought it.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 58,
+              "printed_page": 42
+            }
+          },
+          {
+            "id": "hsk2-course-l05-t020",
+            "speaker": "白家月",
+            "hanzi": "在哪儿买的？我还没喝过这么好喝的奶茶。",
+            "pinyin": "Zài nǎr mǎi de? Wǒ hái méi hēguo zhème hǎohē de nǎichá.",
+            "translation": "Where did he buy it? I’ve never had bubble tea this good before.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 58,
+              "printed_page": 42
+            }
+          },
+          {
+            "id": "hsk2-course-l05-t021",
+            "speaker": "王一雪",
+            "hanzi": "就在前边的商场，吃完饭你们可以跟我去看看。",
+            "pinyin": "Jiù zài qiánbian de shāngchǎng, chīwán fàn nǐmen kěyǐ gēn wǒ qù kànkan.",
+            "translation": "He bought it from the mall up ahead. After we finish eating, you can come with me to check it out.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 58,
+              "printed_page": 42
+            }
+          }
+        ],
+        "comprehension_questions": [
+          {
+            "id": "hsk2-course-l05-q05",
+            "number": 1,
+            "question_zh": "奶茶是在哪儿买的？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 59,
+              "printed_page": 43
+            }
+          },
+          {
+            "id": "hsk2-course-l05-q06",
+            "number": 2,
+            "question_zh": "吃完饭，白家月她们要做什么？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 59,
+              "printed_page": 43
+            }
+          }
+        ],
+        "comprehension_prompt": {
+          "zh": "分角色朗读对话，读后回答问题。",
+          "en": "Role-play the dialogue and then answer the questions."
+        }
+      }
+    },
+    {
+      "id": "hsk2-course-l05-s15",
+      "type": "vocabulary",
+      "order": 15,
+      "title": {
+        "zh": "生词",
+        "en": "New Words"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 58,
+        "printed_page": 42
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "5-6",
+        "audio": {
+          "track_indicator": "5-6",
+          "available": true,
+          "asset_uri": "assets/audio/hsk2-course/lesson-05/5-6.mp3"
+        },
+        "entries": [
+          {
+            "id": "hsk2-course-l05-v015",
+            "item_number": 14,
+            "hanzi": "奶茶",
+            "pinyin": "nǎichá",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "bubble tea"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 58,
+              "printed_page": 42
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l05-v016",
+            "item_number": 15,
+            "hanzi": "跟",
+            "pinyin": "gēn",
+            "part_of_speech": [
+              "prep.",
+              "conj."
+            ],
+            "definitions": {
+              "en": "with; and"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 58,
+              "printed_page": 42
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l05-s16",
+      "type": "grammar",
+      "order": 16,
+      "title": {
+        "zh": "小语讲堂",
+        "en": "Xiaoyu’s Classroom"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 59,
+        "printed_page": 43
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "points": [
+          {
+            "id": "hsk2-course-l05-g03",
+            "number": 3,
+            "topic_zh": "固定格式“都……了”",
+            "topic_en": "Fixed Pattern “都……了”",
+            "explanation_zh": "固定格式“都……了”表示已经、达到，一般含有强调或者不满的语气。例如：",
+            "explanation_en": "The fixed pattern “都……了” conveys meanings such as “already” or “up to a certain point”, and generally carries a tone of emphasis or dissatisfaction. For example:",
+            "examples": [
+              {
+                "id": "hsk2-course-l05-ge13",
+                "number": 1,
+                "hanzi": "都12点了，我们吃饭吧。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 59,
+                  "printed_page": 43
+                }
+              },
+              {
+                "id": "hsk2-course-l05-ge14",
+                "number": 2,
+                "hanzi": "都8点半了，你还不起床吗？",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 59,
+                  "printed_page": 43
+                }
+              },
+              {
+                "id": "hsk2-course-l05-ge15",
+                "number": 3,
+                "hanzi": "我都去过北京了，不想再去了。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 59,
+                  "printed_page": 43
+                }
+              }
+            ],
+            "table": null,
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 59,
+              "printed_page": 43
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l05-s17",
+      "type": "exercise",
+      "order": 17,
+      "title": {
+        "zh": "完成对话",
+        "en": "Complete the dialogues"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 59,
+        "printed_page": 43
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk2-course-l05-ex08",
+            "number": 1,
+            "prompt_zh": "完成对话。",
+            "prompt_en": "Complete the dialogues.",
+            "exercise_type": "dialogue_completion",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk2-course-l05-ex08-i01",
+                "number": 1,
+                "prompt_zh": "A：____，我们快走吧。\nB：没事，9点前到就不晚。"
+              },
+              {
+                "id": "hsk2-course-l05-ex08-i02",
+                "number": 2,
+                "prompt_zh": "A：你这么晚回来，我们____。\nB：没关系，我在公司吃饭了。"
+              },
+              {
+                "id": "hsk2-course-l05-ex08-i03",
+                "number": 3,
+                "prompt_zh": "A：你的病____，为什么还不去上班？\nB：我想再休息休息。"
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 59,
+              "printed_page": 43
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l05-s18",
+      "type": "exercise",
+      "order": 18,
+      "title": {
+        "zh": "课文4",
+        "en": "Text 4"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 59,
+        "printed_page": 43
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk2-course-l05-ex09",
+            "number": 1,
+            "prompt_zh": "听两遍课文，判断正误。",
+            "prompt_en": "Listen to the text twice and decide if the statements are true or false.",
+            "exercise_type": "true_false",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk2-course-l05-ex09-i01",
+                "number": 1,
+                "prompt_zh": "回国前，白家月请王一雪到饭店吃饭。（ ）"
+              },
+              {
+                "id": "hsk2-course-l05-ex09-i02",
+                "number": 2,
+                "prompt_zh": "因为白家月喜欢喝奶茶，所以爷爷准备了奶茶。（ ）"
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 59,
+              "printed_page": 43
+            },
+            "audio": {
+              "track_indicator": "5-7",
+              "available": true,
+              "asset_uri": "assets/audio/hsk2-course/lesson-05/5-7.mp3"
+            }
+          }
+        ],
+        "context": {
+          "zh": "在宾馆，白家月给李文发信息。",
+          "en": "At the hotel, Bai Jiayue was sending a message to Li Wen."
+        }
+      }
+    },
+    {
+      "id": "hsk2-course-l05-s19",
+      "type": "text",
+      "order": 19,
+      "title": {
+        "zh": "课文4",
+        "en": "Text 4"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 59,
+        "printed_page": 43
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "subtype": "passage",
+        "context": {
+          "zh": "在宾馆，白家月给李文发信息。",
+          "en": "At the hotel, Bai Jiayue was sending a message to Li Wen."
+        },
+        "track_indicator": "5-7",
+        "audio": {
+          "track_indicator": "5-7",
+          "available": true,
+          "asset_uri": "assets/audio/hsk2-course/lesson-05/5-7.mp3"
+        },
+        "lines": [
+          {
+            "id": "hsk2-course-l05-t022",
+            "speaker": null,
+            "hanzi": "回国前一天，我们去一雪姐家了。",
+            "pinyin": "Huí guó qián yì tiān, wǒmen qù Yīxuě jiě jiā le.",
+            "translation": "The day before we returned to our countries, we visited Sister Yixue’s home.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 59,
+              "printed_page": 43
+            }
+          },
+          {
+            "id": "hsk2-course-l05-t023",
+            "speaker": null,
+            "hanzi": "到她家的时候，饭菜都做好了。",
+            "pinyin": "Dào tā jiā de shíhou, fàncài dōu zuòhǎo le.",
+            "translation": "When we arrived, the food was already prepared.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 59,
+              "printed_page": 43
+            }
+          },
+          {
+            "id": "hsk2-course-l05-t024",
+            "speaker": null,
+            "hanzi": "刘爷爷还准备了奶茶。",
+            "pinyin": "Liú yéye hái zhǔnbèile nǎichá.",
+            "translation": "Grandpa Liu had also prepared bubble tea for us.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 59,
+              "printed_page": 43
+            }
+          },
+          {
+            "id": "hsk2-course-l05-t025",
+            "speaker": null,
+            "hanzi": "因为吃了太多东西，我们吃完饭是走回酒店的。",
+            "pinyin": "Yīnwèi chīle tài duō dōngxi, wǒmen chīwán fàn shì zǒuhuí jiǔdiàn de.",
+            "translation": "Since we ate so much, we walked back to the hotel after the meal.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 59,
+              "printed_page": 43
+            }
+          }
+        ],
+        "comprehension_questions": [
+          {
+            "id": "hsk2-course-l05-q07",
+            "number": 1,
+            "question_zh": "白家月和安妮是什么时候去的王一雪家？（ ）",
+            "question_pinyin": null,
+            "options": [
+              {
+                "label": "A",
+                "text": "回国前一天"
+              },
+              {
+                "label": "B",
+                "text": "买好礼物那天"
+              },
+              {
+                "label": "C",
+                "text": "到北京第一天"
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 60,
+              "printed_page": 44
+            }
+          },
+          {
+            "id": "hsk2-course-l05-q08",
+            "number": 2,
+            "question_zh": "白家月和安妮为什么是走回酒店的？（ ）",
+            "question_pinyin": null,
+            "options": [
+              {
+                "label": "A",
+                "text": "没有公交车"
+              },
+              {
+                "label": "B",
+                "text": "要去买杯奶茶"
+              },
+              {
+                "label": "C",
+                "text": "吃了太多东西"
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 60,
+              "printed_page": 44
+            }
+          }
+        ],
+        "comprehension_prompt": {
+          "zh": "朗读课文，读后选择正确答案。",
+          "en": "Read the text and then choose the correct answer."
+        }
+      }
+    },
+    {
+      "id": "hsk2-course-l05-s20",
+      "type": "vocabulary",
+      "order": 20,
+      "title": {
+        "zh": "生词",
+        "en": "New Words"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 59,
+        "printed_page": 43
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "5-8",
+        "audio": {
+          "track_indicator": "5-8",
+          "available": true,
+          "asset_uri": "assets/audio/hsk2-course/lesson-05/5-8.mp3"
+        },
+        "entries": [
+          {
+            "id": "hsk2-course-l05-v017",
+            "item_number": 16,
+            "hanzi": "走",
+            "pinyin": "zǒu",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "walk; go"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 59,
+              "printed_page": 43
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l05-v018",
+            "item_number": 17,
+            "hanzi": "酒店",
+            "pinyin": "jiǔdiàn",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "hotel"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 59,
+              "printed_page": 43
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l05-s21",
+      "type": "exercise",
+      "order": 21,
+      "title": {
+        "zh": "综合练习",
+        "en": "Comprehensive Exercises"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 60,
+        "printed_page": 44
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk2-course-l05-ex10",
+            "number": 1,
+            "prompt_zh": "选词填空。",
+            "prompt_en": "Choose the proper words to fill in the blanks.",
+            "exercise_type": "fill_in_the_blank",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk2-course-l05-ex10-i01",
+                "number": 1,
+                "prompt_zh": "你喝过____吗？好不好喝？"
+              },
+              {
+                "id": "hsk2-course-l05-ex10-i02",
+                "number": 2,
+                "prompt_zh": "桌子____有一个绿色的书包。"
+              },
+              {
+                "id": "hsk2-course-l05-ex10-i03",
+                "number": 3,
+                "prompt_zh": "同学们，____我来。看，这是我们的新教室。"
+              },
+              {
+                "id": "hsk2-course-l05-ex10-i04",
+                "number": 4,
+                "prompt_zh": "A：家月，我不想打车，想____回学校。\nB：好啊，没问题。"
+              },
+              {
+                "id": "hsk2-course-l05-ex10-i05",
+                "number": 5,
+                "prompt_zh": "A：公交车还没来，我们还是打车去吧。\nB：再____一下吧。"
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 60,
+              "printed_page": 44
+            },
+            "word_bank": [
+              {
+                "label": "A",
+                "hanzi": "奶茶"
+              },
+              {
+                "label": "B",
+                "hanzi": "下面"
+              },
+              {
+                "label": "C",
+                "hanzi": "等"
+              },
+              {
+                "label": "D",
+                "hanzi": "走"
+              },
+              {
+                "label": "E",
+                "hanzi": "跟"
+              }
+            ]
+          },
+          {
+            "id": "hsk2-course-l05-ex11",
+            "number": 2,
+            "prompt_zh": "用本课新学的词语和语言点描述图片。",
+            "prompt_en": "Describe the pictures using the newly-learned words and language points in this lesson.",
+            "exercise_type": "picture_description",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk2-course-l05-ex11-i01",
+                "number": 1,
+                "prompt_zh": "____，你还不起来？"
+              },
+              {
+                "id": "hsk2-course-l05-ex11-i02",
+                "number": 2,
+                "prompt_zh": "他们要看电影，现在已经____。"
+              },
+              {
+                "id": "hsk2-course-l05-ex11-i03",
+                "number": 3,
+                "prompt_zh": "晚饭____就做好了，你去洗洗手，准备吃饭吧。"
+              },
+              {
+                "id": "hsk2-course-l05-ex11-i04",
+                "number": 4,
+                "prompt_zh": "她____一个苹果。"
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 60,
+              "printed_page": 44
+            },
+            "visual": {
+              "available": false,
+              "note": "The printed pictures are not bundled."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l05-s22",
+      "type": "classroom_activity",
+      "order": 22,
+      "title": {
+        "zh": "课堂活动",
+        "en": "Classroom Activity"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 61,
+        "printed_page": 45
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "activity_title_zh": "角色扮演",
+        "activity_title_en": "Role-Play",
+        "instructions_zh": "四人一组，一人扮演主人，两人扮演家庭成员，一人扮演客人。客人来家里做客，大家互相打招呼，主人给家里人介绍客人，主人招待客人，等等。尽可能使用本课所学生词和语法。",
+        "instructions_en": "Work in groups of four. One student plays the host, two play family members, and one plays the guest. The guest comes to visit the host’s home. Everyone exchanges greetings; the host introduces the guest to the family members and entertains the guest, and so on. Try to use the vocabulary and grammar learned in this lesson as much as possible.",
+        "example": "A：天中，快进来！\nB：谢谢，你家真漂亮啊！\n……"
+      }
+    },
+    {
+      "id": "hsk2-course-l05-s23",
+      "type": "other",
+      "order": 23,
+      "title": {
+        "zh": "小语的彩蛋",
+        "en": "Xiaoyu’s Bonus Content"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 61,
+        "printed_page": 45
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "topic_zh": "中国人打招呼的方式",
+        "topic_en": "The Way Chinese People Greet Each Other",
+        "video": {
+          "track_indicator": "5-1",
+          "available": false,
+          "asset_uri": null,
+          "note": "The printed page links to a video that is not bundled."
+        }
+      }
+    }
+  ]
+}

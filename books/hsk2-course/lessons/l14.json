@@ -1,0 +1,2011 @@
+{
+  "schema_version": "1.0.0",
+  "id": "hsk2-course-l14",
+  "book_id": "hsk2-course",
+  "lesson_number": 14,
+  "title": {
+    "zh": "一个人过年多没意思啊",
+    "en": "It's boring to celebrate the Spring Festival alone",
+    "pinyin": "Yí gè rén guònián duō méi yìsi a"
+  },
+  "source": {
+    "source_id": "hsk2-course-pdf",
+    "pdf_page_start": 137,
+    "pdf_page_end": 145,
+    "printed_page_start": 121,
+    "printed_page_end": 129
+  },
+  "extraction": {
+    "status": "completed",
+    "method": "ai_transcription_from_rendered_pages",
+    "extracted_date": "2026-12-29"
+  },
+  "sections": [
+    {
+      "id": "hsk2-course-l14-s01",
+      "type": "other",
+      "order": 1,
+      "title": {
+        "zh": "目标",
+        "en": "Objectives"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 137,
+        "printed_page": 121
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "objectives": [
+          {
+            "number": 1,
+            "zh": "能听懂并描述某处存在某人或某物。",
+            "en": "Be able to understand and describe the presence of a person or an object in a certain place."
+          },
+          {
+            "number": 2,
+            "zh": "能听懂并使用复合趋向补语表达动作的方向。",
+            "en": "Be able to understand and use compound complements of direction to express the direction of an action."
+          },
+          {
+            "number": 3,
+            "zh": "掌握程度副词“多”的用法，能表达程度很高的意思。",
+            "en": "Master the use of the adverb of degree “多” to express a high degree of something."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l14-s02",
+      "type": "exercise",
+      "order": 2,
+      "title": {
+        "zh": "热身",
+        "en": "Warm-Up"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 137,
+        "printed_page": 121
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk2-course-l14-ex01",
+            "number": 1,
+            "prompt_zh": "给下面的词语选择对应的图片。",
+            "prompt_en": "Match the words with the pictures.",
+            "exercise_type": "picture_matching",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 137,
+              "printed_page": 121
+            },
+            "visual": {
+              "available": false,
+              "note": "The printed pictures are not bundled."
+            },
+            "word_bank": [
+              {
+                "label": "A",
+                "hanzi": "包",
+                "pinyin": "bāo"
+              },
+              {
+                "label": "B",
+                "hanzi": "女孩儿",
+                "pinyin": "nǚháir"
+              },
+              {
+                "label": "C",
+                "hanzi": "跳舞",
+                "pinyin": "tiàowǔ"
+              },
+              {
+                "label": "D",
+                "hanzi": "眼睛",
+                "pinyin": "yǎnjing"
+              }
+            ]
+          },
+          {
+            "id": "hsk2-course-l14-ex02",
+            "number": 2,
+            "prompt_zh": "看图片，说一说画面中有什么。",
+            "prompt_en": "Look at the pictures and talk about what you can see in these pictures.",
+            "exercise_type": "picture_description",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk2-course-l14-ex02-i01",
+                "number": 1,
+                "prompt_zh": "车里（chēli）：____"
+              },
+              {
+                "id": "hsk2-course-l14-ex02-i02",
+                "number": 2,
+                "prompt_zh": "手里（shǒuli）：____"
+              },
+              {
+                "id": "hsk2-course-l14-ex02-i03",
+                "number": 3,
+                "prompt_zh": "本子上（běnzi shang）：____"
+              },
+              {
+                "id": "hsk2-course-l14-ex02-i04",
+                "number": 4,
+                "prompt_zh": "门外（mén wài）：____"
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 137,
+              "printed_page": 121
+            },
+            "visual": {
+              "available": false,
+              "note": "The printed pictures are not bundled."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l14-s03",
+      "type": "exercise",
+      "order": 3,
+      "title": {
+        "zh": "课文1",
+        "en": "Text 1"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 138,
+        "printed_page": 122
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk2-course-l14-ex03",
+            "number": 1,
+            "prompt_zh": "听两遍对话，选择正确答案。",
+            "prompt_en": "Listen to the dialogue twice and choose the correct answer.",
+            "exercise_type": "multiple_choice",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk2-course-l14-ex03-i01",
+                "number": 1,
+                "prompt_zh": "李文看见哪儿有一个人？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "教室外面"
+                  },
+                  {
+                    "label": "B",
+                    "text": "王一飞家里"
+                  },
+                  {
+                    "label": "C",
+                    "text": "王一飞家楼下"
+                  }
+                ]
+              },
+              {
+                "id": "hsk2-course-l14-ex03-i02",
+                "number": 2,
+                "prompt_zh": "那个人手里拿着什么？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "黑色的包"
+                  },
+                  {
+                    "label": "B",
+                    "text": "黑色的裤子"
+                  },
+                  {
+                    "label": "C",
+                    "text": "黑色的本子"
+                  }
+                ]
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 138,
+              "printed_page": 122
+            },
+            "audio": {
+              "track_indicator": "14-1",
+              "available": true,
+              "asset_uri": "assets/audio/hsk2-course/lesson-14/14-1.mp3"
+            }
+          }
+        ],
+        "context": {
+          "zh": "在回家路上，李文和王一飞边走边聊。",
+          "en": "On their way home, Li Wen and Wang Yifei were walking and chatting."
+        }
+      }
+    },
+    {
+      "id": "hsk2-course-l14-s04",
+      "type": "text",
+      "order": 4,
+      "title": {
+        "zh": "课文1",
+        "en": "Text 1"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 138,
+        "printed_page": 122
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "subtype": "dialogue",
+        "context": {
+          "zh": "在回家路上，李文和王一飞边走边聊。",
+          "en": "On their way home, Li Wen and Wang Yifei were walking and chatting."
+        },
+        "track_indicator": "14-1",
+        "audio": {
+          "track_indicator": "14-1",
+          "available": true,
+          "asset_uri": "assets/audio/hsk2-course/lesson-14/14-1.mp3"
+        },
+        "lines": [
+          {
+            "id": "hsk2-course-l14-t001",
+            "speaker": "李文",
+            "hanzi": "王老师，你家楼下站着一个人。",
+            "pinyin": "Wáng lǎoshī, nǐ jiā lóu xià zhànzhe yí gè rén.",
+            "translation": "Ms. Wang, there’s someone standing downstairs at your building.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 138,
+              "printed_page": 122
+            }
+          },
+          {
+            "id": "hsk2-course-l14-t002",
+            "speaker": "王一飞",
+            "hanzi": "我家楼下？我看看。",
+            "pinyin": "Wǒ jiā lóu xià? Wǒ kànkan.",
+            "translation": "Downstairs at my building? Let me take a look.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 138,
+              "printed_page": 122
+            }
+          },
+          {
+            "id": "hsk2-course-l14-t003",
+            "speaker": "李文",
+            "hanzi": "那个人穿着黑色的裤子，手里还拿着一个黑色的包。",
+            "pinyin": "Nàge rén chuānzhe hēisè de kùzi, shǒuli hái názhe yí gè hēisè de bāo.",
+            "translation": "That person is wearing black pants and holding a black bag.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 138,
+              "printed_page": 122
+            }
+          },
+          {
+            "id": "hsk2-course-l14-t004",
+            "speaker": "王一飞",
+            "hanzi": "我看见那个人了，他是我男朋友。",
+            "pinyin": "Wǒ kànjiàn nàge rén le, tā shì wǒ nánpéngyou.",
+            "translation": "I see him. He is my boyfriend.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 138,
+              "printed_page": 122
+            }
+          },
+          {
+            "id": "hsk2-course-l14-t005",
+            "speaker": "李文",
+            "hanzi": "那我们快过去吧。",
+            "pinyin": "Nà wǒmen kuài guòqù ba.",
+            "translation": "Let’s go over quickly then.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 138,
+              "printed_page": 122
+            }
+          }
+        ],
+        "comprehension_questions": [
+          {
+            "id": "hsk2-course-l14-q01",
+            "number": 1,
+            "question_zh": "那个人穿着什么？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 139,
+              "printed_page": 123
+            }
+          },
+          {
+            "id": "hsk2-course-l14-q02",
+            "number": 2,
+            "question_zh": "那个人是来找谁的？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 139,
+              "printed_page": 123
+            }
+          }
+        ],
+        "comprehension_prompt": {
+          "zh": "分角色朗读对话，读后回答问题。",
+          "en": "Role-play the dialogue and then answer the questions."
+        }
+      }
+    },
+    {
+      "id": "hsk2-course-l14-s05",
+      "type": "vocabulary",
+      "order": 5,
+      "title": {
+        "zh": "生词",
+        "en": "New Words"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 138,
+        "printed_page": 122
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "14-2",
+        "audio": {
+          "track_indicator": "14-2",
+          "available": true,
+          "asset_uri": "assets/audio/hsk2-course/lesson-14/14-2.mp3"
+        },
+        "entries": [
+          {
+            "id": "hsk2-course-l14-v001",
+            "item_number": 1,
+            "hanzi": "站",
+            "pinyin": "zhàn",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "stand"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 138,
+              "printed_page": 122
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l14-v002",
+            "item_number": 2,
+            "hanzi": "包",
+            "pinyin": "bāo",
+            "part_of_speech": [
+              "n.",
+              "v.",
+              "m."
+            ],
+            "definitions": {
+              "en": "bag; wrap; bundle"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 138,
+              "printed_page": 122
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l14-s06",
+      "type": "grammar",
+      "order": 6,
+      "title": {
+        "zh": "小语讲堂",
+        "en": "Xiaoyu’s Classroom"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 139,
+        "printed_page": 123
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "points": [
+          {
+            "id": "hsk2-course-l14-g01",
+            "number": 1,
+            "topic_zh": "存现句（2）",
+            "topic_en": "Existential Sentences (2)",
+            "explanation_zh": "动态助词“着”用在动词后面可以构成存现句，动词前面是表示处所的短语，后面一般是不确指的人或事物。基本结构：处所+动词+着+人/事物。例如：",
+            "explanation_en": "The aspect particle “着” is placed after a verb to form an existential sentence. The phrase before the verb usually indicates a location, and the phrase after the verb generally refers to unspecified people or things. Basic structure: Location+Verb+着+People/Things. For example:",
+            "examples": [
+              {
+                "id": "hsk2-course-l14-ge01",
+                "number": 1,
+                "hanzi": "你家楼下站着一个人。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 139,
+                  "printed_page": 123
+                }
+              },
+              {
+                "id": "hsk2-course-l14-ge02",
+                "number": 2,
+                "hanzi": "爸爸手里拿着一杯咖啡。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 139,
+                  "printed_page": 123
+                }
+              },
+              {
+                "id": "hsk2-course-l14-ge03",
+                "number": 3,
+                "hanzi": "那间教室里坐着不少学生。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 139,
+                  "printed_page": 123
+                }
+              }
+            ],
+            "table": null,
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 139,
+              "printed_page": 123
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l14-s07",
+      "type": "exercise",
+      "order": 7,
+      "title": {
+        "zh": "完成对话",
+        "en": "Complete the dialogues"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 139,
+        "printed_page": 123
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk2-course-l14-ex04",
+            "number": 1,
+            "prompt_zh": "完成对话。",
+            "prompt_en": "Complete the dialogues.",
+            "exercise_type": "dialogue_completion",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk2-course-l14-ex04-i01",
+                "number": 1,
+                "prompt_zh": "A：楼下____，他说他是来找你的。\nB：好，我下去看看。"
+              },
+              {
+                "id": "hsk2-course-l14-ex04-i02",
+                "number": 2,
+                "prompt_zh": "A：本子上面写着什么？\nB：____。"
+              },
+              {
+                "id": "hsk2-course-l14-ex04-i03",
+                "number": 3,
+                "prompt_zh": "A：天中，你的椅子上____，你认识他吗？\nB：不认识，我们过去问问他。"
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 139,
+              "printed_page": 123
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l14-s08",
+      "type": "exercise",
+      "order": 8,
+      "title": {
+        "zh": "课文2",
+        "en": "Text 2"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 139,
+        "printed_page": 123
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk2-course-l14-ex05",
+            "number": 1,
+            "prompt_zh": "听两遍对话，选择正确答案。",
+            "prompt_en": "Listen to the dialogue twice and choose the correct answer.",
+            "exercise_type": "multiple_choice",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk2-course-l14-ex05-i01",
+                "number": 1,
+                "prompt_zh": "杨同乐为什么来找王一飞？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "跟她一起过年"
+                  },
+                  {
+                    "label": "B",
+                    "text": "来见她的朋友"
+                  },
+                  {
+                    "label": "C",
+                    "text": "送给她新年礼物"
+                  }
+                ]
+              },
+              {
+                "id": "hsk2-course-l14-ex05-i02",
+                "number": 2,
+                "prompt_zh": "李文住在哪儿？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "这个楼"
+                  },
+                  {
+                    "label": "B",
+                    "text": "前面那个楼"
+                  },
+                  {
+                    "label": "C",
+                    "text": "旁边那个楼"
+                  }
+                ]
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 139,
+              "printed_page": 123
+            },
+            "audio": {
+              "track_indicator": "14-3",
+              "available": true,
+              "asset_uri": "assets/audio/hsk2-course/lesson-14/14-3.mp3"
+            }
+          }
+        ],
+        "context": {
+          "zh": "在楼下，王一飞见到杨同乐。",
+          "en": "Downstairs, Wang Yifei met Yang Tongle."
+        }
+      }
+    },
+    {
+      "id": "hsk2-course-l14-s09",
+      "type": "text",
+      "order": 9,
+      "title": {
+        "zh": "课文2",
+        "en": "Text 2"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 140,
+        "printed_page": 124
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "subtype": "dialogue",
+        "context": {
+          "zh": "在楼下，王一飞见到杨同乐。",
+          "en": "Downstairs, Wang Yifei met Yang Tongle."
+        },
+        "track_indicator": "14-3",
+        "audio": {
+          "track_indicator": "14-3",
+          "available": true,
+          "asset_uri": "assets/audio/hsk2-course/lesson-14/14-3.mp3"
+        },
+        "lines": [
+          {
+            "id": "hsk2-course-l14-t006",
+            "speaker": "王一飞",
+            "hanzi": "同乐，真是你啊！上次打电话，你说有时间过来看我，没想到这么快就来了！",
+            "pinyin": "Tónglè, zhēn shì nǐ a! Shàng cì dǎ diànhuà, nǐ shuō yǒu shíjiān guòlái kàn wǒ, méi xiǎngdào zhème kuài jiù lái le!",
+            "translation": "Tongle, it really is you! Last time we talked on the phone, you said you’d visit me when you had time. I didn’t expect you to come so soon!",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 140,
+              "printed_page": 124
+            }
+          },
+          {
+            "id": "hsk2-course-l14-t007",
+            "speaker": "杨同乐",
+            "hanzi": "就要过年了，你一个人在这儿多没意思啊，所以我就早早过来了。",
+            "pinyin": "Jiù yào guònián le, nǐ yí gè rén zài zhèr duō méi yìsi a, suǒyǐ wǒ jiù zǎozǎo guòlái le.",
+            "translation": "The Spring Festival is almost here. It’s no fun for you to be here all alone, so I come here as soon as possible.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 140,
+              "printed_page": 124
+            }
+          },
+          {
+            "id": "hsk2-course-l14-t008",
+            "speaker": "王一飞",
+            "hanzi": "你能来，我太高兴了！",
+            "pinyin": "Nǐ néng lái, wǒ tài gāoxìng le!",
+            "translation": "I’m so happy you could come!",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 140,
+              "printed_page": 124
+            }
+          },
+          {
+            "id": "hsk2-course-l14-t009",
+            "speaker": "杨同乐",
+            "hanzi": "一飞，你旁边这位是？",
+            "pinyin": "Yīfēi, nǐ pángbiān zhè wèi shì?",
+            "translation": "Yifei, who’s this next to you?",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 140,
+              "printed_page": 124
+            }
+          },
+          {
+            "id": "hsk2-course-l14-t010",
+            "speaker": "王一飞",
+            "hanzi": "同乐，这是李文，他在我们学校学医。李文，这是我男朋友杨同乐。",
+            "pinyin": "Tónglè, zhè shì Lǐ Wén, tā zài wǒmen xuéxiào xué yī. Lǐ Wén, zhè shì wǒ nánpéngyou Yáng Tónglè.",
+            "translation": "Tongle, this is Li Wen. He’s studying medicine at our school. Li Wen, this is my boyfriend, Yang Tongle.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 140,
+              "printed_page": 124
+            }
+          },
+          {
+            "id": "hsk2-course-l14-t011",
+            "speaker": "杨同乐",
+            "hanzi": "李文，很高兴认识你！",
+            "pinyin": "Lǐ Wén, hěn gāoxìng rènshi nǐ!",
+            "translation": "Li Wen, nice to meet you!",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 140,
+              "printed_page": 124
+            }
+          },
+          {
+            "id": "hsk2-course-l14-t012",
+            "speaker": "李文",
+            "hanzi": "认识你我也很高兴！我家就在前面那个楼，有时间来玩。",
+            "pinyin": "Rènshi nǐ wǒ yě hěn gāoxìng! Wǒ jiā jiù zài qiánmiàn nàge lóu, yǒu shíjiān lái wán.",
+            "translation": "Nice to meet you too! My home is just in that building up ahead. Feel free to come over when you have time.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 140,
+              "printed_page": 124
+            }
+          }
+        ],
+        "comprehension_questions": [
+          {
+            "id": "hsk2-course-l14-q03",
+            "number": 1,
+            "question_zh": "杨同乐来了，王一飞高兴吗？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 140,
+              "printed_page": 124
+            }
+          },
+          {
+            "id": "hsk2-course-l14-q04",
+            "number": 2,
+            "question_zh": "王一飞是怎么给他们介绍的？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 140,
+              "printed_page": 124
+            }
+          }
+        ],
+        "comprehension_prompt": {
+          "zh": "分角色朗读对话，读后回答问题。",
+          "en": "Role-play the dialogue and then answer the questions."
+        }
+      }
+    },
+    {
+      "id": "hsk2-course-l14-s10",
+      "type": "vocabulary",
+      "order": 10,
+      "title": {
+        "zh": "生词",
+        "en": "New Words"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 140,
+        "printed_page": 124
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "14-4",
+        "audio": {
+          "track_indicator": "14-4",
+          "available": true,
+          "asset_uri": "assets/audio/hsk2-course/lesson-14/14-4.mp3"
+        },
+        "entries": [
+          {
+            "id": "hsk2-course-l14-v003",
+            "item_number": 3,
+            "hanzi": "过年",
+            "pinyin": "guònián",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "celebrate the Spring Festival"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 140,
+              "printed_page": 124
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l14-v004",
+            "item_number": 4,
+            "hanzi": "没意思",
+            "pinyin": "méi yìsi",
+            "part_of_speech": [],
+            "definitions": {
+              "en": "boring"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 140,
+              "printed_page": 124
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l14-v005",
+            "item_number": 5,
+            "hanzi": "位",
+            "pinyin": "wèi",
+            "part_of_speech": [
+              "m."
+            ],
+            "definitions": {
+              "en": "used in deferential reference to people"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 140,
+              "printed_page": 124
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l14-v006",
+            "item_number": 6,
+            "hanzi": "前面",
+            "pinyin": "qiánmiàn",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "front"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 140,
+              "printed_page": 124
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l14-s11",
+      "type": "grammar",
+      "order": 11,
+      "title": {
+        "zh": "小语讲堂",
+        "en": "Xiaoyu’s Classroom"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 141,
+        "printed_page": 125
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "points": [
+          {
+            "id": "hsk2-course-l14-g02",
+            "number": 2,
+            "topic_zh": "程度副词“多”",
+            "topic_en": "Adverb of Degree “多”",
+            "explanation_zh": "“多”用在感叹句中，表示程度很高。例如：",
+            "explanation_en": "“多” is used in exclamatory sentences to express a high degree. For example:",
+            "examples": [
+              {
+                "id": "hsk2-course-l14-ge04",
+                "number": 1,
+                "hanzi": "你一个人在这儿多没意思啊！",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 141,
+                  "printed_page": 125
+                }
+              },
+              {
+                "id": "hsk2-course-l14-ge05",
+                "number": 2,
+                "hanzi": "我们一起去多好啊！",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 141,
+                  "printed_page": 125
+                }
+              },
+              {
+                "id": "hsk2-course-l14-ge06",
+                "number": 3,
+                "hanzi": "多好看啊！买这件吧。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 141,
+                  "printed_page": 125
+                }
+              }
+            ],
+            "table": null,
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 141,
+              "printed_page": 125
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l14-s12",
+      "type": "exercise",
+      "order": 12,
+      "title": {
+        "zh": "完成对话",
+        "en": "Complete the dialogues"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 141,
+        "printed_page": 125
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk2-course-l14-ex06",
+            "number": 1,
+            "prompt_zh": "完成对话。",
+            "prompt_en": "Complete the dialogues.",
+            "exercise_type": "dialogue_completion",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk2-course-l14-ex06-i01",
+                "number": 1,
+                "prompt_zh": "A：你这本书____啊！\nB：是很新，可能没人爱看吧。"
+              },
+              {
+                "id": "hsk2-course-l14-ex06-i02",
+                "number": 2,
+                "prompt_zh": "A：你看，孩子们____啊！\nB：是啊，他们最喜欢在外边玩了。"
+              },
+              {
+                "id": "hsk2-course-l14-ex06-i03",
+                "number": 3,
+                "prompt_zh": "A：别买了，这块手表____！\nB：没关系，你喜欢就买。"
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 141,
+              "printed_page": 125
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l14-s13",
+      "type": "exercise",
+      "order": 13,
+      "title": {
+        "zh": "课文3",
+        "en": "Text 3"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 141,
+        "printed_page": 125
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk2-course-l14-ex07",
+            "number": 1,
+            "prompt_zh": "听两遍对话，选择正确答案。",
+            "prompt_en": "Listen to the dialogue twice and choose the correct answer.",
+            "exercise_type": "multiple_choice",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk2-course-l14-ex07-i01",
+                "number": 1,
+                "prompt_zh": "王一飞的房子怎么样？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "很不错"
+                  },
+                  {
+                    "label": "B",
+                    "text": "不太大"
+                  },
+                  {
+                    "label": "C",
+                    "text": "离学校不近"
+                  }
+                ]
+              },
+              {
+                "id": "hsk2-course-l14-ex07-i02",
+                "number": 2,
+                "prompt_zh": "王一飞教楼下的小孩儿做什么？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "打篮球"
+                  },
+                  {
+                    "label": "B",
+                    "text": "学中文"
+                  },
+                  {
+                    "label": "C",
+                    "text": "做中国菜"
+                  }
+                ]
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 141,
+              "printed_page": 125
+            },
+            "audio": {
+              "track_indicator": "14-5",
+              "available": true,
+              "asset_uri": "assets/audio/hsk2-course/lesson-14/14-5.mp3"
+            }
+          }
+        ],
+        "context": {
+          "zh": "在王一飞家里，王一飞和杨同乐在客厅聊天儿。",
+          "en": "At Wang Yifei’s home, Wang Yifei and Yang Tongle were chatting in the living room."
+        }
+      }
+    },
+    {
+      "id": "hsk2-course-l14-s14",
+      "type": "text",
+      "order": 14,
+      "title": {
+        "zh": "课文3",
+        "en": "Text 3"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 142,
+        "printed_page": 126
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "subtype": "dialogue",
+        "context": {
+          "zh": "在王一飞家里，王一飞和杨同乐在客厅聊天儿。",
+          "en": "At Wang Yifei’s home, Wang Yifei and Yang Tongle were chatting in the living room."
+        },
+        "track_indicator": "14-5",
+        "audio": {
+          "track_indicator": "14-5",
+          "available": true,
+          "asset_uri": "assets/audio/hsk2-course/lesson-14/14-5.mp3"
+        },
+        "lines": [
+          {
+            "id": "hsk2-course-l14-t013",
+            "speaker": "杨同乐",
+            "hanzi": "一飞，你住的房子真不错，很大，离学校也不远。",
+            "pinyin": "Yīfēi, nǐ zhù de fángzi zhēn búcuò, hěn dà, lí xuéxiào yě bù yuǎn.",
+            "translation": "Yifei, your house is really nice, very big, and not far from school.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 142,
+              "printed_page": 126
+            }
+          },
+          {
+            "id": "hsk2-course-l14-t014",
+            "speaker": "王一飞",
+            "hanzi": "是啊！我楼下还住着一家中国人，他们人很好。",
+            "pinyin": "Shì a! Wǒ lóu xià hái zhùzhe yì jiā Zhōngguó rén, tāmen rén hěn hǎo.",
+            "translation": "Yes! There’s a Chinese family living downstairs, and they are very nice.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 142,
+              "printed_page": 126
+            }
+          },
+          {
+            "id": "hsk2-course-l14-t015",
+            "speaker": "杨同乐",
+            "hanzi": "这样你有事情就可以找他们帮忙。",
+            "pinyin": "Zhèyàng nǐ yǒu shìqing jiù kěyǐ zhǎo tāmen bāngmáng.",
+            "translation": "Then you can ask them for help if you ever need anything.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 142,
+              "printed_page": 126
+            }
+          },
+          {
+            "id": "hsk2-course-l14-t016",
+            "speaker": "王一飞",
+            "hanzi": "对，我也帮他们家的小孩儿学中文。",
+            "pinyin": "Duì, wǒ yě bāng tāmen jiā de xiǎoháir xué Zhōngwén.",
+            "translation": "Yes, I also help their child learn Chinese.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 142,
+              "printed_page": 126
+            }
+          },
+          {
+            "id": "hsk2-course-l14-t017",
+            "speaker": "杨同乐",
+            "hanzi": "我记得你跟我说过，是个女孩儿，学得也很好。",
+            "pinyin": "Wǒ jìde nǐ gēn wǒ shuōguo, shì gè nǚháir, xué de yě hěn hǎo.",
+            "translation": "I remember you told me that child was a girl, and she learned so well.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 142,
+              "printed_page": 126
+            }
+          },
+          {
+            "id": "hsk2-course-l14-t018",
+            "speaker": "王一飞",
+            "hanzi": "没错，她经常跑上来找我玩。",
+            "pinyin": "Méi cuò, tā jīngcháng pǎo shànglái zhǎo wǒ wán.",
+            "translation": "Exactly, she often comes upstairs to play with me.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 142,
+              "printed_page": 126
+            }
+          },
+          {
+            "id": "hsk2-course-l14-t019",
+            "speaker": "杨同乐",
+            "hanzi": "你问问他们什么时候有时间，我请他们吃个饭。",
+            "pinyin": "Nǐ wènwen tāmen shénme shíhou yǒu shíjiān, wǒ qǐng tāmen chī gè fàn.",
+            "translation": "You can ask them when they’re free, and I’ll treat them to a meal.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 142,
+              "printed_page": 126
+            }
+          }
+        ],
+        "comprehension_questions": [
+          {
+            "id": "hsk2-course-l14-q05",
+            "number": 1,
+            "question_zh": "王一飞家楼下住着什么人？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 142,
+              "printed_page": 126
+            }
+          },
+          {
+            "id": "hsk2-course-l14-q06",
+            "number": 2,
+            "question_zh": "杨同乐要请楼下的人做什么？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 142,
+              "printed_page": 126
+            }
+          }
+        ],
+        "comprehension_prompt": {
+          "zh": "分角色朗读对话，读后回答问题。",
+          "en": "Role-play the dialogue and then answer the questions."
+        }
+      }
+    },
+    {
+      "id": "hsk2-course-l14-s15",
+      "type": "vocabulary",
+      "order": 15,
+      "title": {
+        "zh": "生词",
+        "en": "New Words"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 142,
+        "printed_page": 126
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "14-6",
+        "audio": {
+          "track_indicator": "14-6",
+          "available": true,
+          "asset_uri": "assets/audio/hsk2-course/lesson-14/14-6.mp3"
+        },
+        "entries": [
+          {
+            "id": "hsk2-course-l14-v007",
+            "item_number": 7,
+            "hanzi": "房子",
+            "pinyin": "fángzi",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "house"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 142,
+              "printed_page": 126
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l14-v008",
+            "item_number": 8,
+            "hanzi": "小孩儿",
+            "pinyin": "xiǎoháir",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "child; kid"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 142,
+              "printed_page": 126
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l14-v009",
+            "item_number": 9,
+            "hanzi": "女孩儿",
+            "pinyin": "nǚháir",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "girl"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 142,
+              "printed_page": 126
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l14-s16",
+      "type": "grammar",
+      "order": 16,
+      "title": {
+        "zh": "小语讲堂",
+        "en": "Xiaoyu’s Classroom"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 143,
+        "printed_page": 127
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "points": [
+          {
+            "id": "hsk2-course-l14-g03",
+            "number": 3,
+            "topic_zh": "复合趋向补语",
+            "topic_en": "Compound Complement of Direction",
+            "explanation_zh": "“上、下、进、出、回、过”加上“来/去”，以及“起来”，用在动词后，可以构成复合趋向补语，表示动作的方向。例如：\n当动词带宾语时，有两种情况：（1）宾语是地点名词，放在“来/去”前面；（2）宾语是事物名词，放在“来/去”前后都可以。例如：",
+            "explanation_en": "Verbs “上”, “下”, “进”, “出”, “回”, and “过”, combined with “来”, “去”, and “起来” are used after a verb to form compound complements of direction, indicating the direction of an action. For example:\nWhen the verb takes an object, there are two cases: (1) if the object is a location noun, it is placed before “来/去”; (2) if the object is a thing noun, it can be placed either before or after “来/去”. For example:",
+            "examples": [
+              {
+                "id": "hsk2-course-l14-ge07",
+                "number": 1,
+                "hanzi": "她经常跑上来找我玩。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 143,
+                  "printed_page": 127
+                }
+              },
+              {
+                "id": "hsk2-course-l14-ge08",
+                "number": 2,
+                "hanzi": "楼不高，我们走上去吧。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 143,
+                  "printed_page": 127
+                }
+              },
+              {
+                "id": "hsk2-course-l14-ge09",
+                "number": 3,
+                "hanzi": "一听到老师叫他的名字，他就站起来了。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 143,
+                  "printed_page": 127
+                }
+              },
+              {
+                "id": "hsk2-course-l14-ge10",
+                "number": 1,
+                "hanzi": "同学们都走出教室去了。",
+                "pinyin": null,
+                "translation": null,
+                "group": 2,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 143,
+                  "printed_page": 127
+                }
+              },
+              {
+                "id": "hsk2-course-l14-ge11",
+                "number": 2,
+                "hanzi": "妈妈让我买回一些菜来。",
+                "pinyin": null,
+                "translation": null,
+                "group": 2,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 143,
+                  "printed_page": 127
+                }
+              },
+              {
+                "id": "hsk2-course-l14-ge12",
+                "number": 3,
+                "hanzi": "白家月从书包里找出来一个漂亮的本子。",
+                "pinyin": null,
+                "translation": null,
+                "group": 2,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 143,
+                  "printed_page": 127
+                }
+              }
+            ],
+            "table": null,
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 143,
+              "printed_page": 127
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l14-s17",
+      "type": "exercise",
+      "order": 17,
+      "title": {
+        "zh": "完成对话",
+        "en": "Complete the dialogues"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 143,
+        "printed_page": 127
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk2-course-l14-ex08",
+            "number": 1,
+            "prompt_zh": "完成对话。",
+            "prompt_en": "Complete the dialogues.",
+            "exercise_type": "dialogue_completion",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk2-course-l14-ex08-i01",
+                "number": 1,
+                "prompt_zh": "A：小雪呢？她不去商场吗？\nB：她早都____了，在楼下等我们呢。"
+              },
+              {
+                "id": "hsk2-course-l14-ex08-i02",
+                "number": 2,
+                "prompt_zh": "A：包里是什么东西，快____吧。\nB：就是些吃的、喝的，还能有什么？"
+              },
+              {
+                "id": "hsk2-course-l14-ex08-i03",
+                "number": 3,
+                "prompt_zh": "A：家月病了，我买了点儿药，现在给她____。\nB：你等我一下，我跟你一起过去。"
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 143,
+              "printed_page": 127
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l14-s18",
+      "type": "exercise",
+      "order": 18,
+      "title": {
+        "zh": "课文4",
+        "en": "Text 4"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 143,
+        "printed_page": 127
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk2-course-l14-ex09",
+            "number": 1,
+            "prompt_zh": "听两遍课文，判断正误。",
+            "prompt_en": "Listen to the text twice and decide if the statements are true or false.",
+            "exercise_type": "true_false",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk2-course-l14-ex09-i01",
+                "number": 1,
+                "prompt_zh": "王一飞很喜欢唱歌跳舞。（ ）"
+              },
+              {
+                "id": "hsk2-course-l14-ex09-i02",
+                "number": 2,
+                "prompt_zh": "王一飞认识杨同乐的姐姐。（ ）"
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 143,
+              "printed_page": 127
+            },
+            "audio": {
+              "track_indicator": "14-7",
+              "available": true,
+              "asset_uri": "assets/audio/hsk2-course/lesson-14/14-7.mp3"
+            }
+          }
+        ],
+        "context": {
+          "zh": "在房间，王一飞在写日记。",
+          "en": "In the room, Wang Yifei was writing in her diary."
+        }
+      }
+    },
+    {
+      "id": "hsk2-course-l14-s19",
+      "type": "text",
+      "order": 19,
+      "title": {
+        "zh": "课文4",
+        "en": "Text 4"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 144,
+        "printed_page": 128
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "subtype": "passage",
+        "context": {
+          "zh": "在房间，王一飞在写日记。",
+          "en": "In the room, Wang Yifei was writing in her diary."
+        },
+        "track_indicator": "14-7",
+        "audio": {
+          "track_indicator": "14-7",
+          "available": true,
+          "asset_uri": "assets/audio/hsk2-course/lesson-14/14-7.mp3"
+        },
+        "lines": [
+          {
+            "id": "hsk2-course-l14-t020",
+            "speaker": null,
+            "hanzi": "我男朋友姓杨，叫杨同乐。",
+            "pinyin": "Wǒ nánpéngyou xìng Yáng, jiào Yáng Tónglè.",
+            "translation": "My boyfriend’s last name is Yang, and his full name is Yang Tongle.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 144,
+              "printed_page": 128
+            }
+          },
+          {
+            "id": "hsk2-course-l14-t021",
+            "speaker": null,
+            "hanzi": "他高个子、大眼睛，唱歌唱得很好，跳舞跳得也不错。",
+            "pinyin": "Tā gāo gèzi, dà yǎnjing, chànggē chàng de hěn hǎo, tiàowǔ tiào de yě búcuò.",
+            "translation": "He is tall, has big eyes, sings very well, and is also good at dancing.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 144,
+              "printed_page": 128
+            }
+          },
+          {
+            "id": "hsk2-course-l14-t022",
+            "speaker": null,
+            "hanzi": "他和我姐姐一起工作，是姐姐介绍我们认识的。",
+            "pinyin": "Tā hé wǒ jiějie yìqǐ gōngzuò, shì jiějie jièshào wǒmen rènshi de.",
+            "translation": "He and my cousin work together, and it was my cousin who introduced us.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 144,
+              "printed_page": 128
+            }
+          },
+          {
+            "id": "hsk2-course-l14-t023",
+            "speaker": null,
+            "hanzi": "他告诉我，从见到我的第一天开始，他就喜欢上我了。",
+            "pinyin": "Tā gàosu wǒ, cóng jiàndào wǒ de dì-yī tiān kāishǐ, tā jiù xǐhuan shàng wǒ le.",
+            "translation": "He told me that he liked me from the very first day he met me.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 144,
+              "printed_page": 128
+            }
+          }
+        ],
+        "comprehension_questions": [
+          {
+            "id": "hsk2-course-l14-q07",
+            "number": 1,
+            "question_zh": "杨同乐跟谁一起工作？（ ）",
+            "question_pinyin": null,
+            "options": [
+              {
+                "label": "A",
+                "text": "王一飞"
+              },
+              {
+                "label": "B",
+                "text": "王一飞的姐姐"
+              },
+              {
+                "label": "C",
+                "text": "王一飞的朋友"
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 144,
+              "printed_page": 128
+            }
+          },
+          {
+            "id": "hsk2-course-l14-q08",
+            "number": 2,
+            "question_zh": "是谁介绍王一飞和杨同乐认识的？（ ）",
+            "question_pinyin": null,
+            "options": [
+              {
+                "label": "A",
+                "text": "他们的朋友"
+              },
+              {
+                "label": "B",
+                "text": "王一飞的姐姐"
+              },
+              {
+                "label": "C",
+                "text": "杨同乐的姐姐"
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 144,
+              "printed_page": 128
+            }
+          }
+        ],
+        "notes": [
+          {
+            "zh": "“喜欢上”表示开始喜欢，并一直喜欢下去。",
+            "en": "“喜欢上” means to start liking something and continue to like it."
+          }
+        ],
+        "comprehension_prompt": {
+          "zh": "朗读课文，读后选择正确答案。",
+          "en": "Read the text and then choose the correct answer."
+        }
+      }
+    },
+    {
+      "id": "hsk2-course-l14-s20",
+      "type": "vocabulary",
+      "order": 20,
+      "title": {
+        "zh": "生词",
+        "en": "New Words"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 144,
+        "printed_page": 128
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "14-8",
+        "audio": {
+          "track_indicator": "14-8",
+          "available": true,
+          "asset_uri": "assets/audio/hsk2-course/lesson-14/14-8.mp3"
+        },
+        "entries": [
+          {
+            "id": "hsk2-course-l14-v010",
+            "item_number": 10,
+            "hanzi": "姓",
+            "pinyin": "xìng",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "be surnamed"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 144,
+              "printed_page": 128
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l14-v011",
+            "item_number": 11,
+            "hanzi": "眼睛",
+            "pinyin": "yǎnjing",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "eye"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 144,
+              "printed_page": 128
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l14-v012",
+            "item_number": 12,
+            "hanzi": "跳舞",
+            "pinyin": "tiàowǔ",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "dance"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 144,
+              "printed_page": 128
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l14-s21",
+      "type": "exercise",
+      "order": 21,
+      "title": {
+        "zh": "综合练习",
+        "en": "Comprehensive Exercises"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 144,
+        "printed_page": 128
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk2-course-l14-ex10",
+            "number": 1,
+            "prompt_zh": "选词填空。",
+            "prompt_en": "Choose the proper words to fill in the blanks.",
+            "exercise_type": "fill_in_the_blank",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk2-course-l14-ex10-i01",
+                "number": 1,
+                "prompt_zh": "他儿子的____大大的，很漂亮。"
+              },
+              {
+                "id": "hsk2-course-l14-ex10-i02",
+                "number": 2,
+                "prompt_zh": "他已经几年没回国了，今年想回国____。"
+              },
+              {
+                "id": "hsk2-course-l14-ex10-i03",
+                "number": 3,
+                "prompt_zh": "我从小就跟老师学____，学了十多年了。"
+              },
+              {
+                "id": "hsk2-course-l14-ex10-i04",
+                "number": 4,
+                "prompt_zh": "A：请你介绍一下自己。\nB：我____李，叫李明，是从上海来的。"
+              },
+              {
+                "id": "hsk2-course-l14-ex10-i05",
+                "number": 5,
+                "prompt_zh": "A：您好！请问，就您一____吗？\nB：还有个朋友，他一来我们就点菜。"
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 144,
+              "printed_page": 128
+            },
+            "word_bank": [
+              {
+                "label": "A",
+                "hanzi": "位"
+              },
+              {
+                "label": "B",
+                "hanzi": "过年"
+              },
+              {
+                "label": "C",
+                "hanzi": "跳舞"
+              },
+              {
+                "label": "D",
+                "hanzi": "姓"
+              },
+              {
+                "label": "E",
+                "hanzi": "眼睛"
+              }
+            ]
+          },
+          {
+            "id": "hsk2-course-l14-ex11",
+            "number": 2,
+            "prompt_zh": "用本课新学的词语和语言点描述图片。",
+            "prompt_en": "Describe the pictures using the newly-learned words and language points in this lesson.",
+            "exercise_type": "picture_description",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk2-course-l14-ex11-i01",
+                "number": 1,
+                "prompt_zh": "上课前，她____给大家唱了个歌。"
+              },
+              {
+                "id": "hsk2-course-l14-ex11-i02",
+                "number": 2,
+                "prompt_zh": "跟好朋友一起玩，他____高兴啊！"
+              },
+              {
+                "id": "hsk2-course-l14-ex11-i03",
+                "number": 3,
+                "prompt_zh": "他的本子上____一个房子。"
+              },
+              {
+                "id": "hsk2-course-l14-ex11-i04",
+                "number": 4,
+                "prompt_zh": "房子____站着几个人。"
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 145,
+              "printed_page": 129
+            },
+            "visual": {
+              "available": false,
+              "note": "The printed pictures are not bundled."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l14-s22",
+      "type": "classroom_activity",
+      "order": 22,
+      "title": {
+        "zh": "课堂活动",
+        "en": "Classroom Activity"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 145,
+        "printed_page": 129
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "activity_title_zh": "双人活动",
+        "activity_title_en": "Pair Work",
+        "instructions_zh": "两人一组，模拟帮朋友看房子的场景，互相说明房子的优点、缺点，等等。尽可能使用本课所学生词和语法。",
+        "instructions_en": "Work in pairs. Role-play a scenario where you help a friend look at a house, and explain its advantages and disadvantages, and so on. Try to use the vocabulary and grammar learned in this lesson as much as possible.",
+        "example": "A：你帮我看看，这个房子怎么样？\nB：不错，房子很大，还有两个洗手间。\n……"
+      }
+    }
+  ]
+}

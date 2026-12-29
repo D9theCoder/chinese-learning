@@ -1,0 +1,339 @@
+{
+  "schema_version": "1.0.0",
+  "id": "hsk3-course",
+  "title": {
+    "zh": "新HSK教程 3",
+    "en": "New HSK Course 3"
+  },
+  "edition": "2026年2月第1版 / 2026年2月第1次印刷",
+  "course_name": "New HSK Course 3",
+  "source_pdf": {
+    "filename": "hsk-course-3.pdf",
+    "physical_page_count": 212,
+    "sha256": "0056c250bdccaa9db957cbe3f795823ee5f138bad8242a4c0f82a5b9f23f2fee",
+    "has_embedded_text_layer": true
+  },
+  "physical_page_count": 212,
+  "languages": [
+    "zh-Hans",
+    "en"
+  ],
+  "printed_page_mapping": {
+    "formula": "printed_page = pdf_page - 12",
+    "first_printed_page_pdf": 13,
+    "last_printed_page_pdf": 209,
+    "front_matter_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ]
+  },
+  "coverage_status": {
+    "total_planned_lessons_in_toc": 18,
+    "present_lessons_count": 18,
+    "present_lesson_ids": [
+      "hsk3-course-l01",
+      "hsk3-course-l02",
+      "hsk3-course-l03",
+      "hsk3-course-l04",
+      "hsk3-course-l05",
+      "hsk3-course-l06",
+      "hsk3-course-l07",
+      "hsk3-course-l08",
+      "hsk3-course-l09",
+      "hsk3-course-l10",
+      "hsk3-course-l11",
+      "hsk3-course-l12",
+      "hsk3-course-l13",
+      "hsk3-course-l14",
+      "hsk3-course-l15",
+      "hsk3-course-l16",
+      "hsk3-course-l17",
+      "hsk3-course-l18"
+    ],
+    "notes": "All 18 lessons and all appendices (PDF pages 13-209) are present, transcribed from the page images. Front matter (PDF pages 1-12) and back matter (PDF pages 210-212) are not transcribed. The book prints no answer key; AI-suggested word-bank answers are kept apart in answer-key-ai-draft.json. Printed pictures and bonus videos are not bundled."
+  },
+  "lessons": [
+    {
+      "lesson_number": 1,
+      "id": "hsk3-course-l01",
+      "file": "lessons/l01.json",
+      "title": {
+        "zh": "我们去机场接你们",
+        "en": "We will pick you up at the airport"
+      },
+      "pdf_page_start": 13,
+      "pdf_page_end": 21,
+      "printed_page_start": 1,
+      "printed_page_end": 9
+    },
+    {
+      "lesson_number": 2,
+      "id": "hsk3-course-l02",
+      "file": "lessons/l02.json",
+      "title": {
+        "zh": "你们想吃什么就点什么",
+        "en": "You can order whatever you feel like"
+      },
+      "pdf_page_start": 22,
+      "pdf_page_end": 30,
+      "printed_page_start": 10,
+      "printed_page_end": 18
+    },
+    {
+      "lesson_number": 3,
+      "id": "hsk3-course-l03",
+      "file": "lessons/l03.json",
+      "title": {
+        "zh": "这个小区挺好的",
+        "en": "This neighborhood is pretty nice"
+      },
+      "pdf_page_start": 31,
+      "pdf_page_end": 40,
+      "printed_page_start": 19,
+      "printed_page_end": 28
+    },
+    {
+      "lesson_number": 4,
+      "id": "hsk3-course-l04",
+      "file": "lessons/l04.json",
+      "title": {
+        "zh": "这家宾馆跟别的都不一样",
+        "en": "This hotel is unlike any other"
+      },
+      "pdf_page_start": 41,
+      "pdf_page_end": 49,
+      "printed_page_start": 29,
+      "printed_page_end": 37
+    },
+    {
+      "lesson_number": 5,
+      "id": "hsk3-course-l05",
+      "file": "lessons/l05.json",
+      "title": {
+        "zh": "这样的照片才好看",
+        "en": "Photos like these are the best"
+      },
+      "pdf_page_start": 50,
+      "pdf_page_end": 58,
+      "printed_page_start": 38,
+      "printed_page_end": 46
+    },
+    {
+      "lesson_number": 6,
+      "id": "hsk3-course-l06",
+      "file": "lessons/l06.json",
+      "title": {
+        "zh": "高铁上还可以点外卖",
+        "en": "You can even order takeout on a high-speed train"
+      },
+      "pdf_page_start": 59,
+      "pdf_page_end": 68,
+      "printed_page_start": 47,
+      "printed_page_end": 56
+    },
+    {
+      "lesson_number": 7,
+      "id": "hsk3-course-l07",
+      "file": "lessons/l07.json",
+      "title": {
+        "zh": "那条裙子比短裤更好看",
+        "en": "That skirt looks better than the shorts"
+      },
+      "pdf_page_start": 69,
+      "pdf_page_end": 78,
+      "printed_page_start": 57,
+      "printed_page_end": 66
+    },
+    {
+      "lesson_number": 8,
+      "id": "hsk3-course-l08",
+      "file": "lessons/l08.json",
+      "title": {
+        "zh": "今天我出院了",
+        "en": "Today I was discharged from the hospital"
+      },
+      "pdf_page_start": 79,
+      "pdf_page_end": 87,
+      "printed_page_start": 67,
+      "printed_page_end": 75
+    },
+    {
+      "lesson_number": 9,
+      "id": "hsk3-course-l09",
+      "file": "lessons/l09.json",
+      "title": {
+        "zh": "打不好没关系",
+        "en": "It doesn't matter if you don't play well"
+      },
+      "pdf_page_start": 88,
+      "pdf_page_end": 97,
+      "printed_page_start": 76,
+      "printed_page_end": 85
+    },
+    {
+      "lesson_number": 10,
+      "id": "hsk3-course-l10",
+      "file": "lessons/l10.json",
+      "title": {
+        "zh": "你明天再把书还给我",
+        "en": "You can return the book to me tomorrow"
+      },
+      "pdf_page_start": 98,
+      "pdf_page_end": 106,
+      "printed_page_start": 86,
+      "printed_page_end": 94
+    },
+    {
+      "lesson_number": 11,
+      "id": "hsk3-course-l11",
+      "file": "lessons/l11.json",
+      "title": {
+        "zh": "看来我没办法解决这个问题",
+        "en": "It seems I can't solve this problem"
+      },
+      "pdf_page_start": 107,
+      "pdf_page_end": 115,
+      "printed_page_start": 95,
+      "printed_page_end": 103
+    },
+    {
+      "lesson_number": 12,
+      "id": "hsk3-course-l12",
+      "file": "lessons/l12.json",
+      "title": {
+        "zh": "这个季节天气变化很快",
+        "en": "The weather changes rapidly in this season"
+      },
+      "pdf_page_start": 116,
+      "pdf_page_end": 126,
+      "printed_page_start": 104,
+      "printed_page_end": 114
+    },
+    {
+      "lesson_number": 13,
+      "id": "hsk3-course-l13",
+      "file": "lessons/l13.json",
+      "title": {
+        "zh": "我的新邻居来自英国",
+        "en": "My new neighbors come from the UK"
+      },
+      "pdf_page_start": 127,
+      "pdf_page_end": 135,
+      "printed_page_start": 115,
+      "printed_page_end": 123
+    },
+    {
+      "lesson_number": 14,
+      "id": "hsk3-course-l14",
+      "file": "lessons/l14.json",
+      "title": {
+        "zh": "这本书被别人借走了",
+        "en": "This book is checked out"
+      },
+      "pdf_page_start": 136,
+      "pdf_page_end": 144,
+      "printed_page_start": 124,
+      "printed_page_end": 132
+    },
+    {
+      "lesson_number": 15,
+      "id": "hsk3-course-l15",
+      "file": "lessons/l15.json",
+      "title": {
+        "zh": "我是半个南京人",
+        "en": "I am basically half a Nanjing local"
+      },
+      "pdf_page_start": 145,
+      "pdf_page_end": 155,
+      "printed_page_start": 133,
+      "printed_page_end": 143
+    },
+    {
+      "lesson_number": 16,
+      "id": "hsk3-course-l16",
+      "file": "lessons/l16.json",
+      "title": {
+        "zh": "我听说有的熊猫出国了",
+        "en": "I heard that some pandas have gone abroad"
+      },
+      "pdf_page_start": 156,
+      "pdf_page_end": 165,
+      "printed_page_start": 144,
+      "printed_page_end": 153
+    },
+    {
+      "lesson_number": 17,
+      "id": "hsk3-course-l17",
+      "file": "lessons/l17.json",
+      "title": {
+        "zh": "我要多向认真的人学习",
+        "en": "I will learn from people who are careful"
+      },
+      "pdf_page_start": 166,
+      "pdf_page_end": 174,
+      "printed_page_start": 154,
+      "printed_page_end": 162
+    },
+    {
+      "lesson_number": 18,
+      "id": "hsk3-course-l18",
+      "file": "lessons/l18.json",
+      "title": {
+        "zh": "我学会了包饺子",
+        "en": "I've learned how to make jiaozi"
+      },
+      "pdf_page_start": 175,
+      "pdf_page_end": 185,
+      "printed_page_start": 163,
+      "printed_page_end": 173
+    }
+  ],
+  "appendices": [
+    {
+      "id": "hsk3-course-app-pos",
+      "file": "appendices/abbreviations-of-parts-of-speech.json",
+      "title": "词性对照表 / Abbreviations of Parts of Speech",
+      "pdf_page_start": 186,
+      "pdf_page_end": 186,
+      "printed_page_start": 174,
+      "printed_page_end": 174,
+      "completeness": "complete"
+    },
+    {
+      "id": "hsk3-course-app-vocab",
+      "file": "appendices/vocabulary.json",
+      "title": "词语表 / Vocabulary",
+      "pdf_page_start": 186,
+      "pdf_page_end": 194,
+      "printed_page_start": 174,
+      "printed_page_end": 182,
+      "completeness": "complete"
+    },
+    {
+      "id": "hsk3-course-app-en-translations",
+      "file": "appendices/english-translations-of-the-texts.json",
+      "title": "课文英文翻译 / English Translations of the Texts",
+      "pdf_page_start": 195,
+      "pdf_page_end": 209,
+      "printed_page_start": 183,
+      "printed_page_end": 197,
+      "completeness": "complete"
+    }
+  ],
+  "copyright_licensing": {
+    "status": "owner_confirmed_private_use",
+    "notice": "Purchased book owned by user.",
+    "commercial_use_permitted": false,
+    "distribution_policy": "Private use only."
+  }
+}

@@ -1,0 +1,2605 @@
+{
+  "schema_version": "1.0.0",
+  "id": "hsk3-course-l09",
+  "book_id": "hsk3-course",
+  "lesson_number": 9,
+  "title": {
+    "zh": "打不好没关系",
+    "en": "It doesn't matter if you don't play well"
+  },
+  "source": {
+    "source_id": "hsk3-course-pdf",
+    "pdf_page_start": 88,
+    "pdf_page_end": 97,
+    "printed_page_start": 76,
+    "printed_page_end": 85
+  },
+  "extraction": {
+    "status": "completed",
+    "method": "ai_transcription_from_rendered_pages",
+    "extracted_date": "2026-12-29"
+  },
+  "sections": [
+    {
+      "id": "hsk3-course-l09-s01",
+      "type": "other",
+      "order": 1,
+      "title": {
+        "zh": "目标",
+        "en": "Objectives"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 88,
+        "printed_page": 76
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "objectives": [
+          {
+            "number": 1,
+            "zh": "能听懂并介绍体育比赛的名称、运动员、影响等信息。",
+            "en": "Be able to understand and introduce the names, athletes, and influence of sports competitions."
+          },
+          {
+            "number": 2,
+            "zh": "能听懂并使用可能补语说明情况的可能性。",
+            "en": "Be able to comprehend and use the complement of potentiality to express the likelihood of a situation."
+          },
+          {
+            "number": 3,
+            "zh": "掌握“越A越B”格式的用法，能说明事物或情况的变化。",
+            "en": "Master the use of the pattern “越A越B” to describe changes in things or situations."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l09-s02",
+      "type": "exercise",
+      "order": 2,
+      "title": {
+        "zh": "热身",
+        "en": "Warm-Up"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 88,
+        "printed_page": 76
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk3-course-l09-ex01",
+            "number": 1,
+            "prompt_zh": "给下面的词语选择对应的图片。",
+            "prompt_en": "Match the words with the pictures.",
+            "exercise_type": "picture_matching",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 88,
+              "printed_page": 76
+            },
+            "visual": {
+              "available": false,
+              "note": "The printed pictures are not bundled."
+            },
+            "word_bank": [
+              {
+                "label": "A",
+                "hanzi": "球场",
+                "pinyin": "qiúchǎng"
+              },
+              {
+                "label": "B",
+                "hanzi": "得分",
+                "pinyin": "défēn"
+              },
+              {
+                "label": "C",
+                "hanzi": "羽毛球",
+                "pinyin": "yǔmáoqiú"
+              },
+              {
+                "label": "D",
+                "hanzi": "网球",
+                "pinyin": "wǎngqiú"
+              },
+              {
+                "label": "E",
+                "hanzi": "足球",
+                "pinyin": "zúqiú"
+              },
+              {
+                "label": "F",
+                "hanzi": "篮球",
+                "pinyin": "lánqiú"
+              }
+            ]
+          },
+          {
+            "id": "hsk3-course-l09-ex02",
+            "number": 2,
+            "prompt_zh": "两人一组，根据实际情况对话。",
+            "prompt_en": "Work in pairs and have a dialogue based on real-life situations.",
+            "exercise_type": "speaking",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk3-course-l09-ex02-i01",
+                "number": 1,
+                "prompt_zh": "你喜欢什么运动？你参加过什么比赛？",
+                "prompt_en": "What sports do you like? What competitions have you participated in?"
+              },
+              {
+                "id": "hsk3-course-l09-ex02-i02",
+                "number": 2,
+                "prompt_zh": "你看过体育比赛吗？介绍一下你看过的比赛。",
+                "prompt_en": "Have you ever watched a sports match? Please talk about one you’ve watched."
+              }
+            ],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 88,
+              "printed_page": 76
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l09-s03",
+      "type": "exercise",
+      "order": 3,
+      "title": {
+        "zh": "课文1",
+        "en": "Text 1"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 89,
+        "printed_page": 77
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk3-course-l09-ex03",
+            "number": 1,
+            "prompt_zh": "听两遍对话，选择正确答案。",
+            "prompt_en": "Listen to the dialogue twice and choose the correct answer.",
+            "exercise_type": "multiple_choice",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk3-course-l09-ex03-i01",
+                "number": 1,
+                "prompt_zh": "李文昨天忘了做什么了？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "去学校打球"
+                  },
+                  {
+                    "label": "B",
+                    "text": "还白家月校园卡"
+                  },
+                  {
+                    "label": "C",
+                    "text": "给白家月打电话"
+                  }
+                ]
+              },
+              {
+                "id": "hsk3-course-l09-ex03-i02",
+                "number": 2,
+                "prompt_zh": "运动会的时候，李文要做什么？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "游泳"
+                  },
+                  {
+                    "label": "B",
+                    "text": "踢足球"
+                  },
+                  {
+                    "label": "C",
+                    "text": "看白家月的比赛"
+                  }
+                ]
+              }
+            ],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 89,
+              "printed_page": 77
+            },
+            "audio": {
+              "track_indicator": "9-1",
+              "available": true,
+              "asset_uri": "assets/audio/hsk3-course/lesson-09/9-1.mp3"
+            }
+          }
+        ],
+        "context": {
+          "zh": "在图书馆门口，李文向白家月跑过去。",
+          "en": "At the library entrance, Li Wen ran toward Bai Jiayue."
+        }
+      }
+    },
+    {
+      "id": "hsk3-course-l09-s04",
+      "type": "text",
+      "order": 4,
+      "title": {
+        "zh": "课文1",
+        "en": "Text 1"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 89,
+        "printed_page": 77
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": [
+          "The English translations of this text are printed in the appendix 课文英文翻译 (PDF page 201), not next to the text."
+        ]
+      },
+      "content": {
+        "subtype": "dialogue",
+        "context": {
+          "zh": "在图书馆门口，李文向白家月跑过去。",
+          "en": "At the library entrance, Li Wen ran toward Bai Jiayue."
+        },
+        "track_indicator": "9-1",
+        "audio": {
+          "track_indicator": "9-1",
+          "available": true,
+          "asset_uri": "assets/audio/hsk3-course/lesson-09/9-1.mp3"
+        },
+        "lines": [
+          {
+            "id": "hsk3-course-l09-t001",
+            "speaker": "李文",
+            "hanzi": "家月，对不起，我昨天忘了还你校园卡了。",
+            "pinyin": null,
+            "translation": "Jiayue, I’m sorry I forgot to return your campus card yesterday.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 89,
+              "printed_page": 77
+            }
+          },
+          {
+            "id": "hsk3-course-l09-t002",
+            "speaker": "白家月",
+            "hanzi": "没关系。你怎么这么快就过来了？",
+            "pinyin": null,
+            "translation": "That’s OK. How did you get here so quickly?",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 89,
+              "printed_page": 77
+            }
+          },
+          {
+            "id": "hsk3-course-l09-t003",
+            "speaker": "李文",
+            "hanzi": "我正在球场打球呢，接了你的电话就跑过来了。",
+            "pinyin": null,
+            "translation": "I was playing basketball on the court. As soon as you called, I ran right over.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 89,
+              "printed_page": 77
+            }
+          },
+          {
+            "id": "hsk3-course-l09-t004",
+            "speaker": "白家月",
+            "hanzi": "听说为了准备运动会，你们几个男生每天都练球。",
+            "pinyin": null,
+            "translation": "I heard that you guys have been practicing every day for the sports meet.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 89,
+              "printed_page": 77
+            }
+          },
+          {
+            "id": "hsk3-course-l09-t005",
+            "speaker": "李文",
+            "hanzi": "是啊！你打算参加运动会吗？",
+            "pinyin": null,
+            "translation": "Yes, we have! Are you planning to take part in it?",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 89,
+              "printed_page": 77
+            }
+          },
+          {
+            "id": "hsk3-course-l09-t006",
+            "speaker": "白家月",
+            "hanzi": "我想参加网球比赛，最近一直在练习。",
+            "pinyin": null,
+            "translation": "I’m thinking about joining the tennis competition. I’ve been practicing a lot lately.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 89,
+              "printed_page": 77
+            }
+          },
+          {
+            "id": "hsk3-course-l09-t007",
+            "speaker": "李文",
+            "hanzi": "好，到时候我去看你的比赛。",
+            "pinyin": null,
+            "translation": "Great! I’ll come and watch your match then.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 89,
+              "printed_page": 77
+            }
+          }
+        ],
+        "comprehension_questions": [
+          {
+            "id": "hsk3-course-l09-q01",
+            "number": 1,
+            "question_zh": "李文为什么来得很快？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 90,
+              "printed_page": 78
+            }
+          },
+          {
+            "id": "hsk3-course-l09-q02",
+            "number": 2,
+            "question_zh": "李文每天在做什么？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 90,
+              "printed_page": 78
+            }
+          },
+          {
+            "id": "hsk3-course-l09-q03",
+            "number": 3,
+            "question_zh": "白家月最近在做什么？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 90,
+              "printed_page": 78
+            }
+          }
+        ],
+        "comprehension_prompt": {
+          "zh": "分角色朗读对话，读后回答问题。",
+          "en": "Role-play the dialogue and then answer the questions."
+        }
+      }
+    },
+    {
+      "id": "hsk3-course-l09-s05",
+      "type": "vocabulary",
+      "order": 5,
+      "title": {
+        "zh": "生词",
+        "en": "New Words"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 89,
+        "printed_page": 77
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "9-2",
+        "audio": {
+          "track_indicator": "9-2",
+          "available": true,
+          "asset_uri": "assets/audio/hsk3-course/lesson-09/9-2.mp3"
+        },
+        "entries": [
+          {
+            "id": "hsk3-course-l09-v001",
+            "item_number": 1,
+            "hanzi": "校园",
+            "pinyin": "xiàoyuán",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "campus"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 89,
+              "printed_page": 77
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l09-v002",
+            "item_number": 2,
+            "hanzi": "卡",
+            "pinyin": "kǎ",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "card"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 89,
+              "printed_page": 77
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l09-v003",
+            "item_number": 3,
+            "hanzi": "球场",
+            "pinyin": "qiúchǎng",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "court"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 89,
+              "printed_page": 77
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l09-v004",
+            "item_number": 4,
+            "hanzi": "为了",
+            "pinyin": "wèile",
+            "part_of_speech": [
+              "prep."
+            ],
+            "definitions": {
+              "en": "for"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 89,
+              "printed_page": 77
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l09-v005",
+            "item_number": 5,
+            "hanzi": "运动会",
+            "pinyin": "yùndònghuì",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "sports meet"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 89,
+              "printed_page": 77
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l09-v006",
+            "item_number": 6,
+            "hanzi": "男生",
+            "pinyin": "nánshēng",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "boy student"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 89,
+              "printed_page": 77
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l09-v007",
+            "item_number": 7,
+            "hanzi": "练",
+            "pinyin": "liàn",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "practice"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 89,
+              "printed_page": 77
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l09-v008",
+            "item_number": 8,
+            "hanzi": "参加",
+            "pinyin": "cānjiā",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "join; take part in"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 89,
+              "printed_page": 77
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l09-v009",
+            "item_number": 9,
+            "hanzi": "网球",
+            "pinyin": "wǎngqiú",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "tennis"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 89,
+              "printed_page": 77
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l09-v010",
+            "item_number": 10,
+            "hanzi": "比赛",
+            "pinyin": "bǐsài",
+            "part_of_speech": [
+              "n.",
+              "v."
+            ],
+            "definitions": {
+              "en": "match; have a match"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 89,
+              "printed_page": 77
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l09-v011",
+            "item_number": 11,
+            "hanzi": "练习",
+            "pinyin": "liànxí",
+            "part_of_speech": [
+              "v.",
+              "n."
+            ],
+            "definitions": {
+              "en": "practice; exercise"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 89,
+              "printed_page": 77
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l09-s06",
+      "type": "grammar",
+      "order": 6,
+      "title": {
+        "zh": "小语讲堂",
+        "en": "Xiaoyu’s Classroom"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 90,
+        "printed_page": 78
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "points": [
+          {
+            "id": "hsk3-course-l09-g01",
+            "number": 1,
+            "topic_zh": "目的复句“为了……，……”",
+            "topic_en": "Purpose Complex Sentence “为了……，……”",
+            "explanation_zh": "目的复句“为了……，……”中，“为了”后面的小句表示目的，另一个小句表示为了达到目的采取的行动。例如：",
+            "explanation_en": "In the purpose complex sentence “为了……，……”, the clause following “为了” indicates the purpose, while the other clause indicates the action taken to achieve that purpose. For example:",
+            "examples": [
+              {
+                "id": "hsk3-course-l09-ge01",
+                "number": 1,
+                "hanzi": "听说为了准备运动会，你们几个男生每天都练球。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk3-course-pdf",
+                  "pdf_page": 90,
+                  "printed_page": 78
+                }
+              },
+              {
+                "id": "hsk3-course-l09-ge02",
+                "number": 2,
+                "hanzi": "为了考上大学，她每天努力（nǔlì, hard-working）学习。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk3-course-pdf",
+                  "pdf_page": 90,
+                  "printed_page": 78
+                }
+              },
+              {
+                "id": "hsk3-course-l09-ge03",
+                "number": 3,
+                "hanzi": "为了早点儿到家，我打算坐飞机回去。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk3-course-pdf",
+                  "pdf_page": 90,
+                  "printed_page": 78
+                }
+              }
+            ],
+            "table": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 90,
+              "printed_page": 78
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l09-s07",
+      "type": "exercise",
+      "order": 7,
+      "title": {
+        "zh": "完成句子",
+        "en": "Complete the sentences"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 90,
+        "printed_page": 78
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk3-course-l09-ex04",
+            "number": 1,
+            "prompt_zh": "完成句子。",
+            "prompt_en": "Complete the sentences.",
+            "exercise_type": "sentence_completion",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk3-course-l09-ex04-i01",
+                "number": 1,
+                "prompt_zh": "____，我们决定搬家。"
+              },
+              {
+                "id": "hsk3-course-l09-ex04-i02",
+                "number": 2,
+                "prompt_zh": "____，她每天都去锻炼身体。"
+              },
+              {
+                "id": "hsk3-course-l09-ex04-i03",
+                "number": 3,
+                "prompt_zh": "____，他们打算坐高铁去上海。"
+              }
+            ],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 90,
+              "printed_page": 78
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l09-s08",
+      "type": "exercise",
+      "order": 8,
+      "title": {
+        "zh": "课文2",
+        "en": "Text 2"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 90,
+        "printed_page": 78
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk3-course-l09-ex05",
+            "number": 1,
+            "prompt_zh": "听两遍对话，选择正确答案。",
+            "prompt_en": "Listen to the dialogue twice and choose the correct answer.",
+            "exercise_type": "multiple_choice",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk3-course-l09-ex05-i01",
+                "number": 1,
+                "prompt_zh": "李文和白家月在说什么？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "运动会"
+                  },
+                  {
+                    "label": "B",
+                    "text": "打网球"
+                  },
+                  {
+                    "label": "C",
+                    "text": "打羽毛球"
+                  }
+                ]
+              },
+              {
+                "id": "hsk3-course-l09-ex05-i02",
+                "number": 2,
+                "prompt_zh": "大家为什么一起打球？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "为了比赛"
+                  },
+                  {
+                    "label": "B",
+                    "text": "为了锻炼身体"
+                  },
+                  {
+                    "label": "C",
+                    "text": "为了参加运动会"
+                  }
+                ]
+              }
+            ],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 90,
+              "printed_page": 78
+            },
+            "audio": {
+              "track_indicator": "9-3",
+              "available": true,
+              "asset_uri": "assets/audio/hsk3-course/lesson-09/9-3.mp3"
+            }
+          }
+        ],
+        "context": {
+          "zh": "在校园里，李文和白家月在聊天儿。",
+          "en": "On campus, Li Wen and Bai Jiayue were chatting."
+        }
+      }
+    },
+    {
+      "id": "hsk3-course-l09-s09",
+      "type": "text",
+      "order": 9,
+      "title": {
+        "zh": "课文2",
+        "en": "Text 2"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 91,
+        "printed_page": 79
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": [
+          "The English translations of this text are printed in the appendix 课文英文翻译 (PDF page 201), not next to the text."
+        ]
+      },
+      "content": {
+        "subtype": "dialogue",
+        "context": {
+          "zh": "在校园里，李文和白家月在聊天儿。",
+          "en": "On campus, Li Wen and Bai Jiayue were chatting."
+        },
+        "track_indicator": "9-3",
+        "audio": {
+          "track_indicator": "9-3",
+          "available": true,
+          "asset_uri": "assets/audio/hsk3-course/lesson-09/9-3.mp3"
+        },
+        "lines": [
+          {
+            "id": "hsk3-course-l09-t008",
+            "speaker": "李文",
+            "hanzi": "家月，你跟我们一起打羽毛球吧？",
+            "pinyin": null,
+            "translation": "Jiayue, why don’t you come and play badminton with us?",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 91,
+              "printed_page": 79
+            }
+          },
+          {
+            "id": "hsk3-course-l09-t009",
+            "speaker": "白家月",
+            "hanzi": "我好多年没打羽毛球了，几乎忘了怎么打了。",
+            "pinyin": null,
+            "translation": "I haven’t played in years. I’ve almost forgotten how.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 91,
+              "printed_page": 79
+            }
+          },
+          {
+            "id": "hsk3-course-l09-t010",
+            "speaker": "李文",
+            "hanzi": "不是比赛，打不好没关系。",
+            "pinyin": null,
+            "translation": "It’s not a competition. Don’t worry if you’re not good at it.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 91,
+              "printed_page": 79
+            }
+          },
+          {
+            "id": "hsk3-course-l09-t011",
+            "speaker": "白家月",
+            "hanzi": "这么多同学一起打，如果总是接不住球，就太不好意思了。",
+            "pinyin": null,
+            "translation": "But there are so many classmates playing, I’d feel embarrassed if I kept missing the shuttlecock.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 91,
+              "printed_page": 79
+            }
+          },
+          {
+            "id": "hsk3-course-l09-t012",
+            "speaker": "李文",
+            "hanzi": "你想得太多了！大家打球只是为了锻炼身体。",
+            "pinyin": null,
+            "translation": "You’re overthinking it! We’re just playing for exercise.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 91,
+              "printed_page": 79
+            }
+          },
+          {
+            "id": "hsk3-course-l09-t013",
+            "speaker": "白家月",
+            "hanzi": "我先自己练练吧，下周再跟你们一起打。",
+            "pinyin": null,
+            "translation": "I’d better practice on my own first. I’ll join you guys next week.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 91,
+              "printed_page": 79
+            }
+          },
+          {
+            "id": "hsk3-course-l09-t014",
+            "speaker": "李文",
+            "hanzi": "我在教天中打羽毛球，你可以过来跟我们一起练。",
+            "pinyin": null,
+            "translation": "I’ll be playing badminton with Tianzhong. You can come and practice with us.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 91,
+              "printed_page": 79
+            }
+          }
+        ],
+        "comprehension_questions": [
+          {
+            "id": "hsk3-course-l09-q04",
+            "number": 1,
+            "question_zh": "李文叫白家月一起做什么？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 91,
+              "printed_page": 79
+            }
+          },
+          {
+            "id": "hsk3-course-l09-q05",
+            "number": 2,
+            "question_zh": "白家月为什么不想去？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 91,
+              "printed_page": 79
+            }
+          },
+          {
+            "id": "hsk3-course-l09-q06",
+            "number": 3,
+            "question_zh": "白家月想先做什么？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 91,
+              "printed_page": 79
+            }
+          }
+        ],
+        "notes": [
+          {
+            "zh": "“接”的本义是托住、承受，这里“接球”的意思是回球或者把球打回去。",
+            "en": "The original meaning of “接” is to hold up or receive. Here, “接球” means to return the shuttlecock or hit it back."
+          }
+        ],
+        "comprehension_prompt": {
+          "zh": "分角色朗读对话，读后回答问题。",
+          "en": "Role-play the dialogue and then answer the questions."
+        }
+      }
+    },
+    {
+      "id": "hsk3-course-l09-s10",
+      "type": "vocabulary",
+      "order": 10,
+      "title": {
+        "zh": "生词",
+        "en": "New Words"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 91,
+        "printed_page": 79
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "9-4",
+        "audio": {
+          "track_indicator": "9-4",
+          "available": true,
+          "asset_uri": "assets/audio/hsk3-course/lesson-09/9-4.mp3"
+        },
+        "entries": [
+          {
+            "id": "hsk3-course-l09-v012",
+            "item_number": 12,
+            "hanzi": "好多",
+            "pinyin": "hǎoduō",
+            "part_of_speech": [
+              "num."
+            ],
+            "definitions": {
+              "en": "a lot of"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 91,
+              "printed_page": 79
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l09-v013",
+            "item_number": 13,
+            "hanzi": "几乎",
+            "pinyin": "jīhū",
+            "part_of_speech": [
+              "adv."
+            ],
+            "definitions": {
+              "en": "almost"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 91,
+              "printed_page": 79
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l09-v014",
+            "item_number": 14,
+            "hanzi": "只是",
+            "pinyin": "zhǐshì",
+            "part_of_speech": [
+              "adv.",
+              "conj."
+            ],
+            "definitions": {
+              "en": "just; only"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 91,
+              "printed_page": 79
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l09-s11",
+      "type": "grammar",
+      "order": 11,
+      "title": {
+        "zh": "小语讲堂",
+        "en": "Xiaoyu’s Classroom"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 91,
+        "printed_page": 79
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "points": [
+          {
+            "id": "hsk3-course-l09-g02",
+            "number": 2,
+            "topic_zh": "可能补语",
+            "topic_en": "Complement of Potentiality",
+            "explanation_zh": "在动词和结果补语或趋向补语之间插入“得”或“不”构成可能补语，表示条件是否容许实现某种结果或趋向。肯定形式是“动词+得+补语”，否定形式是“动词+不+补语”，疑问形式是“动词+得+补语+动词+不+补语”或者“动词+得+补语+吗”。例如：",
+            "explanation_en": "Inserting “得” or “不” between a verb and a complement of result or complement of direction forms a complement of potentiality. This indicates whether a condition allows a particular result or direction to be realized. The affirmative form is “Verb+得+Complement”, the negative form is “Verb+不+Complement”, and the interrogative forms are “Verb+得+Complement+Verb+不+Complement” or “Verb+得+Complement+吗”. For example:",
+            "examples": [
+              {
+                "id": "hsk3-course-l09-ge04",
+                "number": 1,
+                "hanzi": "打不好没关系。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk3-course-pdf",
+                  "pdf_page": 92,
+                  "printed_page": 80
+                }
+              },
+              {
+                "id": "hsk3-course-l09-ge05",
+                "number": 2,
+                "hanzi": "这本书你看得懂看不懂？",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk3-course-pdf",
+                  "pdf_page": 92,
+                  "printed_page": 80
+                }
+              },
+              {
+                "id": "hsk3-course-l09-ge06",
+                "number": 3,
+                "hanzi": "你只有一个星期的时间，学得会游泳吗？",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk3-course-pdf",
+                  "pdf_page": 92,
+                  "printed_page": 80
+                }
+              }
+            ],
+            "table": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 91,
+              "printed_page": 79
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l09-s12",
+      "type": "exercise",
+      "order": 12,
+      "title": {
+        "zh": "完成对话",
+        "en": "Complete the dialogues"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 92,
+        "printed_page": 80
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk3-course-l09-ex06",
+            "number": 1,
+            "prompt_zh": "完成对话。",
+            "prompt_en": "Complete the dialogues.",
+            "exercise_type": "dialogue_completion",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk3-course-l09-ex06-i01",
+                "number": 1,
+                "prompt_zh": "A：我和你妈妈在门口等着你呢。\nB：机场人太多了，我____。"
+              },
+              {
+                "id": "hsk3-course-l09-ex06-i02",
+                "number": 2,
+                "prompt_zh": "A：喂？喂？我说话你____？\nB：没问题，我听得见。"
+              },
+              {
+                "id": "hsk3-course-l09-ex06-i03",
+                "number": 3,
+                "prompt_zh": "A：咱们还没做今天的作业呢，半个小时____？\nB：没问题，____，今天的作业一点儿也不多。"
+              }
+            ],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 92,
+              "printed_page": 80
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l09-s13",
+      "type": "exercise",
+      "order": 13,
+      "title": {
+        "zh": "课文3",
+        "en": "Text 3"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 92,
+        "printed_page": 80
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk3-course-l09-ex07",
+            "number": 1,
+            "prompt_zh": "听两遍对话，选择正确答案。",
+            "prompt_en": "Listen to the dialogue twice and choose the correct answer.",
+            "exercise_type": "multiple_choice",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk3-course-l09-ex07-i01",
+                "number": 1,
+                "prompt_zh": "他们在做什么？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "看足球比赛"
+                  },
+                  {
+                    "label": "B",
+                    "text": "准备踢足球"
+                  },
+                  {
+                    "label": "C",
+                    "text": "准备参加比赛"
+                  }
+                ]
+              },
+              {
+                "id": "hsk3-course-l09-ex07-i02",
+                "number": 2,
+                "prompt_zh": "白家月为什么着急？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "老球员生病了"
+                  },
+                  {
+                    "label": "B",
+                    "text": "球一直踢不进去"
+                  },
+                  {
+                    "label": "C",
+                    "text": "看不到比赛的得分"
+                  }
+                ]
+              }
+            ],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 92,
+              "printed_page": 80
+            },
+            "audio": {
+              "track_indicator": "9-5",
+              "available": true,
+              "asset_uri": "assets/audio/hsk3-course/lesson-09/9-5.mp3"
+            }
+          }
+        ],
+        "context": {
+          "zh": "在李文家，李文、白家月和陈天中一起看电视。",
+          "en": "At Li Wen’s home, Li Wen, Bai Jiayue, and Chen Tianzhong were watching TV together."
+        }
+      }
+    },
+    {
+      "id": "hsk3-course-l09-s14",
+      "type": "text",
+      "order": 14,
+      "title": {
+        "zh": "课文3",
+        "en": "Text 3"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 92,
+        "printed_page": 80
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": [
+          "The English translations of this text are printed in the appendix 课文英文翻译 (PDF page 201), not next to the text."
+        ]
+      },
+      "content": {
+        "subtype": "dialogue",
+        "context": {
+          "zh": "在李文家，李文、白家月和陈天中一起看电视。",
+          "en": "At Li Wen’s home, Li Wen, Bai Jiayue, and Chen Tianzhong were watching TV together."
+        },
+        "track_indicator": "9-5",
+        "audio": {
+          "track_indicator": "9-5",
+          "available": true,
+          "asset_uri": "assets/audio/hsk3-course/lesson-09/9-5.mp3"
+        },
+        "lines": [
+          {
+            "id": "hsk3-course-l09-t015",
+            "speaker": "陈天中",
+            "hanzi": "足球比赛已经开始了，快过来看吧！",
+            "pinyin": null,
+            "translation": "The soccer game has started! Hurry up and come watch!",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 92,
+              "printed_page": 80
+            }
+          },
+          {
+            "id": "hsk3-course-l09-t016",
+            "speaker": "李文",
+            "hanzi": "你们先看，冰箱里有啤酒和饮料，我去拿一下。",
+            "pinyin": null,
+            "translation": "You guys go ahead and watch. There’s some beer and drinks in the fridge—I’ll grab them.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 92,
+              "printed_page": 80
+            }
+          },
+          {
+            "id": "hsk3-course-l09-t017",
+            "speaker": "白家月",
+            "hanzi": "今天怎么回事？总是踢不进去！",
+            "pinyin": null,
+            "translation": "What’s wrong with them today? They just can’t seem to score!",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 92,
+              "printed_page": 80
+            }
+          },
+          {
+            "id": "hsk3-course-l09-t018",
+            "speaker": "陈天中",
+            "hanzi": "几个老球员生病了，新球员第一次参加这么重要的比赛，太紧张了。",
+            "pinyin": null,
+            "translation": "Several veteran players are sick. The new players are too nervous—it’s their first big game.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 92,
+              "printed_page": 80
+            }
+          },
+          {
+            "id": "hsk3-course-l09-t019",
+            "speaker": "李文",
+            "hanzi": "是啊，主要的球员没参加比赛，所以大家也都受到影响了。",
+            "pinyin": null,
+            "translation": "Yeah, since the main players aren’t playing, everyone else seems affected.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 92,
+              "printed_page": 80
+            }
+          },
+          {
+            "id": "hsk3-course-l09-t020",
+            "speaker": "白家月",
+            "hanzi": "越看越着急。我不看了，你们告诉我得分吧。",
+            "pinyin": null,
+            "translation": "The more I watch, the more anxious I feel. I’m done watching. Just tell me the score later.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 92,
+              "printed_page": 80
+            }
+          }
+        ],
+        "comprehension_questions": [
+          {
+            "id": "hsk3-course-l09-q07",
+            "number": 1,
+            "question_zh": "李文要去冰箱里拿什么？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 93,
+              "printed_page": 81
+            }
+          },
+          {
+            "id": "hsk3-course-l09-q08",
+            "number": 2,
+            "question_zh": "今天的足球比赛踢得怎么样？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 93,
+              "printed_page": 81
+            }
+          },
+          {
+            "id": "hsk3-course-l09-q09",
+            "number": 3,
+            "question_zh": "球员们受到什么影响了？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 93,
+              "printed_page": 81
+            }
+          }
+        ],
+        "comprehension_prompt": {
+          "zh": "分角色朗读对话，读后回答问题。",
+          "en": "Role-play the dialogue and then answer the questions."
+        }
+      }
+    },
+    {
+      "id": "hsk3-course-l09-s15",
+      "type": "vocabulary",
+      "order": 15,
+      "title": {
+        "zh": "生词",
+        "en": "New Words"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 93,
+        "printed_page": 81
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "9-6",
+        "audio": {
+          "track_indicator": "9-6",
+          "available": true,
+          "asset_uri": "assets/audio/hsk3-course/lesson-09/9-6.mp3"
+        },
+        "entries": [
+          {
+            "id": "hsk3-course-l09-v015",
+            "item_number": 15,
+            "hanzi": "啤酒",
+            "pinyin": "píjiǔ",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "beer"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 93,
+              "printed_page": 81
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l09-v016",
+            "item_number": 16,
+            "hanzi": "回",
+            "pinyin": "huí",
+            "part_of_speech": [
+              "m."
+            ],
+            "definitions": {
+              "en": "(used for happenings or events) piece"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 93,
+              "printed_page": 81
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l09-v017",
+            "item_number": 17,
+            "hanzi": "紧张",
+            "pinyin": "jǐnzhāng",
+            "part_of_speech": [
+              "adj."
+            ],
+            "definitions": {
+              "en": "nervous"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 93,
+              "printed_page": 81
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l09-v018",
+            "item_number": 18,
+            "hanzi": "主要",
+            "pinyin": "zhǔyào",
+            "part_of_speech": [
+              "adj."
+            ],
+            "definitions": {
+              "en": "main; major"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 93,
+              "printed_page": 81
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l09-v019",
+            "item_number": 19,
+            "hanzi": "受到",
+            "pinyin": "shòudào",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "be subjected to"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 93,
+              "printed_page": 81
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l09-v020",
+            "item_number": 20,
+            "hanzi": "影响",
+            "pinyin": "yǐngxiǎng",
+            "part_of_speech": [
+              "n.",
+              "v."
+            ],
+            "definitions": {
+              "en": "effect; affect"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 93,
+              "printed_page": 81
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l09-v021",
+            "item_number": 21,
+            "hanzi": "得分",
+            "pinyin": "défēn",
+            "part_of_speech": [
+              "v.",
+              "n."
+            ],
+            "definitions": {
+              "en": "score (points)"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 93,
+              "printed_page": 81
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l09-s16",
+      "type": "grammar",
+      "order": 16,
+      "title": {
+        "zh": "小语讲堂",
+        "en": "Xiaoyu’s Classroom"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 93,
+        "printed_page": 81
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "points": [
+          {
+            "id": "hsk3-course-l09-g03",
+            "number": 3,
+            "topic_zh": "固定格式“越A越B”",
+            "topic_en": "Fixed Pattern “越A越B”",
+            "explanation_zh": "固定格式“越A越B”的句子中，A和B可以都是动词性短语或形容词性短语，也可以一个是动词性短语，另一个是形容词性短语，表示B随着A的变化而变化。例如：",
+            "explanation_en": "In the fixed pattern “越A越B”, A and B can both be verbal phrases or adjectival phrases; or one can be a verbal phrase and the other an adjectival phrase. This pattern indicates that B changes along with the change of A. For example:",
+            "examples": [
+              {
+                "id": "hsk3-course-l09-ge07",
+                "number": 1,
+                "hanzi": "今天的足球比赛我越看越着急。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk3-course-pdf",
+                  "pdf_page": 93,
+                  "printed_page": 81
+                }
+              },
+              {
+                "id": "hsk3-course-l09-ge08",
+                "number": 2,
+                "hanzi": "妈妈越说，他越不高兴。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk3-course-pdf",
+                  "pdf_page": 93,
+                  "printed_page": 81
+                }
+              },
+              {
+                "id": "hsk3-course-l09-ge09",
+                "number": 3,
+                "hanzi": "我想认识中国朋友，越多越好。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk3-course-pdf",
+                  "pdf_page": 93,
+                  "printed_page": 81
+                }
+              }
+            ],
+            "table": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 93,
+              "printed_page": 81
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l09-s17",
+      "type": "exercise",
+      "order": 17,
+      "title": {
+        "zh": "完成句子",
+        "en": "Complete the sentences"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 93,
+        "printed_page": 81
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk3-course-l09-ex08",
+            "number": 1,
+            "prompt_zh": "完成句子。",
+            "prompt_en": "Complete the sentences.",
+            "exercise_type": "sentence_completion",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk3-course-l09-ex08-i01",
+                "number": 1,
+                "prompt_zh": "我们越说____。"
+              },
+              {
+                "id": "hsk3-course-l09-ex08-i02",
+                "number": 2,
+                "prompt_zh": "这个电影越看____。"
+              },
+              {
+                "id": "hsk3-course-l09-ex08-i03",
+                "number": 3,
+                "prompt_zh": "她____，我越担心。"
+              }
+            ],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 93,
+              "printed_page": 81
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l09-s18",
+      "type": "exercise",
+      "order": 18,
+      "title": {
+        "zh": "课文4",
+        "en": "Text 4"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 93,
+        "printed_page": 81
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk3-course-l09-ex09",
+            "number": 1,
+            "prompt_zh": "听两遍课文，选择正确答案。",
+            "prompt_en": "Listen to the text twice and choose the correct answer.",
+            "exercise_type": "multiple_choice",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk3-course-l09-ex09-i01",
+                "number": 1,
+                "prompt_zh": "李文在说什么体育比赛？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "奥运会"
+                  },
+                  {
+                    "label": "B",
+                    "text": "短跑比赛"
+                  },
+                  {
+                    "label": "C",
+                    "text": "中国的体育比赛"
+                  }
+                ]
+              },
+              {
+                "id": "hsk3-course-l09-ex09-i02",
+                "number": 2,
+                "prompt_zh": "刘长春参加了哪个比赛？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "100米短跑"
+                  },
+                  {
+                    "label": "B",
+                    "text": "200米游泳"
+                  },
+                  {
+                    "label": "C",
+                    "text": "5000米长跑"
+                  }
+                ]
+              }
+            ],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 93,
+              "printed_page": 81
+            },
+            "audio": {
+              "track_indicator": "9-7",
+              "available": true,
+              "asset_uri": "assets/audio/hsk3-course/lesson-09/9-7.mp3"
+            }
+          }
+        ],
+        "context": {
+          "zh": "在家里，李文准备演讲稿。",
+          "en": "At home, Li Wen prepared his speech."
+        }
+      }
+    },
+    {
+      "id": "hsk3-course-l09-s19",
+      "type": "text",
+      "order": 19,
+      "title": {
+        "zh": "课文4",
+        "en": "Text 4"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 94,
+        "printed_page": 82
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": [
+          "The English translations of this text are printed in the appendix 课文英文翻译 (PDF page 202), not next to the text."
+        ]
+      },
+      "content": {
+        "subtype": "passage",
+        "context": {
+          "zh": "在家里，李文准备演讲稿。",
+          "en": "At home, Li Wen prepared his speech."
+        },
+        "track_indicator": "9-7",
+        "audio": {
+          "track_indicator": "9-7",
+          "available": true,
+          "asset_uri": "assets/audio/hsk3-course/lesson-09/9-7.mp3"
+        },
+        "lines": [
+          {
+            "id": "hsk3-course-l09-t021",
+            "speaker": null,
+            "hanzi": "我喜欢看体育比赛，最爱看的就是奥运会。",
+            "pinyin": null,
+            "translation": "I love watching sporting events, and my favorite is the Olympic Games.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 94,
+              "printed_page": 82
+            }
+          },
+          {
+            "id": "hsk3-course-l09-t022",
+            "speaker": null,
+            "hanzi": "奥运会是世界上影响最大的体育比赛。",
+            "pinyin": null,
+            "translation": "The Olympics are the most influential sporting event in the world.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 94,
+              "printed_page": 82
+            }
+          },
+          {
+            "id": "hsk3-course-l09-t023",
+            "speaker": null,
+            "hanzi": "从1896年到2024年，每次奥运会都有非常多的运动员参加。",
+            "pinyin": null,
+            "translation": "From 1896 to 2024, each edition of the Games has attracted a huge number of athletes from around the globe.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 94,
+              "printed_page": 82
+            }
+          },
+          {
+            "id": "hsk3-course-l09-t024",
+            "speaker": null,
+            "hanzi": "第一位参加奥运会的中国运动员是刘长春，他1932年参加了100米和200米短跑比赛。",
+            "pinyin": null,
+            "translation": "The first Chinese athlete to take part in the Olympics was Liu Changchun, who competed in the 100 m and 200 m sprint races in 1932.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 94,
+              "printed_page": 82
+            }
+          },
+          {
+            "id": "hsk3-course-l09-t025",
+            "speaker": null,
+            "hanzi": "虽然他没有得到好成绩，但是他让世界认识了中国。",
+            "pinyin": null,
+            "translation": "Although he didn’t achieve great results, he helped introduce China to the world.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 94,
+              "printed_page": 82
+            }
+          }
+        ],
+        "comprehension_questions": [
+          {
+            "id": "hsk3-course-l09-q10",
+            "number": 1,
+            "question_zh": "奥运会是一个什么样的体育比赛？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 94,
+              "printed_page": 82
+            }
+          },
+          {
+            "id": "hsk3-course-l09-q11",
+            "number": 2,
+            "question_zh": "1932年，中国运动员的比赛成绩怎么样？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 94,
+              "printed_page": 82
+            }
+          },
+          {
+            "id": "hsk3-course-l09-q12",
+            "number": 3,
+            "question_zh": "刘长春的影响是什么？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 94,
+              "printed_page": 82
+            }
+          }
+        ],
+        "comprehension_prompt": {
+          "zh": "朗读课文，读后回答问题。",
+          "en": "Read the text and then answer the questions."
+        }
+      }
+    },
+    {
+      "id": "hsk3-course-l09-s20",
+      "type": "vocabulary",
+      "order": 20,
+      "title": {
+        "zh": "生词",
+        "en": "New Words"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 94,
+        "printed_page": 82
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "9-8",
+        "audio": {
+          "track_indicator": "9-8",
+          "available": true,
+          "asset_uri": "assets/audio/hsk3-course/lesson-09/9-8.mp3"
+        },
+        "entries": [
+          {
+            "id": "hsk3-course-l09-v022",
+            "item_number": 22,
+            "hanzi": "体育",
+            "pinyin": "tǐyù",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "sports"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 94,
+              "printed_page": 82
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l09-v023",
+            "item_number": 23,
+            "hanzi": "世界",
+            "pinyin": "shìjiè",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "world"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 94,
+              "printed_page": 82
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l09-v024",
+            "item_number": 24,
+            "hanzi": "运动员",
+            "pinyin": "yùndòngyuán",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "athlete"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 94,
+              "printed_page": 82
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l09-v025",
+            "item_number": 25,
+            "hanzi": "得到",
+            "pinyin": "dédào",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "get"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 94,
+              "printed_page": 82
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l09-v026",
+            "item_number": 26,
+            "hanzi": "成绩",
+            "pinyin": "chéngjì",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "result; achievement"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 94,
+              "printed_page": 82
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l09-v027",
+            "item_number": 1,
+            "hanzi": "奥运会",
+            "pinyin": "Àoyùnhuì",
+            "part_of_speech": [],
+            "definitions": {
+              "en": "Olympic Games"
+            },
+            "group": "proper_name",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 94,
+              "printed_page": 82
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l09-v028",
+            "item_number": 2,
+            "hanzi": "刘长春",
+            "pinyin": "Liú Chángchūn",
+            "part_of_speech": [],
+            "definitions": {
+              "en": "Liu Changchun"
+            },
+            "group": "proper_name",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 94,
+              "printed_page": 82
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l09-s21",
+      "type": "exercise",
+      "order": 21,
+      "title": {
+        "zh": "综合练习",
+        "en": "Comprehensive Exercises"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 94,
+        "printed_page": 82
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk3-course-l09-ex10",
+            "number": 1,
+            "prompt_zh": "选词填空。",
+            "prompt_en": "Choose the proper words to fill in the blanks.",
+            "exercise_type": "fill_in_the_blank",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk3-course-l09-ex10-i01",
+                "number": 1,
+                "prompt_zh": "我的腿不舒服，所以没____这次网球比赛。"
+              },
+              {
+                "id": "hsk3-course-l09-ex10-i02",
+                "number": 2,
+                "prompt_zh": "学校的____上，每天都有很多同学在那儿做运动。"
+              },
+              {
+                "id": "hsk3-course-l09-ex10-i03",
+                "number": 3,
+                "prompt_zh": "运动员们为了得到好____，每天要练十多个小时。"
+              },
+              {
+                "id": "hsk3-course-l09-ex10-i04",
+                "number": 4,
+                "prompt_zh": "受到天气的____，今天的足球比赛要晚两个小时开始。"
+              },
+              {
+                "id": "hsk3-course-l09-ex10-i05",
+                "number": 5,
+                "prompt_zh": "这位运动员觉得____上最重要的运动会就是奥运会。"
+              }
+            ],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 94,
+              "printed_page": 82
+            },
+            "word_bank": [
+              {
+                "label": "A",
+                "hanzi": "世界"
+              },
+              {
+                "label": "B",
+                "hanzi": "成绩"
+              },
+              {
+                "label": "C",
+                "hanzi": "球场"
+              },
+              {
+                "label": "D",
+                "hanzi": "参加"
+              },
+              {
+                "label": "E",
+                "hanzi": "影响"
+              }
+            ]
+          },
+          {
+            "id": "hsk3-course-l09-ex11",
+            "number": 2,
+            "prompt_zh": "选词填空。",
+            "prompt_en": "Choose the proper words to fill in the blanks.",
+            "exercise_type": "fill_in_the_blank",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk3-course-l09-ex11-i01",
+                "number": 6,
+                "prompt_zh": "A：她游泳游得快吗？\nB：她____每天都游，现在游得特别快。"
+              },
+              {
+                "id": "hsk3-course-l09-ex11-i02",
+                "number": 7,
+                "prompt_zh": "A：他们以前每年都是第一名，为什么今年成绩这么不好？\nB：我觉得____是因为好多老球员病了。"
+              },
+              {
+                "id": "hsk3-course-l09-ex11-i03",
+                "number": 8,
+                "prompt_zh": "A：你打得这么好，是羽毛球运动员吗？\nB：打羽毛球____我的兴趣，我不是运动员。"
+              },
+              {
+                "id": "hsk3-course-l09-ex11-i04",
+                "number": 9,
+                "prompt_zh": "A：____我爸爸的影响，我十几岁就开始打网球了。\nB：现在你也开始影响我，我也喜欢上了打网球。"
+              },
+              {
+                "id": "hsk3-course-l09-ex11-i05",
+                "number": 10,
+                "prompt_zh": "A：我听说你参加了学校的运动会？\nB：是的。虽然没有____很好的成绩，但是我认识了很多新朋友。"
+              }
+            ],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 95,
+              "printed_page": 83
+            },
+            "word_bank": [
+              {
+                "label": "A",
+                "hanzi": "只是"
+              },
+              {
+                "label": "B",
+                "hanzi": "几乎"
+              },
+              {
+                "label": "C",
+                "hanzi": "主要"
+              },
+              {
+                "label": "D",
+                "hanzi": "得到"
+              },
+              {
+                "label": "E",
+                "hanzi": "受到"
+              }
+            ]
+          },
+          {
+            "id": "hsk3-course-l09-ex12",
+            "number": 3,
+            "prompt_zh": "用本课新学的词语和语言点描述图片。",
+            "prompt_en": "Describe the pictures using the newly-learned words and language points in this lesson.",
+            "exercise_type": "picture_description",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk3-course-l09-ex12-i01",
+                "number": 1,
+                "prompt_zh": "A：今天你们去____吗？\nB：去。为了____，我们每天下课后都去球场练习。\nA：我觉得这次____，你们一定能得到好成绩。\nB：谢谢。虽然____不是最重要的，但是我们也要努力。"
+              },
+              {
+                "id": "hsk3-course-l09-ex12-i02",
+                "number": 2,
+                "prompt_zh": "A：我看你每天都去打网球，你打得怎么样？\nB：我最近才开始学，打得不太好。\nA：____没关系，你的身体越____。\nB：你说得对，我运动只是为了____。"
+              },
+              {
+                "id": "hsk3-course-l09-ex12-i03",
+                "number": 3,
+                "prompt_zh": "A：为了____，我没吃饭就来了。没想到到现在一个球也没踢进去。\nB：可能受到____，每个运动员都很紧张。\nA：他们现在好好休息，一会儿一定会得分的。\nB：我不想看了，越____。"
+              }
+            ],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 95,
+              "printed_page": 83
+            },
+            "visual": {
+              "available": false,
+              "note": "The printed pictures are not bundled."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l09-s22",
+      "type": "classroom_activity",
+      "order": 22,
+      "title": {
+        "zh": "课堂活动",
+        "en": "Classroom Activity"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 96,
+        "printed_page": 84
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "activity_title_zh": "多人活动",
+        "activity_title_en": "Group Work",
+        "instructions_zh": "四人一组，介绍自己熟悉的运动，可以围绕以下问题讨论。讨论时，使用本课所学的词语和语言点。小组练习结束后，可以选一位同学向全班同学介绍自己熟悉的运动。",
+        "instructions_en": "Work in groups of four. Introduce a sport you are familiar with and discuss around the following questions. During the discussion, use the words and language points covered in this lesson. After the group practice, select one student from each group to introduce the sport they are familiar with to the whole class.",
+        "items": [
+          {
+            "number": 1,
+            "zh": "你最喜欢的运动是什么？为什么？"
+          },
+          {
+            "number": 2,
+            "zh": "你是受到谁的影响开始喜欢这个运动的？"
+          },
+          {
+            "number": 3,
+            "zh": "你多久练习一次？每次练习多长时间？"
+          },
+          {
+            "number": 4,
+            "zh": "这个运动对你有什么影响？"
+          },
+          {
+            "number": 5,
+            "zh": "你参加过什么体育比赛？"
+          },
+          {
+            "number": 6,
+            "zh": "你成绩最好的一次比赛是什么？"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l09-s23",
+      "type": "summary",
+      "order": 23,
+      "title": {
+        "zh": "学习小结",
+        "en": "Learning Summary"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 96,
+        "printed_page": 84
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "intro_zh": "7~9课我的学习情况：",
+        "intro_en": "My learning performance from Lessons 7–9:",
+        "vocabulary_learning": {
+          "title_zh": "词语学习",
+          "title_en": "Vocabulary Learning",
+          "rows": [
+            {
+              "zh": "我已经记住并会使用的词语",
+              "en": "The words I have remembered and can use"
+            },
+            {
+              "zh": "我还没记住的词语",
+              "en": "The words I haven’t remembered"
+            }
+          ]
+        },
+        "checklist_title_zh": "我理解并会用",
+        "checklist_title_en": "I Understand and Can Use",
+        "checklist_columns": [
+          {
+            "zh": "理解",
+            "en": "I understand"
+          },
+          {
+            "zh": "会用",
+            "en": "I can use"
+          }
+        ],
+        "items": [
+          {
+            "zh": "连动句（2）",
+            "en": "Serial Verb Sentences (2)",
+            "example": "咱们可以走着去。"
+          },
+          {
+            "zh": "比较句（10）",
+            "en": "Comparative Sentences (10)",
+            "example": "裙子不比短裤贵多少。"
+          },
+          {
+            "zh": "程度补语（3）",
+            "en": "Complement of Degree (3)",
+            "example": "这块冰西瓜甜极了。"
+          },
+          {
+            "zh": "递进复句“不但……，而且……”",
+            "en": "Progressive Complex Sentence “不但……，而且……”",
+            "example": "现在的电视不但便宜，而且用着非常方便。"
+          },
+          {
+            "zh": "趋向补语的引申用法（1）",
+            "en": "Extended Use of the Complement of Direction (1)",
+            "example": "我今年胖了十多斤，不能再胖下去了。"
+          },
+          {
+            "zh": "离合词（2）",
+            "en": "Separable Words (2)",
+            "example": "昨天游完泳以后，我的耳朵一直有点儿疼。"
+          },
+          {
+            "zh": "时量补语（2）",
+            "en": "Complement of Duration (2)",
+            "example": "我上次来医院已经过去差不多两年了。"
+          },
+          {
+            "zh": "固定格式“……以前/以后/前/后”",
+            "en": "Fixed Pattern “……以前/以后/前/后”",
+            "example": "这种药需要每天睡前吃一次。"
+          },
+          {
+            "zh": "目的复句“为了……，……”",
+            "en": "Purpose Complex Sentence “为了……，……”",
+            "example": "听说为了准备运动会，你们几个男生每天都练球。"
+          },
+          {
+            "zh": "可能补语",
+            "en": "Complement of Potentiality",
+            "example": "打不好没关系。"
+          },
+          {
+            "zh": "固定格式“越A越B”",
+            "en": "Fixed Pattern “越A越B”",
+            "example": "今天的足球比赛我越看越着急。"
+          }
+        ],
+        "improve_title_zh": "我需要努力的",
+        "improve_title_en": "Points I Need to Improve"
+      }
+    }
+  ]
+}

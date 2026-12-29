@@ -1,8 +1,9 @@
 "use client";
 import type { LearningTranslations } from "@/lib/learning/translations";
-import type { ReactNode } from "react";
+import { useId, type ReactNode } from "react";
 import { object, text, type SourceObject } from "@/lib/corpus/content";
 import { ExerciseItemCards, isExerciseItemList } from "@/components/source/ExerciseItems";
+import { isEmptyField, PrintedChoices, PrintedGrid, readChoices, readGrid, readMissingMedia, readNumberedList } from "@/components/source/PrintedBlocks";
 import { PhoneticContrasts } from "@/components/lessons/PhoneticContrasts";
 import { PhoneticPronunciation, SourcePronunciation } from "@/components/pronunciation/Pronunciation";
 import { PinyinText } from "@/components/ui/pinyin-text";
@@ -99,6 +100,7 @@ export function SourceContent({
   context?: string;
 }): ReactNode {
   const t = useT();
+  const fieldId = useId();
   const Heading = headingLevel === 2 ? "h2" : "h3";
   const nestedHeadingLevel: 2 | 3 = 3;
   if (value === null || value === undefined) return <span className="small muted"><T>Not supplied</T></span>;
@@ -139,6 +141,10 @@ export function SourceContent({
   if (Array.isArray(value)) {
     if (!value.length) return null;
     if (isExerciseItemList(value, field)) return <ExerciseItemCards items={value} pronunciation={pronunciation} translations={translations} />;
+    const numbered = readNumberedList(value, field);
+    if (numbered) return <ExerciseItemCards items={numbered} pronunciation={pronunciation} translations={translations} />;
+    const choices = readChoices(value, field);
+    if (choices) return <PrintedChoices choices={choices} soundId={pronunciation ? `choice:${fieldId}` : undefined} />;
     if (field === "contrasts" && pronunciation && value.every((group) => group !== null && typeof group === "object")) return <PhoneticContrasts groups={value} />;
     if (
       compact &&
@@ -250,9 +256,13 @@ export function SourceContent({
       </div>
     );
   }
+  const grid = field === "table" ? readGrid(value) : null;
+  if (grid)
+    return <PrintedGrid grid={grid} label={[context, t("Source table")].filter(Boolean).join(" · ")} className={tableScrollClass} />;
   const entries = Object.entries(object(value)).filter(
     ([key, entry]) =>
       !omitted.has(key) &&
+      !isEmptyField(key, entry) &&
       !(presentation === "learning" && key === "exercise_type") &&
       !(key === "track_indicator" && (field === undefined || !showProvenance)) &&
       (presentation === "source" || (entry !== null && entry !== undefined)),
@@ -339,7 +349,9 @@ export function SourceContent({
           className={typeof entry === "object" ? "source-field source-field-group" : "source-field"}
           data-source-field={key}
         >
-          {typeof entry === "object" ? (
+          {readMissingMedia(entry, key) ? (
+            <p className="small muted m-0">{readMissingMedia(entry, key)}</p>
+          ) : typeof entry === "object" ? (
             <>
               <Heading>{t(label(key))}</Heading>
               <SourceContent

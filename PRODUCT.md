@@ -68,8 +68,9 @@ and independent exports remain their backup mechanism.
 
 ## Capabilities and Constraints
 
-- Integrate the actual 15 lessons and explicitly partial appendix discovered
-  through `manifest.json` and book metadata. Never add absent lessons.
+- Integrate the actual lessons and appendices of every registered book (HSK 1:
+  15 lessons and an explicitly partial appendix; HSK 2: 15 lessons; HSK 3: 18
+  lessons), discovered through `manifest.json` and book metadata. Never add absent lessons.
 - Preserve canonical IDs, source section order, repeated section types, printed
   pinyin, null fields, extraction status, verification metadata, and recorded
   issues across the corpus and the `/lessons` reader (Paged by default, Full page
@@ -451,7 +452,8 @@ unavailable or failed. Recording notices render only for playback errors.
 - **One interactive page, one book (Decision 6):** Textbook lessons (`/lessons`)
   is the canonical book (Paged by default, Full page via layout toggle; no
   answer fields or scoring; exercises link out with **Practise this**; listening
-  sections offer labelled device pronunciation). Express Learn (`/express`)
+  sections play the textbook recording when its private file is present, otherwise
+  labelled device pronunciation). Express Learn (`/express`)
   absorbs the Learning view as its **by lesson** path and hosts all stepped,
   checked, stamped, or scored learning alongside Word list and Grammar,
   linked back with **See in lesson** and preserving `lessonProgress`.

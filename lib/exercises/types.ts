@@ -262,6 +262,10 @@ export function readExercise(record: SourceObject): ExerciseDefinition {
         : undefined,
   };
   const options = new Set(strings(record.options));
+  for (const word of records(record.word_bank)) {
+    const hanzi = text(word.hanzi);
+    if (hanzi) options.add(hanzi);
+  }
   if (selected === "matching") {
     for (const item of items) for (const answer of item.answers) options.add(answer);
   }
@@ -301,7 +305,7 @@ export function displayExercise(
   delete copy.exercise_type;
   if (definition.scorable) {
     // The runner owns these controls so prompts are not printed twice.
-    for (const key of ["items", "options", "rows", "table_columns"])
+    for (const key of ["items", "options", "word_bank", "rows", "table_columns"])
       delete copy[key];
   }
   return copy;

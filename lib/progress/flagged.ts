@@ -5,7 +5,8 @@ export type FlaggedEntry = {
   pinyin?: string;
   meaning?: string;
   href?: string;
-  lessonNumber?: number;
+  /** The lesson the record is printed in. */
+  lessonId?: string;
 };
 
 export const flagGroups: { kind: FlaggedEntry["kind"]; label: string }[] = [

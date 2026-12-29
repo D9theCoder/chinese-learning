@@ -17,6 +17,7 @@ import { PageHeading } from "@/components/navigation/PageHeading";
 import { useT, useStableT } from "@/lib/i18n/LanguageProvider";
 import { cn } from "cn";
 import { T } from "@/components/ui/T";
+import { lessonLabel } from "@/lib/lessons/books";
 
 const flaggedRowClass =
   "flex items-start justify-between gap-5 py-5 max-md:flex-col max-md:gap-2.5 [&+&]:border-t [&+&]:border-border";
@@ -147,8 +148,8 @@ export default function FlaggedMaterial({ embedded = false }: { embedded?: boole
                         ) : null}
                         {entry.meaning ? <p className={flaggedTextClass}>{entry.meaning}</p> : null}
                         <p className={cn("small muted", flaggedTextClass)}>
-                          {entry.lessonNumber
-                            ? `Lesson ${entry.lessonNumber}`
+                          {entry.lessonId
+                            ? lessonLabel(t, entry.lessonId)
                             : entry.kind === "unavailable"
                               ? t("The source item is unavailable. Your flag is retained.")
                               : t("Character practice")}

@@ -1,0 +1,2654 @@
+{
+  "schema_version": "1.0.0",
+  "id": "hsk3-course-l06",
+  "book_id": "hsk3-course",
+  "lesson_number": 6,
+  "title": {
+    "zh": "高铁上还可以点外卖",
+    "en": "You can even order takeout on a high-speed train"
+  },
+  "source": {
+    "source_id": "hsk3-course-pdf",
+    "pdf_page_start": 59,
+    "pdf_page_end": 68,
+    "printed_page_start": 47,
+    "printed_page_end": 56
+  },
+  "extraction": {
+    "status": "completed",
+    "method": "ai_transcription_from_rendered_pages",
+    "extracted_date": "2026-12-29"
+  },
+  "sections": [
+    {
+      "id": "hsk3-course-l06-s01",
+      "type": "other",
+      "order": 1,
+      "title": {
+        "zh": "目标",
+        "en": "Objectives"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 59,
+        "printed_page": 47
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "objectives": [
+          {
+            "number": 1,
+            "zh": "能听懂并介绍交通方式的特点和出行体验。",
+            "en": "Be able to understand and introduce the characteristics of means of transportation and travel experiences."
+          },
+          {
+            "number": 2,
+            "zh": "能听懂并使用“如果”表达假设的情况和结果。",
+            "en": "Be able to understand and use “如果” to express hypothetical situations and their results."
+          },
+          {
+            "number": 3,
+            "zh": "掌握“越来越”短语，能描述事物的变化趋势。",
+            "en": "Master the use of the phrase “越来越” to describe changing trends."
+          },
+          {
+            "number": 4,
+            "zh": "了解中国的现代交通方式——高铁。",
+            "en": "Understand China’s modern means of transportation—high-speed rail."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l06-s02",
+      "type": "exercise",
+      "order": 2,
+      "title": {
+        "zh": "热身",
+        "en": "Warm-Up"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 59,
+        "printed_page": 47
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk3-course-l06-ex01",
+            "number": 1,
+            "prompt_zh": "给下面的词语选择对应的图片。",
+            "prompt_en": "Match the words with the pictures.",
+            "exercise_type": "picture_matching",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 59,
+              "printed_page": 47
+            },
+            "visual": {
+              "available": false,
+              "note": "The printed pictures are not bundled."
+            },
+            "word_bank": [
+              {
+                "label": "A",
+                "hanzi": "高铁",
+                "pinyin": "gāotiě"
+              },
+              {
+                "label": "B",
+                "hanzi": "检票",
+                "pinyin": "jiǎnpiào"
+              },
+              {
+                "label": "C",
+                "hanzi": "耳机",
+                "pinyin": "ěrjī"
+              },
+              {
+                "label": "D",
+                "hanzi": "路口",
+                "pinyin": "lùkǒu"
+              },
+              {
+                "label": "E",
+                "hanzi": "红绿灯",
+                "pinyin": "hóng-lǜdēng"
+              },
+              {
+                "label": "F",
+                "hanzi": "沙发",
+                "pinyin": "shāfā"
+              }
+            ]
+          },
+          {
+            "id": "hsk3-course-l06-ex02",
+            "number": 2,
+            "prompt_zh": "两人一组，根据实际情况对话。",
+            "prompt_en": "Work in pairs and have a dialogue based on real-life situations.",
+            "exercise_type": "speaking",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk3-course-l06-ex02-i01",
+                "number": 1,
+                "prompt_zh": "你坐过哪些交通工具？",
+                "prompt_en": "Which means of transportation have you taken?"
+              },
+              {
+                "id": "hsk3-course-l06-ex02-i02",
+                "number": 2,
+                "prompt_zh": "你最喜欢哪种交通工具？为什么？",
+                "prompt_en": "Which means of transportation do you like most, and why?"
+              }
+            ],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 59,
+              "printed_page": 47
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l06-s03",
+      "type": "exercise",
+      "order": 3,
+      "title": {
+        "zh": "课文1",
+        "en": "Text 1"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 60,
+        "printed_page": 48
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk3-course-l06-ex03",
+            "number": 1,
+            "prompt_zh": "听两遍对话，选择正确答案。",
+            "prompt_en": "Listen to the dialogue twice and choose the correct answer.",
+            "exercise_type": "multiple_choice",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk3-course-l06-ex03-i01",
+                "number": 1,
+                "prompt_zh": "李文和白家月打算怎么去上海？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "开车"
+                  },
+                  {
+                    "label": "B",
+                    "text": "坐飞机"
+                  },
+                  {
+                    "label": "C",
+                    "text": "坐高铁"
+                  }
+                ]
+              },
+              {
+                "id": "hsk3-course-l06-ex03-i02",
+                "number": 2,
+                "prompt_zh": "李文觉得高铁怎么样？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "高铁票很贵"
+                  },
+                  {
+                    "label": "B",
+                    "text": "又快又舒服"
+                  },
+                  {
+                    "label": "C",
+                    "text": "买票不方便"
+                  }
+                ]
+              }
+            ],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 60,
+              "printed_page": 48
+            },
+            "audio": {
+              "track_indicator": "6-1",
+              "available": true,
+              "asset_uri": "assets/audio/hsk3-course/lesson-06/6-1.mp3"
+            }
+          }
+        ],
+        "context": {
+          "zh": "在咖啡厅里，李文和白家月在聊天儿。",
+          "en": "In the café, Li Wen and Bai Jiayue were chatting."
+        }
+      }
+    },
+    {
+      "id": "hsk3-course-l06-s04",
+      "type": "text",
+      "order": 4,
+      "title": {
+        "zh": "课文1",
+        "en": "Text 1"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 60,
+        "printed_page": 48
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": [
+          "The English translations of this text are printed in the appendix 课文英文翻译 (PDF page 199), not next to the text."
+        ]
+      },
+      "content": {
+        "subtype": "dialogue",
+        "context": {
+          "zh": "在咖啡厅里，李文和白家月在聊天儿。",
+          "en": "In the café, Li Wen and Bai Jiayue were chatting."
+        },
+        "track_indicator": "6-1",
+        "audio": {
+          "track_indicator": "6-1",
+          "available": true,
+          "asset_uri": "assets/audio/hsk3-course/lesson-06/6-1.mp3"
+        },
+        "lines": [
+          {
+            "id": "hsk3-course-l06-t001",
+            "speaker": "李文",
+            "hanzi": "家月，咱们该买去上海的票了。你打算怎么去上海？",
+            "pinyin": null,
+            "translation": "Jiayue, it’s time to buy our tickets to Shanghai. How do you want to get there?",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 60,
+              "printed_page": 48
+            }
+          },
+          {
+            "id": "hsk3-course-l06-t002",
+            "speaker": "白家月",
+            "hanzi": "我还没坐过高铁，咱们坐高铁去，怎么样？",
+            "pinyin": null,
+            "translation": "I’ve never taken a high-speed train before. How about we go by high-speed train?",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 60,
+              "printed_page": 48
+            }
+          },
+          {
+            "id": "hsk3-course-l06-t003",
+            "speaker": "李文",
+            "hanzi": "没问题，从北京到上海的高铁很多，非常方便。",
+            "pinyin": null,
+            "translation": "No problem. There are many high-speed trains from Beijing to Shanghai—it’s very convenient.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 60,
+              "printed_page": 48
+            }
+          },
+          {
+            "id": "hsk3-course-l06-t004",
+            "speaker": "白家月",
+            "hanzi": "行！怎么买高铁票？",
+            "pinyin": null,
+            "translation": "Great! How do we buy the tickets?",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 60,
+              "printed_page": 48
+            }
+          },
+          {
+            "id": "hsk3-course-l06-t005",
+            "speaker": "李文",
+            "hanzi": "用手机App就能买。给我你的护照，我帮你买。",
+            "pinyin": null,
+            "translation": "We can buy them on a mobile App. Give me your passport, and I’ll get them for you.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 60,
+              "printed_page": 48
+            }
+          },
+          {
+            "id": "hsk3-course-l06-t006",
+            "speaker": "白家月",
+            "hanzi": "早就听说过高铁，终于可以坐上了。",
+            "pinyin": null,
+            "translation": "I’ve heard about the high-speed train for a long time. I’m glad I can finally take it.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 60,
+              "printed_page": 48
+            }
+          },
+          {
+            "id": "hsk3-course-l06-t007",
+            "speaker": "李文",
+            "hanzi": "高铁又快又舒服，你一定会喜欢的。",
+            "pinyin": null,
+            "translation": "It’s fast and comfortable—you’re going to love it.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 60,
+              "printed_page": 48
+            }
+          }
+        ],
+        "comprehension_questions": [
+          {
+            "id": "hsk3-course-l06-q01",
+            "number": 1,
+            "question_zh": "李文和白家月打算去哪个城市？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 60,
+              "printed_page": 48
+            }
+          },
+          {
+            "id": "hsk3-course-l06-q02",
+            "number": 2,
+            "question_zh": "白家月为什么想坐高铁？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 60,
+              "printed_page": 48
+            }
+          },
+          {
+            "id": "hsk3-course-l06-q03",
+            "number": 3,
+            "question_zh": "他们打算怎么买高铁票？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 60,
+              "printed_page": 48
+            }
+          }
+        ],
+        "notes": [
+          {
+            "zh": "“上”在这里不是表示方向，而是表示实现了某个目标或愿望。",
+            "en": "“上” in this context does not indicate direction, but signifies the realization of a certain goal or desire."
+          }
+        ],
+        "comprehension_prompt": {
+          "zh": "分角色朗读对话，读后回答问题。",
+          "en": "Role-play the dialogue and then answer the questions."
+        }
+      }
+    },
+    {
+      "id": "hsk3-course-l06-s05",
+      "type": "vocabulary",
+      "order": 5,
+      "title": {
+        "zh": "生词",
+        "en": "New Words"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 60,
+        "printed_page": 48
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "6-2",
+        "audio": {
+          "track_indicator": "6-2",
+          "available": true,
+          "asset_uri": "assets/audio/hsk3-course/lesson-06/6-2.mp3"
+        },
+        "entries": [
+          {
+            "id": "hsk3-course-l06-v001",
+            "item_number": 1,
+            "hanzi": "该",
+            "pinyin": "gāi",
+            "part_of_speech": [
+              "mod."
+            ],
+            "definitions": {
+              "en": "should"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 60,
+              "printed_page": 48
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l06-v002",
+            "item_number": 2,
+            "hanzi": "打算",
+            "pinyin": "dǎsuàn",
+            "part_of_speech": [
+              "v.",
+              "n."
+            ],
+            "definitions": {
+              "en": "plan; intention"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 60,
+              "printed_page": 48
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l06-v003",
+            "item_number": 3,
+            "hanzi": "高铁",
+            "pinyin": "gāotiě",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "high-speed train"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 60,
+              "printed_page": 48
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l06-v004",
+            "item_number": 4,
+            "hanzi": "行",
+            "pinyin": "xíng",
+            "part_of_speech": [
+              "v.",
+              "adj."
+            ],
+            "definitions": {
+              "en": "be all right; capable"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 60,
+              "printed_page": 48
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l06-s06",
+      "type": "grammar",
+      "order": 6,
+      "title": {
+        "zh": "小语讲堂",
+        "en": "Xiaoyu’s Classroom"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 61,
+        "printed_page": 49
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "points": [
+          {
+            "id": "hsk3-course-l06-g01",
+            "number": 1,
+            "topic_zh": "固定格式“该……了”",
+            "topic_en": "Fixed Pattern “该……了”",
+            "explanation_zh": "固定格式“该……了”表示到了需要做某事的时候，多在口语中使用。例如：",
+            "explanation_en": "The fixed pattern “该……了” indicates that it is time to do something, and it is often used in colloquial speech. For example:",
+            "examples": [
+              {
+                "id": "hsk3-course-l06-ge01",
+                "number": 1,
+                "hanzi": "咱们该买去上海的票了。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk3-course-pdf",
+                  "pdf_page": 61,
+                  "printed_page": 49
+                }
+              },
+              {
+                "id": "hsk3-course-l06-ge02",
+                "number": 2,
+                "hanzi": "八点了，该上课了。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk3-course-pdf",
+                  "pdf_page": 61,
+                  "printed_page": 49
+                }
+              },
+              {
+                "id": "hsk3-course-l06-ge03",
+                "number": 3,
+                "hanzi": "已经很晚了，我该睡觉了。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk3-course-pdf",
+                  "pdf_page": 61,
+                  "printed_page": 49
+                }
+              }
+            ],
+            "table": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 61,
+              "printed_page": 49
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l06-s07",
+      "type": "exercise",
+      "order": 7,
+      "title": {
+        "zh": "完成句子",
+        "en": "Complete the sentences"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 61,
+        "printed_page": 49
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk3-course-l06-ex04",
+            "number": 1,
+            "prompt_zh": "完成句子。",
+            "prompt_en": "Complete the sentences.",
+            "exercise_type": "sentence_completion",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk3-course-l06-ex04-i01",
+                "number": 1,
+                "prompt_zh": "天已经黑了，____。"
+              },
+              {
+                "id": "hsk3-course-l06-ex04-i02",
+                "number": 2,
+                "prompt_zh": "电影就要开始了，____。"
+              },
+              {
+                "id": "hsk3-course-l06-ex04-i03",
+                "number": 3,
+                "prompt_zh": "他下个星期过生日，____。"
+              }
+            ],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 61,
+              "printed_page": 49
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l06-s08",
+      "type": "exercise",
+      "order": 8,
+      "title": {
+        "zh": "课文2",
+        "en": "Text 2"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 61,
+        "printed_page": 49
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk3-course-l06-ex05",
+            "number": 1,
+            "prompt_zh": "听两遍对话，选择正确答案。",
+            "prompt_en": "Listen to the dialogue twice and choose the correct answer.",
+            "exercise_type": "multiple_choice",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk3-course-l06-ex05-i01",
+                "number": 1,
+                "prompt_zh": "李文和白家月现在在哪儿？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "在高铁站"
+                  },
+                  {
+                    "label": "B",
+                    "text": "在出租车上"
+                  },
+                  {
+                    "label": "C",
+                    "text": "在刘明的车上"
+                  }
+                ]
+              },
+              {
+                "id": "hsk3-course-l06-ex05-i02",
+                "number": 2,
+                "prompt_zh": "如果没走错，他们什么时候到？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "马上就到了"
+                  },
+                  {
+                    "label": "B",
+                    "text": "二十分钟以前就到了"
+                  },
+                  {
+                    "label": "C",
+                    "text": "一个小时以前就到了"
+                  }
+                ]
+              }
+            ],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 61,
+              "printed_page": 49
+            },
+            "audio": {
+              "track_indicator": "6-3",
+              "available": true,
+              "asset_uri": "assets/audio/hsk3-course/lesson-06/6-3.mp3"
+            }
+          }
+        ],
+        "context": {
+          "zh": "在车上，刘明开车送白家月和李文去高铁站。",
+          "en": "In the car, Liu Ming was driving Bai Jiayue and Li Wen to the high-speed train station."
+        }
+      }
+    },
+    {
+      "id": "hsk3-course-l06-s09",
+      "type": "text",
+      "order": 9,
+      "title": {
+        "zh": "课文2",
+        "en": "Text 2"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 62,
+        "printed_page": 50
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": [
+          "The English translations of this text are printed in the appendix 课文英文翻译 (PDF page 199), not next to the text."
+        ]
+      },
+      "content": {
+        "subtype": "dialogue",
+        "context": {
+          "zh": "在车上，刘明开车送白家月和李文去高铁站。",
+          "en": "In the car, Liu Ming was driving Bai Jiayue and Li Wen to the high-speed train station."
+        },
+        "track_indicator": "6-3",
+        "audio": {
+          "track_indicator": "6-3",
+          "available": true,
+          "asset_uri": "assets/audio/hsk3-course/lesson-06/6-3.mp3"
+        },
+        "lines": [
+          {
+            "id": "hsk3-course-l06-t008",
+            "speaker": "刘明",
+            "hanzi": "过了前面的路口就到高铁站了。",
+            "pinyin": null,
+            "translation": "Once we pass the intersection up ahead, we’ll reach the high-speed train station.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 62,
+              "printed_page": 50
+            }
+          },
+          {
+            "id": "hsk3-course-l06-t009",
+            "speaker": "白家月",
+            "hanzi": "我看见了。马上就到了，这条路车很多，您小心点儿。",
+            "pinyin": null,
+            "translation": "I see it. We’ll be there soon. There are a lot of cars on this road. Please drive carefully.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 62,
+              "printed_page": 50
+            }
+          },
+          {
+            "id": "hsk3-course-l06-t010",
+            "speaker": "刘明",
+            "hanzi": "好，你们还有一个小时，应该不会迟到的。",
+            "pinyin": null,
+            "translation": "Okay. You still have an hour, so you probably won’t be late.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 62,
+              "printed_page": 50
+            }
+          },
+          {
+            "id": "hsk3-course-l06-t011",
+            "speaker": "白家月",
+            "hanzi": "我发现这条路车多，红绿灯也多。",
+            "pinyin": null,
+            "translation": "I’ve noticed that this road not only has heavy traffic but also many traffic lights.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 62,
+              "printed_page": 50
+            }
+          },
+          {
+            "id": "hsk3-course-l06-t012",
+            "speaker": "刘明",
+            "hanzi": "是啊，这条路我走过一次，后来再也不走了。",
+            "pinyin": null,
+            "translation": "Yeah, I took this road once before and never used it again afterward.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 62,
+              "printed_page": 50
+            }
+          },
+          {
+            "id": "hsk3-course-l06-t013",
+            "speaker": "白家月",
+            "hanzi": "那您今天为什么走了这条路？",
+            "pinyin": null,
+            "translation": "Then why did you take it today?",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 62,
+              "printed_page": 50
+            }
+          },
+          {
+            "id": "hsk3-course-l06-t014",
+            "speaker": "刘明",
+            "hanzi": "我一急就走错了。如果没走错，二十分钟以前就到了。",
+            "pinyin": null,
+            "translation": "I got anxious and took a wrong turn. If I hadn’t, we would’ve arrived twenty minutes earlier.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 62,
+              "printed_page": 50
+            }
+          }
+        ],
+        "comprehension_questions": [
+          {
+            "id": "hsk3-course-l06-q04",
+            "number": 1,
+            "question_zh": "刘明为什么说“应该不会迟到”？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 62,
+              "printed_page": 50
+            }
+          },
+          {
+            "id": "hsk3-course-l06-q05",
+            "number": 2,
+            "question_zh": "白家月觉得这条路有什么问题？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 62,
+              "printed_page": 50
+            }
+          },
+          {
+            "id": "hsk3-course-l06-q06",
+            "number": 3,
+            "question_zh": "刘明为什么今天走了这条路？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 62,
+              "printed_page": 50
+            }
+          }
+        ],
+        "comprehension_prompt": {
+          "zh": "分角色朗读对话，读后回答问题。",
+          "en": "Role-play the dialogue and then answer the questions."
+        }
+      }
+    },
+    {
+      "id": "hsk3-course-l06-s10",
+      "type": "vocabulary",
+      "order": 10,
+      "title": {
+        "zh": "生词",
+        "en": "New Words"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 62,
+        "printed_page": 50
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "6-4",
+        "audio": {
+          "track_indicator": "6-4",
+          "available": true,
+          "asset_uri": "assets/audio/hsk3-course/lesson-06/6-4.mp3"
+        },
+        "entries": [
+          {
+            "id": "hsk3-course-l06-v005",
+            "item_number": 5,
+            "hanzi": "路口",
+            "pinyin": "lùkǒu",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "intersection; crossing"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 62,
+              "printed_page": 50
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l06-v006",
+            "item_number": 6,
+            "hanzi": "小心",
+            "pinyin": "xiǎoxīn",
+            "part_of_speech": [
+              "v.",
+              "adj."
+            ],
+            "definitions": {
+              "en": "take care; careful"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 62,
+              "printed_page": 50
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l06-v007",
+            "item_number": 7,
+            "hanzi": "迟到",
+            "pinyin": "chídào",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "be late"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 62,
+              "printed_page": 50
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l06-v008",
+            "item_number": 8,
+            "hanzi": "红绿灯",
+            "pinyin": "hóng-lǜdēng",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "traffic lights"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 62,
+              "printed_page": 50
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l06-v009",
+            "item_number": 9,
+            "hanzi": "后来",
+            "pinyin": "hòulái",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "afterward; later"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 62,
+              "printed_page": 50
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l06-v010",
+            "item_number": 10,
+            "hanzi": "急",
+            "pinyin": "jí",
+            "part_of_speech": [
+              "adj.",
+              "v."
+            ],
+            "definitions": {
+              "en": "urgent; be anxious"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 62,
+              "printed_page": 50
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l06-v011",
+            "item_number": 11,
+            "hanzi": "如果",
+            "pinyin": "rúguǒ",
+            "part_of_speech": [
+              "conj."
+            ],
+            "definitions": {
+              "en": "if"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 62,
+              "printed_page": 50
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l06-v012",
+            "item_number": 12,
+            "hanzi": "以前",
+            "pinyin": "yǐqián",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "earlier times"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 62,
+              "printed_page": 50
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l06-s11",
+      "type": "grammar",
+      "order": 11,
+      "title": {
+        "zh": "小语讲堂",
+        "en": "Xiaoyu’s Classroom"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 62,
+        "printed_page": 50
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "points": [
+          {
+            "id": "hsk3-course-l06-g02",
+            "number": 2,
+            "topic_zh": "假设复句“如果……，就……”",
+            "topic_en": "Hypothetical Complex Sentence “如果……，就……”",
+            "explanation_zh": "假设复句“如果……，就……”中，“如果”后面的分句是一个假设，“就”后面的分句是在这种假设情况下产生的结果。注意，第二个分句的主语要放在“就”的前面。例如：",
+            "explanation_en": "In the hypothetical complex sentence “如果……，就……”, the clause following “如果” is a hypothesis, while the clause following “就” is the result under that condition. Note that the subject of the second clause is placed before “就”. For example:",
+            "examples": [
+              {
+                "id": "hsk3-course-l06-ge04",
+                "number": 1,
+                "hanzi": "如果没走错，二十分钟以前就到了。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk3-course-pdf",
+                  "pdf_page": 62,
+                  "printed_page": 50
+                }
+              },
+              {
+                "id": "hsk3-course-l06-ge05",
+                "number": 2,
+                "hanzi": "如果你需要帮忙，就给我打电话。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk3-course-pdf",
+                  "pdf_page": 62,
+                  "printed_page": 50
+                }
+              },
+              {
+                "id": "hsk3-course-l06-ge06",
+                "number": 3,
+                "hanzi": "如果有时间，我就去上海玩几天。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk3-course-pdf",
+                  "pdf_page": 62,
+                  "printed_page": 50
+                }
+              }
+            ],
+            "table": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 62,
+              "printed_page": 50
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l06-s12",
+      "type": "exercise",
+      "order": 12,
+      "title": {
+        "zh": "完成句子",
+        "en": "Complete the sentences"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 63,
+        "printed_page": 51
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk3-course-l06-ex06",
+            "number": 1,
+            "prompt_zh": "完成句子。",
+            "prompt_en": "Complete the sentences.",
+            "exercise_type": "sentence_completion",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk3-course-l06-ex06-i01",
+                "number": 1,
+                "prompt_zh": "如果明天下雨，____。"
+              },
+              {
+                "id": "hsk3-course-l06-ex06-i02",
+                "number": 2,
+                "prompt_zh": "如果我觉得太累了，____。"
+              },
+              {
+                "id": "hsk3-course-l06-ex06-i03",
+                "number": 3,
+                "prompt_zh": "____，就跟朋友一起去旅游。"
+              }
+            ],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 63,
+              "printed_page": 51
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l06-s13",
+      "type": "exercise",
+      "order": 13,
+      "title": {
+        "zh": "课文3",
+        "en": "Text 3"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 63,
+        "printed_page": 51
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk3-course-l06-ex07",
+            "number": 1,
+            "prompt_zh": "听两遍对话，选择正确答案。",
+            "prompt_en": "Listen to the dialogue twice and choose the correct answer.",
+            "exercise_type": "multiple_choice",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk3-course-l06-ex07-i01",
+                "number": 1,
+                "prompt_zh": "常用的东西李文放在哪里？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "手里"
+                  },
+                  {
+                    "label": "B",
+                    "text": "包里"
+                  },
+                  {
+                    "label": "C",
+                    "text": "行李箱里"
+                  }
+                ]
+              },
+              {
+                "id": "hsk3-course-l06-ex07-i02",
+                "number": 2,
+                "prompt_zh": "他们在哪里检票进站？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "车站门口"
+                  },
+                  {
+                    "label": "B",
+                    "text": "一层门口"
+                  },
+                  {
+                    "label": "C",
+                    "text": "二层检票口"
+                  }
+                ]
+              }
+            ],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 63,
+              "printed_page": 51
+            },
+            "audio": {
+              "track_indicator": "6-5",
+              "available": true,
+              "asset_uri": "assets/audio/hsk3-course/lesson-06/6-5.mp3"
+            }
+          }
+        ],
+        "context": {
+          "zh": "在高铁站，李文和白家月排队安检、检票。",
+          "en": "At the high-speed train station, Li Wen and Bai Jiayue were waiting in line for security check and ticket inspection."
+        }
+      }
+    },
+    {
+      "id": "hsk3-course-l06-s14",
+      "type": "text",
+      "order": 14,
+      "title": {
+        "zh": "课文3",
+        "en": "Text 3"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 63,
+        "printed_page": 51
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": [
+          "The English translations of this text are printed in the appendix 课文英文翻译 (PDF page 199), not next to the text."
+        ]
+      },
+      "content": {
+        "subtype": "dialogue",
+        "context": {
+          "zh": "在高铁站，李文和白家月排队安检、检票。",
+          "en": "At the high-speed train station, Li Wen and Bai Jiayue were waiting in line for security check and ticket inspection."
+        },
+        "track_indicator": "6-5",
+        "audio": {
+          "track_indicator": "6-5",
+          "available": true,
+          "asset_uri": "assets/audio/hsk3-course/lesson-06/6-5.mp3"
+        },
+        "lines": [
+          {
+            "id": "hsk3-course-l06-t015",
+            "speaker": "白家月",
+            "hanzi": "李文，我的耳机没电了，你有充电宝吗？",
+            "pinyin": null,
+            "translation": "Li Wen, my earphones have run out of battery. Do you have a power bank?",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 63,
+              "printed_page": 51
+            }
+          },
+          {
+            "id": "hsk3-course-l06-t016",
+            "speaker": "李文",
+            "hanzi": "有，这些常用的东西我都放在包里了，我给你拿。",
+            "pinyin": null,
+            "translation": "Yes, I keep all these daily essentials in my bag. Let me get it for you.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 63,
+              "printed_page": 51
+            }
+          },
+          {
+            "id": "hsk3-course-l06-t017",
+            "speaker": "白家月",
+            "hanzi": "前面的人越来越多。",
+            "pinyin": null,
+            "translation": "There are more and more people ahead of us.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 63,
+              "printed_page": 51
+            }
+          },
+          {
+            "id": "hsk3-course-l06-t018",
+            "speaker": "李文",
+            "hanzi": "对，马上就进高铁站了。咱们一起走，别分开。",
+            "pinyin": null,
+            "translation": "Right, we’re about to enter the high-speed train station. Let’s stay together and don’t get separated.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 63,
+              "printed_page": 51
+            }
+          },
+          {
+            "id": "hsk3-course-l06-t019",
+            "speaker": "白家月",
+            "hanzi": "好，你检查一下，高铁票都拿好了吗？",
+            "pinyin": null,
+            "translation": "Okay, could you check if we’ve got all the high-speed train tickets?",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 63,
+              "printed_page": 51
+            }
+          },
+          {
+            "id": "hsk3-course-l06-t020",
+            "speaker": "李文",
+            "hanzi": "不用拿票，刷护照就能检票进站。",
+            "pinyin": null,
+            "translation": "No need for a paper ticket. You can just scan your passport to enter.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 63,
+              "printed_page": 51
+            }
+          },
+          {
+            "id": "hsk3-course-l06-t021",
+            "speaker": "白家月",
+            "hanzi": "去哪里检票？",
+            "pinyin": null,
+            "translation": "Where do we do the ticket check?",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 63,
+              "printed_page": 51
+            }
+          },
+          {
+            "id": "hsk3-course-l06-t022",
+            "speaker": "李文",
+            "hanzi": "检票口在二层，我们一会儿坐电梯上去。",
+            "pinyin": null,
+            "translation": "The ticket gates are on the second floor. We’ll take the elevator up in a moment.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 63,
+              "printed_page": 51
+            }
+          }
+        ],
+        "comprehension_questions": [
+          {
+            "id": "hsk3-course-l06-q07",
+            "number": 1,
+            "question_zh": "白家月为什么要用充电宝？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 64,
+              "printed_page": 52
+            }
+          },
+          {
+            "id": "hsk3-course-l06-q08",
+            "number": 2,
+            "question_zh": "他们怎么检票进站？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 64,
+              "printed_page": 52
+            }
+          },
+          {
+            "id": "hsk3-course-l06-q09",
+            "number": 3,
+            "question_zh": "他们怎么去检票口？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 64,
+              "printed_page": 52
+            }
+          }
+        ],
+        "comprehension_prompt": {
+          "zh": "分角色朗读对话，读后回答问题。",
+          "en": "Role-play the dialogue and then answer the questions."
+        }
+      }
+    },
+    {
+      "id": "hsk3-course-l06-s15",
+      "type": "vocabulary",
+      "order": 15,
+      "title": {
+        "zh": "生词",
+        "en": "New Words"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 63,
+        "printed_page": 51
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "6-6",
+        "audio": {
+          "track_indicator": "6-6",
+          "available": true,
+          "asset_uri": "assets/audio/hsk3-course/lesson-06/6-6.mp3"
+        },
+        "entries": [
+          {
+            "id": "hsk3-course-l06-v013",
+            "item_number": 13,
+            "hanzi": "耳机",
+            "pinyin": "ěrjī",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "earphone; headphone"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 63,
+              "printed_page": 51
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l06-v014",
+            "item_number": 14,
+            "hanzi": "充电宝",
+            "pinyin": "chōngdiànbǎo",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "power bank"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 63,
+              "printed_page": 51
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l06-v015",
+            "item_number": 15,
+            "hanzi": "常用",
+            "pinyin": "cháng yòng",
+            "part_of_speech": [],
+            "definitions": {
+              "en": "commonly used"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 63,
+              "printed_page": 51
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l06-v016",
+            "item_number": 16,
+            "hanzi": "越",
+            "pinyin": "yuè",
+            "part_of_speech": [
+              "adv."
+            ],
+            "definitions": {
+              "en": "the more... the more..."
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 63,
+              "printed_page": 51
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l06-v017",
+            "item_number": 17,
+            "hanzi": "分开",
+            "pinyin": "fēnkāi",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "separate"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 63,
+              "printed_page": 51
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l06-v018",
+            "item_number": 18,
+            "hanzi": "检查",
+            "pinyin": "jiǎnchá",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "check (up); inspect"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 63,
+              "printed_page": 51
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l06-v019",
+            "item_number": 19,
+            "hanzi": "刷",
+            "pinyin": "shuā",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "scan"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 63,
+              "printed_page": 51
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l06-v020",
+            "item_number": 20,
+            "hanzi": "检票",
+            "pinyin": "jiǎnpiào",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "check/inspect tickets"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 63,
+              "printed_page": 51
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l06-v021",
+            "item_number": 21,
+            "hanzi": "电梯",
+            "pinyin": "diàntī",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "elevator; escalator"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 63,
+              "printed_page": 51
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l06-s16",
+      "type": "grammar",
+      "order": 16,
+      "title": {
+        "zh": "小语讲堂",
+        "en": "Xiaoyu’s Classroom"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 64,
+        "printed_page": 52
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "points": [
+          {
+            "id": "hsk3-course-l06-g03",
+            "number": 3,
+            "topic_zh": "固定短语“越来越”",
+            "topic_en": "Set Phrase “越来越”",
+            "explanation_zh": "固定短语“越来越”的后面加上形容词或心理动词，表示随着时间的推移而在程度上发生变化。形容词或心理动词前都不能再加程度副词。例如：",
+            "explanation_en": "The set phrase “越来越” is followed by an adjective or a psychological verb, indicating a change in degree over time. No adverb of degree can be added before the adjective or psychological verb. For example:",
+            "examples": [
+              {
+                "id": "hsk3-course-l06-ge07",
+                "number": 1,
+                "hanzi": "前面的人越来越多。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk3-course-pdf",
+                  "pdf_page": 64,
+                  "printed_page": 52
+                }
+              },
+              {
+                "id": "hsk3-course-l06-ge08",
+                "number": 2,
+                "hanzi": "我越来越喜欢这里的生活（shēnghuó, life）了。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk3-course-pdf",
+                  "pdf_page": 64,
+                  "printed_page": 52
+                }
+              },
+              {
+                "id": "hsk3-course-l06-ge09",
+                "number": 3,
+                "hanzi": "她越来越高，也越来越漂亮了。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk3-course-pdf",
+                  "pdf_page": 64,
+                  "printed_page": 52
+                }
+              }
+            ],
+            "table": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 64,
+              "printed_page": 52
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l06-s17",
+      "type": "exercise",
+      "order": 17,
+      "title": {
+        "zh": "完成句子",
+        "en": "Complete the sentences"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 64,
+        "printed_page": 52
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk3-course-l06-ex08",
+            "number": 1,
+            "prompt_zh": "完成句子。",
+            "prompt_en": "Complete the sentences.",
+            "exercise_type": "sentence_completion",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk3-course-l06-ex08-i01",
+                "number": 1,
+                "prompt_zh": "这些年的天气____。"
+              },
+              {
+                "id": "hsk3-course-l06-ex08-i02",
+                "number": 2,
+                "prompt_zh": "他每天都运动，现在____。"
+              },
+              {
+                "id": "hsk3-course-l06-ex08-i03",
+                "number": 3,
+                "prompt_zh": "孩子还没有到家，妈妈____。"
+              }
+            ],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 64,
+              "printed_page": 52
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l06-s18",
+      "type": "exercise",
+      "order": 18,
+      "title": {
+        "zh": "课文4",
+        "en": "Text 4"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 64,
+        "printed_page": 52
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk3-course-l06-ex09",
+            "number": 1,
+            "prompt_zh": "听两遍课文，选择正确答案。",
+            "prompt_en": "Listen to the text twice and choose the correct answer.",
+            "exercise_type": "multiple_choice",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk3-course-l06-ex09-i01",
+                "number": 1,
+                "prompt_zh": "白家月觉得坐高铁怎么样？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "高铁站很远"
+                  },
+                  {
+                    "label": "B",
+                    "text": "高铁上很舒服"
+                  },
+                  {
+                    "label": "C",
+                    "text": "高铁上人很多"
+                  }
+                ]
+              },
+              {
+                "id": "hsk3-course-l06-ex09-i02",
+                "number": 2,
+                "prompt_zh": "喜欢坐高铁的人多不多？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "不太多"
+                  },
+                  {
+                    "label": "B",
+                    "text": "有点儿多"
+                  },
+                  {
+                    "label": "C",
+                    "text": "越来越多"
+                  }
+                ]
+              }
+            ],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 64,
+              "printed_page": 52
+            },
+            "audio": {
+              "track_indicator": "6-7",
+              "available": true,
+              "asset_uri": "assets/audio/hsk3-course/lesson-06/6-7.mp3"
+            }
+          }
+        ],
+        "context": {
+          "zh": "在家里，白家月给安妮打电话介绍自己的旅行。",
+          "en": "At home, Bai Jiayue was calling Annie to tell her about her trip."
+        }
+      }
+    },
+    {
+      "id": "hsk3-course-l06-s19",
+      "type": "text",
+      "order": 19,
+      "title": {
+        "zh": "课文4",
+        "en": "Text 4"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 65,
+        "printed_page": 53
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": [
+          "The English translations of this text are printed in the appendix 课文英文翻译 (PDF page 199), not next to the text."
+        ]
+      },
+      "content": {
+        "subtype": "passage",
+        "context": {
+          "zh": "在家里，白家月给安妮打电话介绍自己的旅行。",
+          "en": "At home, Bai Jiayue was calling Annie to tell her about her trip."
+        },
+        "track_indicator": "6-7",
+        "audio": {
+          "track_indicator": "6-7",
+          "available": true,
+          "asset_uri": "assets/audio/hsk3-course/lesson-06/6-7.mp3"
+        },
+        "lines": [
+          {
+            "id": "hsk3-course-l06-t023",
+            "speaker": null,
+            "hanzi": "这次放假，我去了北京，还去了上海。",
+            "pinyin": null,
+            "translation": "During the vacation, I went to Beijing and also visited Shanghai.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 65,
+              "printed_page": 53
+            }
+          },
+          {
+            "id": "hsk3-course-l06-t024",
+            "speaker": null,
+            "hanzi": "我是从北京南站坐高铁去的上海。",
+            "pinyin": null,
+            "translation": "I took the high-speed train from Beijing South Railway Station to Shanghai.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 65,
+              "printed_page": 53
+            }
+          },
+          {
+            "id": "hsk3-course-l06-t025",
+            "speaker": null,
+            "hanzi": "我觉得坐在高铁上跟坐在家里的沙发上一样，又安静又舒服。",
+            "pinyin": null,
+            "translation": "Sitting on the train felt just like sitting on my sofa at home. It’s quiet and comfortable.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 65,
+              "printed_page": 53
+            }
+          },
+          {
+            "id": "hsk3-course-l06-t026",
+            "speaker": null,
+            "hanzi": "坐累了就站一会儿，饿了就点外卖。",
+            "pinyin": null,
+            "translation": "When I got tired of sitting, I stood up for a while; when I got hungry, I ordered takeout.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 65,
+              "printed_page": 53
+            }
+          },
+          {
+            "id": "hsk3-course-l06-t027",
+            "speaker": null,
+            "hanzi": "对，你没听错，高铁上可以点外卖，只需要选择好车站和想吃的东西，到站时不用下车，服务员就会给你拿过来。",
+            "pinyin": null,
+            "translation": "Yes, you heard that right—you can order takeout on a high-speed train! Just select your station and the food you want, and you don’t need to get off the train when it arrives—the staff will bring it to you.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 65,
+              "printed_page": 53
+            }
+          },
+          {
+            "id": "hsk3-course-l06-t028",
+            "speaker": null,
+            "hanzi": "现在喜欢坐高铁的人越来越多。",
+            "pinyin": null,
+            "translation": "Now, more and more people prefer traveling by high-speed train.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 65,
+              "printed_page": 53
+            }
+          },
+          {
+            "id": "hsk3-course-l06-t029",
+            "speaker": null,
+            "hanzi": "我爸妈来中国旅游的时候，必须带他们也坐一次高铁。",
+            "pinyin": null,
+            "translation": "When my parents come to China for a visit, I’ll definitely take them on a high-speed train ride.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 65,
+              "printed_page": 53
+            }
+          }
+        ],
+        "comprehension_questions": [
+          {
+            "id": "hsk3-course-l06-q10",
+            "number": 1,
+            "question_zh": "白家月是怎么去上海的？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 65,
+              "printed_page": 53
+            }
+          },
+          {
+            "id": "hsk3-course-l06-q11",
+            "number": 2,
+            "question_zh": "高铁上怎么点外卖？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 65,
+              "printed_page": 53
+            }
+          },
+          {
+            "id": "hsk3-course-l06-q12",
+            "number": 3,
+            "question_zh": "白家月想带谁坐高铁？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 65,
+              "printed_page": 53
+            }
+          }
+        ],
+        "comprehension_prompt": {
+          "zh": "朗读课文，读后回答问题。",
+          "en": "Read the text and then answer the questions."
+        }
+      }
+    },
+    {
+      "id": "hsk3-course-l06-s20",
+      "type": "vocabulary",
+      "order": 20,
+      "title": {
+        "zh": "生词",
+        "en": "New Words"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 65,
+        "printed_page": 53
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "6-8",
+        "audio": {
+          "track_indicator": "6-8",
+          "available": true,
+          "asset_uri": "assets/audio/hsk3-course/lesson-06/6-8.mp3"
+        },
+        "entries": [
+          {
+            "id": "hsk3-course-l06-v022",
+            "item_number": 22,
+            "hanzi": "放假",
+            "pinyin": "fàngjià",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "have a vacation"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 65,
+              "printed_page": 53
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l06-v023",
+            "item_number": 23,
+            "hanzi": "沙发",
+            "pinyin": "shāfā",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "sofa"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 65,
+              "printed_page": 53
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l06-v024",
+            "item_number": 24,
+            "hanzi": "安静",
+            "pinyin": "ānjìng",
+            "part_of_speech": [
+              "adj."
+            ],
+            "definitions": {
+              "en": "quiet"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 65,
+              "printed_page": 53
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l06-v025",
+            "item_number": 25,
+            "hanzi": "选择",
+            "pinyin": "xuǎnzé",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "choose"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 65,
+              "printed_page": 53
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l06-v026",
+            "item_number": 26,
+            "hanzi": "必须",
+            "pinyin": "bìxū",
+            "part_of_speech": [
+              "adv."
+            ],
+            "definitions": {
+              "en": "have to; must"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 65,
+              "printed_page": 53
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l06-v027",
+            "item_number": 1,
+            "hanzi": "北京南站",
+            "pinyin": "Běijīng Nán Zhàn",
+            "part_of_speech": [],
+            "definitions": {
+              "en": "Beijing South Railway Station"
+            },
+            "group": "proper_name",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 65,
+              "printed_page": 53
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l06-s21",
+      "type": "exercise",
+      "order": 21,
+      "title": {
+        "zh": "综合练习",
+        "en": "Comprehensive Exercises"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 65,
+        "printed_page": 53
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk3-course-l06-ex10",
+            "number": 1,
+            "prompt_zh": "选词填空。",
+            "prompt_en": "Choose the proper words to fill in the blanks.",
+            "exercise_type": "fill_in_the_blank",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk3-course-l06-ex10-i01",
+                "number": 1,
+                "prompt_zh": "我没带钱，可以____信用卡吗？"
+              },
+              {
+                "id": "hsk3-course-l06-ex10-i02",
+                "number": 2,
+                "prompt_zh": "不用太早，星期五____买票就可以。"
+              },
+              {
+                "id": "hsk3-course-l06-ex10-i03",
+                "number": 3,
+                "prompt_zh": "飞机马上就要起飞了，你的手机____关机（guānjī, turn off）了。"
+              },
+              {
+                "id": "hsk3-course-l06-ex10-i04",
+                "number": 4,
+                "prompt_zh": "前面的路口人很多，你开慢一点儿，别____。"
+              },
+              {
+                "id": "hsk3-course-l06-ex10-i05",
+                "number": 5,
+                "prompt_zh": "她开始的时候说要来，____打电话说不来了。"
+              }
+            ],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 65,
+              "printed_page": 53
+            },
+            "word_bank": [
+              {
+                "label": "A",
+                "hanzi": "该"
+              },
+              {
+                "label": "B",
+                "hanzi": "刷"
+              },
+              {
+                "label": "C",
+                "hanzi": "急"
+              },
+              {
+                "label": "D",
+                "hanzi": "后来"
+              },
+              {
+                "label": "E",
+                "hanzi": "以前"
+              }
+            ]
+          },
+          {
+            "id": "hsk3-course-l06-ex11",
+            "number": 2,
+            "prompt_zh": "选词填空。",
+            "prompt_en": "Choose the proper words to fill in the blanks.",
+            "exercise_type": "fill_in_the_blank",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk3-course-l06-ex11-i01",
+                "number": 6,
+                "prompt_zh": "A：你一个人开车，路上要____。\nB：好的，谢谢。"
+              },
+              {
+                "id": "hsk3-course-l06-ex11-i02",
+                "number": 7,
+                "prompt_zh": "A：马上就要出门了，你再____一下，护照什么的都带了吧？\nB：都带了，放在包里了。"
+              },
+              {
+                "id": "hsk3-course-l06-ex11-i03",
+                "number": 8,
+                "prompt_zh": "A：明天晚上六点的火车，你几点出门？\nB：我____四点半出门，晚一点儿也没关系。"
+              },
+              {
+                "id": "hsk3-course-l06-ex11-i04",
+                "number": 9,
+                "prompt_zh": "A：坐高铁四个多小时，坐飞机两个小时，你想坐什么？\nB：高铁站比机场近多了，我还是想____高铁。"
+              },
+              {
+                "id": "hsk3-course-l06-ex11-i05",
+                "number": 10,
+                "prompt_zh": "A：我能坐在你旁边吗？\nB：不行，咱们的票是分开的，你____坐在前面。"
+              }
+            ],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 66,
+              "printed_page": 54
+            },
+            "word_bank": [
+              {
+                "label": "A",
+                "hanzi": "选择"
+              },
+              {
+                "label": "B",
+                "hanzi": "检查"
+              },
+              {
+                "label": "C",
+                "hanzi": "小心"
+              },
+              {
+                "label": "D",
+                "hanzi": "必须"
+              },
+              {
+                "label": "E",
+                "hanzi": "打算"
+              }
+            ]
+          },
+          {
+            "id": "hsk3-course-l06-ex12",
+            "number": 3,
+            "prompt_zh": "用本课新学的词语和语言点描述图片。",
+            "prompt_en": "Describe the pictures using the newly-learned words and language points in this lesson.",
+            "exercise_type": "picture_description",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk3-course-l06-ex12-i01",
+                "number": 1,
+                "prompt_zh": "A：现在路上的车____，我觉得咱们可能会____。\nB：别急，现在八点半，还早呢。\nA：但是车站的人可能很多，我们需要____。\nB：我知道，____就到了。"
+              },
+              {
+                "id": "hsk3-course-l06-ex12-i02",
+                "number": 2,
+                "prompt_zh": "A：你再____，必须带在身上的是护照和手机。\nB：都在这个小包里。高铁上不____的东西我放在行李箱里了。\nA：____，咱们就走吧。\nB：行，我已经准备好了。"
+              },
+              {
+                "id": "hsk3-course-l06-ex12-i03",
+                "number": 3,
+                "prompt_zh": "A：还有半个多小时，你____。\nB：真不想跟你们____。\nA：____，就给我们打电话。\nB：好的。谢谢你们送我，咱们下次见。"
+              }
+            ],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 66,
+              "printed_page": 54
+            },
+            "visual": {
+              "available": false,
+              "note": "The printed pictures are not bundled."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l06-s22",
+      "type": "classroom_activity",
+      "order": 22,
+      "title": {
+        "zh": "课堂活动",
+        "en": "Classroom Activity"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 67,
+        "printed_page": 55
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "activity_title_zh": "多人活动",
+        "activity_title_en": "Group Work",
+        "instructions_zh": "四人一组，围绕以下几个方面，介绍自己乘坐交通工具出行的经历。回答时，使用本课所学的词语和语言点。",
+        "instructions_en": "Work in groups of four. Share your travel experiences taking different means of transportation, focusing on the following aspects. When responding, use the words and language points covered in this lesson.",
+        "items": [
+          {
+            "number": 1,
+            "zh": "你是怎么买票的？"
+          },
+          {
+            "number": 2,
+            "zh": "你是怎么去车站或者机场的？"
+          },
+          {
+            "number": 3,
+            "zh": "怎么检票进站？不能带什么东西？"
+          },
+          {
+            "number": 4,
+            "zh": "如果你不能和朋友坐在一起，你们会怎么办（zěnme bàn, what to do）？"
+          },
+          {
+            "number": 5,
+            "zh": "如果你的朋友第一次坐高铁或者飞机，你想告诉他/她什么？"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l06-s23",
+      "type": "other",
+      "order": 23,
+      "title": {
+        "zh": "小语的彩蛋",
+        "en": "Xiaoyu’s Bonus Content"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 67,
+        "printed_page": 55
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "topic_zh": "12306是什么？",
+        "topic_en": "What Is 12306?",
+        "video": {
+          "track_indicator": "6-1",
+          "available": false,
+          "asset_uri": null,
+          "note": "The printed page links to a video that is not bundled."
+        }
+      }
+    },
+    {
+      "id": "hsk3-course-l06-s24",
+      "type": "summary",
+      "order": 24,
+      "title": {
+        "zh": "学习小结",
+        "en": "Learning Summary"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 67,
+        "printed_page": 55
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "intro_zh": "4~6课我的学习情况：",
+        "intro_en": "My learning performance from Lessons 4–6:",
+        "vocabulary_learning": {
+          "title_zh": "词语学习",
+          "title_en": "Vocabulary Learning",
+          "rows": [
+            {
+              "zh": "我已经记住并会使用的词语",
+              "en": "The words I have remembered and can use"
+            },
+            {
+              "zh": "我还没记住的词语",
+              "en": "The words I haven’t remembered"
+            }
+          ]
+        },
+        "checklist_title_zh": "我理解并会用",
+        "checklist_title_en": "I Understand and Can Use",
+        "checklist_columns": [
+          {
+            "zh": "理解",
+            "en": "I understand"
+          },
+          {
+            "zh": "会用",
+            "en": "I can use"
+          }
+        ],
+        "items": [
+          {
+            "zh": "固定格式“一……也/都+不/没……”",
+            "en": "Fixed Pattern “一……也/都+不/没……”",
+            "example": "她一件衣服都不想买。"
+          },
+          {
+            "zh": "比较句（9）",
+            "en": "Comparative Sentences (9)",
+            "example": "这家宾馆跟别的都不一样。"
+          },
+          {
+            "zh": "固定格式“除了……（以外），……都/还/也……”",
+            "en": "Fixed Pattern “除了……（以外），……都/还/也……”",
+            "example": "除了我以外，大家都在玩手机。"
+          },
+          {
+            "zh": "程度补语（2）",
+            "en": "Complement of Degree (2)",
+            "example": "现在天气好得很。"
+          },
+          {
+            "zh": "量词重叠",
+            "en": "Reduplication of Measure Words",
+            "example": "这些照片张张都非常好看。"
+          },
+          {
+            "zh": "存现句（3）",
+            "en": "Existential Sentences (3)",
+            "example": "后边走过去两个人。"
+          },
+          {
+            "zh": "紧缩复句“……了……就……”",
+            "en": "Contracted Complex Sentence “……了……就……”",
+            "example": "你听完了音乐会就来我家吃饭。"
+          },
+          {
+            "zh": "固定格式“该……了”",
+            "en": "Fixed Pattern “该……了”",
+            "example": "咱们该买去上海的票了。"
+          },
+          {
+            "zh": "假设复句“如果……，就……”",
+            "en": "Hypothetical Complex Sentence “如果……，就……”",
+            "example": "如果没走错，二十分钟以前就到了。"
+          },
+          {
+            "zh": "固定短语“越来越”",
+            "en": "Set Phrase “越来越”",
+            "example": "前面的人越来越多。"
+          }
+        ],
+        "improve_title_zh": "我需要努力的",
+        "improve_title_en": "Points I Need to Improve"
+      }
+    }
+  ]
+}

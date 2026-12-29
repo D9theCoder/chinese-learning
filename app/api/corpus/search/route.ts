@@ -1,5 +1,5 @@
 import { requestLanguage } from "@/lib/i18n/server";
-import { getRepository } from "@/lib/corpus/repository.server";
+import { getLibrary } from "@/lib/corpus/repository.server";
 import { corpusJson, corpusRoute } from "@/lib/corpus/api.server";
 import { parseSearchParams } from "@/lib/corpus/search-params";
 
@@ -15,18 +15,18 @@ export async function GET(request: Request) {
     );
   }
   return corpusRoute(async () => {
-    const repository = await getRepository();
-    const results = await repository.search(
-      params.kind,
-      params.query,
-      params.lessonNumber,
-      params.limit,
-      params.language,
-      params.wholeWord,
-      await requestLanguage(request),
-    );
+    const library = await getLibrary();
+    const results = await library.search({
+      scope: params.kind,
+      query: params.query,
+      lessonId: params.lessonId,
+      limit: params.limit,
+      language: params.language,
+      wholeWord: params.wholeWord,
+      locale: await requestLanguage(request),
+    });
     return corpusJson(
-      await repository.envelope(results, {
+      await library.envelope(results, {
         kind: params.kind,
         returned: results.length,
         language: params.language,

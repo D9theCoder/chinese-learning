@@ -1,0 +1,2184 @@
+{
+  "schema_version": "1.0.0",
+  "id": "hsk2-course-l03",
+  "book_id": "hsk2-course",
+  "lesson_number": 3,
+  "title": {
+    "zh": "我想去西安旅游",
+    "en": "I want to visit Xi'an",
+    "pinyin": "Wǒ xiǎng qù Xī’ān lǚyóu"
+  },
+  "source": {
+    "source_id": "hsk2-course-pdf",
+    "pdf_page_start": 35,
+    "pdf_page_end": 44,
+    "printed_page_start": 19,
+    "printed_page_end": 28
+  },
+  "extraction": {
+    "status": "completed",
+    "method": "ai_transcription_from_rendered_pages",
+    "extracted_date": "2026-12-29"
+  },
+  "sections": [
+    {
+      "id": "hsk2-course-l03-s01",
+      "type": "other",
+      "order": 1,
+      "title": {
+        "zh": "目标",
+        "en": "Objectives"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 35,
+        "printed_page": 19
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "objectives": [
+          {
+            "number": 1,
+            "zh": "能听懂并询问事情的原因。",
+            "en": "Be able to understand and ask about the reasons for something."
+          },
+          {
+            "number": 2,
+            "zh": "掌握结果补语的用法，能描述动作的结果。",
+            "en": "Master the use of the complement of result to describe the results of actions."
+          },
+          {
+            "number": 3,
+            "zh": "掌握动词重叠的用法，能用来表达动作时间短、数量少、尝试等意义。",
+            "en": "Master the use of verb reduplication to express brief actions, limited repetitions, or simple attempts."
+          },
+          {
+            "number": 4,
+            "zh": "了解西安的旅游景点。",
+            "en": "Learn about the tourist attractions in Xi’an."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l03-s02",
+      "type": "exercise",
+      "order": 2,
+      "title": {
+        "zh": "热身",
+        "en": "Warm-Up"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 35,
+        "printed_page": 19
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk2-course-l03-ex01",
+            "number": 1,
+            "prompt_zh": "给下面的词语选择对应的图片。",
+            "prompt_en": "Match the words with the pictures.",
+            "exercise_type": "picture_matching",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 35,
+              "printed_page": 19
+            },
+            "visual": {
+              "available": false,
+              "note": "The printed pictures are not bundled."
+            },
+            "word_bank": [
+              {
+                "label": "A",
+                "hanzi": "洗",
+                "pinyin": "xǐ"
+              },
+              {
+                "label": "B",
+                "hanzi": "累",
+                "pinyin": "lèi"
+              },
+              {
+                "label": "C",
+                "hanzi": "拿",
+                "pinyin": "ná"
+              },
+              {
+                "label": "D",
+                "hanzi": "不错",
+                "pinyin": "búcuò"
+              }
+            ]
+          },
+          {
+            "id": "hsk2-course-l03-ex02",
+            "number": 2,
+            "prompt_zh": "给下面的动词加上合适的名词。",
+            "prompt_en": "Add appropriate nouns to the following verbs.",
+            "exercise_type": "fill_in_the_blank",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk2-course-l03-ex02-i01",
+                "number": 1,
+                "prompt_zh": "送____"
+              },
+              {
+                "id": "hsk2-course-l03-ex02-i02",
+                "number": 2,
+                "prompt_zh": "拿____"
+              },
+              {
+                "id": "hsk2-course-l03-ex02-i03",
+                "number": 3,
+                "prompt_zh": "做____"
+              },
+              {
+                "id": "hsk2-course-l03-ex02-i04",
+                "number": 4,
+                "prompt_zh": "吃____"
+              },
+              {
+                "id": "hsk2-course-l03-ex02-i05",
+                "number": 5,
+                "prompt_zh": "洗____"
+              },
+              {
+                "id": "hsk2-course-l03-ex02-i06",
+                "number": 6,
+                "prompt_zh": "看____"
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 35,
+              "printed_page": 19
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l03-s03",
+      "type": "exercise",
+      "order": 3,
+      "title": {
+        "zh": "课文1",
+        "en": "Text 1"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 36,
+        "printed_page": 20
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk2-course-l03-ex03",
+            "number": 1,
+            "prompt_zh": "听两遍对话，选择正确答案。",
+            "prompt_en": "Listen to the dialogue twice and choose the correct answer.",
+            "exercise_type": "multiple_choice",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk2-course-l03-ex03-i01",
+                "number": 1,
+                "prompt_zh": "刘明为什么回来晚了？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "没做完工作"
+                  },
+                  {
+                    "label": "B",
+                    "text": "去外边吃饭"
+                  },
+                  {
+                    "label": "C",
+                    "text": "在公司休息"
+                  }
+                ]
+              },
+              {
+                "id": "hsk2-course-l03-ex03-i02",
+                "number": 2,
+                "prompt_zh": "刘明现在要做什么？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "吃饭"
+                  },
+                  {
+                    "label": "B",
+                    "text": "喝水"
+                  },
+                  {
+                    "label": "C",
+                    "text": "工作"
+                  }
+                ]
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 36,
+              "printed_page": 20
+            },
+            "audio": {
+              "track_indicator": "3-1",
+              "available": true,
+              "asset_uri": "assets/audio/hsk2-course/lesson-03/3-1.mp3"
+            }
+          }
+        ],
+        "context": {
+          "zh": "在家门口，刘明开门进到家里。",
+          "en": "At the doorway, Liu Ming opened the door and went into the house."
+        }
+      }
+    },
+    {
+      "id": "hsk2-course-l03-s04",
+      "type": "text",
+      "order": 4,
+      "title": {
+        "zh": "课文1",
+        "en": "Text 1"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 36,
+        "printed_page": 20
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "subtype": "dialogue",
+        "context": {
+          "zh": "在家门口，刘明开门进到家里。",
+          "en": "At the doorway, Liu Ming opened the door and went into the house."
+        },
+        "track_indicator": "3-1",
+        "audio": {
+          "track_indicator": "3-1",
+          "available": true,
+          "asset_uri": "assets/audio/hsk2-course/lesson-03/3-1.mp3"
+        },
+        "lines": [
+          {
+            "id": "hsk2-course-l03-t001",
+            "speaker": "王一雪",
+            "hanzi": "今天回来这么晚啊！",
+            "pinyin": "Jīntiān huílái zhème wǎn a!",
+            "translation": "You’re back so late today!",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 36,
+              "printed_page": 20
+            }
+          },
+          {
+            "id": "hsk2-course-l03-t002",
+            "speaker": "刘明",
+            "hanzi": "工作太多了，下班的时候没做完。",
+            "pinyin": "Gōngzuò tài duō le, xiàbān de shíhou méi zuòwán.",
+            "translation": "I had too much work to do, and I hadn’t finished it when it was time to get off work.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 36,
+              "printed_page": 20
+            }
+          },
+          {
+            "id": "hsk2-course-l03-t003",
+            "speaker": "王一雪",
+            "hanzi": "菜都做好了，过来吃饭吧。",
+            "pinyin": "Cài dōu zuòhǎo le, guòlái chī fàn ba.",
+            "translation": "Dinner’s ready. Come and eat.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 36,
+              "printed_page": 20
+            }
+          },
+          {
+            "id": "hsk2-course-l03-t004",
+            "speaker": "刘明",
+            "hanzi": "我想休息一下，喝杯水。",
+            "pinyin": "Wǒ xiǎng xiūxi yíxià, hē bēi shuǐ.",
+            "translation": "I’d like to take a break and have a glass of water first.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 36,
+              "printed_page": 20
+            }
+          },
+          {
+            "id": "hsk2-course-l03-t005",
+            "speaker": "王一雪",
+            "hanzi": "好的。",
+            "pinyin": "Hǎo de.",
+            "translation": "Okay.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 36,
+              "printed_page": 20
+            }
+          }
+        ],
+        "comprehension_questions": [
+          {
+            "id": "hsk2-course-l03-q01",
+            "number": 1,
+            "question_zh": "今天刘明的工作多不多？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 36,
+              "printed_page": 20
+            }
+          },
+          {
+            "id": "hsk2-course-l03-q02",
+            "number": 2,
+            "question_zh": "王一雪已经做好什么了？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 36,
+              "printed_page": 20
+            }
+          }
+        ],
+        "comprehension_prompt": {
+          "zh": "分角色朗读对话，读后回答问题。",
+          "en": "Role-play the dialogue and then answer the questions."
+        }
+      }
+    },
+    {
+      "id": "hsk2-course-l03-s05",
+      "type": "vocabulary",
+      "order": 5,
+      "title": {
+        "zh": "生词",
+        "en": "New Words"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 36,
+        "printed_page": 20
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "3-2",
+        "audio": {
+          "track_indicator": "3-2",
+          "available": true,
+          "asset_uri": "assets/audio/hsk2-course/lesson-03/3-2.mp3"
+        },
+        "entries": [
+          {
+            "id": "hsk2-course-l03-v001",
+            "item_number": 1,
+            "hanzi": "回来",
+            "pinyin": "huílái",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "come back"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 36,
+              "printed_page": 20
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l03-v002",
+            "item_number": 2,
+            "hanzi": "这么",
+            "pinyin": "zhème",
+            "part_of_speech": [
+              "pron."
+            ],
+            "definitions": {
+              "en": "so"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 36,
+              "printed_page": 20
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l03-v003",
+            "item_number": 3,
+            "hanzi": "完",
+            "pinyin": "wán",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "end; complete"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 36,
+              "printed_page": 20
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l03-s06",
+      "type": "grammar",
+      "order": 6,
+      "title": {
+        "zh": "小语讲堂",
+        "en": "Xiaoyu’s Classroom"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 37,
+        "printed_page": 21
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "points": [
+          {
+            "id": "hsk2-course-l03-g01",
+            "number": 1,
+            "topic_zh": "结果补语",
+            "topic_en": "Complement of Result",
+            "explanation_zh": "一些动词或者形容词用在动词后面，表示动作的结果。例如：\n否定形式是在动词前面加“没（有）”，同时要去掉“了”。例如：\n疑问形式有三种，分别是：（1）在句尾加“了吗”；（2）在句尾加“（了）没有”；（3）动词+没+动词+结果补语。例如：",
+            "explanation_en": "Some verbs or adjectives can be placed after a verb to indicate the result of the action. For example:\nThe negative form is formed by adding “没（有）” before the verb and removing “了”. For example:\nThere are three types of interrogative forms: (1) add “了吗” at the end of the sentence; (2) add “（了）没有” at the end of the sentence; and (3) Verb+没+Verb+Complement of Result. For example:",
+            "examples": [
+              {
+                "id": "hsk2-course-l03-ge01",
+                "number": 1,
+                "hanzi": "菜都做好了。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 37,
+                  "printed_page": 21
+                }
+              },
+              {
+                "id": "hsk2-course-l03-ge02",
+                "number": 2,
+                "hanzi": "我吃完饭了。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 37,
+                  "printed_page": 21
+                }
+              },
+              {
+                "id": "hsk2-course-l03-ge03",
+                "number": 3,
+                "hanzi": "小雪今天来晚了。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 37,
+                  "printed_page": 21
+                }
+              },
+              {
+                "id": "hsk2-course-l03-ge04",
+                "number": 1,
+                "hanzi": "我没吃完饭。",
+                "pinyin": null,
+                "translation": null,
+                "group": 2,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 37,
+                  "printed_page": 21
+                }
+              },
+              {
+                "id": "hsk2-course-l03-ge05",
+                "number": 2,
+                "hanzi": "小雪没来晚。",
+                "pinyin": null,
+                "translation": null,
+                "group": 2,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 37,
+                  "printed_page": 21
+                }
+              },
+              {
+                "id": "hsk2-course-l03-ge06",
+                "number": 1,
+                "hanzi": "你吃完饭了吗？",
+                "pinyin": null,
+                "translation": null,
+                "group": 3,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 37,
+                  "printed_page": 21
+                }
+              },
+              {
+                "id": "hsk2-course-l03-ge07",
+                "number": 2,
+                "hanzi": "小雪来晚了没有？",
+                "pinyin": null,
+                "translation": null,
+                "group": 3,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 37,
+                  "printed_page": 21
+                }
+              },
+              {
+                "id": "hsk2-course-l03-ge08",
+                "number": 3,
+                "hanzi": "你学没学会？",
+                "pinyin": null,
+                "translation": null,
+                "group": 3,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 37,
+                  "printed_page": 21
+                }
+              }
+            ],
+            "table": null,
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 37,
+              "printed_page": 21
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l03-s07",
+      "type": "exercise",
+      "order": 7,
+      "title": {
+        "zh": "完成对话",
+        "en": "Complete the dialogues"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 37,
+        "printed_page": 21
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk2-course-l03-ex04",
+            "number": 1,
+            "prompt_zh": "完成对话。",
+            "prompt_en": "Complete the dialogues.",
+            "exercise_type": "dialogue_completion",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk2-course-l03-ex04-i01",
+                "number": 1,
+                "prompt_zh": "A：小明，你____衣服没有？\nB：我穿好了。"
+              },
+              {
+                "id": "hsk2-course-l03-ex04-i02",
+                "number": 2,
+                "prompt_zh": "A：老师，我写完了。\nB：很好，这几个字都____了。（对）"
+              },
+              {
+                "id": "hsk2-course-l03-ex04-i03",
+                "number": 3,
+                "prompt_zh": "A：这本书你____？\nB：没看懂，我有很多问题。"
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 37,
+              "printed_page": 21
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l03-s08",
+      "type": "exercise",
+      "order": 8,
+      "title": {
+        "zh": "课文2",
+        "en": "Text 2"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 37,
+        "printed_page": 21
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk2-course-l03-ex05",
+            "number": 1,
+            "prompt_zh": "听两遍对话，选择正确答案。",
+            "prompt_en": "Listen to the dialogue twice and choose the correct answer.",
+            "exercise_type": "multiple_choice",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk2-course-l03-ex05-i01",
+                "number": 1,
+                "prompt_zh": "刘明想找时间做什么？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "去吃饭"
+                  },
+                  {
+                    "label": "B",
+                    "text": "去旅游"
+                  },
+                  {
+                    "label": "C",
+                    "text": "买东西"
+                  }
+                ]
+              },
+              {
+                "id": "hsk2-course-l03-ex05-i02",
+                "number": 2,
+                "prompt_zh": "刘明让王一雪做什么？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "去买票"
+                  },
+                  {
+                    "label": "B",
+                    "text": "看一下时间"
+                  },
+                  {
+                    "label": "C",
+                    "text": "想想去哪儿玩"
+                  }
+                ]
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 37,
+              "printed_page": 21
+            },
+            "audio": {
+              "track_indicator": "3-3",
+              "available": true,
+              "asset_uri": "assets/audio/hsk2-course/lesson-03/3-3.mp3"
+            }
+          }
+        ],
+        "context": {
+          "zh": "在客厅，刘明和王一雪在聊天儿。",
+          "en": "In the living room, Liu Ming and Wang Yixue were chatting."
+        }
+      }
+    },
+    {
+      "id": "hsk2-course-l03-s09",
+      "type": "text",
+      "order": 9,
+      "title": {
+        "zh": "课文2",
+        "en": "Text 2"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 38,
+        "printed_page": 22
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "subtype": "dialogue",
+        "context": {
+          "zh": "在客厅，刘明和王一雪在聊天儿。",
+          "en": "In the living room, Liu Ming and Wang Yixue were chatting."
+        },
+        "track_indicator": "3-3",
+        "audio": {
+          "track_indicator": "3-3",
+          "available": true,
+          "asset_uri": "assets/audio/hsk2-course/lesson-03/3-3.mp3"
+        },
+        "lines": [
+          {
+            "id": "hsk2-course-l03-t006",
+            "speaker": "刘明",
+            "hanzi": "我们找个时间去旅游，怎么样？",
+            "pinyin": "Wǒmen zhǎo gè shíjiān qù lǚyóu, zěnmeyàng?",
+            "translation": "Why don’t we find some time to go on a trip?",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 38,
+              "printed_page": 22
+            }
+          },
+          {
+            "id": "hsk2-course-l03-t007",
+            "speaker": "王一雪",
+            "hanzi": "好啊，我也很想一起出去玩。",
+            "pinyin": "Hǎo a, wǒ yě hěn xiǎng yìqǐ chūqù wán.",
+            "translation": "Great! I also really want to go traveling with you.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 38,
+              "printed_page": 22
+            }
+          },
+          {
+            "id": "hsk2-course-l03-t008",
+            "speaker": "刘明",
+            "hanzi": "你想去哪儿？",
+            "pinyin": "Nǐ xiǎng qù nǎr?",
+            "translation": "Where do you want to go?",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 38,
+              "printed_page": 22
+            }
+          },
+          {
+            "id": "hsk2-course-l03-t009",
+            "speaker": "王一雪",
+            "hanzi": "我还没想好呢。",
+            "pinyin": "Wǒ hái méi xiǎnghǎo ne.",
+            "translation": "I haven’t figured it out yet.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 38,
+              "printed_page": 22
+            }
+          },
+          {
+            "id": "hsk2-course-l03-t010",
+            "speaker": "刘明",
+            "hanzi": "那你再想一想，你想好了，我来买票。",
+            "pinyin": "Nà nǐ zài xiǎng yi xiǎng, nǐ xiǎnghǎo le, wǒ lái mǎi piào.",
+            "translation": "Then think about it further. Once you’ve made up your mind, I’ll buy the tickets.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 38,
+              "printed_page": 22
+            }
+          }
+        ],
+        "comprehension_questions": [
+          {
+            "id": "hsk2-course-l03-q03",
+            "number": 1,
+            "question_zh": "王一雪想好去哪儿了吗？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 38,
+              "printed_page": 22
+            }
+          },
+          {
+            "id": "hsk2-course-l03-q04",
+            "number": 2,
+            "question_zh": "谁来买票？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 38,
+              "printed_page": 22
+            }
+          }
+        ],
+        "comprehension_prompt": {
+          "zh": "分角色朗读对话，读后回答问题。",
+          "en": "Role-play the dialogue and then answer the questions."
+        }
+      }
+    },
+    {
+      "id": "hsk2-course-l03-s10",
+      "type": "vocabulary",
+      "order": 10,
+      "title": {
+        "zh": "生词",
+        "en": "New Words"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 38,
+        "printed_page": 22
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "3-4",
+        "audio": {
+          "track_indicator": "3-4",
+          "available": true,
+          "asset_uri": "assets/audio/hsk2-course/lesson-03/3-4.mp3"
+        },
+        "entries": [
+          {
+            "id": "hsk2-course-l03-v004",
+            "item_number": 4,
+            "hanzi": "一起",
+            "pinyin": "yìqǐ",
+            "part_of_speech": [
+              "adv."
+            ],
+            "definitions": {
+              "en": "together"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 38,
+              "printed_page": 22
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l03-v005",
+            "item_number": 5,
+            "hanzi": "出去",
+            "pinyin": "chūqù",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "go/get out"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 38,
+              "printed_page": 22
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l03-s11",
+      "type": "grammar",
+      "order": 11,
+      "title": {
+        "zh": "小语讲堂",
+        "en": "Xiaoyu’s Classroom"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 38,
+        "printed_page": 22
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "points": [
+          {
+            "id": "hsk2-course-l03-g02",
+            "number": 2,
+            "topic_zh": "动词重叠（1）",
+            "topic_en": "Verb Reduplication (1)",
+            "explanation_zh": "动作性比较强、能重复或持续的动词重叠使用，表示时间短、数量少、尝试等意思，语气比较轻松、随意，多用于口语。\n单音节动词的重叠形式是“A（一）A”，双音节动词的重叠形式是“ABAB”，离合词的重叠形式是“AAB”。例如：",
+            "explanation_en": "Action verbs that are dynamic, repeatable or continuous may appear in a reduplicated form. Such reduplication usually indicates brief actions, limited repetitions, or simple attempts. It conveys a relaxed and casual tone and is mostly used in spoken Chinese.\nThe reduplicated form of a monosyllabic verb is “A (一) A”; that of a disyllabic verb is “ABAB”; and that of a separable word is “AAB”. For example:",
+            "examples": [
+              {
+                "id": "hsk2-course-l03-ge09",
+                "number": 1,
+                "hanzi": "那你再想一想，你想好了，我来买票。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 39,
+                  "printed_page": 23
+                }
+              },
+              {
+                "id": "hsk2-course-l03-ge10",
+                "number": 2,
+                "hanzi": "我有点儿累，现在想休息休息。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 39,
+                  "printed_page": 23
+                }
+              },
+              {
+                "id": "hsk2-course-l03-ge11",
+                "number": 3,
+                "hanzi": "你能过来帮帮忙吗？",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 39,
+                  "printed_page": 23
+                }
+              }
+            ],
+            "table": null,
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 38,
+              "printed_page": 22
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l03-s12",
+      "type": "exercise",
+      "order": 12,
+      "title": {
+        "zh": "完成对话",
+        "en": "Complete the dialogues"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 39,
+        "printed_page": 23
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk2-course-l03-ex06",
+            "number": 1,
+            "prompt_zh": "完成对话。",
+            "prompt_en": "Complete the dialogues.",
+            "exercise_type": "dialogue_completion",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk2-course-l03-ex06-i01",
+                "number": 1,
+                "prompt_zh": "A：家月，学校里有没有超市？\nB：我也不知道，你去____老师吧。"
+              },
+              {
+                "id": "hsk2-course-l03-ex06-i02",
+                "number": 2,
+                "prompt_zh": "A：那个人是谁？\nB：你不认识？那我给你____。"
+              },
+              {
+                "id": "hsk2-course-l03-ex06-i03",
+                "number": 3,
+                "prompt_zh": "A：他的歌真好听！\nB：是吗？让我____。"
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 39,
+              "printed_page": 23
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l03-s13",
+      "type": "exercise",
+      "order": 13,
+      "title": {
+        "zh": "课文3",
+        "en": "Text 3"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 39,
+        "printed_page": 23
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk2-course-l03-ex07",
+            "number": 1,
+            "prompt_zh": "听两遍对话，选择正确答案。",
+            "prompt_en": "Listen to the dialogue twice and choose the correct answer.",
+            "exercise_type": "multiple_choice",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk2-course-l03-ex07-i01",
+                "number": 1,
+                "prompt_zh": "刘明让王一雪做什么？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "洗手"
+                  },
+                  {
+                    "label": "B",
+                    "text": "洗苹果"
+                  },
+                  {
+                    "label": "C",
+                    "text": "吃苹果"
+                  }
+                ]
+              },
+              {
+                "id": "hsk2-course-l03-ex07-i02",
+                "number": 2,
+                "prompt_zh": "王一雪想去哪儿旅游？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "西安"
+                  },
+                  {
+                    "label": "B",
+                    "text": "北京"
+                  },
+                  {
+                    "label": "C",
+                    "text": "上海"
+                  }
+                ]
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 39,
+              "printed_page": 23
+            },
+            "audio": {
+              "track_indicator": "3-5",
+              "available": true,
+              "asset_uri": "assets/audio/hsk2-course/lesson-03/3-5.mp3"
+            }
+          }
+        ],
+        "context": {
+          "zh": "在客厅，刘明和王一雪在聊天儿。",
+          "en": "In the living room, Liu Ming and Wang Yixue were chatting."
+        }
+      }
+    },
+    {
+      "id": "hsk2-course-l03-s14",
+      "type": "text",
+      "order": 14,
+      "title": {
+        "zh": "课文3",
+        "en": "Text 3"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 40,
+        "printed_page": 24
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "subtype": "dialogue",
+        "context": {
+          "zh": "在客厅，刘明和王一雪在聊天儿。",
+          "en": "In the living room, Liu Ming and Wang Yixue were chatting."
+        },
+        "track_indicator": "3-5",
+        "audio": {
+          "track_indicator": "3-5",
+          "available": true,
+          "asset_uri": "assets/audio/hsk2-course/lesson-03/3-5.mp3"
+        },
+        "lines": [
+          {
+            "id": "hsk2-course-l03-t011",
+            "speaker": "刘明",
+            "hanzi": "吃个苹果吧，我都洗好了。",
+            "pinyin": "Chī gè píngguǒ ba, wǒ dōu xǐhǎo le.",
+            "translation": "Have an apple. I’ve already washed them.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 40,
+              "printed_page": 24
+            }
+          },
+          {
+            "id": "hsk2-course-l03-t012",
+            "speaker": "王一雪",
+            "hanzi": "好的。",
+            "pinyin": "Hǎo de.",
+            "translation": "Okay.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 40,
+              "printed_page": 24
+            }
+          },
+          {
+            "id": "hsk2-course-l03-t013",
+            "speaker": "刘明",
+            "hanzi": "就在桌子上，你自己拿。",
+            "pinyin": "Jiù zài zhuōzi shang, nǐ zìjǐ ná.",
+            "translation": "They’re on the table. Help yourself.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 40,
+              "printed_page": 24
+            }
+          },
+          {
+            "id": "hsk2-course-l03-t014",
+            "speaker": "王一雪",
+            "hanzi": "我去洗洗手。对了，我们去西安旅游，怎么样？",
+            "pinyin": "Wǒ qù xǐxi shǒu. Duìle, wǒmen qù Xī’ān lǚyóu, zěnmeyàng?",
+            "translation": "I’m going to wash my hands first. By the way, how about taking a trip to Xi’an?",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 40,
+              "printed_page": 24
+            }
+          },
+          {
+            "id": "hsk2-course-l03-t015",
+            "speaker": "刘明",
+            "hanzi": "为什么想去西安？",
+            "pinyin": "Wèi shénme xiǎng qù Xī’ān?",
+            "translation": "Why do you want to go to Xi’an?",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 40,
+              "printed_page": 24
+            }
+          },
+          {
+            "id": "hsk2-course-l03-t016",
+            "speaker": "王一雪",
+            "hanzi": "我看了看网上的介绍，这个时候去西安很不错！",
+            "pinyin": "Wǒ kànle kàn wǎngshang de jièshào, zhège shíhou qù Xī’ān hěn búcuò!",
+            "translation": "I read some introductions online—it’s a great time to visit Xi’an!",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 40,
+              "printed_page": 24
+            }
+          }
+        ],
+        "comprehension_questions": [
+          {
+            "id": "hsk2-course-l03-q05",
+            "number": 1,
+            "question_zh": "苹果在哪儿？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 40,
+              "printed_page": 24
+            }
+          },
+          {
+            "id": "hsk2-course-l03-q06",
+            "number": 2,
+            "question_zh": "王一雪为什么想去西安旅游？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 40,
+              "printed_page": 24
+            }
+          }
+        ],
+        "notes": [
+          {
+            "zh": "“对了”表示突然想起另外一件事或提出另一个话题。",
+            "en": "“对了” is used when you suddenly remember something else or bring up another topic."
+          }
+        ],
+        "comprehension_prompt": {
+          "zh": "分角色朗读对话，读后回答问题。",
+          "en": "Role-play the dialogue and then answer the questions."
+        }
+      }
+    },
+    {
+      "id": "hsk2-course-l03-s15",
+      "type": "vocabulary",
+      "order": 15,
+      "title": {
+        "zh": "生词",
+        "en": "New Words"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 40,
+        "printed_page": 24
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "3-6",
+        "audio": {
+          "track_indicator": "3-6",
+          "available": true,
+          "asset_uri": "assets/audio/hsk2-course/lesson-03/3-6.mp3"
+        },
+        "entries": [
+          {
+            "id": "hsk2-course-l03-v006",
+            "item_number": 6,
+            "hanzi": "洗",
+            "pinyin": "xǐ",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "wash"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 40,
+              "printed_page": 24
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l03-v007",
+            "item_number": 7,
+            "hanzi": "自己",
+            "pinyin": "zìjǐ",
+            "part_of_speech": [
+              "pron."
+            ],
+            "definitions": {
+              "en": "oneself"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 40,
+              "printed_page": 24
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l03-v008",
+            "item_number": 8,
+            "hanzi": "拿",
+            "pinyin": "ná",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "take; hold"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 40,
+              "printed_page": 24
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l03-v009",
+            "item_number": 9,
+            "hanzi": "手",
+            "pinyin": "shǒu",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "hand"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 40,
+              "printed_page": 24
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l03-v010",
+            "item_number": 10,
+            "hanzi": "为什么",
+            "pinyin": "wèi shénme",
+            "part_of_speech": [],
+            "definitions": {
+              "en": "why"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 40,
+              "printed_page": 24
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l03-v011",
+            "item_number": 11,
+            "hanzi": "不错",
+            "pinyin": "búcuò",
+            "part_of_speech": [
+              "adj."
+            ],
+            "definitions": {
+              "en": "not bad; pretty good"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 40,
+              "printed_page": 24
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l03-s16",
+      "type": "grammar",
+      "order": 16,
+      "title": {
+        "zh": "小语讲堂",
+        "en": "Xiaoyu’s Classroom"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 40,
+        "printed_page": 24
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "points": [
+          {
+            "id": "hsk2-course-l03-g03",
+            "number": 3,
+            "topic_zh": "动词重叠（2）",
+            "topic_en": "Verb Reduplication (2)",
+            "explanation_zh": "表达已经发生的情况时，单音节动词的重叠形式是“A了A”；双音节动词一般不能用重叠形式，只能用“AB了一下”；离合词的重叠形式是“A了AB”。例如：",
+            "explanation_en": "When describing an action that has already taken place, the reduplicated form of a monosyllabic verb is “A了A”. Generally, a disyllabic verb cannot be used in its reduplicated form; instead, “AB了一下” is used. The reduplicated form of a separable word is “A了AB”. For example:",
+            "examples": [
+              {
+                "id": "hsk2-course-l03-ge12",
+                "number": 1,
+                "hanzi": "我看了看网上的介绍。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 41,
+                  "printed_page": 25
+                }
+              },
+              {
+                "id": "hsk2-course-l03-ge13",
+                "number": 2,
+                "hanzi": "我休息了一下，现在觉得不累了。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 41,
+                  "printed_page": 25
+                }
+              },
+              {
+                "id": "hsk2-course-l03-ge14",
+                "number": 3,
+                "hanzi": "他昨天来帮了帮忙。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 41,
+                  "printed_page": 25
+                }
+              }
+            ],
+            "table": null,
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 40,
+              "printed_page": 24
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l03-s17",
+      "type": "exercise",
+      "order": 17,
+      "title": {
+        "zh": "完成对话",
+        "en": "Complete the dialogues"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 41,
+        "printed_page": 25
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk2-course-l03-ex08",
+            "number": 1,
+            "prompt_zh": "完成对话。",
+            "prompt_en": "Complete the dialogues.",
+            "exercise_type": "dialogue_completion",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk2-course-l03-ex08-i01",
+                "number": 1,
+                "prompt_zh": "A：昨天你在家吗？\nB：我有点儿事，____了一下。"
+              },
+              {
+                "id": "hsk2-course-l03-ex08-i02",
+                "number": 2,
+                "prompt_zh": "A：你的手机是不是在桌子上？\nB：我在桌子上____，但没有。"
+              },
+              {
+                "id": "hsk2-course-l03-ex08-i03",
+                "number": 3,
+                "prompt_zh": "A：昨天下午你做什么了？\nB：我在房间____书，____字。"
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 41,
+              "printed_page": 25
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l03-s18",
+      "type": "exercise",
+      "order": 18,
+      "title": {
+        "zh": "课文4",
+        "en": "Text 4"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 41,
+        "printed_page": 25
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk2-course-l03-ex09",
+            "number": 1,
+            "prompt_zh": "听两遍课文，判断正误。",
+            "prompt_en": "Listen to the text twice and decide if the statements are true or false.",
+            "exercise_type": "true_false",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk2-course-l03-ex09-i01",
+                "number": 1,
+                "prompt_zh": "刘明今天没去医院上班。（ ）"
+              },
+              {
+                "id": "hsk2-course-l03-ex09-i02",
+                "number": 2,
+                "prompt_zh": "今天早上是刘明送孩子去学校的。（ ）"
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 41,
+              "printed_page": 25
+            },
+            "audio": {
+              "track_indicator": "3-7",
+              "available": true,
+              "asset_uri": "assets/audio/hsk2-course/lesson-03/3-7.mp3"
+            }
+          }
+        ],
+        "context": {
+          "zh": "在家里，王一雪给好朋友打电话。",
+          "en": "At home, Wang Yixue was calling her best friend."
+        }
+      }
+    },
+    {
+      "id": "hsk2-course-l03-s19",
+      "type": "text",
+      "order": 19,
+      "title": {
+        "zh": "课文4",
+        "en": "Text 4"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 41,
+        "printed_page": 25
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "subtype": "passage",
+        "context": {
+          "zh": "在家里，王一雪给好朋友打电话。",
+          "en": "At home, Wang Yixue was calling her best friend."
+        },
+        "track_indicator": "3-7",
+        "audio": {
+          "track_indicator": "3-7",
+          "available": true,
+          "asset_uri": "assets/audio/hsk2-course/lesson-03/3-7.mp3"
+        },
+        "lines": [
+          {
+            "id": "hsk2-course-l03-t017",
+            "speaker": null,
+            "hanzi": "早上，刘明开车送孩子去学校，送完孩子回家后，医院就来电话了，让他回去上班。",
+            "pinyin": "Zǎoshang, Liú Míng kāichē sòng háizi qù xuéxiào, sòngwán háizi huí jiā hòu, yīyuàn jiù lái diànhuà le, ràng tā huíqù shàngbān.",
+            "translation": "In the morning, Liu Ming drove the child to school. But just after he got home, the hospital called—they asked him to go back to work.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 41,
+              "printed_page": 25
+            }
+          },
+          {
+            "id": "hsk2-course-l03-t018",
+            "speaker": null,
+            "hanzi": "我觉得他这个月每天都很累，真想让他休息休息。",
+            "pinyin": "Wǒ juéde tā zhège yuè měi tiān dōu hěn lèi, zhēn xiǎng ràng tā xiūxi xiūxi.",
+            "translation": "I think he’s been very tired every day this month. I really wish he could get some rest.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 41,
+              "printed_page": 25
+            }
+          }
+        ],
+        "comprehension_questions": [
+          {
+            "id": "hsk2-course-l03-q07",
+            "number": 1,
+            "question_zh": "刘明是怎么送的孩子？（ ）",
+            "question_pinyin": null,
+            "options": [
+              {
+                "label": "A",
+                "text": "打车"
+              },
+              {
+                "label": "B",
+                "text": "开车"
+              },
+              {
+                "label": "C",
+                "text": "坐公交车"
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 41,
+              "printed_page": 25
+            }
+          },
+          {
+            "id": "hsk2-course-l03-q08",
+            "number": 2,
+            "question_zh": "医院来电话有什么事？（ ）",
+            "question_pinyin": null,
+            "options": [
+              {
+                "label": "A",
+                "text": "让刘明休息"
+              },
+              {
+                "label": "B",
+                "text": "让刘明去上班"
+              },
+              {
+                "label": "C",
+                "text": "让刘明去开车"
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 41,
+              "printed_page": 25
+            }
+          }
+        ],
+        "comprehension_prompt": {
+          "zh": "朗读课文，读后选择正确答案。",
+          "en": "Read the text and then choose the correct answer."
+        }
+      }
+    },
+    {
+      "id": "hsk2-course-l03-s20",
+      "type": "vocabulary",
+      "order": 20,
+      "title": {
+        "zh": "生词",
+        "en": "New Words"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 41,
+        "printed_page": 25
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "3-8",
+        "audio": {
+          "track_indicator": "3-8",
+          "available": true,
+          "asset_uri": "assets/audio/hsk2-course/lesson-03/3-8.mp3"
+        },
+        "entries": [
+          {
+            "id": "hsk2-course-l03-v012",
+            "item_number": 12,
+            "hanzi": "送",
+            "pinyin": "sòng",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "accompany sb to his destination; give (as a gift)"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 41,
+              "printed_page": 25
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l03-v013",
+            "item_number": 13,
+            "hanzi": "回去",
+            "pinyin": "huíqù",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "return; go back"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 41,
+              "printed_page": 25
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l03-v014",
+            "item_number": 14,
+            "hanzi": "每",
+            "pinyin": "měi",
+            "part_of_speech": [
+              "pron."
+            ],
+            "definitions": {
+              "en": "each; every"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 41,
+              "printed_page": 25
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l03-v015",
+            "item_number": 15,
+            "hanzi": "累",
+            "pinyin": "lèi",
+            "part_of_speech": [
+              "adj."
+            ],
+            "definitions": {
+              "en": "tired; weary"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 41,
+              "printed_page": 25
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l03-s21",
+      "type": "exercise",
+      "order": 21,
+      "title": {
+        "zh": "综合练习",
+        "en": "Comprehensive Exercises"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 42,
+        "printed_page": 26
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk2-course-l03-ex10",
+            "number": 1,
+            "prompt_zh": "选词填空。",
+            "prompt_en": "Choose the proper words to fill in the blanks.",
+            "exercise_type": "fill_in_the_blank",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk2-course-l03-ex10-i01",
+                "number": 1,
+                "prompt_zh": "已经下班了，你为什么还不____？"
+              },
+              {
+                "id": "hsk2-course-l03-ex10-i02",
+                "number": 2,
+                "prompt_zh": "他每天早上都____女朋友去上班。"
+              },
+              {
+                "id": "hsk2-course-l03-ex10-i03",
+                "number": 3,
+                "prompt_zh": "爸爸____了一些水果给孩子们吃。"
+              },
+              {
+                "id": "hsk2-course-l03-ex10-i04",
+                "number": 4,
+                "prompt_zh": "A：我昨天晚上没睡好，今天觉得很____。\nB：那你休息休息吧。"
+              },
+              {
+                "id": "hsk2-course-l03-ex10-i05",
+                "number": 5,
+                "prompt_zh": "A：你认识家月吗？\nB：认识啊，我们每天____坐公交车来学校。"
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 42,
+              "printed_page": 26
+            },
+            "word_bank": [
+              {
+                "label": "A",
+                "hanzi": "一起"
+              },
+              {
+                "label": "B",
+                "hanzi": "送"
+              },
+              {
+                "label": "C",
+                "hanzi": "回去"
+              },
+              {
+                "label": "D",
+                "hanzi": "拿"
+              },
+              {
+                "label": "E",
+                "hanzi": "累"
+              }
+            ]
+          },
+          {
+            "id": "hsk2-course-l03-ex11",
+            "number": 2,
+            "prompt_zh": "用本课新学的词语和语言点描述图片。",
+            "prompt_en": "Describe the pictures using the newly-learned words and language points in this lesson.",
+            "exercise_type": "picture_description",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk2-course-l03-ex11-i01",
+                "number": 1,
+                "prompt_zh": "你吃苹果吗？我去给你____。"
+              },
+              {
+                "id": "hsk2-course-l03-ex11-i02",
+                "number": 2,
+                "prompt_zh": "每天回家后他就想____。"
+              },
+              {
+                "id": "hsk2-course-l03-ex11-i03",
+                "number": 3,
+                "prompt_zh": "这本书她还没____。"
+              },
+              {
+                "id": "hsk2-course-l03-ex11-i04",
+                "number": 4,
+                "prompt_zh": "饭菜____，你们来吃饭吧。"
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 42,
+              "printed_page": 26
+            },
+            "visual": {
+              "available": false,
+              "note": "The printed pictures are not bundled."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l03-s22",
+      "type": "classroom_activity",
+      "order": 22,
+      "title": {
+        "zh": "课堂活动",
+        "en": "Classroom Activity"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 43,
+        "printed_page": 27
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "activity_title_zh": "双人活动",
+        "activity_title_en": "Pair Work",
+        "instructions_zh": "两人一组，互相询问：想不想去旅游？想好去哪儿旅游了吗？为什么选择该旅游地？等等。尽可能使用本课所学生词和语法。",
+        "instructions_en": "Work in pairs. Ask each other: Do you want to travel? Have you decided on a destination? Why did you choose this place? etc. Try to use the vocabulary and grammar learned in this lesson as much as possible.",
+        "example": "A：你想去旅游吗？\nB：我想去旅游。\n……"
+      }
+    },
+    {
+      "id": "hsk2-course-l03-s23",
+      "type": "other",
+      "order": 23,
+      "title": {
+        "zh": "小语的彩蛋",
+        "en": "Xiaoyu’s Bonus Content"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 43,
+        "printed_page": 27
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "topic_zh": "西安的旅游景点",
+        "topic_en": "Tourist Attractions in Xi’an",
+        "video": {
+          "track_indicator": "3-1",
+          "available": false,
+          "asset_uri": null,
+          "note": "The printed page links to a video that is not bundled."
+        }
+      }
+    },
+    {
+      "id": "hsk2-course-l03-s24",
+      "type": "summary",
+      "order": 24,
+      "title": {
+        "zh": "学习小结",
+        "en": "Learning Summary"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 43,
+        "printed_page": 27
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": [
+          "Printed '语句助词“吧”' in the checklist; lesson 1 prints '语气助词“吧”'. Not changed."
+        ]
+      },
+      "content": {
+        "intro_zh": "1~3课我的学习情况：",
+        "intro_en": "My learning performance from Lessons 1–3:",
+        "vocabulary_learning": {
+          "title_zh": "词语学习",
+          "title_en": "Vocabulary Learning",
+          "rows": [
+            {
+              "zh": "我已经记住并会使用的词语",
+              "en": "The words I have remembered and can use"
+            },
+            {
+              "zh": "我还没记住的词语",
+              "en": "The words I haven’t remembered"
+            }
+          ]
+        },
+        "checklist_title_zh": "我理解并会用",
+        "checklist_title_en": "I Understand and Can Use",
+        "checklist_columns": [
+          {
+            "zh": "理解",
+            "en": "I understand"
+          },
+          {
+            "zh": "会用",
+            "en": "I can use"
+          }
+        ],
+        "items": [
+          {
+            "zh": "语句助词“吧”（2）",
+            "en": "Modal Particle “吧” (2)",
+            "example": "你是老师吧？"
+          },
+          {
+            "zh": "“是……的”句",
+            "en": "“是……的” Sentence",
+            "example": "我是昨天到的。"
+          },
+          {
+            "zh": "兼语句",
+            "en": "Pivotal Sentences",
+            "example": "我想请你帮个忙。"
+          },
+          {
+            "zh": "固定格式“还是……吧”",
+            "en": "Fixed Pattern “还是……吧”",
+            "example": "我们还是打车去吧。"
+          },
+          {
+            "zh": "用“多”表达概数",
+            "en": "Expressing Approximate Numbers with “多”",
+            "example": "我有二十多本中文书。"
+          },
+          {
+            "zh": "动词或动词性短语、主谓短语作定语",
+            "en": "Verbs, Verbal Phrases, and Subject-Predicate Phrases as Attributives",
+            "example": "你认识那个唱歌的人吗？"
+          },
+          {
+            "zh": "结果补语",
+            "en": "Complement of Result",
+            "example": "我吃完饭了。"
+          },
+          {
+            "zh": "动词重叠（1）",
+            "en": "Verb Reduplication (1)",
+            "example": "我想休息休息。"
+          },
+          {
+            "zh": "动词重叠（2）",
+            "en": "Verb Reduplication (2)",
+            "example": "我看了看这本书。"
+          }
+        ],
+        "improve_title_zh": "我需要努力的",
+        "improve_title_en": "Points I Need to Improve"
+      }
+    }
+  ]
+}

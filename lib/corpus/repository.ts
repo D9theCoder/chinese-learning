@@ -28,7 +28,8 @@ import {
   type PinyinLexicon,
 } from "./pinyin";
 import { SUPPORTED_SCHEMA_VERSION } from "./version.generated";
-import { isCanonicalId, lessonBookId, lessonNumberOf } from "./ids";
+import { bookIdOf, lessonBookId, lessonNumberOf } from "./ids";
+import { readAnswerKey, type AnswerKey } from "@/lib/exercises/answer-key";
 import { memoize, resolveInsideRoot, stableJson } from "./helpers";
 
 /** A lesson entry that teaches a character, as Writing lists it. */
@@ -248,7 +249,7 @@ function prepareEntry(
 export async function createRepository(
   rootPath: string,
   sourceRevision?: string,
-  bookId = lessonBookId,
+  bookId: string = lessonBookId,
 ) {
   const root = await realpath(rootPath);
   async function safePath(path: string) {
@@ -346,6 +347,15 @@ export async function createRepository(
       return freezeSource(lesson);
     });
   }
+  /** Suggested answers for a book that prints no key; empty when the book has none. */
+  let answerKey: Promise<AnswerKey> | undefined;
+  function getAnswerKey(): Promise<AnswerKey> {
+    return (answerKey ??= read(`${base}/answer-key-ai-draft.json`).then(readAnswerKey, (error: NodeJS.ErrnoException) => {
+      if (error.code === "ENOENT") return readAnswerKey(null);
+      answerKey = undefined;
+      throw error;
+    }));
+  }
   async function getAppendix(id: string, locale: Language = "en"): Promise<AppendixRecord | null> {
     const reference = book.appendices.find((appendix) => appendix.id === id);
     if (!reference) return null;
@@ -397,7 +407,7 @@ export async function createRepository(
   }
   /** The lesson a canonical record ID belongs to, or null for foreign IDs. */
   async function lessonForId(id: string, locale: Language = "en") {
-    const number = isCanonicalId(id) ? lessonNumberOf(id) : null;
+    const number = bookIdOf(id) === book.id ? lessonNumberOf(id) : null;
     return number ? getLesson(number, locale) : null;
   }
   async function getItem(id: string, locale: Language = "en") {
@@ -665,6 +675,7 @@ export async function createRepository(
     manifest,
     getLesson,
     getAppendix,
+    getAnswerKey,
     getItem,
     listLessons,
     index,

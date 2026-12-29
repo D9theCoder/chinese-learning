@@ -1,0 +1,2520 @@
+{
+  "schema_version": "1.0.0",
+  "id": "hsk3-course-l13",
+  "book_id": "hsk3-course",
+  "lesson_number": 13,
+  "title": {
+    "zh": "我的新邻居来自英国",
+    "en": "My new neighbors come from the UK"
+  },
+  "source": {
+    "source_id": "hsk3-course-pdf",
+    "pdf_page_start": 127,
+    "pdf_page_end": 135,
+    "printed_page_start": 115,
+    "printed_page_end": 123
+  },
+  "extraction": {
+    "status": "completed",
+    "method": "ai_transcription_from_rendered_pages",
+    "extracted_date": "2026-12-29"
+  },
+  "sections": [
+    {
+      "id": "hsk3-course-l13-s01",
+      "type": "other",
+      "order": 1,
+      "title": {
+        "zh": "目标",
+        "en": "Objectives"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 127,
+        "printed_page": 115
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "objectives": [
+          {
+            "number": 1,
+            "zh": "能听懂并谈论不同地区生活习惯的差异。",
+            "en": "Be able to understand and discuss differences in living habits across different regions."
+          },
+          {
+            "number": 2,
+            "zh": "能听懂并使用感谢、祝福和夸赞等礼貌用语。",
+            "en": "Be able to understand and use polite expressions of gratitude, good wishes, and compliments."
+          },
+          {
+            "number": 3,
+            "zh": "掌握“一边……，一边……”的用法，能描述同时进行的动作。",
+            "en": "Master the use of “一边……，一边……” to describe actions that take place simultaneously."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l13-s02",
+      "type": "exercise",
+      "order": 2,
+      "title": {
+        "zh": "热身",
+        "en": "Warm-Up"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 127,
+        "printed_page": 115
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk3-course-l13-ex01",
+            "number": 1,
+            "prompt_zh": "给下面的词语选择对应的图片。",
+            "prompt_en": "Match the words with the pictures.",
+            "exercise_type": "picture_matching",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 127,
+              "printed_page": 115
+            },
+            "visual": {
+              "available": false,
+              "note": "The printed pictures are not bundled."
+            },
+            "word_bank": [
+              {
+                "label": "A",
+                "hanzi": "夫妻",
+                "pinyin": "fūqī"
+              },
+              {
+                "label": "B",
+                "hanzi": "红茶",
+                "pinyin": "hóngchá"
+              },
+              {
+                "label": "C",
+                "hanzi": "盘子",
+                "pinyin": "pánzi"
+              },
+              {
+                "label": "D",
+                "hanzi": "礼物",
+                "pinyin": "lǐwù"
+              },
+              {
+                "label": "E",
+                "hanzi": "邻居",
+                "pinyin": "línjū"
+              },
+              {
+                "label": "F",
+                "hanzi": "画家",
+                "pinyin": "huàjiā"
+              }
+            ]
+          },
+          {
+            "id": "hsk3-course-l13-ex02",
+            "number": 2,
+            "prompt_zh": "两人一组，根据实际情况对话。",
+            "prompt_en": "Work in pairs and have a dialogue based on real-life situations.",
+            "exercise_type": "speaking",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk3-course-l13-ex02-i01",
+                "number": 1,
+                "prompt_zh": "你去朋友家做客会带什么礼物？为什么？",
+                "prompt_en": "What gift would you bring when visiting a friend’s house? Why?"
+              },
+              {
+                "id": "hsk3-course-l13-ex02-i02",
+                "number": 2,
+                "prompt_zh": "朋友来你家做过客吗？你们一起做什么了？",
+                "prompt_en": "Has a friend ever visited your house? What did you do together?"
+              }
+            ],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 127,
+              "printed_page": 115
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l13-s03",
+      "type": "exercise",
+      "order": 3,
+      "title": {
+        "zh": "课文1",
+        "en": "Text 1"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 128,
+        "printed_page": 116
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk3-course-l13-ex03",
+            "number": 1,
+            "prompt_zh": "听两遍对话，选择正确答案。",
+            "prompt_en": "Listen to the dialogue twice and choose the correct answer.",
+            "exercise_type": "multiple_choice",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk3-course-l13-ex03-i01",
+                "number": 1,
+                "prompt_zh": "关于这家饭馆，可以知道什么？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "是一家面馆"
+                  },
+                  {
+                    "label": "B",
+                    "text": "鱼做得不好吃"
+                  },
+                  {
+                    "label": "C",
+                    "text": "是南方菜饭馆"
+                  }
+                ]
+              },
+              {
+                "id": "hsk3-course-l13-ex03-i02",
+                "number": 2,
+                "prompt_zh": "南方菜和北方菜有什么不一样？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "做法不同"
+                  },
+                  {
+                    "label": "B",
+                    "text": "用的肉不同"
+                  },
+                  {
+                    "label": "C",
+                    "text": "吃的鱼不同"
+                  }
+                ]
+              }
+            ],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 128,
+              "printed_page": 116
+            },
+            "audio": {
+              "track_indicator": "13-1",
+              "available": true,
+              "asset_uri": "assets/audio/hsk3-course/lesson-13/13-1.mp3"
+            }
+          }
+        ],
+        "context": {
+          "zh": "在饭馆，杨同乐请同事吃饭。",
+          "en": "At the restaurant, Yang Tongle treated his colleagues to dinner."
+        }
+      }
+    },
+    {
+      "id": "hsk3-course-l13-s04",
+      "type": "text",
+      "order": 4,
+      "title": {
+        "zh": "课文1",
+        "en": "Text 1"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 128,
+        "printed_page": 116
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": [
+          "The English translations of this text are printed in the appendix 课文英文翻译 (PDF page 204-205), not next to the text."
+        ]
+      },
+      "content": {
+        "subtype": "dialogue",
+        "context": {
+          "zh": "在饭馆，杨同乐请同事吃饭。",
+          "en": "At the restaurant, Yang Tongle treated his colleagues to dinner."
+        },
+        "track_indicator": "13-1",
+        "audio": {
+          "track_indicator": "13-1",
+          "available": true,
+          "asset_uri": "assets/audio/hsk3-course/lesson-13/13-1.mp3"
+        },
+        "lines": [
+          {
+            "id": "hsk3-course-l13-t001",
+            "speaker": "杨同乐",
+            "hanzi": "今天我请客，你们想吃什么就点什么！",
+            "pinyin": null,
+            "translation": "Today’s my treat—feel free to order anything you like!",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 128,
+              "printed_page": 116
+            }
+          },
+          {
+            "id": "hsk3-course-l13-t002",
+            "speaker": "王一雪",
+            "hanzi": "那我就不客气了。听说这家饭馆的鱼做得很特别？",
+            "pinyin": null,
+            "translation": "Then I won’t hold back. I’ve heard the fish at this restaurant is quite special.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 128,
+              "printed_page": 116
+            }
+          },
+          {
+            "id": "hsk3-course-l13-t003",
+            "speaker": "杨同乐",
+            "hanzi": "对，南方菜跟你们北方菜的做法不同。除了鱼，你们还想吃什么？",
+            "pinyin": null,
+            "translation": "That’s right. Southern dishes are prepared differently from northern ones. Besides fish, is there anything else you’d like?",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 128,
+              "printed_page": 116
+            }
+          },
+          {
+            "id": "hsk3-course-l13-t004",
+            "speaker": "同事",
+            "hanzi": "我不常吃南方菜，还是你决定吧。",
+            "pinyin": null,
+            "translation": "I don’t often eat southern food—why don’t you decide?",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 128,
+              "printed_page": 116
+            }
+          },
+          {
+            "id": "hsk3-course-l13-t005",
+            "speaker": "杨同乐",
+            "hanzi": "好，那再加一个鸡肉，一个……",
+            "pinyin": null,
+            "translation": "Okay, let’s add a chicken dish and a...",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 128,
+              "printed_page": 116
+            }
+          },
+          {
+            "id": "hsk3-course-l13-t006",
+            "speaker": "王一雪",
+            "hanzi": "咱们就三个人，别点那么多。",
+            "pinyin": null,
+            "translation": "There are only three of us—no need to order so much.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 128,
+              "printed_page": 116
+            }
+          },
+          {
+            "id": "hsk3-course-l13-t007",
+            "speaker": "杨同乐",
+            "hanzi": "好，那先来这几个菜。",
+            "pinyin": null,
+            "translation": "Got it. Let’s start with these dishes for now.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 128,
+              "printed_page": 116
+            }
+          },
+          {
+            "id": "hsk3-course-l13-t008",
+            "speaker": "王一雪",
+            "hanzi": "对了，下周我儿子过生日，你们有时间的话，就来我家做客，我给你们做北京菜。",
+            "pinyin": null,
+            "translation": "Oh, by the way, my son’s birthday is next week. If you’re free, come over to my place—I’ll cook some Beijing dishes for you.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 128,
+              "printed_page": 116
+            }
+          }
+        ],
+        "comprehension_questions": [
+          {
+            "id": "hsk3-course-l13-q01",
+            "number": 1,
+            "question_zh": "这家饭馆什么菜做得很特别？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 129,
+              "printed_page": 117
+            }
+          },
+          {
+            "id": "hsk3-course-l13-q02",
+            "number": 2,
+            "question_zh": "王一雪为什么要请同事去她家？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 129,
+              "printed_page": 117
+            }
+          },
+          {
+            "id": "hsk3-course-l13-q03",
+            "number": 3,
+            "question_zh": "王一雪打算给大家做什么菜？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 129,
+              "printed_page": 117
+            }
+          }
+        ],
+        "comprehension_prompt": {
+          "zh": "分角色朗读对话，读后回答问题。",
+          "en": "Role-play the dialogue and then answer the questions."
+        }
+      }
+    },
+    {
+      "id": "hsk3-course-l13-s05",
+      "type": "vocabulary",
+      "order": 5,
+      "title": {
+        "zh": "生词",
+        "en": "New Words"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 128,
+        "printed_page": 116
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "13-2",
+        "audio": {
+          "track_indicator": "13-2",
+          "available": true,
+          "asset_uri": "assets/audio/hsk3-course/lesson-13/13-2.mp3"
+        },
+        "entries": [
+          {
+            "id": "hsk3-course-l13-v001",
+            "item_number": 1,
+            "hanzi": "请客",
+            "pinyin": "qǐngkè",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "stand treat"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 128,
+              "printed_page": 116
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l13-v002",
+            "item_number": 2,
+            "hanzi": "南方",
+            "pinyin": "nánfāng",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "south"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 128,
+              "printed_page": 116
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l13-v003",
+            "item_number": 3,
+            "hanzi": "北方",
+            "pinyin": "běifāng",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "north"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 128,
+              "printed_page": 116
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l13-v004",
+            "item_number": 4,
+            "hanzi": "做法",
+            "pinyin": "zuòfǎ",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "way of doing or making a thing"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 128,
+              "printed_page": 116
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l13-v005",
+            "item_number": 5,
+            "hanzi": "不同",
+            "pinyin": "bù tóng",
+            "part_of_speech": [],
+            "definitions": {
+              "en": "different"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 128,
+              "printed_page": 116
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l13-v006",
+            "item_number": 6,
+            "hanzi": "加",
+            "pinyin": "jiā",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "add"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 128,
+              "printed_page": 116
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l13-v007",
+            "item_number": 7,
+            "hanzi": "的话",
+            "pinyin": "dehuà",
+            "part_of_speech": [
+              "part."
+            ],
+            "definitions": {
+              "en": "used at the end of a conditional clause"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 128,
+              "printed_page": 116
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l13-v008",
+            "item_number": 8,
+            "hanzi": "做客",
+            "pinyin": "zuòkè",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "be a guest"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 128,
+              "printed_page": 116
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l13-s06",
+      "type": "grammar",
+      "order": 6,
+      "title": {
+        "zh": "小语讲堂",
+        "en": "Xiaoyu’s Classroom"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 129,
+        "printed_page": 117
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "points": [
+          {
+            "id": "hsk3-course-l13-g01",
+            "number": 1,
+            "topic_zh": "假设复句“……的话，就……”",
+            "topic_en": "Hypothetical Complex Sentence “……的话，就……”",
+            "explanation_zh": "假设复句“……的话，就……”中，前一分句表示假设的情况，后一分句表示产生的结果或得出的结论，多用于口语。例如：",
+            "explanation_en": "In the hypothetical complex sentence “……的话，就……”, the first clause presents a hypothetical situation, while the second clause expresses the result or conclusion. It is mainly used in colloquial speech. For example:",
+            "examples": [
+              {
+                "id": "hsk3-course-l13-ge01",
+                "number": 1,
+                "hanzi": "你们有时间的话，就来我家做客。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk3-course-pdf",
+                  "pdf_page": 129,
+                  "printed_page": 117
+                }
+              },
+              {
+                "id": "hsk3-course-l13-ge02",
+                "number": 2,
+                "hanzi": "你觉得满意的话，咱们就买。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk3-course-pdf",
+                  "pdf_page": 129,
+                  "printed_page": 117
+                }
+              },
+              {
+                "id": "hsk3-course-l13-ge03",
+                "number": 3,
+                "hanzi": "明天天气好的话，我就去爬山。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk3-course-pdf",
+                  "pdf_page": 129,
+                  "printed_page": 117
+                }
+              }
+            ],
+            "table": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 129,
+              "printed_page": 117
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l13-s07",
+      "type": "exercise",
+      "order": 7,
+      "title": {
+        "zh": "完成对话",
+        "en": "Complete the dialogues"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 129,
+        "printed_page": 117
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk3-course-l13-ex04",
+            "number": 1,
+            "prompt_zh": "完成对话。",
+            "prompt_en": "Complete the dialogues.",
+            "exercise_type": "dialogue_completion",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk3-course-l13-ex04-i01",
+                "number": 1,
+                "prompt_zh": "A：明天你没事的话，____。\nB：好啊，早就听说你做的北京菜特别好吃。"
+              },
+              {
+                "id": "hsk3-course-l13-ex04-i02",
+                "number": 2,
+                "prompt_zh": "A：____，____？\nB：今天不行，明天中午我们一起去吧。"
+              },
+              {
+                "id": "hsk3-course-l13-ex04-i03",
+                "number": 3,
+                "prompt_zh": "A：____，____。\nB：行，我不常点外卖，你点吧。"
+              }
+            ],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 129,
+              "printed_page": 117
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l13-s08",
+      "type": "exercise",
+      "order": 8,
+      "title": {
+        "zh": "课文2",
+        "en": "Text 2"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 129,
+        "printed_page": 117
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk3-course-l13-ex05",
+            "number": 1,
+            "prompt_zh": "听两遍对话，选择正确答案。",
+            "prompt_en": "Listen to the dialogue twice and choose the correct answer.",
+            "exercise_type": "multiple_choice",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk3-course-l13-ex05-i01",
+                "number": 1,
+                "prompt_zh": "王一雪和刘明在做什么？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "找东西"
+                  },
+                  {
+                    "label": "B",
+                    "text": "打扫房子"
+                  },
+                  {
+                    "label": "C",
+                    "text": "准备请客"
+                  }
+                ]
+              },
+              {
+                "id": "hsk3-course-l13-ex05-i02",
+                "number": 2,
+                "prompt_zh": "王一雪为什么很担心？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "东西都没准备好"
+                  },
+                  {
+                    "label": "B",
+                    "text": "饮料和酒找不到了"
+                  },
+                  {
+                    "label": "C",
+                    "text": "第一次请新邻居来做客"
+                  }
+                ]
+              }
+            ],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 129,
+              "printed_page": 117
+            },
+            "audio": {
+              "track_indicator": "13-3",
+              "available": true,
+              "asset_uri": "assets/audio/hsk3-course/lesson-13/13-3.mp3"
+            }
+          }
+        ],
+        "context": {
+          "zh": "在家里，王一雪和刘明为生日会做准备。",
+          "en": "At home, Wang Yixue and Liu Ming were getting ready for the birthday party."
+        }
+      }
+    },
+    {
+      "id": "hsk3-course-l13-s09",
+      "type": "text",
+      "order": 9,
+      "title": {
+        "zh": "课文2",
+        "en": "Text 2"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 130,
+        "printed_page": 118
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": [
+          "The English translations of this text are printed in the appendix 课文英文翻译 (PDF page 205), not next to the text."
+        ]
+      },
+      "content": {
+        "subtype": "dialogue",
+        "context": {
+          "zh": "在家里，王一雪和刘明为生日会做准备。",
+          "en": "At home, Wang Yixue and Liu Ming were getting ready for the birthday party."
+        },
+        "track_indicator": "13-3",
+        "audio": {
+          "track_indicator": "13-3",
+          "available": true,
+          "asset_uri": "assets/audio/hsk3-course/lesson-13/13-3.mp3"
+        },
+        "lines": [
+          {
+            "id": "hsk3-course-l13-t009",
+            "speaker": "王一雪",
+            "hanzi": "第一次请新邻居来做客，总是担心有什么没准备好。",
+            "pinyin": null,
+            "translation": "It’s our first time having the new neighbors over—I keep worrying that we might have missed something.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 130,
+              "printed_page": 118
+            }
+          },
+          {
+            "id": "hsk3-course-l13-t010",
+            "speaker": "刘明",
+            "hanzi": "放心吧，我帮你看了，都已经准备好了。",
+            "pinyin": null,
+            "translation": "Don’t worry, I’ve double-checked everything. We’re all set.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 130,
+              "printed_page": 118
+            }
+          },
+          {
+            "id": "hsk3-course-l13-t011",
+            "speaker": "王一雪",
+            "hanzi": "我记得刚才已经把饮料拿出来了，怎么不见了？",
+            "pinyin": null,
+            "translation": "I thought I already took out the drinks—where did they go?",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 130,
+              "printed_page": 118
+            }
+          },
+          {
+            "id": "hsk3-course-l13-t012",
+            "speaker": "刘明",
+            "hanzi": "我把饮料和酒都放进冰箱里了，客人来了再拿出来。",
+            "pinyin": null,
+            "translation": "I put all the drinks and alcohol in the fridge. We’ll take them out when the guests arrive.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 130,
+              "printed_page": 118
+            }
+          },
+          {
+            "id": "hsk3-course-l13-t013",
+            "speaker": "王一雪",
+            "hanzi": "音乐的声音合适吗？",
+            "pinyin": null,
+            "translation": "Does the music volume sound okay?",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 130,
+              "printed_page": 118
+            }
+          },
+          {
+            "id": "hsk3-course-l13-t014",
+            "speaker": "刘明",
+            "hanzi": "你把声音开得太大了，我去关小一点儿。",
+            "pinyin": null,
+            "translation": "You’ve turned it up too loud. I’ll lower it a bit.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 130,
+              "printed_page": 118
+            }
+          },
+          {
+            "id": "hsk3-course-l13-t015",
+            "speaker": "王一雪",
+            "hanzi": "好，那我们就等客人来吧。",
+            "pinyin": null,
+            "translation": "Alright, let’s wait for the guests now.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 130,
+              "printed_page": 118
+            }
+          }
+        ],
+        "comprehension_questions": [
+          {
+            "id": "hsk3-course-l13-q04",
+            "number": 1,
+            "question_zh": "王一雪刚才把什么拿出来了？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 130,
+              "printed_page": 118
+            }
+          },
+          {
+            "id": "hsk3-course-l13-q05",
+            "number": 2,
+            "question_zh": "刘明把饮料和酒放在哪儿了？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 130,
+              "printed_page": 118
+            }
+          },
+          {
+            "id": "hsk3-course-l13-q06",
+            "number": 3,
+            "question_zh": "刘明觉得音乐的声音合适吗？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 130,
+              "printed_page": 118
+            }
+          }
+        ],
+        "comprehension_prompt": {
+          "zh": "分角色朗读对话，读后回答问题。",
+          "en": "Role-play the dialogue and then answer the questions."
+        }
+      }
+    },
+    {
+      "id": "hsk3-course-l13-s10",
+      "type": "vocabulary",
+      "order": 10,
+      "title": {
+        "zh": "生词",
+        "en": "New Words"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 130,
+        "printed_page": 118
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "13-4",
+        "audio": {
+          "track_indicator": "13-4",
+          "available": true,
+          "asset_uri": "assets/audio/hsk3-course/lesson-13/13-4.mp3"
+        },
+        "entries": [
+          {
+            "id": "hsk3-course-l13-v009",
+            "item_number": 9,
+            "hanzi": "邻居",
+            "pinyin": "línjū",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "neighbor"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 130,
+              "printed_page": 118
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l13-v010",
+            "item_number": 10,
+            "hanzi": "放心",
+            "pinyin": "fàngxīn",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "feel at ease"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 130,
+              "printed_page": 118
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l13-v011",
+            "item_number": 11,
+            "hanzi": "酒",
+            "pinyin": "jiǔ",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "alcoholic drink; wine"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 130,
+              "printed_page": 118
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l13-v012",
+            "item_number": 12,
+            "hanzi": "放",
+            "pinyin": "fàng",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "put"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 130,
+              "printed_page": 118
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l13-v013",
+            "item_number": 13,
+            "hanzi": "客人",
+            "pinyin": "kèrén",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "guest"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 130,
+              "printed_page": 118
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l13-s11",
+      "type": "grammar",
+      "order": 11,
+      "title": {
+        "zh": "小语讲堂",
+        "en": "Xiaoyu’s Classroom"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 130,
+        "printed_page": 118
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "points": [
+          {
+            "id": "hsk3-course-l13-g02",
+            "number": 2,
+            "topic_zh": "把字句（4）",
+            "topic_en": "“把” Sentence (4)",
+            "explanation_zh": "“把”字句的动词后使用趋向补语或状态补语，表示动作对确定的人或事物产生位置或者状态变化的影响。基本结构：主语+把+宾语+动词+趋向补语/状态补语。例如：",
+            "explanation_en": "In a “把” sentence, a complement of direction or a complement of state is used after the verb to indicate that the action causes a change in the position or state of a definite person or thing. Basic structure: Subject+把+Object+Verb+Complement of Direction/Complement of State. For example:",
+            "examples": [
+              {
+                "id": "hsk3-course-l13-ge04",
+                "number": 1,
+                "hanzi": "你把声音开得太大了。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk3-course-pdf",
+                  "pdf_page": 131,
+                  "printed_page": 119
+                }
+              },
+              {
+                "id": "hsk3-course-l13-ge05",
+                "number": 2,
+                "hanzi": "他把球踢进去了吗？",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk3-course-pdf",
+                  "pdf_page": 131,
+                  "printed_page": 119
+                }
+              },
+              {
+                "id": "hsk3-course-l13-ge06",
+                "number": 3,
+                "hanzi": "你把字写得太小了，我看不清楚。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk3-course-pdf",
+                  "pdf_page": 131,
+                  "printed_page": 119
+                }
+              }
+            ],
+            "table": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 130,
+              "printed_page": 118
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l13-s12",
+      "type": "exercise",
+      "order": 12,
+      "title": {
+        "zh": "完成句子",
+        "en": "Complete the sentences"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 131,
+        "printed_page": 119
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk3-course-l13-ex06",
+            "number": 1,
+            "prompt_zh": "完成句子。",
+            "prompt_en": "Complete the sentences.",
+            "exercise_type": "sentence_completion",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk3-course-l13-ex06-i01",
+                "number": 1,
+                "prompt_zh": "妈妈把房间____。"
+              },
+              {
+                "id": "hsk3-course-l13-ex06-i02",
+                "number": 2,
+                "prompt_zh": "现在天气太热了，你应该把这些东西____。"
+              },
+              {
+                "id": "hsk3-course-l13-ex06-i03",
+                "number": 3,
+                "prompt_zh": "天气太冷了，你去把大衣____。"
+              }
+            ],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 131,
+              "printed_page": 119
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l13-s13",
+      "type": "exercise",
+      "order": 13,
+      "title": {
+        "zh": "课文3",
+        "en": "Text 3"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 131,
+        "printed_page": 119
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk3-course-l13-ex07",
+            "number": 1,
+            "prompt_zh": "听两遍对话，选择正确答案。",
+            "prompt_en": "Listen to the dialogue twice and choose the correct answer.",
+            "exercise_type": "multiple_choice",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk3-course-l13-ex07-i01",
+                "number": 1,
+                "prompt_zh": "朋友们为什么来王一雪家？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "她过生日"
+                  },
+                  {
+                    "label": "B",
+                    "text": "她喜欢请客"
+                  },
+                  {
+                    "label": "C",
+                    "text": "她儿子过生日"
+                  }
+                ]
+              },
+              {
+                "id": "hsk3-course-l13-ex07-i02",
+                "number": 2,
+                "prompt_zh": "王一雪和朋友现在准备做什么？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "吃蛋糕"
+                  },
+                  {
+                    "label": "B",
+                    "text": "一起画画"
+                  },
+                  {
+                    "label": "C",
+                    "text": "吃北京菜"
+                  }
+                ]
+              }
+            ],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 131,
+              "printed_page": 119
+            },
+            "audio": {
+              "track_indicator": "13-5",
+              "available": true,
+              "asset_uri": "assets/audio/hsk3-course/lesson-13/13-5.mp3"
+            }
+          }
+        ],
+        "context": {
+          "zh": "在家里，王一雪和刘明办生日会。",
+          "en": "At home, Wang Yixue and Liu Ming were holding a birthday party."
+        }
+      }
+    },
+    {
+      "id": "hsk3-course-l13-s14",
+      "type": "text",
+      "order": 14,
+      "title": {
+        "zh": "课文3",
+        "en": "Text 3"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 131,
+        "printed_page": 119
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": [
+          "The English translations of this text are printed in the appendix 课文英文翻译 (PDF page 205), not next to the text."
+        ]
+      },
+      "content": {
+        "subtype": "dialogue",
+        "context": {
+          "zh": "在家里，王一雪和刘明办生日会。",
+          "en": "At home, Wang Yixue and Liu Ming were holding a birthday party."
+        },
+        "track_indicator": "13-5",
+        "audio": {
+          "track_indicator": "13-5",
+          "available": true,
+          "asset_uri": "assets/audio/hsk3-course/lesson-13/13-5.mp3"
+        },
+        "lines": [
+          {
+            "id": "hsk3-course-l13-t016",
+            "speaker": "王一雪",
+            "hanzi": "谢谢你们来参加我儿子的生日晚会，希望大家今晚玩得开心。",
+            "pinyin": null,
+            "translation": "Thank you all for coming to my son’s birthday party. I hope everyone has a wonderful time tonight.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 131,
+              "printed_page": 119
+            }
+          },
+          {
+            "id": "hsk3-course-l13-t017",
+            "speaker": "杨同乐",
+            "hanzi": "小明，生日快乐！我准备了一个小礼物，希望你喜欢！",
+            "pinyin": null,
+            "translation": "Happy birthday, Xiaoming! I brought a small gift for you—I hope you like it!",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 131,
+              "printed_page": 119
+            }
+          },
+          {
+            "id": "hsk3-course-l13-t018",
+            "speaker": "刘小明",
+            "hanzi": "谢谢您，我可以打开吗？",
+            "pinyin": null,
+            "translation": "Thank you! May I open it now?",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 131,
+              "printed_page": 119
+            }
+          },
+          {
+            "id": "hsk3-course-l13-t019",
+            "speaker": "杨同乐",
+            "hanzi": "当然可以，你妈妈说你跟姐姐一样，都喜欢画画，对吗？",
+            "pinyin": null,
+            "translation": "Of course. Your mom mentioned that you love painting, just like your sister. Is that right?",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 131,
+              "printed_page": 119
+            }
+          },
+          {
+            "id": "hsk3-course-l13-t020",
+            "speaker": "刘小明",
+            "hanzi": "对，我想做一名画家。啊！画板和画笔，这正是我需要的。我太喜欢了。",
+            "pinyin": null,
+            "translation": "Yes, I want to be a painter someday. Wow—a drawing board and paintbrushes. This is exactly what I wanted. I love it so much!",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 131,
+              "printed_page": 119
+            }
+          },
+          {
+            "id": "hsk3-course-l13-t021",
+            "speaker": "王一雪",
+            "hanzi": "我去把盘子拿过来，咱们一边吃蛋糕，一边聊天儿吧。",
+            "pinyin": null,
+            "translation": "I’ll go get the plates. How about we have some cake and chat for a while?",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 131,
+              "printed_page": 119
+            }
+          }
+        ],
+        "comprehension_questions": [
+          {
+            "id": "hsk3-course-l13-q07",
+            "number": 1,
+            "question_zh": "杨同乐送给刘小明什么礼物？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 132,
+              "printed_page": 120
+            }
+          },
+          {
+            "id": "hsk3-course-l13-q08",
+            "number": 2,
+            "question_zh": "刘小明收到礼物后说什么了？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 132,
+              "printed_page": 120
+            }
+          },
+          {
+            "id": "hsk3-course-l13-q09",
+            "number": 3,
+            "question_zh": "刘小明以后想做什么？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 132,
+              "printed_page": 120
+            }
+          }
+        ],
+        "notes": [
+          {
+            "zh": "前缀、后缀\n在汉语里，有一些语素可以作为“前缀”或“后缀”来组成新词，这些新词的意思和原来的语素有关系。\n1. 前缀“老”(lǎo) 放在人的前面，表示这个人年龄大或很有经验：老张、老师。\n2. 后缀“员”表示从事某种工作或有某种身份的人：球员、服务员、运动员。\n3. 后缀“家”表示在某一领域有专长或成就的人：画家、音乐家。",
+            "en": "Prefixes and Suffixes\nIn Chinese, some morphemes can function as prefixes or suffixes to form new words whose meanings are semantically linked to the original morphemes.\n1. The prefix “老” (lǎo), when placed before a person’s surname or title, indicates that the person is older or highly experienced, such as in 老张 (Lao Zhang) or 老师 (teacher).\n2. The suffix “员” indicates a person with a specific job or role, such as in 球员 (player), 服务员 (waiter/waitress), or 运动员 (athlete).\n3. The suffix “家” indicates a person with expertise or outstanding achievement in a specific field, such as in 画家 (painter) or 音乐家 (musician)."
+          }
+        ],
+        "comprehension_prompt": {
+          "zh": "分角色朗读对话，读后回答问题。",
+          "en": "Role-play the dialogue and then answer the questions."
+        }
+      }
+    },
+    {
+      "id": "hsk3-course-l13-s15",
+      "type": "vocabulary",
+      "order": 15,
+      "title": {
+        "zh": "生词",
+        "en": "New Words"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 132,
+        "printed_page": 120
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "13-6",
+        "audio": {
+          "track_indicator": "13-6",
+          "available": true,
+          "asset_uri": "assets/audio/hsk3-course/lesson-13/13-6.mp3"
+        },
+        "entries": [
+          {
+            "id": "hsk3-course-l13-v014",
+            "item_number": 14,
+            "hanzi": "晚会",
+            "pinyin": "wǎnhuì",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "evening party"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 132,
+              "printed_page": 120
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l13-v015",
+            "item_number": 15,
+            "hanzi": "礼物",
+            "pinyin": "lǐwù",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "gift; present"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 132,
+              "printed_page": 120
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l13-v016",
+            "item_number": 16,
+            "hanzi": "画家",
+            "pinyin": "huàjiā",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "painter"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 132,
+              "printed_page": 120
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l13-v017",
+            "item_number": 17,
+            "hanzi": "盘子",
+            "pinyin": "pánzi",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "plate"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 132,
+              "printed_page": 120
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l13-v018",
+            "item_number": 18,
+            "hanzi": "一边",
+            "pinyin": "yìbiān",
+            "part_of_speech": [
+              "adv."
+            ],
+            "definitions": {
+              "en": "at the same time"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 132,
+              "printed_page": 120
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l13-v019",
+            "item_number": 19,
+            "hanzi": "聊天儿",
+            "pinyin": "liáotiānr",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "chat"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 132,
+              "printed_page": 120
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l13-s16",
+      "type": "grammar",
+      "order": 16,
+      "title": {
+        "zh": "小语讲堂",
+        "en": "Xiaoyu’s Classroom"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 132,
+        "printed_page": 120
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "points": [
+          {
+            "id": "hsk3-course-l13-g03",
+            "number": 3,
+            "topic_zh": "并列复句“一边……，一边……”",
+            "topic_en": "Coordinate Complex Sentence “一边……，一边……”",
+            "explanation_zh": "并列复句“一边……，一边……”表示两个动作同时进行，可以紧缩为“边……边……”。例如：",
+            "explanation_en": "The coordinate complex sentence “一边……，一边……” indicates that two actions take place simultaneously. It can be shortened to “边……边……”. For example:",
+            "examples": [
+              {
+                "id": "hsk3-course-l13-ge07",
+                "number": 1,
+                "hanzi": "咱们一边吃蛋糕，一边聊天儿吧。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk3-course-pdf",
+                  "pdf_page": 132,
+                  "printed_page": 120
+                }
+              },
+              {
+                "id": "hsk3-course-l13-ge08",
+                "number": 2,
+                "hanzi": "我喜欢一边跑步，一边听音乐。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk3-course-pdf",
+                  "pdf_page": 133,
+                  "printed_page": 121
+                }
+              },
+              {
+                "id": "hsk3-course-l13-ge09",
+                "number": 3,
+                "hanzi": "你不应该边开车边打电话。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk3-course-pdf",
+                  "pdf_page": 133,
+                  "printed_page": 121
+                }
+              }
+            ],
+            "table": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 132,
+              "printed_page": 120
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l13-s17",
+      "type": "exercise",
+      "order": 17,
+      "title": {
+        "zh": "完成对话",
+        "en": "Complete the dialogues"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 133,
+        "printed_page": 121
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk3-course-l13-ex08",
+            "number": 1,
+            "prompt_zh": "完成对话。",
+            "prompt_en": "Complete the dialogues.",
+            "exercise_type": "dialogue_completion",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk3-course-l13-ex08-i01",
+                "number": 1,
+                "prompt_zh": "A：昨天你跟家月去哪儿了？\nB：去饭馆了，我们____，开心极了。"
+              },
+              {
+                "id": "hsk3-course-l13-ex08-i02",
+                "number": 2,
+                "prompt_zh": "A：你们昨天爬山爬得很累吧？\nB：我们____，一点儿也不累。"
+              },
+              {
+                "id": "hsk3-course-l13-ex08-i03",
+                "number": 3,
+                "prompt_zh": "A：休息的时候你喜欢做什么？\nB：我常常____。"
+              }
+            ],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 133,
+              "printed_page": 121
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l13-s18",
+      "type": "exercise",
+      "order": 18,
+      "title": {
+        "zh": "课文4",
+        "en": "Text 4"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 133,
+        "printed_page": 121
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk3-course-l13-ex09",
+            "number": 1,
+            "prompt_zh": "听两遍课文，选择正确答案。",
+            "prompt_en": "Listen to the text twice and choose the correct answer.",
+            "exercise_type": "multiple_choice",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk3-course-l13-ex09-i01",
+                "number": 1,
+                "prompt_zh": "王一雪家的新邻居是什么人？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "中国人"
+                  },
+                  {
+                    "label": "B",
+                    "text": "英国夫妻"
+                  },
+                  {
+                    "label": "C",
+                    "text": "不会说中文的人"
+                  }
+                ]
+              },
+              {
+                "id": "hsk3-course-l13-ex09-i02",
+                "number": 2,
+                "prompt_zh": "王一雪请邻居来家里做什么？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "教他们说中文"
+                  },
+                  {
+                    "label": "B",
+                    "text": "请他们吃中国菜"
+                  },
+                  {
+                    "label": "C",
+                    "text": "给他们讲旅游的事"
+                  }
+                ]
+              }
+            ],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 133,
+              "printed_page": 121
+            },
+            "audio": {
+              "track_indicator": "13-7",
+              "available": true,
+              "asset_uri": "assets/audio/hsk3-course/lesson-13/13-7.mp3"
+            }
+          }
+        ],
+        "context": {
+          "zh": "在家里，王一雪在写日记。",
+          "en": "At home, Wang Yixue was writing in her diary."
+        }
+      }
+    },
+    {
+      "id": "hsk3-course-l13-s19",
+      "type": "text",
+      "order": 19,
+      "title": {
+        "zh": "课文4",
+        "en": "Text 4"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 133,
+        "printed_page": 121
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": [
+          "The English translations of this text are printed in the appendix 课文英文翻译 (PDF page 205), not next to the text."
+        ]
+      },
+      "content": {
+        "subtype": "passage",
+        "context": {
+          "zh": "在家里，王一雪在写日记。",
+          "en": "At home, Wang Yixue was writing in her diary."
+        },
+        "track_indicator": "13-7",
+        "audio": {
+          "track_indicator": "13-7",
+          "available": true,
+          "asset_uri": "assets/audio/hsk3-course/lesson-13/13-7.mp3"
+        },
+        "lines": [
+          {
+            "id": "hsk3-course-l13-t022",
+            "speaker": null,
+            "hanzi": "我的新邻居是来自英国的夫妻。",
+            "pinyin": null,
+            "translation": "My new neighbors are a couple from the United Kingdom.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 133,
+              "printed_page": 121
+            }
+          },
+          {
+            "id": "hsk3-course-l13-t023",
+            "speaker": null,
+            "hanzi": "上周我去他们家做客了。",
+            "pinyin": null,
+            "translation": "Last week, I visited their home.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 133,
+              "printed_page": 121
+            }
+          },
+          {
+            "id": "hsk3-course-l13-t024",
+            "speaker": null,
+            "hanzi": "他们做了很多好吃的，还准备了英国的红茶。",
+            "pinyin": null,
+            "translation": "They prepared a lot of delicious food and even served British tea.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 133,
+              "printed_page": 121
+            }
+          },
+          {
+            "id": "hsk3-course-l13-t025",
+            "speaker": null,
+            "hanzi": "那天我跟他们一边喝红茶，一边聊天儿，直到十二点多才回家。",
+            "pinyin": null,
+            "translation": "That day, we chatted over tea until after midnight.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 133,
+              "printed_page": 121
+            }
+          },
+          {
+            "id": "hsk3-course-l13-t026",
+            "speaker": null,
+            "hanzi": "他们年轻的时候喜欢旅游，他家有一张世界地图，上面每一个红点都是他们去过的地方。",
+            "pinyin": null,
+            "translation": "When they were young, both of them loved traveling. There’s a world map in their home, and each red dot on the map represents a place they’ve visited.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 133,
+              "printed_page": 121
+            }
+          },
+          {
+            "id": "hsk3-course-l13-t027",
+            "speaker": null,
+            "hanzi": "后来，他们感到东方的文化很特别，就开始学习中文。",
+            "pinyin": null,
+            "translation": "Later, they became fascinated by Eastern culture and started learning Chinese.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 133,
+              "printed_page": 121
+            }
+          },
+          {
+            "id": "hsk3-course-l13-t028",
+            "speaker": null,
+            "hanzi": "今天是小明的生日，我请他们到我家玩，来看看中国人的家，也尝尝中国菜。",
+            "pinyin": null,
+            "translation": "Today is Xiaoming’s birthday, and I’ve invited them to my home to experience a Chinese household and try some Chinese cuisine.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 133,
+              "printed_page": 121
+            }
+          }
+        ],
+        "comprehension_questions": [
+          {
+            "id": "hsk3-course-l13-q10",
+            "number": 1,
+            "question_zh": "上周王一雪去邻居家做什么了？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 134,
+              "printed_page": 122
+            }
+          },
+          {
+            "id": "hsk3-course-l13-q11",
+            "number": 2,
+            "question_zh": "邻居家的世界地图有什么特别的？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 134,
+              "printed_page": 122
+            }
+          },
+          {
+            "id": "hsk3-course-l13-q12",
+            "number": 3,
+            "question_zh": "她的邻居为什么学习中文？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 134,
+              "printed_page": 122
+            }
+          }
+        ],
+        "comprehension_prompt": {
+          "zh": "朗读课文，读后回答问题。",
+          "en": "Read the text and then answer the questions."
+        }
+      }
+    },
+    {
+      "id": "hsk3-course-l13-s20",
+      "type": "vocabulary",
+      "order": 20,
+      "title": {
+        "zh": "生词",
+        "en": "New Words"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 134,
+        "printed_page": 122
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "13-8",
+        "audio": {
+          "track_indicator": "13-8",
+          "available": true,
+          "asset_uri": "assets/audio/hsk3-course/lesson-13/13-8.mp3"
+        },
+        "entries": [
+          {
+            "id": "hsk3-course-l13-v020",
+            "item_number": 20,
+            "hanzi": "来自",
+            "pinyin": "láizì",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "come from"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 134,
+              "printed_page": 122
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l13-v021",
+            "item_number": 21,
+            "hanzi": "夫妻",
+            "pinyin": "fūqī",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "husband and wife"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 134,
+              "printed_page": 122
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l13-v022",
+            "item_number": 22,
+            "hanzi": "直到",
+            "pinyin": "zhídào",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "until"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 134,
+              "printed_page": 122
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l13-v023",
+            "item_number": 23,
+            "hanzi": "地图",
+            "pinyin": "dìtú",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "map"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 134,
+              "printed_page": 122
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l13-v024",
+            "item_number": 24,
+            "hanzi": "点",
+            "pinyin": "diǎn",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "dot; spot"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 134,
+              "printed_page": 122
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l13-v025",
+            "item_number": 25,
+            "hanzi": "感到",
+            "pinyin": "gǎndào",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "feel"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 134,
+              "printed_page": 122
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l13-v026",
+            "item_number": 26,
+            "hanzi": "东方",
+            "pinyin": "dōngfāng",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "East"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 134,
+              "printed_page": 122
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l13-v027",
+            "item_number": 27,
+            "hanzi": "文化",
+            "pinyin": "wénhuà",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "culture"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 134,
+              "printed_page": 122
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l13-v028",
+            "item_number": 1,
+            "hanzi": "英国",
+            "pinyin": "Yīngguó",
+            "part_of_speech": [],
+            "definitions": {
+              "en": "the United Kingdom (the UK)"
+            },
+            "group": "proper_name",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 134,
+              "printed_page": 122
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l13-s21",
+      "type": "exercise",
+      "order": 21,
+      "title": {
+        "zh": "综合练习",
+        "en": "Comprehensive Exercises"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 134,
+        "printed_page": 122
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk3-course-l13-ex10",
+            "number": 1,
+            "prompt_zh": "选词填空。",
+            "prompt_en": "Choose the proper words/phrases to fill in the blanks.",
+            "exercise_type": "fill_in_the_blank",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk3-course-l13-ex10-i01",
+                "number": 1,
+                "prompt_zh": "我们一边吃饭一边____，时间过得很快。"
+              },
+              {
+                "id": "hsk3-course-l13-ex10-i02",
+                "number": 2,
+                "prompt_zh": "咱们只点了一个鸡肉，再____几个肉菜吧。"
+              },
+              {
+                "id": "hsk3-course-l13-ex10-i03",
+                "number": 3,
+                "prompt_zh": "谢谢小王今天____，下周你们都去我家，我给大家做饭吃。"
+              },
+              {
+                "id": "hsk3-course-l13-ex10-i04",
+                "number": 4,
+                "prompt_zh": "在南方的一些城市，你去别人家____的时候会先喝茶。"
+              },
+              {
+                "id": "hsk3-course-l13-ex10-i05",
+                "number": 5,
+                "prompt_zh": "桌子上____着一些饮料，你们想喝什么就拿，跟在自己家一样。"
+              }
+            ],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 134,
+              "printed_page": 122
+            },
+            "word_bank": [
+              {
+                "label": "A",
+                "hanzi": "加"
+              },
+              {
+                "label": "B",
+                "hanzi": "放"
+              },
+              {
+                "label": "C",
+                "hanzi": "请客"
+              },
+              {
+                "label": "D",
+                "hanzi": "做客"
+              },
+              {
+                "label": "E",
+                "hanzi": "聊天儿"
+              }
+            ]
+          },
+          {
+            "id": "hsk3-course-l13-ex11",
+            "number": 2,
+            "prompt_zh": "选词填空。",
+            "prompt_en": "Choose the proper words/phrases to fill in the blanks.",
+            "exercise_type": "fill_in_the_blank",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk3-course-l13-ex11-i01",
+                "number": 6,
+                "prompt_zh": "A：昨天的生日晚会玩得怎么样？\nB：玩得太开心了，____十一点我才回家。"
+              },
+              {
+                "id": "hsk3-course-l13-ex11-i02",
+                "number": 7,
+                "prompt_zh": "A：你去外国人家做客，会不会____不太习惯？\nB：第一次是有一点儿，但是慢慢就习惯了。"
+              },
+              {
+                "id": "hsk3-course-l13-ex11-i03",
+                "number": 8,
+                "prompt_zh": "A：你的同学们是哪国人？\nB：他们都____不同的地方，大家的文化也不一样。"
+              },
+              {
+                "id": "hsk3-course-l13-ex11-i04",
+                "number": 9,
+                "prompt_zh": "A：现在你可以____了，吃的喝的都准备好了。\nB：我怕他们吃不习惯我做的菜。"
+              },
+              {
+                "id": "hsk3-course-l13-ex11-i05",
+                "number": 10,
+                "prompt_zh": "A：你们国家过生日和这里过生日有什么____？\nB：差不多。我们也是先吃饭，再一起吃蛋糕。"
+              }
+            ],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 134,
+              "printed_page": 122
+            },
+            "word_bank": [
+              {
+                "label": "A",
+                "hanzi": "不同"
+              },
+              {
+                "label": "B",
+                "hanzi": "直到"
+              },
+              {
+                "label": "C",
+                "hanzi": "来自"
+              },
+              {
+                "label": "D",
+                "hanzi": "感到"
+              },
+              {
+                "label": "E",
+                "hanzi": "放心"
+              }
+            ]
+          },
+          {
+            "id": "hsk3-course-l13-ex12",
+            "number": 3,
+            "prompt_zh": "用本课新学的词语和语言点描述图片。",
+            "prompt_en": "Describe the pictures using the newly-learned words and language points in this lesson.",
+            "exercise_type": "picture_description",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk3-course-l13-ex12-i01",
+                "number": 1,
+                "prompt_zh": "A：你去____，一般会带什么礼物？\nB：我们会带水果、蛋糕，也可以带自己做的菜。\nA：在中国，____不会带自己做的菜，主人会准备吃的东西。\nB：你们的文化跟我们的____。"
+              },
+              {
+                "id": "hsk3-course-l13-ex12-i02",
+                "number": 2,
+                "prompt_zh": "A：今天我看见你和新同学聊天儿了。\nB：她告诉我她来自____，对中国文化很感兴趣。\nA：____，让她尝尝中国菜，我还可以教她做中国菜。\nB：那太好了！她可以____。"
+              },
+              {
+                "id": "hsk3-course-l13-ex12-i03",
+                "number": 3,
+                "prompt_zh": "A：上个周末，我在你家玩得很开心。你妈妈做的中国菜也特别好吃。\nB：别客气，你有时间的话，就____。\nA：我已经把喜欢吃的菜买____，下午我也试着做一做。\nB：你可以一边____，一边____。"
+              }
+            ],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 135,
+              "printed_page": 123
+            },
+            "visual": {
+              "available": false,
+              "note": "The printed pictures are not bundled."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l13-s22",
+      "type": "classroom_activity",
+      "order": 22,
+      "title": {
+        "zh": "课堂活动",
+        "en": "Classroom Activity"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 135,
+        "printed_page": 123
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "activity_title_zh": "多人活动",
+        "activity_title_en": "Group Work",
+        "instructions_zh": "四人一组，每人介绍自己家乡请客与做客的习惯。可以围绕以下问题进行讨论。",
+        "instructions_en": "Work in groups of four. Each member should describe the customs of hosting guests and being a guest in their hometown. You can discuss the following topics:",
+        "items": [
+          {
+            "number": 1,
+            "zh": "人们更喜欢怎么请客？（比如：请朋友去饭馆吃饭、在家吃饭等）"
+          },
+          {
+            "number": 2,
+            "zh": "去别人家做客，客人需要带礼物吗？如果需要，常常会带什么？"
+          },
+          {
+            "number": 3,
+            "zh": "做客的时候，常常吃什么？喝什么？"
+          },
+          {
+            "number": 4,
+            "zh": "客人们除了吃饭，一般会做什么？（比如：聊天儿、看电影等）"
+          }
+        ]
+      }
+    }
+  ]
+}

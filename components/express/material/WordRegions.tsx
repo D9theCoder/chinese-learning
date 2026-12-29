@@ -68,7 +68,7 @@ const WordRow = memo(function WordRow({
           variant="ghost"
           aria-label={t("Details for {word}", { word: hanzi })}
           className="h-auto min-h-11 w-fit flex-wrap items-baseline justify-start gap-x-3 px-0! py-0! text-left font-normal"
-          onPointerDown={() => prefetchExamples(text(entry.record.hanzi), entry.locator.lessonNumber)}
+          onPointerDown={() => prefetchExamples(text(entry.record.hanzi), entry.locator.lessonId)}
           onClick={(event) => onOpenDetails(entry, event.currentTarget)}
         >
           <span className="zh text-(length:--type-chinese) leading-tight" lang="zh-Hans">{hanzi}</span>

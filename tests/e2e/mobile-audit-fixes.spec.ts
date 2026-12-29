@@ -17,7 +17,7 @@ test("visible labels, study semantics and titles remain accessible", async ({ pa
 
   for (const [route, title] of [
     ["/", "Your study space"], ["/lessons", "Your lessons"],
-    ["/lessons/1", "Lesson 1: 你好"], ["/writing", "Writing practice"],
+    ["/lessons/1", "HSK 1 Lesson 1: 你好"], ["/writing", "Writing practice"],
     ["/review", "Vocabulary review"], ["/settings", "Settings & your data"],
     ["/vocabulary", "Search"], ["/express", "Express Learn"],
     ["/express/words", "Word list · Express Learn"],

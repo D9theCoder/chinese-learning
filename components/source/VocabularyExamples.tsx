@@ -16,7 +16,7 @@ const exampleLimit = 2;
  * first, then other lessons, shortest first within each group. Nothing is
  * written or generated; a sentence shows only the fields the corpus has.
  */
-export function pickExamples(sentences: readonly SourceObject[], hanzi: string, lessonNumber: number | undefined) {
+export function pickExamples(sentences: readonly SourceObject[], hanzi: string, lessonId: string | undefined) {
   const seen = new Set<string>();
   return sentences
     .filter((sentence) => {
@@ -27,7 +27,7 @@ export function pickExamples(sentences: readonly SourceObject[], hanzi: string, 
     })
     .map((sentence, position) => ({ sentence, position }))
     .sort((a, b) => {
-      const own = (entry: SourceObject) => (lessonNumber !== undefined && Number(entry.lesson_number) === lessonNumber ? 0 : 1);
+      const own = (entry: SourceObject) => (lessonId !== undefined && entry.lesson_id === lessonId ? 0 : 1);
       return (
         own(a.sentence) - own(b.sentence) ||
         String(a.sentence.hanzi).length - String(b.sentence.hanzi).length ||
@@ -50,15 +50,15 @@ onSourceCacheCleared(() => {
   picked.clear();
 });
 
-const exampleKey = (hanzi: string, lessonNumber: number | undefined) => `${readLanguage()}|${hanzi}:${lessonNumber ?? ""}`;
+const exampleKey = (hanzi: string, lessonId: string | undefined) => `${readLanguage()}|${hanzi}:${lessonId ?? ""}`;
 
-async function loadExamples(hanzi: string, lessonNumber: number | undefined, key: string) {
+async function loadExamples(hanzi: string, lessonId: string | undefined, key: string) {
   const startedAt = clearings;
   const query = new URLSearchParams({ kind: "sentences", language: "hanzi", match: "contains", q: hanzi, limit: "50" });
   const response = await cachedSource(corpusUrl.search(query));
   if (!response.ok) throw new Error("Search is unavailable");
   const value = object(await response.json());
-  const examples = pickExamples(records(value.data), hanzi, lessonNumber);
+  const examples = pickExamples(records(value.data), hanzi, lessonId);
   const previous = picked.get(key);
   // The same array when nothing changed, so a revalidation redraws nothing.
   if (previous && JSON.stringify(previous) === JSON.stringify(examples)) return previous;
@@ -68,16 +68,16 @@ async function loadExamples(hanzi: string, lessonNumber: number | undefined, key
 }
 
 /** Starts the lookup as a word is pressed, ahead of the click that opens its sheet. */
-export function prefetchExamples(hanzi: string | undefined, lessonNumber: number | undefined) {
+export function prefetchExamples(hanzi: string | undefined, lessonId: string | undefined) {
   if (!hanzi) return;
-  const key = exampleKey(hanzi, lessonNumber);
-  if (!picked.has(key)) void loadExamples(hanzi, lessonNumber, key).catch(() => {});
+  const key = exampleKey(hanzi, lessonId);
+  if (!picked.has(key)) void loadExamples(hanzi, lessonId, key).catch(() => {});
 }
 
 /** Example sentences for the vocabulary sheet, read from the corpus search index. */
 export function VocabularyExamples({
   hanzi,
-  lessonNumber,
+  lessonId,
   pronunciation,
   hidden = false,
   tight = false,
@@ -85,7 +85,7 @@ export function VocabularyExamples({
   onCount,
 }: {
   hanzi: string;
-  lessonNumber: number | undefined;
+  lessonId: string | undefined;
   pronunciation: boolean;
   /** Keep loading and report the count, but draw nothing (the short-phone sheet pages examples). */
   hidden?: boolean;
@@ -96,11 +96,11 @@ export function VocabularyExamples({
   onCount?: (count: number) => void;
 }) {
   const [loaded, setLoaded] = useState<{ key: string; examples: SourceObject[] } | null>(null);
-  const key = exampleKey(hanzi, lessonNumber);
+  const key = exampleKey(hanzi, lessonId);
   useEffect(() => {
     if (!hanzi) return;
     let current = true;
-    loadExamples(hanzi, lessonNumber, key)
+    loadExamples(hanzi, lessonId, key)
       .then((examples) => {
         if (current) setLoaded({ key, examples });
       })
@@ -112,7 +112,7 @@ export function VocabularyExamples({
     return () => {
       current = false;
     };
-  }, [hanzi, lessonNumber, key]);
+  }, [hanzi, lessonId, key]);
   const known = loaded?.key === key ? loaded.examples : picked.get(key);
   const examples = known ?? [];
   const count = known ? known.length : null;

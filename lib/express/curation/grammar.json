@@ -376,5 +376,761 @@
     "category": "word",
     "status": "reviewed",
     "rationale": "Explains an auxiliary for learned ability."
+  },
+  {
+    "bookId": "hsk2-course",
+    "pointId": "hsk2-course-l01-g01",
+    "category": "word",
+    "status": "reviewed",
+    "rationale": "Covers the modal particle 吧 as one lexical item."
+  },
+  {
+    "bookId": "hsk2-course",
+    "pointId": "hsk2-course-l01-g02",
+    "category": "sentence",
+    "status": "reviewed",
+    "rationale": "Teaches the 是……的 sentence pattern."
+  },
+  {
+    "bookId": "hsk2-course",
+    "pointId": "hsk2-course-l01-g03",
+    "category": "sentence",
+    "status": "reviewed",
+    "rationale": "Teaches the pivotal sentence pattern."
+  },
+  {
+    "bookId": "hsk2-course",
+    "pointId": "hsk2-course-l02-g01",
+    "category": "sentence",
+    "status": "reviewed",
+    "rationale": "Teaches a fixed pattern that frames a whole sentence: 还是……吧."
+  },
+  {
+    "bookId": "hsk2-course",
+    "pointId": "hsk2-course-l02-g02",
+    "category": "word",
+    "status": "reviewed",
+    "rationale": "Covers 多 after a numeral as a lexical marker of approximate number."
+  },
+  {
+    "bookId": "hsk2-course",
+    "pointId": "hsk2-course-l02-g03",
+    "category": "phrase",
+    "status": "reviewed",
+    "rationale": "Covers verbal and subject-predicate phrases used as attributives inside a noun phrase."
+  },
+  {
+    "bookId": "hsk2-course",
+    "pointId": "hsk2-course-l03-g01",
+    "category": "phrase",
+    "status": "reviewed",
+    "rationale": "Covers a result complement attached to a verb, a phrase-level structure."
+  },
+  {
+    "bookId": "hsk2-course",
+    "pointId": "hsk2-course-l03-g02",
+    "category": "word",
+    "status": "reviewed",
+    "rationale": "Covers verb reduplication, a change to the form of one word."
+  },
+  {
+    "bookId": "hsk2-course",
+    "pointId": "hsk2-course-l03-g03",
+    "category": "word",
+    "status": "reviewed",
+    "rationale": "Covers a further form of verb reduplication, a change to one word."
+  },
+  {
+    "bookId": "hsk2-course",
+    "pointId": "hsk2-course-l04-g01",
+    "category": "word",
+    "status": "reviewed",
+    "rationale": "Covers the aspect particle 过 as one lexical item."
+  },
+  {
+    "bookId": "hsk2-course",
+    "pointId": "hsk2-course-l04-g02",
+    "category": "sentence",
+    "status": "reviewed",
+    "rationale": "Teaches a complex sentence that joins two clauses: 因为……，所以……."
+  },
+  {
+    "bookId": "hsk2-course",
+    "pointId": "hsk2-course-l04-g03",
+    "category": "phrase",
+    "status": "reviewed",
+    "rationale": "Covers the 的 phrase that stands for a noun."
+  },
+  {
+    "bookId": "hsk2-course",
+    "pointId": "hsk2-course-l05-g01",
+    "category": "phrase",
+    "status": "reviewed",
+    "rationale": "Covers a simple direction complement attached to a verb."
+  },
+  {
+    "bookId": "hsk2-course",
+    "pointId": "hsk2-course-l05-g02",
+    "category": "phrase",
+    "status": "reviewed",
+    "rationale": "Covers a simple direction complement together with its object."
+  },
+  {
+    "bookId": "hsk2-course",
+    "pointId": "hsk2-course-l05-g03",
+    "category": "sentence",
+    "status": "reviewed",
+    "rationale": "Teaches a fixed pattern that frames a whole sentence: 都……了."
+  },
+  {
+    "bookId": "hsk2-course",
+    "pointId": "hsk2-course-l06-g01",
+    "category": "word",
+    "status": "reviewed",
+    "rationale": "Covers adjective reduplication, a change to the form of one word."
+  },
+  {
+    "bookId": "hsk2-course",
+    "pointId": "hsk2-course-l06-g02",
+    "category": "phrase",
+    "status": "reviewed",
+    "rationale": "Treats 什么的 as a set phrase that ends a list."
+  },
+  {
+    "bookId": "hsk2-course",
+    "pointId": "hsk2-course-l06-g03",
+    "category": "word",
+    "status": "reviewed",
+    "rationale": "Covers the structural particle 地 as one lexical item."
+  },
+  {
+    "bookId": "hsk2-course",
+    "pointId": "hsk2-course-l07-g01",
+    "category": "sentence",
+    "status": "reviewed",
+    "rationale": "Teaches a complex sentence that joins two clauses: 一……就……."
+  },
+  {
+    "bookId": "hsk2-course",
+    "pointId": "hsk2-course-l07-g02",
+    "category": "phrase",
+    "status": "reviewed",
+    "rationale": "Covers a state complement attached to a verb with 得."
+  },
+  {
+    "bookId": "hsk2-course",
+    "pointId": "hsk2-course-l07-g03",
+    "category": "phrase",
+    "status": "reviewed",
+    "rationale": "Covers a state complement together with an object."
+  },
+  {
+    "bookId": "hsk2-course",
+    "pointId": "hsk2-course-l08-g01",
+    "category": "sentence",
+    "status": "reviewed",
+    "rationale": "Teaches a comparative sentence pattern."
+  },
+  {
+    "bookId": "hsk2-course",
+    "pointId": "hsk2-course-l08-g02",
+    "category": "sentence",
+    "status": "reviewed",
+    "rationale": "Teaches a comparative sentence pattern."
+  },
+  {
+    "bookId": "hsk2-course",
+    "pointId": "hsk2-course-l08-g03",
+    "category": "sentence",
+    "status": "reviewed",
+    "rationale": "Teaches a complex sentence that joins two clauses: 虽然……，但是……."
+  },
+  {
+    "bookId": "hsk2-course",
+    "pointId": "hsk2-course-l09-g01",
+    "category": "sentence",
+    "status": "reviewed",
+    "rationale": "Teaches a comparative sentence pattern."
+  },
+  {
+    "bookId": "hsk2-course",
+    "pointId": "hsk2-course-l09-g02",
+    "category": "word",
+    "status": "reviewed",
+    "rationale": "Covers the use of the single verb 离."
+  },
+  {
+    "bookId": "hsk2-course",
+    "pointId": "hsk2-course-l09-g03",
+    "category": "phrase",
+    "status": "reviewed",
+    "rationale": "Covers a duration complement attached to a verb."
+  },
+  {
+    "bookId": "hsk2-course",
+    "pointId": "hsk2-course-l10-g01",
+    "category": "sentence",
+    "status": "reviewed",
+    "rationale": "Teaches a sentence whose predicate is itself a subject-predicate phrase."
+  },
+  {
+    "bookId": "hsk2-course",
+    "pointId": "hsk2-course-l10-g02",
+    "category": "sentence",
+    "status": "reviewed",
+    "rationale": "Teaches the alternative question pattern."
+  },
+  {
+    "bookId": "hsk2-course",
+    "pointId": "hsk2-course-l10-g03",
+    "category": "sentence",
+    "status": "reviewed",
+    "rationale": "Teaches a fixed pattern that frames a whole sentence: 要/快/快要/就要……了."
+  },
+  {
+    "bookId": "hsk2-course",
+    "pointId": "hsk2-course-l11-g01",
+    "category": "word",
+    "status": "reviewed",
+    "rationale": "Covers the aspect particle 着 as one lexical item."
+  },
+  {
+    "bookId": "hsk2-course",
+    "pointId": "hsk2-course-l11-g02",
+    "category": "word",
+    "status": "reviewed",
+    "rationale": "Covers a further use of the aspect particle 着."
+  },
+  {
+    "bookId": "hsk2-course",
+    "pointId": "hsk2-course-l11-g03",
+    "category": "word",
+    "status": "reviewed",
+    "rationale": "Covers the degree adverb 最 as one lexical item."
+  },
+  {
+    "bookId": "hsk2-course",
+    "pointId": "hsk2-course-l12-g01",
+    "category": "sentence",
+    "status": "reviewed",
+    "rationale": "Teaches a comparative sentence pattern."
+  },
+  {
+    "bookId": "hsk2-course",
+    "pointId": "hsk2-course-l12-g02",
+    "category": "sentence",
+    "status": "reviewed",
+    "rationale": "Teaches a comparative sentence pattern."
+  },
+  {
+    "bookId": "hsk2-course",
+    "pointId": "hsk2-course-l12-g03",
+    "category": "sentence",
+    "status": "reviewed",
+    "rationale": "Teaches a comparative sentence pattern."
+  },
+  {
+    "bookId": "hsk2-course",
+    "pointId": "hsk2-course-l13-g01",
+    "category": "sentence",
+    "status": "reviewed",
+    "rationale": "Teaches the double-object sentence pattern."
+  },
+  {
+    "bookId": "hsk2-course",
+    "pointId": "hsk2-course-l13-g02",
+    "category": "sentence",
+    "status": "reviewed",
+    "rationale": "Teaches a comparative sentence pattern."
+  },
+  {
+    "bookId": "hsk2-course",
+    "pointId": "hsk2-course-l13-g03",
+    "category": "sentence",
+    "status": "reviewed",
+    "rationale": "Teaches a comparative sentence pattern."
+  },
+  {
+    "bookId": "hsk2-course",
+    "pointId": "hsk2-course-l14-g01",
+    "category": "sentence",
+    "status": "reviewed",
+    "rationale": "Teaches a existential sentence pattern."
+  },
+  {
+    "bookId": "hsk2-course",
+    "pointId": "hsk2-course-l14-g02",
+    "category": "word",
+    "status": "reviewed",
+    "rationale": "Covers the degree adverb 多 as one lexical item."
+  },
+  {
+    "bookId": "hsk2-course",
+    "pointId": "hsk2-course-l14-g03",
+    "category": "phrase",
+    "status": "reviewed",
+    "rationale": "Covers a compound direction complement attached to a verb."
+  },
+  {
+    "bookId": "hsk2-course",
+    "pointId": "hsk2-course-l15-g01",
+    "category": "phrase",
+    "status": "reviewed",
+    "rationale": "Covers a frequency complement attached to a verb."
+  },
+  {
+    "bookId": "hsk2-course",
+    "pointId": "hsk2-course-l15-g02",
+    "category": "phrase",
+    "status": "reviewed",
+    "rationale": "Covers a frequency complement together with an object."
+  },
+  {
+    "bookId": "hsk2-course",
+    "pointId": "hsk2-course-l15-g03",
+    "category": "sentence",
+    "status": "reviewed",
+    "rationale": "Teaches the 有 sentence pattern."
+  },
+  {
+    "bookId": "hsk3-course",
+    "pointId": "hsk3-course-l01-g01",
+    "category": "phrase",
+    "status": "reviewed",
+    "rationale": "Treats 看上去 and 看起来 as set phrases."
+  },
+  {
+    "bookId": "hsk3-course",
+    "pointId": "hsk3-course-l01-g02",
+    "category": "word",
+    "status": "reviewed",
+    "rationale": "Covers a non-interrogative use of question words, a lexical matter."
+  },
+  {
+    "bookId": "hsk3-course",
+    "pointId": "hsk3-course-l01-g03",
+    "category": "phrase",
+    "status": "reviewed",
+    "rationale": "Covers the order of several attributives inside a noun phrase."
+  },
+  {
+    "bookId": "hsk3-course",
+    "pointId": "hsk3-course-l02-g01",
+    "category": "sentence",
+    "status": "reviewed",
+    "rationale": "Teaches a complex sentence that joins two clauses: 又……又……."
+  },
+  {
+    "bookId": "hsk3-course",
+    "pointId": "hsk3-course-l02-g02",
+    "category": "word",
+    "status": "reviewed",
+    "rationale": "Covers a non-interrogative use of question words, a lexical matter."
+  },
+  {
+    "bookId": "hsk3-course",
+    "pointId": "hsk3-course-l02-g03",
+    "category": "word",
+    "status": "reviewed",
+    "rationale": "Covers a non-interrogative use of question words, a lexical matter."
+  },
+  {
+    "bookId": "hsk3-course",
+    "pointId": "hsk3-course-l03-g01",
+    "category": "word",
+    "status": "reviewed",
+    "rationale": "Covers the degree adverb 挺 as one lexical item."
+  },
+  {
+    "bookId": "hsk3-course",
+    "pointId": "hsk3-course-l03-g02",
+    "category": "phrase",
+    "status": "reviewed",
+    "rationale": "Covers a degree complement attached to an adjective or verb."
+  },
+  {
+    "bookId": "hsk3-course",
+    "pointId": "hsk3-course-l03-g03",
+    "category": "word",
+    "status": "reviewed",
+    "rationale": "Compares the two adverbs 就 and 才."
+  },
+  {
+    "bookId": "hsk3-course",
+    "pointId": "hsk3-course-l04-g01",
+    "category": "sentence",
+    "status": "reviewed",
+    "rationale": "Teaches a fixed pattern that frames a whole sentence: 一……也/都+不/没……."
+  },
+  {
+    "bookId": "hsk3-course",
+    "pointId": "hsk3-course-l04-g02",
+    "category": "sentence",
+    "status": "reviewed",
+    "rationale": "Teaches a comparative sentence pattern."
+  },
+  {
+    "bookId": "hsk3-course",
+    "pointId": "hsk3-course-l04-g03",
+    "category": "sentence",
+    "status": "reviewed",
+    "rationale": "Teaches a fixed pattern that frames a whole sentence: 除了……（以外），……都/还/也……."
+  },
+  {
+    "bookId": "hsk3-course",
+    "pointId": "hsk3-course-l05-g01",
+    "category": "phrase",
+    "status": "reviewed",
+    "rationale": "Covers a degree complement attached to an adjective or verb."
+  },
+  {
+    "bookId": "hsk3-course",
+    "pointId": "hsk3-course-l05-g02",
+    "category": "word",
+    "status": "reviewed",
+    "rationale": "Covers measure-word reduplication, a change to the form of one word."
+  },
+  {
+    "bookId": "hsk3-course",
+    "pointId": "hsk3-course-l05-g03",
+    "category": "sentence",
+    "status": "reviewed",
+    "rationale": "Teaches a existential sentence pattern."
+  },
+  {
+    "bookId": "hsk3-course",
+    "pointId": "hsk3-course-l05-g04",
+    "category": "sentence",
+    "status": "reviewed",
+    "rationale": "Teaches a complex sentence that joins two clauses: ……了……就……."
+  },
+  {
+    "bookId": "hsk3-course",
+    "pointId": "hsk3-course-l06-g01",
+    "category": "sentence",
+    "status": "reviewed",
+    "rationale": "Teaches a fixed pattern that frames a whole sentence: 该……了."
+  },
+  {
+    "bookId": "hsk3-course",
+    "pointId": "hsk3-course-l06-g02",
+    "category": "sentence",
+    "status": "reviewed",
+    "rationale": "Teaches a complex sentence that joins two clauses: 如果……，就……."
+  },
+  {
+    "bookId": "hsk3-course",
+    "pointId": "hsk3-course-l06-g03",
+    "category": "phrase",
+    "status": "reviewed",
+    "rationale": "Treats 越来越 as a set phrase before an adjective or verb."
+  },
+  {
+    "bookId": "hsk3-course",
+    "pointId": "hsk3-course-l07-g01",
+    "category": "sentence",
+    "status": "reviewed",
+    "rationale": "Teaches the serial verb sentence pattern."
+  },
+  {
+    "bookId": "hsk3-course",
+    "pointId": "hsk3-course-l07-g02",
+    "category": "sentence",
+    "status": "reviewed",
+    "rationale": "Teaches a comparative sentence pattern."
+  },
+  {
+    "bookId": "hsk3-course",
+    "pointId": "hsk3-course-l07-g03",
+    "category": "phrase",
+    "status": "reviewed",
+    "rationale": "Covers a degree complement attached to an adjective or verb."
+  },
+  {
+    "bookId": "hsk3-course",
+    "pointId": "hsk3-course-l07-g04",
+    "category": "sentence",
+    "status": "reviewed",
+    "rationale": "Teaches a complex sentence that joins two clauses: 不但……，而且……."
+  },
+  {
+    "bookId": "hsk3-course",
+    "pointId": "hsk3-course-l08-g01",
+    "category": "phrase",
+    "status": "reviewed",
+    "rationale": "Covers an extended use of a direction complement attached to a verb."
+  },
+  {
+    "bookId": "hsk3-course",
+    "pointId": "hsk3-course-l08-g02",
+    "category": "word",
+    "status": "reviewed",
+    "rationale": "Covers separable words, a class of verbs with their own word structure."
+  },
+  {
+    "bookId": "hsk3-course",
+    "pointId": "hsk3-course-l08-g03",
+    "category": "phrase",
+    "status": "reviewed",
+    "rationale": "Covers a duration complement attached to a verb."
+  },
+  {
+    "bookId": "hsk3-course",
+    "pointId": "hsk3-course-l08-g04",
+    "category": "phrase",
+    "status": "reviewed",
+    "rationale": "Covers the time phrase formed with 以前, 以后, 前 or 后."
+  },
+  {
+    "bookId": "hsk3-course",
+    "pointId": "hsk3-course-l09-g01",
+    "category": "sentence",
+    "status": "reviewed",
+    "rationale": "Teaches a complex sentence that joins two clauses: 为了……，……."
+  },
+  {
+    "bookId": "hsk3-course",
+    "pointId": "hsk3-course-l09-g02",
+    "category": "phrase",
+    "status": "reviewed",
+    "rationale": "Covers a potential complement attached to a verb."
+  },
+  {
+    "bookId": "hsk3-course",
+    "pointId": "hsk3-course-l09-g03",
+    "category": "sentence",
+    "status": "reviewed",
+    "rationale": "Teaches a fixed pattern that frames a whole sentence: 越A越B."
+  },
+  {
+    "bookId": "hsk3-course",
+    "pointId": "hsk3-course-l10-g01",
+    "category": "sentence",
+    "status": "reviewed",
+    "rationale": "Teaches a 把 sentence pattern."
+  },
+  {
+    "bookId": "hsk3-course",
+    "pointId": "hsk3-course-l10-g02",
+    "category": "phrase",
+    "status": "reviewed",
+    "rationale": "Covers the prepositional frame 在……上/中/下."
+  },
+  {
+    "bookId": "hsk3-course",
+    "pointId": "hsk3-course-l10-g03",
+    "category": "sentence",
+    "status": "reviewed",
+    "rationale": "Teaches a 把 sentence pattern."
+  },
+  {
+    "bookId": "hsk3-course",
+    "pointId": "hsk3-course-l11-g01",
+    "category": "word",
+    "status": "reviewed",
+    "rationale": "Compares the two words 还是 and 或者."
+  },
+  {
+    "bookId": "hsk3-course",
+    "pointId": "hsk3-course-l11-g02",
+    "category": "phrase",
+    "status": "reviewed",
+    "rationale": "Treats 看来 as a set phrase."
+  },
+  {
+    "bookId": "hsk3-course",
+    "pointId": "hsk3-course-l11-g03",
+    "category": "sentence",
+    "status": "reviewed",
+    "rationale": "Teaches a 把 sentence pattern."
+  },
+  {
+    "bookId": "hsk3-course",
+    "pointId": "hsk3-course-l11-g04",
+    "category": "phrase",
+    "status": "reviewed",
+    "rationale": "Covers the prepositional frame 对……来说."
+  },
+  {
+    "bookId": "hsk3-course",
+    "pointId": "hsk3-course-l12-g01",
+    "category": "sentence",
+    "status": "reviewed",
+    "rationale": "Teaches a complex sentence that joins two clauses: 或者……，或者……."
+  },
+  {
+    "bookId": "hsk3-course",
+    "pointId": "hsk3-course-l12-g02",
+    "category": "phrase",
+    "status": "reviewed",
+    "rationale": "Covers an extended use of a direction complement attached to a verb."
+  },
+  {
+    "bookId": "hsk3-course",
+    "pointId": "hsk3-course-l12-g03",
+    "category": "word",
+    "status": "reviewed",
+    "rationale": "Covers the scope adverb 就 as one lexical item."
+  },
+  {
+    "bookId": "hsk3-course",
+    "pointId": "hsk3-course-l12-g04",
+    "category": "phrase",
+    "status": "reviewed",
+    "rationale": "Covers an extended use of a direction complement attached to a verb."
+  },
+  {
+    "bookId": "hsk3-course",
+    "pointId": "hsk3-course-l13-g01",
+    "category": "sentence",
+    "status": "reviewed",
+    "rationale": "Teaches a complex sentence that joins two clauses: ……的话，就……."
+  },
+  {
+    "bookId": "hsk3-course",
+    "pointId": "hsk3-course-l13-g02",
+    "category": "sentence",
+    "status": "reviewed",
+    "rationale": "Teaches a 把 sentence pattern."
+  },
+  {
+    "bookId": "hsk3-course",
+    "pointId": "hsk3-course-l13-g03",
+    "category": "sentence",
+    "status": "reviewed",
+    "rationale": "Teaches a complex sentence that joins two clauses: 一边……，一边……."
+  },
+  {
+    "bookId": "hsk3-course",
+    "pointId": "hsk3-course-l14-g01",
+    "category": "sentence",
+    "status": "reviewed",
+    "rationale": "Teaches the passive sentence pattern."
+  },
+  {
+    "bookId": "hsk3-course",
+    "pointId": "hsk3-course-l14-g02",
+    "category": "sentence",
+    "status": "reviewed",
+    "rationale": "Teaches a complex sentence that joins two clauses: 先……，再/然后……."
+  },
+  {
+    "bookId": "hsk3-course",
+    "pointId": "hsk3-course-l14-g03",
+    "category": "phrase",
+    "status": "reviewed",
+    "rationale": "Covers the fixed pattern formed by a word and 什么."
+  },
+  {
+    "bookId": "hsk3-course",
+    "pointId": "hsk3-course-l15-g01",
+    "category": "word",
+    "status": "reviewed",
+    "rationale": "Covers the preposition 根据 as one lexical item."
+  },
+  {
+    "bookId": "hsk3-course",
+    "pointId": "hsk3-course-l15-g02",
+    "category": "phrase",
+    "status": "reviewed",
+    "rationale": "Covers a repeated numeral and measure-word phrase."
+  },
+  {
+    "bookId": "hsk3-course",
+    "pointId": "hsk3-course-l15-g03",
+    "category": "phrase",
+    "status": "reviewed",
+    "rationale": "Covers the prepositional frame 在……看来."
+  },
+  {
+    "bookId": "hsk3-course",
+    "pointId": "hsk3-course-l15-g04",
+    "category": "phrase",
+    "status": "reviewed",
+    "rationale": "Treats 不一会儿 as a set phrase."
+  },
+  {
+    "bookId": "hsk3-course",
+    "pointId": "hsk3-course-l16-g01",
+    "category": "sentence",
+    "status": "reviewed",
+    "rationale": "Teaches a complex sentence that joins two clauses: 一会儿……，一会儿……."
+  },
+  {
+    "bookId": "hsk3-course",
+    "pointId": "hsk3-course-l16-g02",
+    "category": "word",
+    "status": "reviewed",
+    "rationale": "Covers the preposition 关于 as one lexical item."
+  },
+  {
+    "bookId": "hsk3-course",
+    "pointId": "hsk3-course-l16-g03",
+    "category": "phrase",
+    "status": "reviewed",
+    "rationale": "Treats 一般来说 as a set phrase."
+  },
+  {
+    "bookId": "hsk3-course",
+    "pointId": "hsk3-course-l16-g04",
+    "category": "sentence",
+    "status": "reviewed",
+    "rationale": "Teaches a comparative sentence pattern."
+  },
+  {
+    "bookId": "hsk3-course",
+    "pointId": "hsk3-course-l17-g01",
+    "category": "word",
+    "status": "reviewed",
+    "rationale": "Covers the preposition 向 as one lexical item."
+  },
+  {
+    "bookId": "hsk3-course",
+    "pointId": "hsk3-course-l17-g02",
+    "category": "sentence",
+    "status": "reviewed",
+    "rationale": "Teaches the rhetorical question pattern 不是……吗."
+  },
+  {
+    "bookId": "hsk3-course",
+    "pointId": "hsk3-course-l17-g03",
+    "category": "sentence",
+    "status": "reviewed",
+    "rationale": "Teaches a complex sentence that joins two clauses: ……，更……."
+  },
+  {
+    "bookId": "hsk3-course",
+    "pointId": "hsk3-course-l17-g04",
+    "category": "sentence",
+    "status": "reviewed",
+    "rationale": "Teaches a complex sentence that joins two clauses: 只有……，才……."
+  },
+  {
+    "bookId": "hsk3-course",
+    "pointId": "hsk3-course-l18-g01",
+    "category": "phrase",
+    "status": "reviewed",
+    "rationale": "Covers numeral phrases that express an approximate number."
+  },
+  {
+    "bookId": "hsk3-course",
+    "pointId": "hsk3-course-l18-g02",
+    "category": "word",
+    "status": "reviewed",
+    "rationale": "Compares the two words 刚才 and 刚刚."
+  },
+  {
+    "bookId": "hsk3-course",
+    "pointId": "hsk3-course-l18-g03",
+    "category": "sentence",
+    "status": "reviewed",
+    "rationale": "Teaches a complex sentence that joins two clauses: 只要……，就……."
+  },
+  {
+    "bookId": "hsk3-course",
+    "pointId": "hsk3-course-l18-g04",
+    "category": "phrase",
+    "status": "reviewed",
+    "rationale": "Covers the prepositional frame 从……起."
   }
 ]

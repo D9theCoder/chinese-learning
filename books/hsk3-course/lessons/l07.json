@@ -1,0 +1,2639 @@
+{
+  "schema_version": "1.0.0",
+  "id": "hsk3-course-l07",
+  "book_id": "hsk3-course",
+  "lesson_number": 7,
+  "title": {
+    "zh": "那条裙子比短裤更好看",
+    "en": "That skirt looks better than the shorts"
+  },
+  "source": {
+    "source_id": "hsk3-course-pdf",
+    "pdf_page_start": 69,
+    "pdf_page_end": 78,
+    "printed_page_start": 57,
+    "printed_page_end": 66
+  },
+  "extraction": {
+    "status": "completed",
+    "method": "ai_transcription_from_rendered_pages",
+    "extracted_date": "2026-12-29"
+  },
+  "sections": [
+    {
+      "id": "hsk3-course-l07-s01",
+      "type": "other",
+      "order": 1,
+      "title": {
+        "zh": "目标",
+        "en": "Objectives"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 69,
+        "printed_page": 57
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "objectives": [
+          {
+            "number": 1,
+            "zh": "能听懂并介绍购物的经历。",
+            "en": "Be able to understand and talk about shopping experiences."
+          },
+          {
+            "number": 2,
+            "zh": "能听懂并评价商品的特点。",
+            "en": "Be able to understand and evaluate the characteristics of products."
+          },
+          {
+            "number": 3,
+            "zh": "掌握比较句（10）的用法，能对商品进行比较。",
+            "en": "Master the use of comparative sentences (10) to compare products."
+          },
+          {
+            "number": 4,
+            "zh": "了解中国人的购物方式。",
+            "en": "Understand Chinese shopping habits."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l07-s02",
+      "type": "exercise",
+      "order": 2,
+      "title": {
+        "zh": "热身",
+        "en": "Warm-Up"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 69,
+        "printed_page": 57
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk3-course-l07-ex01",
+            "number": 1,
+            "prompt_zh": "根据图片写出合适的量词。",
+            "prompt_en": "Write the correct measure words according to the pictures.",
+            "exercise_type": "picture_fill_in",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 69,
+              "printed_page": 57
+            },
+            "visual": {
+              "available": false,
+              "note": "The printed pictures are not bundled."
+            },
+            "word_bank": [
+              {
+                "label": "A",
+                "hanzi": "一（ ）西瓜",
+                "pinyin": "yī xīguā"
+              },
+              {
+                "label": "B",
+                "hanzi": "两（ ）香蕉",
+                "pinyin": "liǎng xiāngjiāo"
+              },
+              {
+                "label": "C",
+                "hanzi": "一（ ）自行车",
+                "pinyin": "yī zìxíngchē"
+              },
+              {
+                "label": "D",
+                "hanzi": "一（ ）裙子",
+                "pinyin": "yī qúnzi"
+              },
+              {
+                "label": "E",
+                "hanzi": "五（ ）钱",
+                "pinyin": "wǔ qián"
+              },
+              {
+                "label": "F",
+                "hanzi": "一（ ）短裤",
+                "pinyin": "yī duǎnkù"
+              }
+            ]
+          },
+          {
+            "id": "hsk3-course-l07-ex02",
+            "number": 2,
+            "prompt_zh": "两人一组，根据实际情况对话。",
+            "prompt_en": "Work in pairs and have a dialogue based on real-life situations.",
+            "exercise_type": "speaking",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk3-course-l07-ex02-i01",
+                "number": 1,
+                "prompt_zh": "你喜欢在网上买东西吗？为什么？",
+                "prompt_en": "Do you like shopping online? Why?"
+              },
+              {
+                "id": "hsk3-course-l07-ex02-i02",
+                "number": 2,
+                "prompt_zh": "你会去商店买什么东西？为什么？",
+                "prompt_en": "What do you go to stores to buy? Why?"
+              }
+            ],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 69,
+              "printed_page": 57
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l07-s03",
+      "type": "exercise",
+      "order": 3,
+      "title": {
+        "zh": "课文1",
+        "en": "Text 1"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 70,
+        "printed_page": 58
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk3-course-l07-ex03",
+            "number": 1,
+            "prompt_zh": "听两遍对话，选择正确答案。",
+            "prompt_en": "Listen to the dialogue twice and choose the correct answer.",
+            "exercise_type": "multiple_choice",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk3-course-l07-ex03-i01",
+                "number": 1,
+                "prompt_zh": "小雪的自行车是什么时候买的？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "昨天买的"
+                  },
+                  {
+                    "label": "B",
+                    "text": "今天买的"
+                  },
+                  {
+                    "label": "C",
+                    "text": "她八岁的时候买的"
+                  }
+                ]
+              },
+              {
+                "id": "hsk3-course-l07-ex03-i02",
+                "number": 2,
+                "prompt_zh": "他们怎么去商场？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "走路"
+                  },
+                  {
+                    "label": "B",
+                    "text": "打车"
+                  },
+                  {
+                    "label": "C",
+                    "text": "骑自行车"
+                  }
+                ]
+              }
+            ],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 70,
+              "printed_page": 58
+            },
+            "audio": {
+              "track_indicator": "7-1",
+              "available": true,
+              "asset_uri": "assets/audio/hsk3-course/lesson-07/7-1.mp3"
+            }
+          }
+        ],
+        "context": {
+          "zh": "在家里，王一雪和刘明商量去买东西。",
+          "en": "At home, Wang Yixue and Liu Ming were talking about going shopping."
+        }
+      }
+    },
+    {
+      "id": "hsk3-course-l07-s04",
+      "type": "text",
+      "order": 4,
+      "title": {
+        "zh": "课文1",
+        "en": "Text 1"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 70,
+        "printed_page": 58
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": [
+          "The English translations of this text are printed in the appendix 课文英文翻译 (PDF page 199-200), not next to the text."
+        ]
+      },
+      "content": {
+        "subtype": "dialogue",
+        "context": {
+          "zh": "在家里，王一雪和刘明商量去买东西。",
+          "en": "At home, Wang Yixue and Liu Ming were talking about going shopping."
+        },
+        "track_indicator": "7-1",
+        "audio": {
+          "track_indicator": "7-1",
+          "available": true,
+          "asset_uri": "assets/audio/hsk3-course/lesson-07/7-1.mp3"
+        },
+        "lines": [
+          {
+            "id": "hsk3-course-l07-t001",
+            "speaker": "王一雪",
+            "hanzi": "这辆自行车是小雪八岁的时候买的，看起来有点儿旧了。",
+            "pinyin": null,
+            "translation": "We bought this bicycle when Xiaoxue was eight years old. It’s starting to look a bit old now.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 70,
+              "printed_page": 58
+            }
+          },
+          {
+            "id": "hsk3-course-l07-t002",
+            "speaker": "刘明",
+            "hanzi": "是啊，她现在长高了，这辆车已经太矮了。",
+            "pinyin": null,
+            "translation": "Yeah, she’s grown taller, and the bike is too small for her now.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 70,
+              "printed_page": 58
+            }
+          },
+          {
+            "id": "hsk3-course-l07-t003",
+            "speaker": "王一雪",
+            "hanzi": "商场里开了一家自行车店，咱们给她买辆新的吧。",
+            "pinyin": null,
+            "translation": "A new bicycle shop just opened in the mall. Let’s get her a new one.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 70,
+              "printed_page": 58
+            }
+          },
+          {
+            "id": "hsk3-course-l07-t004",
+            "speaker": "刘明",
+            "hanzi": "好，咱们带小雪一起去，让她试一下。",
+            "pinyin": null,
+            "translation": "Sure. Let’s take Xiaoxue with us so she can try it out.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 70,
+              "printed_page": 58
+            }
+          },
+          {
+            "id": "hsk3-course-l07-t005",
+            "speaker": "王一雪",
+            "hanzi": "那今天就去吧！我也想再看看衣服。咱们怎么去？",
+            "pinyin": null,
+            "translation": "Let’s go today, then! I also want to check out some clothes. How should we get there?",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 70,
+              "printed_page": 58
+            }
+          },
+          {
+            "id": "hsk3-course-l07-t006",
+            "speaker": "刘明",
+            "hanzi": "商场不远，咱们可以走着去。",
+            "pinyin": null,
+            "translation": "The mall isn’t far—we can walk there.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 70,
+              "printed_page": 58
+            }
+          }
+        ],
+        "comprehension_questions": [
+          {
+            "id": "hsk3-course-l07-q01",
+            "number": 1,
+            "question_zh": "他们为什么想给小雪买新自行车？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 70,
+              "printed_page": 58
+            }
+          },
+          {
+            "id": "hsk3-course-l07-q02",
+            "number": 2,
+            "question_zh": "他们为什么想带小雪一起去？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 70,
+              "printed_page": 58
+            }
+          },
+          {
+            "id": "hsk3-course-l07-q03",
+            "number": 3,
+            "question_zh": "王一雪还想买什么？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 70,
+              "printed_page": 58
+            }
+          }
+        ],
+        "comprehension_prompt": {
+          "zh": "分角色朗读对话，读后回答问题。",
+          "en": "Role-play the dialogue and then answer the questions."
+        }
+      }
+    },
+    {
+      "id": "hsk3-course-l07-s05",
+      "type": "vocabulary",
+      "order": 5,
+      "title": {
+        "zh": "生词",
+        "en": "New Words"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 70,
+        "printed_page": 58
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "7-2",
+        "audio": {
+          "track_indicator": "7-2",
+          "available": true,
+          "asset_uri": "assets/audio/hsk3-course/lesson-07/7-2.mp3"
+        },
+        "entries": [
+          {
+            "id": "hsk3-course-l07-v001",
+            "item_number": 1,
+            "hanzi": "辆",
+            "pinyin": "liàng",
+            "part_of_speech": [
+              "m."
+            ],
+            "definitions": {
+              "en": "for vehicles"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 70,
+              "printed_page": 58
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l07-v002",
+            "item_number": 2,
+            "hanzi": "自行车",
+            "pinyin": "zìxíngchē",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "bicycle; bike"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 70,
+              "printed_page": 58
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l07-v003",
+            "item_number": 3,
+            "hanzi": "旧",
+            "pinyin": "jiù",
+            "part_of_speech": [
+              "adj."
+            ],
+            "definitions": {
+              "en": "old"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 70,
+              "printed_page": 58
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l07-v004",
+            "item_number": 4,
+            "hanzi": "矮",
+            "pinyin": "ǎi",
+            "part_of_speech": [
+              "adj."
+            ],
+            "definitions": {
+              "en": "low (in height); short (in stature)"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 70,
+              "printed_page": 58
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l07-v005",
+            "item_number": 5,
+            "hanzi": "试",
+            "pinyin": "shì",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "try"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 70,
+              "printed_page": 58
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l07-s06",
+      "type": "grammar",
+      "order": 6,
+      "title": {
+        "zh": "小语讲堂",
+        "en": "Xiaoyu’s Classroom"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 71,
+        "printed_page": 59
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "points": [
+          {
+            "id": "hsk3-course-l07-g01",
+            "number": 1,
+            "topic_zh": "连动句（2）",
+            "topic_en": "Serial Verb Sentences (2)",
+            "explanation_zh": "动态助词“着”用于连动句的第一个动词后面，表示进行第二个动作时的状态或方式。基本结构：动词₁+着+（宾语₁）+动词₂+（宾语₂）。例如：",
+            "explanation_en": "The aspect particle “着” is used after the first verb in a serial verb sentence to indicate the state or manner of the second action. Basic structure: Verb₁+着+(Object₁)+Verb₂+(Object₂). For example:",
+            "examples": [
+              {
+                "id": "hsk3-course-l07-ge01",
+                "number": 1,
+                "hanzi": "咱们可以走着去。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk3-course-pdf",
+                  "pdf_page": 71,
+                  "printed_page": 59
+                }
+              },
+              {
+                "id": "hsk3-course-l07-ge02",
+                "number": 2,
+                "hanzi": "弟弟吃着苹果写作业。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk3-course-pdf",
+                  "pdf_page": 71,
+                  "printed_page": 59
+                }
+              },
+              {
+                "id": "hsk3-course-l07-ge03",
+                "number": 3,
+                "hanzi": "他们坐着看电视。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk3-course-pdf",
+                  "pdf_page": 71,
+                  "printed_page": 59
+                }
+              }
+            ],
+            "table": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 71,
+              "printed_page": 59
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l07-s07",
+      "type": "exercise",
+      "order": 7,
+      "title": {
+        "zh": "完成句子",
+        "en": "Complete the sentences"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 71,
+        "printed_page": 59
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": [
+          "The three items of this exercise go with three printed pictures that are not bundled."
+        ]
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk3-course-l07-ex04",
+            "number": 1,
+            "prompt_zh": "完成句子。",
+            "prompt_en": "Complete the sentences.",
+            "exercise_type": "sentence_completion",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk3-course-l07-ex04-i01",
+                "number": 1,
+                "prompt_zh": "王一雪____。"
+              },
+              {
+                "id": "hsk3-course-l07-ex04-i02",
+                "number": 2,
+                "prompt_zh": "刘小雪____。"
+              },
+              {
+                "id": "hsk3-course-l07-ex04-i03",
+                "number": 3,
+                "prompt_zh": "服务员____。"
+              }
+            ],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 71,
+              "printed_page": 59
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l07-s08",
+      "type": "exercise",
+      "order": 8,
+      "title": {
+        "zh": "课文2",
+        "en": "Text 2"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 71,
+        "printed_page": 59
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk3-course-l07-ex05",
+            "number": 1,
+            "prompt_zh": "听两遍对话，选择正确答案。",
+            "prompt_en": "Listen to the dialogue twice and choose the correct answer.",
+            "exercise_type": "multiple_choice",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk3-course-l07-ex05-i01",
+                "number": 1,
+                "prompt_zh": "课文里说，下面哪个更贵？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "短裤"
+                  },
+                  {
+                    "label": "B",
+                    "text": "裙子"
+                  },
+                  {
+                    "label": "C",
+                    "text": "运动鞋"
+                  }
+                ]
+              },
+              {
+                "id": "hsk3-course-l07-ex05-i02",
+                "number": 2,
+                "prompt_zh": "王一雪后来是怎么决定的？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "买裙子"
+                  },
+                  {
+                    "label": "B",
+                    "text": "买裤子"
+                  },
+                  {
+                    "label": "C",
+                    "text": "看看再说"
+                  }
+                ]
+              }
+            ],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 71,
+              "printed_page": 59
+            },
+            "audio": {
+              "track_indicator": "7-3",
+              "available": true,
+              "asset_uri": "assets/audio/hsk3-course/lesson-07/7-3.mp3"
+            }
+          }
+        ],
+        "context": {
+          "zh": "在商场，刘明和王一雪买完自行车，又来挑选衣服。",
+          "en": "At the mall, after buying a bicycle, Liu Ming and Wang Yixue came to choose some clothes."
+        }
+      }
+    },
+    {
+      "id": "hsk3-course-l07-s09",
+      "type": "text",
+      "order": 9,
+      "title": {
+        "zh": "课文2",
+        "en": "Text 2"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 72,
+        "printed_page": 60
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": [
+          "The English translations of this text are printed in the appendix 课文英文翻译 (PDF page 200), not next to the text."
+        ]
+      },
+      "content": {
+        "subtype": "dialogue",
+        "context": {
+          "zh": "在商场，刘明和王一雪买完自行车，又来挑选衣服。",
+          "en": "At the mall, after buying a bicycle, Liu Ming and Wang Yixue came to choose some clothes."
+        },
+        "track_indicator": "7-3",
+        "audio": {
+          "track_indicator": "7-3",
+          "available": true,
+          "asset_uri": "assets/audio/hsk3-course/lesson-07/7-3.mp3"
+        },
+        "lines": [
+          {
+            "id": "hsk3-course-l07-t007",
+            "speaker": "王一雪",
+            "hanzi": "你看我穿这条黄色的短裤好看吗？",
+            "pinyin": null,
+            "translation": "Do you think these yellow shorts look good on me?",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 72,
+              "printed_page": 60
+            }
+          },
+          {
+            "id": "hsk3-course-l07-t008",
+            "speaker": "刘明",
+            "hanzi": "大小合适，但我觉得那条裙子比短裤更好看。",
+            "pinyin": null,
+            "translation": "The size fits well, but I think that skirt looks better than the shorts.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 72,
+              "printed_page": 60
+            }
+          },
+          {
+            "id": "hsk3-course-l07-t009",
+            "speaker": "王一雪",
+            "hanzi": "裙子比短裤贵一点儿。",
+            "pinyin": null,
+            "translation": "The skirt is a bit more expensive than the shorts.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 72,
+              "printed_page": 60
+            }
+          },
+          {
+            "id": "hsk3-course-l07-t010",
+            "speaker": "刘明",
+            "hanzi": "贵多少？",
+            "pinyin": null,
+            "translation": "How much more expensive?",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 72,
+              "printed_page": 60
+            }
+          },
+          {
+            "id": "hsk3-course-l07-t011",
+            "speaker": "王一雪",
+            "hanzi": "裙子480，短裤400。",
+            "pinyin": null,
+            "translation": "The skirt is 480 yuan, and the shorts are 400 yuan.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 72,
+              "printed_page": 60
+            }
+          },
+          {
+            "id": "hsk3-course-l07-t012",
+            "speaker": "刘明",
+            "hanzi": "裙子不比短裤贵多少，还是买裙子吧，你穿裙子更好看。",
+            "pinyin": null,
+            "translation": "The skirt isn’t much more expensive than the shorts. Let’s get the skirt—you look better in skirts.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 72,
+              "printed_page": 60
+            }
+          },
+          {
+            "id": "hsk3-course-l07-t013",
+            "speaker": "王一雪",
+            "hanzi": "我多看看再决定。你看，那边有买二送一！",
+            "pinyin": null,
+            "translation": "I’ll look around a bit more before deciding. Look, there’s a “Buy Two, Get One Free” offer over there!",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 72,
+              "printed_page": 60
+            }
+          }
+        ],
+        "comprehension_questions": [
+          {
+            "id": "hsk3-course-l07-q04",
+            "number": 1,
+            "question_zh": "刘明觉得短裤怎么样？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 72,
+              "printed_page": 60
+            }
+          },
+          {
+            "id": "hsk3-course-l07-q05",
+            "number": 2,
+            "question_zh": "王一雪为什么不想买裙子？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 72,
+              "printed_page": 60
+            }
+          },
+          {
+            "id": "hsk3-course-l07-q06",
+            "number": 3,
+            "question_zh": "裙子比短裤贵多少？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 72,
+              "printed_page": 60
+            }
+          }
+        ],
+        "notes": [
+          {
+            "zh": "比较句中的形容词前面可以用副词“还”或者“更”表示程度加深。",
+            "en": "In comparative sentences, the adverb “还” or “更” can be placed before the adjective to indicate a deeper degree."
+          },
+          {
+            "zh": "“买二送一”是商店打折时常用的表达，意思是“你买两个东西，我送你一个东西”。当然有时候你也会看到“买一送一”“买三送一”这样的打折活动。",
+            "en": "“Buy Two, Get One Free” is a common expression used when stores offer discounts. It means “You buy two items, I give you one item for free”. Sometimes you may also see discount activities like “Buy One, Get One Free” or “Buy Three, Get One Free”."
+          }
+        ],
+        "comprehension_prompt": {
+          "zh": "分角色朗读对话，读后回答问题。",
+          "en": "Role-play the dialogue and then answer the questions."
+        }
+      }
+    },
+    {
+      "id": "hsk3-course-l07-s10",
+      "type": "vocabulary",
+      "order": 10,
+      "title": {
+        "zh": "生词",
+        "en": "New Words"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 72,
+        "printed_page": 60
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "7-4",
+        "audio": {
+          "track_indicator": "7-4",
+          "available": true,
+          "asset_uri": "assets/audio/hsk3-course/lesson-07/7-4.mp3"
+        },
+        "entries": [
+          {
+            "id": "hsk3-course-l07-v006",
+            "item_number": 6,
+            "hanzi": "黄色",
+            "pinyin": "huángsè",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "yellow"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 72,
+              "printed_page": 60
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l07-v007",
+            "item_number": 7,
+            "hanzi": "短裤",
+            "pinyin": "duǎnkù",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "shorts"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 72,
+              "printed_page": 60
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l07-v008",
+            "item_number": 8,
+            "hanzi": "大小",
+            "pinyin": "dàxiǎo",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "size"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 72,
+              "printed_page": 60
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l07-v009",
+            "item_number": 9,
+            "hanzi": "合适",
+            "pinyin": "héshì",
+            "part_of_speech": [
+              "adj."
+            ],
+            "definitions": {
+              "en": "suitable"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 72,
+              "printed_page": 60
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l07-v010",
+            "item_number": 10,
+            "hanzi": "裙子",
+            "pinyin": "qúnzi",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "skirt"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 72,
+              "printed_page": 60
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l07-v011",
+            "item_number": 11,
+            "hanzi": "更",
+            "pinyin": "gèng",
+            "part_of_speech": [
+              "adv."
+            ],
+            "definitions": {
+              "en": "more; still/even more"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 72,
+              "printed_page": 60
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l07-v012",
+            "item_number": 12,
+            "hanzi": "决定",
+            "pinyin": "juédìng",
+            "part_of_speech": [
+              "v.",
+              "n."
+            ],
+            "definitions": {
+              "en": "decide; decision"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 72,
+              "printed_page": 60
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l07-s11",
+      "type": "grammar",
+      "order": 11,
+      "title": {
+        "zh": "小语讲堂",
+        "en": "Xiaoyu’s Classroom"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 73,
+        "printed_page": 61
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "points": [
+          {
+            "id": "hsk3-course-l07-g02",
+            "number": 2,
+            "topic_zh": "比较句（10）",
+            "topic_en": "Comparative Sentences (10)",
+            "explanation_zh": "“A不比B+形容词”的意思是A和B差不多。这个结构通常用于强调两者情况接近，或反驳别人说法的语境中。例如：",
+            "explanation_en": "The pattern “A不比B+Adjective” means that A and B are about the same. It is often used to emphasize that the two situations are close, or to refute someone else’s statement. For example:",
+            "examples": [
+              {
+                "id": "hsk3-course-l07-ge04",
+                "number": 1,
+                "hanzi": "裙子不比短裤贵多少。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk3-course-pdf",
+                  "pdf_page": 73,
+                  "printed_page": 61
+                }
+              },
+              {
+                "id": "hsk3-course-l07-ge05",
+                "number": 2,
+                "hanzi": "他的中文不比你好。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk3-course-pdf",
+                  "pdf_page": 73,
+                  "printed_page": 61
+                }
+              },
+              {
+                "id": "hsk3-course-l07-ge06",
+                "number": 3,
+                "hanzi": "他跑得不比我快多少。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk3-course-pdf",
+                  "pdf_page": 73,
+                  "printed_page": 61
+                }
+              }
+            ],
+            "table": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 73,
+              "printed_page": 61
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l07-s12",
+      "type": "exercise",
+      "order": 12,
+      "title": {
+        "zh": "完成对话",
+        "en": "Complete the dialogues"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 73,
+        "printed_page": 61
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk3-course-l07-ex06",
+            "number": 1,
+            "prompt_zh": "完成对话。",
+            "prompt_en": "Complete the dialogues.",
+            "exercise_type": "dialogue_completion",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk3-course-l07-ex06-i01",
+                "number": 1,
+                "prompt_zh": "A：天中学中文的时间更长，他的中文水平比家月高吗？\nB：____。"
+              },
+              {
+                "id": "hsk3-course-l07-ex06-i02",
+                "number": 2,
+                "prompt_zh": "A：你姐姐一个人住，她一定比你更会做饭吧？\nB：____。"
+              },
+              {
+                "id": "hsk3-course-l07-ex06-i03",
+                "number": 3,
+                "prompt_zh": "A：我觉得篮球比足球更有意思，你觉得呢？\nB：____，你多跟我去踢一踢足球就知道了。"
+              }
+            ],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 73,
+              "printed_page": 61
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l07-s13",
+      "type": "exercise",
+      "order": 13,
+      "title": {
+        "zh": "课文3",
+        "en": "Text 3"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 73,
+        "printed_page": 61
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk3-course-l07-ex07",
+            "number": 1,
+            "prompt_zh": "听两遍对话，选择正确答案。",
+            "prompt_en": "Listen to the dialogue twice and choose the correct answer.",
+            "exercise_type": "multiple_choice",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk3-course-l07-ex07-i01",
+                "number": 1,
+                "prompt_zh": "王一雪在买什么？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "苹果"
+                  },
+                  {
+                    "label": "B",
+                    "text": "牛奶"
+                  },
+                  {
+                    "label": "C",
+                    "text": "西瓜和香蕉"
+                  }
+                ]
+              },
+              {
+                "id": "hsk3-course-l07-ex07-i02",
+                "number": 2,
+                "prompt_zh": "这些水果一共花了多少钱？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "五十五块"
+                  },
+                  {
+                    "label": "B",
+                    "text": "五十八块"
+                  },
+                  {
+                    "label": "C",
+                    "text": "五十八块五毛"
+                  }
+                ]
+              }
+            ],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 73,
+              "printed_page": 61
+            },
+            "audio": {
+              "track_indicator": "7-5",
+              "available": true,
+              "asset_uri": "assets/audio/hsk3-course/lesson-07/7-5.mp3"
+            }
+          }
+        ],
+        "context": {
+          "zh": "在商店，王一雪在买东西。",
+          "en": "At the store, Wang Yixue was buying things."
+        }
+      }
+    },
+    {
+      "id": "hsk3-course-l07-s14",
+      "type": "text",
+      "order": 14,
+      "title": {
+        "zh": "课文3",
+        "en": "Text 3"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 74,
+        "printed_page": 62
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": [
+          "The English translations of this text are printed in the appendix 课文英文翻译 (PDF page 200), not next to the text."
+        ]
+      },
+      "content": {
+        "subtype": "dialogue",
+        "context": {
+          "zh": "在商店，王一雪在买东西。",
+          "en": "At the store, Wang Yixue was buying things."
+        },
+        "track_indicator": "7-5",
+        "audio": {
+          "track_indicator": "7-5",
+          "available": true,
+          "asset_uri": "assets/audio/hsk3-course/lesson-07/7-5.mp3"
+        },
+        "lines": [
+          {
+            "id": "hsk3-course-l07-t014",
+            "speaker": "店员",
+            "hanzi": "西瓜又大又新鲜，不甜不要钱！",
+            "pinyin": null,
+            "translation": "These watermelons are big and fresh. Free if they aren’t sweet!",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 74,
+              "printed_page": 62
+            }
+          },
+          {
+            "id": "hsk3-course-l07-t015",
+            "speaker": "王一雪",
+            "hanzi": "西瓜看起来不错，怎么卖？",
+            "pinyin": null,
+            "translation": "The watermelons look great. How much are they?",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 74,
+              "printed_page": 62
+            }
+          },
+          {
+            "id": "hsk3-course-l07-t016",
+            "speaker": "店员",
+            "hanzi": "五块钱一公斤。来，您先尝尝这块冰西瓜，甜极了！",
+            "pinyin": null,
+            "translation": "Five yuan per kilo. Here, try this piece of chilled watermelon—it’s super sweet!",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 74,
+              "printed_page": 62
+            }
+          },
+          {
+            "id": "hsk3-course-l07-t017",
+            "speaker": "王一雪",
+            "hanzi": "是挺甜的！帮我选个大点儿的，再来两斤香蕉。",
+            "pinyin": null,
+            "translation": "It really is sweet! Please help me pick a bigger one, and I’ll take two jin of bananas as well.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 74,
+              "printed_page": 62
+            }
+          },
+          {
+            "id": "hsk3-course-l07-t018",
+            "speaker": "店员",
+            "hanzi": "一共五十八块五毛。",
+            "pinyin": null,
+            "translation": "That’s 58.5 yuan in total.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 74,
+              "printed_page": 62
+            }
+          },
+          {
+            "id": "hsk3-course-l07-t019",
+            "speaker": "王一雪",
+            "hanzi": "我买了这么多，便宜点儿吧。",
+            "pinyin": null,
+            "translation": "I’m buying so much. Can you give me a discount?",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 74,
+              "printed_page": 62
+            }
+          },
+          {
+            "id": "hsk3-course-l07-t020",
+            "speaker": "店员",
+            "hanzi": "您给我五十五吧，不能再便宜了。",
+            "pinyin": null,
+            "translation": "Make it 55 yuan. That’s the best I can do.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 74,
+              "printed_page": 62
+            }
+          }
+        ],
+        "comprehension_questions": [
+          {
+            "id": "hsk3-course-l07-q07",
+            "number": 1,
+            "question_zh": "西瓜多少钱一斤？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 74,
+              "printed_page": 62
+            }
+          },
+          {
+            "id": "hsk3-course-l07-q08",
+            "number": 2,
+            "question_zh": "王一雪买了什么水果？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 74,
+              "printed_page": 62
+            }
+          },
+          {
+            "id": "hsk3-course-l07-q09",
+            "number": 3,
+            "question_zh": "店员给王一雪便宜了多少钱？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 74,
+              "printed_page": 62
+            }
+          }
+        ],
+        "notes": [
+          {
+            "zh": "“不甜不要钱”常用在广告语中，这句话省略了主语，完整语句应该是：“如果这个西瓜不甜，我们就不要钱。”",
+            "en": "“Free if it isn’t sweet” is a phrase commonly used in advertising slogans, with its subject omitted. The complete sentence should be: “If this watermelon isn’t sweet, we won’t charge you.”"
+          }
+        ],
+        "comprehension_prompt": {
+          "zh": "分角色朗读对话，读后回答问题。",
+          "en": "Role-play the dialogue and then answer the questions."
+        }
+      }
+    },
+    {
+      "id": "hsk3-course-l07-s15",
+      "type": "vocabulary",
+      "order": 15,
+      "title": {
+        "zh": "生词",
+        "en": "New Words"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 74,
+        "printed_page": 62
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "7-6",
+        "audio": {
+          "track_indicator": "7-6",
+          "available": true,
+          "asset_uri": "assets/audio/hsk3-course/lesson-07/7-6.mp3"
+        },
+        "entries": [
+          {
+            "id": "hsk3-course-l07-v013",
+            "item_number": 13,
+            "hanzi": "西瓜",
+            "pinyin": "xīguā",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "watermelon"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 74,
+              "printed_page": 62
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l07-v014",
+            "item_number": 14,
+            "hanzi": "新鲜",
+            "pinyin": "xīnxiān",
+            "part_of_speech": [
+              "adj."
+            ],
+            "definitions": {
+              "en": "fresh"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 74,
+              "printed_page": 62
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l07-v015",
+            "item_number": 15,
+            "hanzi": "甜",
+            "pinyin": "tián",
+            "part_of_speech": [
+              "adj."
+            ],
+            "definitions": {
+              "en": "sweet"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 74,
+              "printed_page": 62
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l07-v016",
+            "item_number": 16,
+            "hanzi": "公斤",
+            "pinyin": "gōngjīn",
+            "part_of_speech": [
+              "m."
+            ],
+            "definitions": {
+              "en": "kilogram"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 74,
+              "printed_page": 62
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l07-v017",
+            "item_number": 17,
+            "hanzi": "冰",
+            "pinyin": "bīng",
+            "part_of_speech": [
+              "v.",
+              "n."
+            ],
+            "definitions": {
+              "en": "freeze; ice"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 74,
+              "printed_page": 62
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l07-v018",
+            "item_number": 18,
+            "hanzi": "极",
+            "pinyin": "jí",
+            "part_of_speech": [
+              "adv."
+            ],
+            "definitions": {
+              "en": "extremely"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 74,
+              "printed_page": 62
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l07-v019",
+            "item_number": 19,
+            "hanzi": "斤",
+            "pinyin": "jīn",
+            "part_of_speech": [
+              "m."
+            ],
+            "definitions": {
+              "en": "jin"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 74,
+              "printed_page": 62
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l07-v020",
+            "item_number": 20,
+            "hanzi": "香蕉",
+            "pinyin": "xiāngjiāo",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "banana"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 74,
+              "printed_page": 62
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l07-v021",
+            "item_number": 21,
+            "hanzi": "一共",
+            "pinyin": "yígòng",
+            "part_of_speech": [
+              "adv."
+            ],
+            "definitions": {
+              "en": "in all"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 74,
+              "printed_page": 62
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l07-v022",
+            "item_number": 22,
+            "hanzi": "毛",
+            "pinyin": "máo",
+            "part_of_speech": [
+              "m."
+            ],
+            "definitions": {
+              "en": "mao"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 74,
+              "printed_page": 62
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l07-s16",
+      "type": "grammar",
+      "order": 16,
+      "title": {
+        "zh": "小语讲堂",
+        "en": "Xiaoyu’s Classroom"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 74,
+        "printed_page": 62
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "points": [
+          {
+            "id": "hsk3-course-l07-g03",
+            "number": 3,
+            "topic_zh": "程度补语（3）",
+            "topic_en": "Complement of Degree (3)",
+            "explanation_zh": "程度补语“极了”用在形容词或心理动词后面，表示人或事物的性质或者状态，或人的心理感受达到很高的程度。例如：",
+            "explanation_en": "The complement of degree “极了” is used after an adjective or a psychological verb to indicate that the nature or state of a person or thing, or a person’s psychological feeling, reaches a very high degree. For example:",
+            "examples": [
+              {
+                "id": "hsk3-course-l07-ge07",
+                "number": 1,
+                "hanzi": "这块冰西瓜甜极了。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk3-course-pdf",
+                  "pdf_page": 75,
+                  "printed_page": 63
+                }
+              },
+              {
+                "id": "hsk3-course-l07-ge08",
+                "number": 2,
+                "hanzi": "今年夏天热极了。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk3-course-pdf",
+                  "pdf_page": 75,
+                  "printed_page": 63
+                }
+              },
+              {
+                "id": "hsk3-course-l07-ge09",
+                "number": 3,
+                "hanzi": "这本书我喜欢极了。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk3-course-pdf",
+                  "pdf_page": 75,
+                  "printed_page": 63
+                }
+              }
+            ],
+            "table": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 74,
+              "printed_page": 62
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l07-s17",
+      "type": "exercise",
+      "order": 17,
+      "title": {
+        "zh": "完成句子",
+        "en": "Complete the sentences"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 75,
+        "printed_page": 63
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk3-course-l07-ex08",
+            "number": 1,
+            "prompt_zh": "完成句子。",
+            "prompt_en": "Complete the sentences.",
+            "exercise_type": "sentence_completion",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk3-course-l07-ex08-i01",
+                "number": 1,
+                "prompt_zh": "她做的中国菜____。"
+              },
+              {
+                "id": "hsk3-course-l07-ex08-i02",
+                "number": 2,
+                "prompt_zh": "我昨天晚上睡得____。"
+              },
+              {
+                "id": "hsk3-course-l07-ex08-i03",
+                "number": 3,
+                "prompt_zh": "这些水果五块钱，真是____。"
+              }
+            ],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 75,
+              "printed_page": 63
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l07-s18",
+      "type": "exercise",
+      "order": 18,
+      "title": {
+        "zh": "课文4",
+        "en": "Text 4"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 75,
+        "printed_page": 63
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk3-course-l07-ex09",
+            "number": 1,
+            "prompt_zh": "听两遍课文，选择正确答案。",
+            "prompt_en": "Listen to the text twice and choose the correct answer.",
+            "exercise_type": "multiple_choice",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk3-course-l07-ex09-i01",
+                "number": 1,
+                "prompt_zh": "刘明发现了什么新问题？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "电视太旧了"
+                  },
+                  {
+                    "label": "B",
+                    "text": "房子太大了"
+                  },
+                  {
+                    "label": "C",
+                    "text": "电视有点儿小"
+                  }
+                ]
+              },
+              {
+                "id": "hsk3-course-l07-ex09-i02",
+                "number": 2,
+                "prompt_zh": "刘明选电视的时候发现了什么？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "新电视很方便"
+                  },
+                  {
+                    "label": "B",
+                    "text": "新电视不便宜"
+                  },
+                  {
+                    "label": "C",
+                    "text": "不能在网上选电视"
+                  }
+                ]
+              }
+            ],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 75,
+              "printed_page": 63
+            },
+            "audio": {
+              "track_indicator": "7-7",
+              "available": true,
+              "asset_uri": "assets/audio/hsk3-course/lesson-07/7-7.mp3"
+            }
+          }
+        ],
+        "context": {
+          "zh": "在家里，刘明在看电视。",
+          "en": "At home, Liu Ming was watching TV."
+        }
+      }
+    },
+    {
+      "id": "hsk3-course-l07-s19",
+      "type": "text",
+      "order": 19,
+      "title": {
+        "zh": "课文4",
+        "en": "Text 4"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 75,
+        "printed_page": 63
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": [
+          "The English translations of this text are printed in the appendix 课文英文翻译 (PDF page 200), not next to the text."
+        ]
+      },
+      "content": {
+        "subtype": "passage",
+        "context": {
+          "zh": "在家里，刘明在看电视。",
+          "en": "At home, Liu Ming was watching TV."
+        },
+        "track_indicator": "7-7",
+        "audio": {
+          "track_indicator": "7-7",
+          "available": true,
+          "asset_uri": "assets/audio/hsk3-course/lesson-07/7-7.mp3"
+        },
+        "lines": [
+          {
+            "id": "hsk3-course-l07-t021",
+            "speaker": null,
+            "hanzi": "这几天我们在新家坐着看电视的时候，又发现了新问题。",
+            "pinyin": null,
+            "translation": "These past few days, while watching TV in our new home, we discovered another problem.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 75,
+              "printed_page": 63
+            }
+          },
+          {
+            "id": "hsk3-course-l07-t022",
+            "speaker": null,
+            "hanzi": "房子大了，电视看起来就有点儿小。",
+            "pinyin": null,
+            "translation": "Now that the house is bigger, the TV looks a bit too small.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 75,
+              "printed_page": 63
+            }
+          },
+          {
+            "id": "hsk3-course-l07-t023",
+            "speaker": null,
+            "hanzi": "这个电视是我们结婚时买的，是时候换个新电视了。",
+            "pinyin": null,
+            "translation": "We bought it when we got married, so I think it’s time for an upgrade.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 75,
+              "printed_page": 63
+            }
+          },
+          {
+            "id": "hsk3-course-l07-t024",
+            "speaker": null,
+            "hanzi": "今天我一直在网上选电视，没想到，现在的电视不但便宜，而且用着非常方便，有的电视叫它一声就能开机。",
+            "pinyin": null,
+            "translation": "I’ve been shopping for TVs online all day, and to my surprise, they’re not only more affordable but also much smarter—some even turn on when you talk to them.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 75,
+              "printed_page": 63
+            }
+          },
+          {
+            "id": "hsk3-course-l07-t025",
+            "speaker": null,
+            "hanzi": "我看了好几个，都很满意，晚上让一雪来决定吧。",
+            "pinyin": null,
+            "translation": "I found several I really like, but I’ll let Yixue make the final call tonight.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 75,
+              "printed_page": 63
+            }
+          }
+        ],
+        "comprehension_questions": [
+          {
+            "id": "hsk3-course-l07-q10",
+            "number": 1,
+            "question_zh": "刘明家的电视是什么时候买的？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 76,
+              "printed_page": 64
+            }
+          },
+          {
+            "id": "hsk3-course-l07-q11",
+            "number": 2,
+            "question_zh": "刘明想在哪儿买新电视？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 76,
+              "printed_page": 64
+            }
+          },
+          {
+            "id": "hsk3-course-l07-q12",
+            "number": 3,
+            "question_zh": "刘明为什么觉得新电视用着很方便？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 76,
+              "printed_page": 64
+            }
+          }
+        ],
+        "comprehension_prompt": {
+          "zh": "朗读课文，读后回答问题。",
+          "en": "Read the text and then answer the questions."
+        }
+      }
+    },
+    {
+      "id": "hsk3-course-l07-s20",
+      "type": "vocabulary",
+      "order": 20,
+      "title": {
+        "zh": "生词",
+        "en": "New Words"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 75,
+        "printed_page": 63
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "7-8",
+        "audio": {
+          "track_indicator": "7-8",
+          "available": true,
+          "asset_uri": "assets/audio/hsk3-course/lesson-07/7-8.mp3"
+        },
+        "entries": [
+          {
+            "id": "hsk3-course-l07-v023",
+            "item_number": 23,
+            "hanzi": "结婚",
+            "pinyin": "jiéhūn",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "marry"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 75,
+              "printed_page": 63
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l07-v024",
+            "item_number": 24,
+            "hanzi": "不但",
+            "pinyin": "búdàn",
+            "part_of_speech": [
+              "conj."
+            ],
+            "definitions": {
+              "en": "not only"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 75,
+              "printed_page": 63
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l07-v025",
+            "item_number": 25,
+            "hanzi": "而且",
+            "pinyin": "érqiě",
+            "part_of_speech": [
+              "conj."
+            ],
+            "definitions": {
+              "en": "and; but also"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 75,
+              "printed_page": 63
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l07-v026",
+            "item_number": 26,
+            "hanzi": "声",
+            "pinyin": "shēng",
+            "part_of_speech": [
+              "m.",
+              "n."
+            ],
+            "definitions": {
+              "en": "used for sounds; sound"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 75,
+              "printed_page": 63
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l07-v027",
+            "item_number": 27,
+            "hanzi": "开机",
+            "pinyin": "kāijī",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "start; be power-on"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 75,
+              "printed_page": 63
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l07-s21",
+      "type": "grammar",
+      "order": 21,
+      "title": {
+        "zh": "小语讲堂",
+        "en": "Xiaoyu’s Classroom"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 76,
+        "printed_page": 64
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "points": [
+          {
+            "id": "hsk3-course-l07-g04",
+            "number": 4,
+            "topic_zh": "递进复句“不但……，而且……”",
+            "topic_en": "Progressive Complex Sentence “不但……，而且……”",
+            "explanation_zh": "递进复句“不但……，而且……”连接两个分句，表示递进关系。如果两个分句的主语相同，那么“不但”要放在第一个主语后面；如果两个分句的主语不同，那么“不但”要放在第一个主语的前面。例如：",
+            "explanation_en": "The progressive complex sentence “不但……，而且……” connects two clauses to indicate a progressive relationship. If the subjects of the two clauses are the same, “不但” is placed after the first subject. If the subjects of the two clauses are different, “不但” should be placed before the first subject. For example:",
+            "examples": [
+              {
+                "id": "hsk3-course-l07-ge10",
+                "number": 1,
+                "hanzi": "现在的电视不但便宜，而且用着非常方便。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk3-course-pdf",
+                  "pdf_page": 76,
+                  "printed_page": 64
+                }
+              },
+              {
+                "id": "hsk3-course-l07-ge11",
+                "number": 2,
+                "hanzi": "家月不但喜欢唱歌，而且唱得很好听。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk3-course-pdf",
+                  "pdf_page": 76,
+                  "printed_page": 64
+                }
+              },
+              {
+                "id": "hsk3-course-l07-ge12",
+                "number": 3,
+                "hanzi": "不但家月会说汉语，而且天中也会说汉语。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk3-course-pdf",
+                  "pdf_page": 76,
+                  "printed_page": 64
+                }
+              }
+            ],
+            "table": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 76,
+              "printed_page": 64
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l07-s22",
+      "type": "exercise",
+      "order": 22,
+      "title": {
+        "zh": "完成对话",
+        "en": "Complete the dialogues"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 76,
+        "printed_page": 64
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk3-course-l07-ex10",
+            "number": 1,
+            "prompt_zh": "完成对话。",
+            "prompt_en": "Complete the dialogues.",
+            "exercise_type": "dialogue_completion",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk3-course-l07-ex10-i01",
+                "number": 1,
+                "prompt_zh": "A：为什么很多人喜欢坐高铁？\nB：____。"
+              },
+              {
+                "id": "hsk3-course-l07-ex10-i02",
+                "number": 2,
+                "prompt_zh": "A：你为什么喜欢在网上买东西？\nB：____。"
+              },
+              {
+                "id": "hsk3-course-l07-ex10-i03",
+                "number": 3,
+                "prompt_zh": "A：你们班谁会打篮球？\nB：____。"
+              }
+            ],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 76,
+              "printed_page": 64
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l07-s23",
+      "type": "exercise",
+      "order": 23,
+      "title": {
+        "zh": "综合练习",
+        "en": "Comprehensive Exercises"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 76,
+        "printed_page": 64
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk3-course-l07-ex11",
+            "number": 1,
+            "prompt_zh": "选词填空。",
+            "prompt_en": "Choose the proper words to fill in the blanks.",
+            "exercise_type": "fill_in_the_blank",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk3-course-l07-ex11-i01",
+                "number": 1,
+                "prompt_zh": "你的手机很____，买个新的吧。"
+              },
+              {
+                "id": "hsk3-course-l07-ex11-i02",
+                "number": 2,
+                "prompt_zh": "她比我大两岁，但是比我还____一点儿。"
+              },
+              {
+                "id": "hsk3-course-l07-ex11-i03",
+                "number": 3,
+                "prompt_zh": "这条短裤比那条____合适，买这条吧。"
+              },
+              {
+                "id": "hsk3-course-l07-ex11-i04",
+                "number": 4,
+                "prompt_zh": "我们都听见了他在教室外面的笑____。"
+              },
+              {
+                "id": "hsk3-course-l07-ex11-i05",
+                "number": 5,
+                "prompt_zh": "上网买东西很方便，你应该____一下。"
+              }
+            ],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 76,
+              "printed_page": 64
+            },
+            "word_bank": [
+              {
+                "label": "A",
+                "hanzi": "试"
+              },
+              {
+                "label": "B",
+                "hanzi": "更"
+              },
+              {
+                "label": "C",
+                "hanzi": "矮"
+              },
+              {
+                "label": "D",
+                "hanzi": "旧"
+              },
+              {
+                "label": "E",
+                "hanzi": "声"
+              }
+            ]
+          },
+          {
+            "id": "hsk3-course-l07-ex12",
+            "number": 2,
+            "prompt_zh": "选词填空。",
+            "prompt_en": "Choose the proper words to fill in the blanks.",
+            "exercise_type": "fill_in_the_blank",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk3-course-l07-ex12-i01",
+                "number": 6,
+                "prompt_zh": "A：假期的时候你们去哪儿旅游？\nB：我想去看海，不知道这个时间是不是____。"
+              },
+              {
+                "id": "hsk3-course-l07-ex12-i02",
+                "number": 7,
+                "prompt_zh": "A：你们两个准备什么时候____？\nB：可能今年10月，到时候一定告诉你。"
+              },
+              {
+                "id": "hsk3-course-l07-ex12-i03",
+                "number": 8,
+                "prompt_zh": "A：你帮我看看，我的手机为什么不能____？\nB：让小李帮你看，你新买的这个手机跟他的一样。"
+              },
+              {
+                "id": "hsk3-course-l07-ex12-i04",
+                "number": 9,
+                "prompt_zh": "A：网上的房子太多了，我还没有____去看哪一个。\nB：你可以先在网上看房，我教你。"
+              },
+              {
+                "id": "hsk3-course-l07-ex12-i05",
+                "number": 10,
+                "prompt_zh": "A：请问，这些水果多少钱？\nB：苹果两斤，八块；香蕉四斤，十二块。____二十块。"
+              }
+            ],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 77,
+              "printed_page": 65
+            },
+            "word_bank": [
+              {
+                "label": "A",
+                "hanzi": "一共"
+              },
+              {
+                "label": "B",
+                "hanzi": "合适"
+              },
+              {
+                "label": "C",
+                "hanzi": "决定"
+              },
+              {
+                "label": "D",
+                "hanzi": "结婚"
+              },
+              {
+                "label": "E",
+                "hanzi": "开机"
+              }
+            ]
+          },
+          {
+            "id": "hsk3-course-l07-ex13",
+            "number": 3,
+            "prompt_zh": "用本课新学的词语和语言点描述图片。",
+            "prompt_en": "Describe the pictures using the newly-learned words and language points in this lesson.",
+            "exercise_type": "picture_description",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk3-course-l07-ex13-i01",
+                "number": 1,
+                "prompt_zh": "A：你觉得哪双鞋____？\nB：都挺好看的，我也不知道怎么决定。\nA：我觉得那双白色的____。\nB：这几个颜色的鞋你都____着____。"
+              },
+              {
+                "id": "hsk3-course-l07-ex13-i02",
+                "number": 2,
+                "prompt_zh": "A：这些西瓜看起来很新鲜，____？\nB：两块五一斤。今天的西瓜不但____，____。\nA：那我要两个大的，多少钱？\nB：____四十六块五毛。"
+              },
+              {
+                "id": "hsk3-course-l07-ex13-i03",
+                "number": 3,
+                "prompt_zh": "A：你站在这儿，试着____“小天小天，我要看电视”。\nB：小天小天，我要看电视。\nA：你看！你一____，它就____。\nB：是啊，方便____。买这个吧。"
+              }
+            ],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 77,
+              "printed_page": 65
+            },
+            "visual": {
+              "available": false,
+              "note": "The printed pictures are not bundled."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l07-s24",
+      "type": "classroom_activity",
+      "order": 24,
+      "title": {
+        "zh": "课堂活动",
+        "en": "Classroom Activity"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 78,
+        "printed_page": 66
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "activity_title_zh": "多人活动",
+        "activity_title_en": "Group Work",
+        "instructions_zh": "四人一组，每位同学使用动态助词“着”描述照片中某个人物的外貌、动作或状态，其他同学根据描述猜测所指的是谁。描述时应避免提及该人物独有的特征，以免让其他同学过早猜到答案。最终，能说出最多有效描述句的同学是本组的胜利者。例如：",
+        "instructions_en": "Work in groups of four. Each student uses the aspect particle “着” to describe a person’s appearance, actions, or state in the photos. The other students guess who is being described based on the clues. When describing, avoid mentioning the person’s unique features that might reveal the answer too soon. The student who can say the most valid descriptive sentences is the group winner. For example:",
+        "items": [
+          {
+            "number": 1,
+            "zh": "他穿着一件白衣服。"
+          },
+          {
+            "number": 2,
+            "zh": "他跟朋友一起坐着聊天儿。"
+          },
+          {
+            "number": 3,
+            "zh": "……"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l07-s25",
+      "type": "other",
+      "order": 25,
+      "title": {
+        "zh": "小语的彩蛋",
+        "en": "Xiaoyu’s Bonus Content"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 78,
+        "printed_page": 66
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "topic_zh": "中国人购物方式的转变",
+        "topic_en": "The Transformation of Chinese Shopping Habits",
+        "video": {
+          "track_indicator": "7-1",
+          "available": false,
+          "asset_uri": null,
+          "note": "The printed page links to a video that is not bundled."
+        }
+      }
+    }
+  ]
+}

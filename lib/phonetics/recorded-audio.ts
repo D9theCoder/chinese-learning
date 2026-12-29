@@ -1,4 +1,4 @@
-export type RecordingState = { active: string | null; error: string };
+export type RecordingState = { active: string | null; error: string; /** The control whose recording failed. */ failed?: string };
 
 /** One lazily loaded recording; stale play promises/events cannot change it. */
 export function createRecordedAudio(createAudio: (src: string) => HTMLAudioElement,
@@ -28,7 +28,7 @@ export function createRecordedAudio(createAudio: (src: string) => HTMLAudioEleme
     const fail = () => {
       if (token !== generation) return;
       stop();
-      notify({ active: null, error: "Could not play the phonetic recording. Check your connection and try again." });
+      notify({ active: null, error: "Could not play the recording. Check your connection and try again.", failed: id });
     };
     const next = () => {
       if (token !== generation) return;

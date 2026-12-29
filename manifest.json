@@ -10,6 +10,20 @@
       "path": "books/dc2-ec1/book.json",
       "lesson_count": 15,
       "coverage": "Lessons 1-15 (PDF pages 4-173, printed pages 1-170) and Summary of Language Points I (page 174, partial)"
+    },
+    {
+      "id": "hsk2-course",
+      "title": "New HSK Course 2",
+      "path": "books/hsk2-course/book.json",
+      "lesson_count": 15,
+      "coverage": "Lessons 1-15 and appendices (PDF pages 17-162, printed pages 1-146)"
+    },
+    {
+      "id": "hsk3-course",
+      "title": "New HSK Course 3",
+      "path": "books/hsk3-course/book.json",
+      "lesson_count": 18,
+      "coverage": "Lessons 1-18 and appendices (PDF pages 13-209, printed pages 1-197)"
     }
   ],
   "schemas": {

@@ -11,16 +11,17 @@ import {
   type QueueSignals,
   type QueueWord,
 } from "@/lib/review/auto-queue";
+import { lessonIdFor } from "@/lib/corpus/ids";
 import { cardMeaning, meaningChoices } from "@/lib/review/choices";
 import { enrollGrammarBatch } from "@/lib/review/fsrs";
 import { db, type ReviewCard } from "@/lib/storage/db.client";
 
-const word = (id: string, hanzi: string, lessonNumber: number): QueueWord => ({ id, hanzi, lessonNumber, meaning: hanzi });
+const word = (id: string, hanzi: string, lessonNumber: number): QueueWord => ({ id, hanzi, lessonId: lessonIdFor(lessonNumber), meaning: hanzi });
 const grammar = (id: string, topicZh: string, lessonNumber: number, sectionId: string, meaning = "grammar"): QueueWord => ({
   id,
   hanzi: topicZh,
   meaning,
-  lessonNumber,
+  lessonId: lessonIdFor(lessonNumber),
   kind: "grammar",
   sectionId,
 });
@@ -56,7 +57,7 @@ describe("rankQueue", () => {
   it("puts quiz misses ahead of flags, handwriting mistakes and plain exposure", () => {
     const picks = rankQueue(
       words,
-      signals({ missed: { c: 1 }, flagged: new Set(["d"]), mistakeCharacters: new Set(["好"]), studiedLessons: new Set([1]) }),
+      signals({ missed: { c: 1 }, flagged: new Set(["d"]), mistakeCharacters: new Set(["好"]), studiedLessons: new Set(["dc2-ec1-l01"]) }),
       new Set(),
     );
     expect(picks.map((pick) => [pick.word.id, pick.reason])).toEqual([
@@ -70,7 +71,7 @@ describe("rankQueue", () => {
 
   it("counts at most three misses, skips enrolled words and offers a repeated word once", () => {
     const repeated = [...words, word("f", "工作", 11)];
-    const picks = rankQueue(repeated, signals({ missed: { c: 9, f: 1 }, studiedLessons: new Set([1]) }), new Set(["a"]));
+    const picks = rankQueue(repeated, signals({ missed: { c: 9, f: 1 }, studiedLessons: new Set(["dc2-ec1-l01"]) }), new Set(["a"]));
     expect(picks.map((pick) => pick.word.id)).toEqual(["c", "b"]);
     expect(picks[0].score).toBe(15);
   });
@@ -83,7 +84,7 @@ describe("rankQueue", () => {
     ];
     const picks = rankQueue(
       candidates,
-      signals({ studiedLessons: new Set([1]), studiedSections: new Set(["dc2-ec1-l01-s09"]) }),
+      signals({ studiedLessons: new Set(["dc2-ec1-l01"]), studiedSections: new Set(["dc2-ec1-l01-s09"]) }),
       new Set(),
     );
     expect(picks.map((pick) => [pick.word.id, pick.word.kind ?? "vocab", pick.reason, pick.score])).toEqual([
@@ -94,7 +95,7 @@ describe("rankQueue", () => {
 
   it("accepts a list of missed exercise source item ids with the same miss weight and 3-miss cap", () => {
     expect(countMissedSourceItems(["c", "d", "c", "c", "c"])).toEqual({ c: 4, d: 1 });
-    const nextSignals = signals({ studiedLessons: new Set([1]), missedExercises: ["c", "c", "c", "c", "d"] });
+    const nextSignals = signals({ studiedLessons: new Set(["dc2-ec1-l01"]), missedExercises: ["c", "c", "c", "c", "d"] });
     const picks = rankQueue(words, nextSignals, new Set());
     expect(picks.map((pick) => [pick.word.id, pick.reason, pick.score])).toEqual([
       ["c", "exerciseMissed", 15],
@@ -209,14 +210,24 @@ describe("exercise misses", () => {
   it("maps missed Hanzi answers onto the same lesson's own words only", async () => {
     const { exerciseMissWordIds } = await import("@/lib/review/auto-queue");
     const words = [
-      { id: "l01-v1", hanzi: "你好", lessonNumber: 1 },
-      { id: "l01-v2", hanzi: "谢谢", lessonNumber: 1 },
-      { id: "l02-v1", hanzi: "你好", lessonNumber: 2 },
-      { id: "g1", hanzi: "你好", lessonNumber: 1, kind: "grammar" as const },
+      { id: "l01-v1", hanzi: "你好", lessonId: "dc2-ec1-l01" },
+      { id: "l01-v2", hanzi: "谢谢", lessonId: "dc2-ec1-l01" },
+      { id: "l02-v1", hanzi: "你好", lessonId: "dc2-ec1-l02" },
+      { id: "g1", hanzi: "你好", lessonId: "dc2-ec1-l01", kind: "grammar" as const },
     ];
-    const lessonOf = (id: string) => (id.startsWith("l01-") ? 1 : null);
+    const lessonOf = (id: string) => (id.startsWith("l01-") ? "dc2-ec1-l01" : null);
     expect(exerciseMissWordIds([{ exerciseId: "l01-pe01", texts: ["你好！"] }], words, lessonOf)).toEqual(["l01-v1"]);
     expect(exerciseMissWordIds([{ exerciseId: "l09-pe01", texts: ["你好"] }], words, lessonOf)).toEqual([]);
+  });
+
+  it("keeps the same lesson number of two books apart", async () => {
+    const { exerciseMissWordIds } = await import("@/lib/review/auto-queue");
+    const words = [
+      { id: "dc2-ec1-l01-v001", hanzi: "帮忙", lessonId: "dc2-ec1-l01" },
+      { id: "hsk2-course-l01-v001", hanzi: "帮忙", lessonId: "hsk2-course-l01" },
+    ];
+    expect(exerciseMissWordIds([{ exerciseId: "hsk2-course-l01-ex10", texts: ["帮忙"] }], words, () => "hsk2-course-l01")).toEqual(["hsk2-course-l01-v001"]);
+    expect(rankQueue(words, signals({ studiedLessons: new Set(["hsk2-course-l01"]) }), new Set()).map((pick) => pick.word.id)).toEqual(["hsk2-course-l01-v001"]);
   });
 
   it("returns only the Hanzi answers of missed prompts", async () => {

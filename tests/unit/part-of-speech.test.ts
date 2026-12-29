@@ -36,7 +36,7 @@ describe("part of speech", () => {
 });
 
 describe("vocabulary examples", () => {
-  const sentence = (id: string, hanzi: string, lesson: number) => ({ id, hanzi, lesson_number: lesson });
+  const sentence = (id: string, hanzi: string, lesson: number) => ({ id, hanzi, lesson_id: `dc2-ec1-l0${lesson}` });
   it("prefers the word's lesson, then shorter sentences, and drops repeats and the bare word", () => {
     const picked = pickExamples(
       [
@@ -47,7 +47,7 @@ describe("vocabulary examples", () => {
         sentence("e", "请问，你要什么？", 7),
       ],
       "请问",
-      3,
+      "dc2-ec1-l03",
     );
     expect(picked.map((entry) => entry.id)).toEqual(["c", "b"]);
   });

@@ -1,0 +1,2650 @@
+{
+  "schema_version": "1.0.0",
+  "id": "hsk3-course-l16",
+  "book_id": "hsk3-course",
+  "lesson_number": 16,
+  "title": {
+    "zh": "我听说有的熊猫出国了",
+    "en": "I heard that some pandas have gone abroad"
+  },
+  "source": {
+    "source_id": "hsk3-course-pdf",
+    "pdf_page_start": 156,
+    "pdf_page_end": 165,
+    "printed_page_start": 144,
+    "printed_page_end": 153
+  },
+  "extraction": {
+    "status": "completed",
+    "method": "ai_transcription_from_rendered_pages",
+    "extracted_date": "2026-12-29"
+  },
+  "sections": [
+    {
+      "id": "hsk3-course-l16-s01",
+      "type": "other",
+      "order": 1,
+      "title": {
+        "zh": "目标",
+        "en": "Objectives"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 156,
+        "printed_page": 144
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "objectives": [
+          {
+            "number": 1,
+            "zh": "能听懂并描述动物的特征、习性和生活环境。",
+            "en": "Be able to understand and describe the characteristics, habits, and habitats of animals."
+          },
+          {
+            "number": 2,
+            "zh": "能听懂并表达个人对动物的看法。",
+            "en": "Be able to understand and express personal opinions about animals."
+          },
+          {
+            "number": 3,
+            "zh": "掌握比较句（11）的用法，能表达事物在数量或时间上的差异。",
+            "en": "Master the use of comparative sentences (11) to express differences in quantity or time."
+          },
+          {
+            "number": 4,
+            "zh": "了解大熊猫的基本情况。",
+            "en": "Gain a basic understanding of giant pandas."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l16-s02",
+      "type": "exercise",
+      "order": 2,
+      "title": {
+        "zh": "热身",
+        "en": "Warm-Up"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 156,
+        "printed_page": 144
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk3-course-l16-ex01",
+            "number": 1,
+            "prompt_zh": "在图片上标注下列词语。",
+            "prompt_en": "Label the picture with the following words.",
+            "exercise_type": "matching",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 156,
+              "printed_page": 144
+            },
+            "word_bank": [
+              {
+                "label": "A",
+                "hanzi": "脸",
+                "pinyin": "liǎn"
+              },
+              {
+                "label": "B",
+                "hanzi": "嘴",
+                "pinyin": "zuǐ"
+              },
+              {
+                "label": "C",
+                "hanzi": "眼睛",
+                "pinyin": "yǎnjing"
+              },
+              {
+                "label": "D",
+                "hanzi": "耳朵",
+                "pinyin": "ěrduo"
+              },
+              {
+                "label": "E",
+                "hanzi": "脚",
+                "pinyin": "jiǎo"
+              }
+            ]
+          },
+          {
+            "id": "hsk3-course-l16-ex02",
+            "number": 2,
+            "prompt_zh": "两人一组，根据实际情况对话。",
+            "prompt_en": "Work in pairs and have a dialogue based on real-life situations.",
+            "exercise_type": "speaking",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk3-course-l16-ex02-i01",
+                "number": 1,
+                "prompt_zh": "你喜欢去动物园吗？你在动物园最喜欢看什么动物？",
+                "prompt_en": "Do you like going to the zoo? What’s your favorite animal to see there?"
+              },
+              {
+                "id": "hsk3-course-l16-ex02-i02",
+                "number": 2,
+                "prompt_zh": "你养过什么小动物？给同学介绍一下你养过的动物。",
+                "prompt_en": "Have you ever kept a pet? Describe the animal you had to your partner."
+              }
+            ],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 157,
+              "printed_page": 145
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l16-s03",
+      "type": "exercise",
+      "order": 3,
+      "title": {
+        "zh": "课文1",
+        "en": "Text 1"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 157,
+        "printed_page": 145
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk3-course-l16-ex03",
+            "number": 1,
+            "prompt_zh": "听两遍对话，选择正确答案。",
+            "prompt_en": "Listen to the dialogue twice and choose the correct answer.",
+            "exercise_type": "multiple_choice",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk3-course-l16-ex03-i01",
+                "number": 1,
+                "prompt_zh": "这只小猫养了多久了？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "第一天养"
+                  },
+                  {
+                    "label": "B",
+                    "text": "养了一年多了"
+                  },
+                  {
+                    "label": "C",
+                    "text": "养了很多年了"
+                  }
+                ]
+              },
+              {
+                "id": "hsk3-course-l16-ex03-i02",
+                "number": 2,
+                "prompt_zh": "现在这只小猫是什么样的？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "特别小"
+                  },
+                  {
+                    "label": "B",
+                    "text": "特别可爱"
+                  },
+                  {
+                    "label": "C",
+                    "text": "不太干净"
+                  }
+                ]
+              }
+            ],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 157,
+              "printed_page": 145
+            },
+            "audio": {
+              "track_indicator": "16-1",
+              "available": true,
+              "asset_uri": "assets/audio/hsk3-course/lesson-16/16-1.mp3"
+            }
+          }
+        ],
+        "context": {
+          "zh": "在一家宠物领养店，王一雪和孩子们在看动物。",
+          "en": "At a pet adoption center, Wang Yixue and the children were looking at the animals."
+        }
+      }
+    },
+    {
+      "id": "hsk3-course-l16-s04",
+      "type": "text",
+      "order": 4,
+      "title": {
+        "zh": "课文1",
+        "en": "Text 1"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 157,
+        "printed_page": 145
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": [
+          "The English translations of this text are printed in the appendix 课文英文翻译 (PDF page 207), not next to the text."
+        ]
+      },
+      "content": {
+        "subtype": "dialogue",
+        "context": {
+          "zh": "在一家宠物领养店，王一雪和孩子们在看动物。",
+          "en": "At a pet adoption center, Wang Yixue and the children were looking at the animals."
+        },
+        "track_indicator": "16-1",
+        "audio": {
+          "track_indicator": "16-1",
+          "available": true,
+          "asset_uri": "assets/audio/hsk3-course/lesson-16/16-1.mp3"
+        },
+        "lines": [
+          {
+            "id": "hsk3-course-l16-t001",
+            "speaker": "刘小雪",
+            "hanzi": "这只小猫你们养了多久了？",
+            "pinyin": null,
+            "translation": "How long have you been taking care of this kitten?",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 157,
+              "printed_page": 145
+            }
+          },
+          {
+            "id": "hsk3-course-l16-t002",
+            "speaker": "服务员",
+            "hanzi": "已经一年多了。第一天看见它的时候，它又脏又小。",
+            "pinyin": null,
+            "translation": "Over a year now. When we first found it, it was dirty and tiny.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 157,
+              "printed_page": 145
+            }
+          },
+          {
+            "id": "hsk3-course-l16-t003",
+            "speaker": "刘小雪",
+            "hanzi": "现在它变得又干净又漂亮了。",
+            "pinyin": null,
+            "translation": "Now it’s so clean and beautiful!",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 157,
+              "printed_page": 145
+            }
+          },
+          {
+            "id": "hsk3-course-l16-t004",
+            "speaker": "服务员",
+            "hanzi": "是啊。它还特别可爱，一会儿在你脚边睡觉，一会儿在你身上爬。",
+            "pinyin": null,
+            "translation": "Exactly! It’s also super cute—sometimes it sleeps by your feet, and sometimes it climbs all over you.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 157,
+              "printed_page": 145
+            }
+          },
+          {
+            "id": "hsk3-course-l16-t005",
+            "speaker": "刘小雪",
+            "hanzi": "你们把它照顾得真好。",
+            "pinyin": null,
+            "translation": "You’ve really taken great care of it.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 157,
+              "printed_page": 145
+            }
+          },
+          {
+            "id": "hsk3-course-l16-t006",
+            "speaker": "服务员",
+            "hanzi": "它就好像我们的孩子，我们照顾它，它也认得我们了。",
+            "pinyin": null,
+            "translation": "It feels like it’s our own child. We take care of it, and now it knows us.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 157,
+              "printed_page": 145
+            }
+          },
+          {
+            "id": "hsk3-course-l16-t007",
+            "speaker": "刘小雪",
+            "hanzi": "妈妈，我们家也养一只小猫吧。",
+            "pinyin": null,
+            "translation": "Mom, can we get a kitten?",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 157,
+              "printed_page": 145
+            }
+          },
+          {
+            "id": "hsk3-course-l16-t008",
+            "speaker": "王一雪",
+            "hanzi": "咱们没时间照顾，还是别养了，我周末带你们去北京动物园看动物吧。",
+            "pinyin": null,
+            "translation": "We don’t have time to take care of one. How about I take you to the Beijing Zoo this weekend to see the animals instead?",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 157,
+              "printed_page": 145
+            }
+          }
+        ],
+        "comprehension_questions": [
+          {
+            "id": "hsk3-course-l16-q01",
+            "number": 1,
+            "question_zh": "服务员第一天看见这只小猫的时候，它是什么样的？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 158,
+              "printed_page": 146
+            }
+          },
+          {
+            "id": "hsk3-course-l16-q02",
+            "number": 2,
+            "question_zh": "服务员为什么觉得小猫很可爱？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 158,
+              "printed_page": 146
+            }
+          },
+          {
+            "id": "hsk3-course-l16-q03",
+            "number": 3,
+            "question_zh": "服务员和小猫的关系怎么样？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 158,
+              "printed_page": 146
+            }
+          }
+        ],
+        "comprehension_prompt": {
+          "zh": "分角色朗读对话，读后回答问题。",
+          "en": "Role-play the dialogue and then answer the questions."
+        }
+      }
+    },
+    {
+      "id": "hsk3-course-l16-s05",
+      "type": "vocabulary",
+      "order": 5,
+      "title": {
+        "zh": "生词",
+        "en": "New Words"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 158,
+        "printed_page": 146
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "16-2",
+        "audio": {
+          "track_indicator": "16-2",
+          "available": true,
+          "asset_uri": "assets/audio/hsk3-course/lesson-16/16-2.mp3"
+        },
+        "entries": [
+          {
+            "id": "hsk3-course-l16-v001",
+            "item_number": 1,
+            "hanzi": "脏",
+            "pinyin": "zāng",
+            "part_of_speech": [
+              "adj."
+            ],
+            "definitions": {
+              "en": "dirty"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 158,
+              "printed_page": 146
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l16-v002",
+            "item_number": 2,
+            "hanzi": "可爱",
+            "pinyin": "kě’ài",
+            "part_of_speech": [
+              "adj."
+            ],
+            "definitions": {
+              "en": "cute; lovely"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 158,
+              "printed_page": 146
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l16-v003",
+            "item_number": 3,
+            "hanzi": "一会儿",
+            "pinyin": "yíhuìr",
+            "part_of_speech": [
+              "adv."
+            ],
+            "definitions": {
+              "en": "now...now/then..."
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 158,
+              "printed_page": 146
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l16-v004",
+            "item_number": 4,
+            "hanzi": "脚",
+            "pinyin": "jiǎo",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "foot"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 158,
+              "printed_page": 146
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l16-v005",
+            "item_number": 5,
+            "hanzi": "照顾",
+            "pinyin": "zhàogù",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "take care of; look after"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 158,
+              "printed_page": 146
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l16-v006",
+            "item_number": 6,
+            "hanzi": "好像",
+            "pinyin": "hǎoxiàng",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "seem; be like"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 158,
+              "printed_page": 146
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l16-v007",
+            "item_number": 7,
+            "hanzi": "认得",
+            "pinyin": "rènde",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "know; recognize"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 158,
+              "printed_page": 146
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l16-v008",
+            "item_number": 8,
+            "hanzi": "周末",
+            "pinyin": "zhōumò",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "weekend"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 158,
+              "printed_page": 146
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l16-v009",
+            "item_number": 9,
+            "hanzi": "动物园",
+            "pinyin": "dòngwùyuán",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "zoo"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 158,
+              "printed_page": 146
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l16-v010",
+            "item_number": 10,
+            "hanzi": "动物",
+            "pinyin": "dòngwù",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "animal"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 158,
+              "printed_page": 146
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l16-s06",
+      "type": "grammar",
+      "order": 6,
+      "title": {
+        "zh": "小语讲堂",
+        "en": "Xiaoyu’s Classroom"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 158,
+        "printed_page": 146
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "points": [
+          {
+            "id": "hsk3-course-l16-g01",
+            "number": 1,
+            "topic_zh": "并列复句“一会儿……，一会儿……”",
+            "topic_en": "Coordinate Complex Sentence “一会儿……，一会儿……”",
+            "explanation_zh": "并列复句“一会儿……，一会儿……”表示短时间内发生的不同动作，或者一种对立的情况。例如：",
+            "explanation_en": "The coordinate complex sentence “一会儿……，一会儿……” indicates different actions occurring within a short period, or alternating states. For example:",
+            "examples": [
+              {
+                "id": "hsk3-course-l16-ge01",
+                "number": 1,
+                "hanzi": "它一会儿在你脚边睡觉，一会儿在你身上爬。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk3-course-pdf",
+                  "pdf_page": 158,
+                  "printed_page": 146
+                }
+              },
+              {
+                "id": "hsk3-course-l16-ge02",
+                "number": 2,
+                "hanzi": "他一会儿进来，一会儿出去，忙得很。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk3-course-pdf",
+                  "pdf_page": 158,
+                  "printed_page": 146
+                }
+              },
+              {
+                "id": "hsk3-course-l16-ge03",
+                "number": 3,
+                "hanzi": "最近天气变化很快，一会儿冷，一会儿热。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk3-course-pdf",
+                  "pdf_page": 158,
+                  "printed_page": 146
+                }
+              }
+            ],
+            "table": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 158,
+              "printed_page": 146
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l16-s07",
+      "type": "exercise",
+      "order": 7,
+      "title": {
+        "zh": "完成句子",
+        "en": "Complete the sentences"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 158,
+        "printed_page": 146
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk3-course-l16-ex04",
+            "number": 1,
+            "prompt_zh": "完成句子。",
+            "prompt_en": "Complete the sentences.",
+            "exercise_type": "sentence_completion",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk3-course-l16-ex04-i01",
+                "number": 1,
+                "prompt_zh": "她的想法总是变，____，一会儿说想学跳舞。"
+              },
+              {
+                "id": "hsk3-course-l16-ex04-i02",
+                "number": 2,
+                "prompt_zh": "运动会上，他一会儿参加跑步比赛，____。"
+              },
+              {
+                "id": "hsk3-course-l16-ex04-i03",
+                "number": 3,
+                "prompt_zh": "这只猫很可爱，一会儿躺在沙发上睡觉，____。"
+              }
+            ],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 158,
+              "printed_page": 146
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l16-s08",
+      "type": "exercise",
+      "order": 8,
+      "title": {
+        "zh": "课文2",
+        "en": "Text 2"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 159,
+        "printed_page": 147
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk3-course-l16-ex05",
+            "number": 1,
+            "prompt_zh": "听两遍对话，选择正确答案。",
+            "prompt_en": "Listen to the dialogue twice and choose the correct answer.",
+            "exercise_type": "multiple_choice",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk3-course-l16-ex05-i01",
+                "number": 1,
+                "prompt_zh": "王一雪和孩子们在聊什么？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "大熊猫"
+                  },
+                  {
+                    "label": "B",
+                    "text": "北京动物园"
+                  },
+                  {
+                    "label": "C",
+                    "text": "动物和人的不同"
+                  }
+                ]
+              },
+              {
+                "id": "hsk3-course-l16-ex05-i02",
+                "number": 2,
+                "prompt_zh": "刘小雪为什么说弟弟是“十万个为什么”？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "弟弟喜欢看书"
+                  },
+                  {
+                    "label": "B",
+                    "text": "弟弟喜欢听故事"
+                  },
+                  {
+                    "label": "C",
+                    "text": "弟弟喜欢问问题"
+                  }
+                ]
+              }
+            ],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 159,
+              "printed_page": 147
+            },
+            "audio": {
+              "track_indicator": "16-3",
+              "available": true,
+              "asset_uri": "assets/audio/hsk3-course/lesson-16/16-3.mp3"
+            }
+          }
+        ],
+        "context": {
+          "zh": "在动物园，王一雪和孩子们边走边聊。",
+          "en": "At the zoo, Wang Yixue and her children were chatting while walking."
+        }
+      }
+    },
+    {
+      "id": "hsk3-course-l16-s09",
+      "type": "text",
+      "order": 9,
+      "title": {
+        "zh": "课文2",
+        "en": "Text 2"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 159,
+        "printed_page": 147
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": [
+          "The English translations of this text are printed in the appendix 课文英文翻译 (PDF page 207), not next to the text."
+        ]
+      },
+      "content": {
+        "subtype": "dialogue",
+        "context": {
+          "zh": "在动物园，王一雪和孩子们边走边聊。",
+          "en": "At the zoo, Wang Yixue and her children were chatting while walking."
+        },
+        "track_indicator": "16-3",
+        "audio": {
+          "track_indicator": "16-3",
+          "available": true,
+          "asset_uri": "assets/audio/hsk3-course/lesson-16/16-3.mp3"
+        },
+        "lines": [
+          {
+            "id": "hsk3-course-l16-t009",
+            "speaker": "刘小明",
+            "hanzi": "妈妈，大熊猫这个名字很奇怪，它们跟猫有什么关系？",
+            "pinyin": null,
+            "translation": "Mom, the Chinese name “giant panda” sounds so strange. What do they have to do with cats?",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 159,
+              "printed_page": 147
+            }
+          },
+          {
+            "id": "hsk3-course-l16-t010",
+            "speaker": "王一雪",
+            "hanzi": "这个问题问得好，它们跟猫没什么关系，其实应该叫大猫熊。",
+            "pinyin": null,
+            "translation": "That’s a great question. They have nothing to do with cats. Actually, they should be called “Giant Cat-Bears”.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 159,
+              "printed_page": 147
+            }
+          },
+          {
+            "id": "hsk3-course-l16-t011",
+            "speaker": "刘小明",
+            "hanzi": "大熊猫为什么只吃竹子不吃肉？",
+            "pinyin": null,
+            "translation": "Why do giant pandas only eat bamboo and not meat?",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 159,
+              "printed_page": 147
+            }
+          },
+          {
+            "id": "hsk3-course-l16-t012",
+            "speaker": "王一雪",
+            "hanzi": "它们跟人一样，也可以吃肉，但是对肉不感兴趣。",
+            "pinyin": null,
+            "translation": "They can eat meat, just like us, but they’re simply not interested in it.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 159,
+              "printed_page": 147
+            }
+          },
+          {
+            "id": "hsk3-course-l16-t013",
+            "speaker": "刘小明",
+            "hanzi": "大熊猫为什么是中国的国宝？",
+            "pinyin": null,
+            "translation": "Why are giant pandas considered China’s national treasure?",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 159,
+              "printed_page": 147
+            }
+          },
+          {
+            "id": "hsk3-course-l16-t014",
+            "speaker": "王一雪",
+            "hanzi": "全世界只有中国有野生大熊猫，中国是大熊猫的家。",
+            "pinyin": null,
+            "translation": "China is the only country with wild giant pandas—it’s their natural home.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 159,
+              "printed_page": 147
+            }
+          },
+          {
+            "id": "hsk3-course-l16-t015",
+            "speaker": "刘小明",
+            "hanzi": "我听说有的熊猫出国了，他们去哪儿了？",
+            "pinyin": null,
+            "translation": "I heard some pandas have been sent abroad. Where did they go?",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 159,
+              "printed_page": 147
+            }
+          },
+          {
+            "id": "hsk3-course-l16-t016",
+            "speaker": "王一雪",
+            "hanzi": "关于这个问题，我得慢慢给你讲。",
+            "pinyin": null,
+            "translation": "That’s a long story! I’ll have to tell you about it bit by bit.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 159,
+              "printed_page": 147
+            }
+          },
+          {
+            "id": "hsk3-course-l16-t017",
+            "speaker": "刘小雪",
+            "hanzi": "弟弟，你真是“十万个为什么”。",
+            "pinyin": null,
+            "translation": "Little brother, you’re like a walking “One Hundred Thousand Whys”.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 159,
+              "printed_page": 147
+            }
+          }
+        ],
+        "comprehension_questions": [
+          {
+            "id": "hsk3-course-l16-q04",
+            "number": 1,
+            "question_zh": "大熊猫跟猫有关系吗？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 160,
+              "printed_page": 148
+            }
+          },
+          {
+            "id": "hsk3-course-l16-q05",
+            "number": 2,
+            "question_zh": "大熊猫为什么只吃竹子不吃肉？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 160,
+              "printed_page": 148
+            }
+          },
+          {
+            "id": "hsk3-course-l16-q06",
+            "number": 3,
+            "question_zh": "大熊猫为什么是中国的国宝？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 160,
+              "printed_page": 148
+            }
+          }
+        ],
+        "notes": [
+          {
+            "zh": "“十万个为什么”源于中国很受欢迎的少儿科普读物《十万个为什么》，常用来形容孩子充满好奇心，有时以开玩笑的口吻形容对方问题多。",
+            "en": "The term “One Hundred Thousand Whys” originates from a best-selling Chinese children’s popular science book series of the same name. It is often used to describe curious children, and sometimes jokingly used to tease someone for asking too many questions."
+          }
+        ],
+        "comprehension_prompt": {
+          "zh": "分角色朗读对话，读后回答问题。",
+          "en": "Role-play the dialogue and then answer the questions."
+        }
+      }
+    },
+    {
+      "id": "hsk3-course-l16-s10",
+      "type": "vocabulary",
+      "order": 10,
+      "title": {
+        "zh": "生词",
+        "en": "New Words"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 159,
+        "printed_page": 147
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "16-4",
+        "audio": {
+          "track_indicator": "16-4",
+          "available": true,
+          "asset_uri": "assets/audio/hsk3-course/lesson-16/16-4.mp3"
+        },
+        "entries": [
+          {
+            "id": "hsk3-course-l16-v011",
+            "item_number": 11,
+            "hanzi": "大熊猫",
+            "pinyin": "dàxióngmāo",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "giant panda"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 159,
+              "printed_page": 147
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l16-v012",
+            "item_number": 12,
+            "hanzi": "奇怪",
+            "pinyin": "qíguài",
+            "part_of_speech": [
+              "adj."
+            ],
+            "definitions": {
+              "en": "strange"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 159,
+              "printed_page": 147
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l16-v013",
+            "item_number": 13,
+            "hanzi": "其实",
+            "pinyin": "qíshí",
+            "part_of_speech": [
+              "adv."
+            ],
+            "definitions": {
+              "en": "actually"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 159,
+              "printed_page": 147
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l16-v014",
+            "item_number": 14,
+            "hanzi": "竹子",
+            "pinyin": "zhúzi",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "bamboo"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 159,
+              "printed_page": 147
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l16-v015",
+            "item_number": 15,
+            "hanzi": "国宝",
+            "pinyin": "guóbǎo",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "national treasure"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 159,
+              "printed_page": 147
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l16-v016",
+            "item_number": 16,
+            "hanzi": "全",
+            "pinyin": "quán",
+            "part_of_speech": [
+              "adj."
+            ],
+            "definitions": {
+              "en": "whole; entire"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 159,
+              "printed_page": 147
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l16-v017",
+            "item_number": 17,
+            "hanzi": "野生",
+            "pinyin": "yěshēng",
+            "part_of_speech": [
+              "adj."
+            ],
+            "definitions": {
+              "en": "wild"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 159,
+              "printed_page": 147
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l16-v018",
+            "item_number": 18,
+            "hanzi": "关于",
+            "pinyin": "guānyú",
+            "part_of_speech": [
+              "prep."
+            ],
+            "definitions": {
+              "en": "about"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 159,
+              "printed_page": 147
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l16-s11",
+      "type": "grammar",
+      "order": 11,
+      "title": {
+        "zh": "小语讲堂",
+        "en": "Xiaoyu’s Classroom"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 160,
+        "printed_page": 148
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "points": [
+          {
+            "id": "hsk3-course-l16-g02",
+            "number": 2,
+            "topic_zh": "介词“关于”",
+            "topic_en": "Preposition “关于”",
+            "explanation_zh": "介词“关于”后面加名词，引出涉及的对象。例如：",
+            "explanation_en": "The preposition “关于” is typically followed by a noun to introduce a topic or subject. For example:",
+            "examples": [
+              {
+                "id": "hsk3-course-l16-ge04",
+                "number": 1,
+                "hanzi": "关于这个问题，我得慢慢给你讲。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk3-course-pdf",
+                  "pdf_page": 160,
+                  "printed_page": 148
+                }
+              },
+              {
+                "id": "hsk3-course-l16-ge05",
+                "number": 2,
+                "hanzi": "关于他的要求，我们还要开会以后再决定。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk3-course-pdf",
+                  "pdf_page": 160,
+                  "printed_page": 148
+                }
+              },
+              {
+                "id": "hsk3-course-l16-ge06",
+                "number": 3,
+                "hanzi": "关于比赛的时间，我明天一定告诉大家。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk3-course-pdf",
+                  "pdf_page": 160,
+                  "printed_page": 148
+                }
+              }
+            ],
+            "table": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 160,
+              "printed_page": 148
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l16-s12",
+      "type": "exercise",
+      "order": 12,
+      "title": {
+        "zh": "完成句子",
+        "en": "Complete the sentences"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 160,
+        "printed_page": 148
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk3-course-l16-ex06",
+            "number": 1,
+            "prompt_zh": "完成句子。",
+            "prompt_en": "Complete the sentences.",
+            "exercise_type": "sentence_completion",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk3-course-l16-ex06-i01",
+                "number": 1,
+                "prompt_zh": "____，我还有一些问题想问你。"
+              },
+              {
+                "id": "hsk3-course-l16-ex06-i02",
+                "number": 2,
+                "prompt_zh": "经理要跟你谈一谈____的事情。"
+              },
+              {
+                "id": "hsk3-course-l16-ex06-i03",
+                "number": 3,
+                "prompt_zh": "你去找李老师吧，他可以告诉你一些____的方法。"
+              }
+            ],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 160,
+              "printed_page": 148
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l16-s13",
+      "type": "exercise",
+      "order": 13,
+      "title": {
+        "zh": "课文3",
+        "en": "Text 3"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 160,
+        "printed_page": 148
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk3-course-l16-ex07",
+            "number": 1,
+            "prompt_zh": "听两遍对话，选择正确答案。",
+            "prompt_en": "Listen to the dialogue twice and choose the correct answer.",
+            "exercise_type": "multiple_choice",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk3-course-l16-ex07-i01",
+                "number": 1,
+                "prompt_zh": "一般来说，大熊猫每天做什么？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "爬来爬去"
+                  },
+                  {
+                    "label": "B",
+                    "text": "跟人拍照"
+                  },
+                  {
+                    "label": "C",
+                    "text": "吃东西和睡觉"
+                  }
+                ]
+              },
+              {
+                "id": "hsk3-course-l16-ex07-i02",
+                "number": 2,
+                "prompt_zh": "刘小雪让妈妈帮她做什么？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "照一张照片"
+                  },
+                  {
+                    "label": "B",
+                    "text": "买一些吃的"
+                  },
+                  {
+                    "label": "C",
+                    "text": "找一只熊猫"
+                  }
+                ]
+              }
+            ],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 160,
+              "printed_page": 148
+            },
+            "audio": {
+              "track_indicator": "16-5",
+              "available": true,
+              "asset_uri": "assets/audio/hsk3-course/lesson-16/16-5.mp3"
+            }
+          }
+        ],
+        "context": {
+          "zh": "在熊猫馆，王一雪和孩子们在看大熊猫。",
+          "en": "At the Panda House, Wang Yixue and the children were watching the giant pandas."
+        }
+      }
+    },
+    {
+      "id": "hsk3-course-l16-s14",
+      "type": "text",
+      "order": 14,
+      "title": {
+        "zh": "课文3",
+        "en": "Text 3"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 161,
+        "printed_page": 149
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": [
+          "The English translations of this text are printed in the appendix 课文英文翻译 (PDF page 207-208), not next to the text."
+        ]
+      },
+      "content": {
+        "subtype": "dialogue",
+        "context": {
+          "zh": "在熊猫馆，王一雪和孩子们在看大熊猫。",
+          "en": "At the Panda House, Wang Yixue and the children were watching the giant pandas."
+        },
+        "track_indicator": "16-5",
+        "audio": {
+          "track_indicator": "16-5",
+          "available": true,
+          "asset_uri": "assets/audio/hsk3-course/lesson-16/16-5.mp3"
+        },
+        "lines": [
+          {
+            "id": "hsk3-course-l16-t018",
+            "speaker": "刘小雪",
+            "hanzi": "这只大熊猫一会儿爬上去，一会儿跳下来，可爱极了！",
+            "pinyin": null,
+            "translation": "This giant panda keeps climbing up and down—it’s so adorable!",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 161,
+              "printed_page": 149
+            }
+          },
+          {
+            "id": "hsk3-course-l16-t019",
+            "speaker": "王一雪",
+            "hanzi": "它好像还没吃饱，站起来张着嘴找吃的呢。",
+            "pinyin": null,
+            "translation": "It seems like it’s still hungry. Look, it’s standing up with its mouth open, trying to find something to eat.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 161,
+              "printed_page": 149
+            }
+          },
+          {
+            "id": "hsk3-course-l16-t020",
+            "speaker": "刘小雪",
+            "hanzi": "它身边那只熊猫半天没动，是不是在睡觉呢？",
+            "pinyin": null,
+            "translation": "The panda next to it hasn’t moved in a while. Is it sleeping?",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 161,
+              "printed_page": 149
+            }
+          },
+          {
+            "id": "hsk3-course-l16-t021",
+            "speaker": "王一雪",
+            "hanzi": "我看不见它的脸，可能是吧。一般来说，熊猫每天要睡很多次觉。",
+            "pinyin": null,
+            "translation": "I can’t see its face, so maybe it is. You know, pandas usually nap a lot during the day.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 161,
+              "printed_page": 149
+            }
+          },
+          {
+            "id": "hsk3-course-l16-t022",
+            "speaker": "刘小雪",
+            "hanzi": "对，除了睡觉以外，很多时间都在吃东西。",
+            "pinyin": null,
+            "translation": "Right, and when they are not sleeping, they spend most of their time eating.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 161,
+              "printed_page": 149
+            }
+          },
+          {
+            "id": "hsk3-course-l16-t023",
+            "speaker": "刘小明",
+            "hanzi": "大熊猫的生活真舒服啊！",
+            "pinyin": null,
+            "translation": "What a relaxing life!",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 161,
+              "printed_page": 149
+            }
+          },
+          {
+            "id": "hsk3-course-l16-t024",
+            "speaker": "刘小雪",
+            "hanzi": "妈妈，您帮我和这两只大熊猫照一张照片吧。",
+            "pinyin": null,
+            "translation": "Mom, can you take a picture of me with these two giant pandas?",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 161,
+              "printed_page": 149
+            }
+          }
+        ],
+        "comprehension_questions": [
+          {
+            "id": "hsk3-course-l16-q07",
+            "number": 1,
+            "question_zh": "刘小雪为什么觉得这只大熊猫可爱极了？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 161,
+              "printed_page": 149
+            }
+          },
+          {
+            "id": "hsk3-course-l16-q08",
+            "number": 2,
+            "question_zh": "王一雪为什么觉得它没吃饱？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 161,
+              "printed_page": 149
+            }
+          },
+          {
+            "id": "hsk3-course-l16-q09",
+            "number": 3,
+            "question_zh": "刘小明觉得大熊猫的生活怎么样？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 161,
+              "printed_page": 149
+            }
+          }
+        ],
+        "comprehension_prompt": {
+          "zh": "分角色朗读对话，读后回答问题。",
+          "en": "Role-play the dialogue and then answer the questions."
+        }
+      }
+    },
+    {
+      "id": "hsk3-course-l16-s15",
+      "type": "vocabulary",
+      "order": 15,
+      "title": {
+        "zh": "生词",
+        "en": "New Words"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 161,
+        "printed_page": 149
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "16-6",
+        "audio": {
+          "track_indicator": "16-6",
+          "available": true,
+          "asset_uri": "assets/audio/hsk3-course/lesson-16/16-6.mp3"
+        },
+        "entries": [
+          {
+            "id": "hsk3-course-l16-v019",
+            "item_number": 19,
+            "hanzi": "饱",
+            "pinyin": "bǎo",
+            "part_of_speech": [
+              "adj."
+            ],
+            "definitions": {
+              "en": "full"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 161,
+              "printed_page": 149
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l16-v020",
+            "item_number": 20,
+            "hanzi": "张",
+            "pinyin": "zhāng",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "open"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 161,
+              "printed_page": 149
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l16-v021",
+            "item_number": 21,
+            "hanzi": "嘴",
+            "pinyin": "zuǐ",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "mouth"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 161,
+              "printed_page": 149
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l16-v022",
+            "item_number": 22,
+            "hanzi": "身边",
+            "pinyin": "shēnbiān",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "one’s side"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 161,
+              "printed_page": 149
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l16-v023",
+            "item_number": 23,
+            "hanzi": "半天",
+            "pinyin": "bàntiān",
+            "part_of_speech": [
+              "num.-m."
+            ],
+            "definitions": {
+              "en": "quite a while"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 161,
+              "printed_page": 149
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l16-v024",
+            "item_number": 24,
+            "hanzi": "脸",
+            "pinyin": "liǎn",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "face"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 161,
+              "printed_page": 149
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l16-s16",
+      "type": "grammar",
+      "order": 16,
+      "title": {
+        "zh": "小语讲堂",
+        "en": "Xiaoyu’s Classroom"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 161,
+        "printed_page": 149
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "points": [
+          {
+            "id": "hsk3-course-l16-g03",
+            "number": 3,
+            "topic_zh": "固定短语“一般来说”",
+            "topic_en": "Set Phrase “一般来说”",
+            "explanation_zh": "“一般来说”是一个固定短语，意思是大多数情况下是这样，常用于句子的开头。例如：",
+            "explanation_en": "“一般来说” is a set phrase that means “generally speaking” or “in most cases”. It is often used at the beginning of a sentence. For example:",
+            "examples": [
+              {
+                "id": "hsk3-course-l16-ge07",
+                "number": 1,
+                "hanzi": "一般来说，熊猫每天要睡很多次觉。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk3-course-pdf",
+                  "pdf_page": 161,
+                  "printed_page": 149
+                }
+              },
+              {
+                "id": "hsk3-course-l16-ge08",
+                "number": 2,
+                "hanzi": "一般来说，这种树每年开一次花。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk3-course-pdf",
+                  "pdf_page": 161,
+                  "printed_page": 149
+                }
+              },
+              {
+                "id": "hsk3-course-l16-ge09",
+                "number": 3,
+                "hanzi": "一般来说，学习外语需要多练习。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk3-course-pdf",
+                  "pdf_page": 161,
+                  "printed_page": 149
+                }
+              }
+            ],
+            "table": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 161,
+              "printed_page": 149
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l16-s17",
+      "type": "exercise",
+      "order": 17,
+      "title": {
+        "zh": "完成对话",
+        "en": "Complete the dialogues"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 162,
+        "printed_page": 150
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk3-course-l16-ex08",
+            "number": 1,
+            "prompt_zh": "完成对话。",
+            "prompt_en": "Complete the dialogues.",
+            "exercise_type": "dialogue_completion",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk3-course-l16-ex08-i01",
+                "number": 1,
+                "prompt_zh": "A：你喜欢早上锻炼还是晚上锻炼？\nB：____，因为我早上起床起得很早。"
+              },
+              {
+                "id": "hsk3-course-l16-ex08-i02",
+                "number": 2,
+                "prompt_zh": "A：你觉得下班时坐地铁和坐出租车哪个更快？\nB：____。"
+              },
+              {
+                "id": "hsk3-course-l16-ex08-i03",
+                "number": 3,
+                "prompt_zh": "A：周末你喜欢做什么？\nB：____。"
+              }
+            ],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 162,
+              "printed_page": 150
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l16-s18",
+      "type": "exercise",
+      "order": 18,
+      "title": {
+        "zh": "课文4",
+        "en": "Text 4"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 162,
+        "printed_page": 150
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk3-course-l16-ex09",
+            "number": 1,
+            "prompt_zh": "听两遍课文，选择正确答案。",
+            "prompt_en": "Listen to the text twice and choose the correct answer.",
+            "exercise_type": "multiple_choice",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk3-course-l16-ex09-i01",
+                "number": 1,
+                "prompt_zh": "游客最喜欢去北京动物园看什么动物？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "牛"
+                  },
+                  {
+                    "label": "B",
+                    "text": "羊"
+                  },
+                  {
+                    "label": "C",
+                    "text": "大熊猫"
+                  }
+                ]
+              },
+              {
+                "id": "hsk3-course-l16-ex09-i02",
+                "number": 2,
+                "prompt_zh": "北京动物园早上几点开门？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "六点"
+                  },
+                  {
+                    "label": "B",
+                    "text": "七点"
+                  },
+                  {
+                    "label": "C",
+                    "text": "七点半"
+                  }
+                ]
+              }
+            ],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 162,
+              "printed_page": 150
+            },
+            "audio": {
+              "track_indicator": "16-7",
+              "available": true,
+              "asset_uri": "assets/audio/hsk3-course/lesson-16/16-7.mp3"
+            }
+          }
+        ],
+        "context": {
+          "zh": "在家里，王一雪在写日记。",
+          "en": "At home, Wang Yixue was writing in her diary."
+        }
+      }
+    },
+    {
+      "id": "hsk3-course-l16-s19",
+      "type": "text",
+      "order": 19,
+      "title": {
+        "zh": "课文4",
+        "en": "Text 4"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 162,
+        "printed_page": 150
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": [
+          "The English translations of this text are printed in the appendix 课文英文翻译 (PDF page 208), not next to the text."
+        ]
+      },
+      "content": {
+        "subtype": "passage",
+        "context": {
+          "zh": "在家里，王一雪在写日记。",
+          "en": "At home, Wang Yixue was writing in her diary."
+        },
+        "track_indicator": "16-7",
+        "audio": {
+          "track_indicator": "16-7",
+          "available": true,
+          "asset_uri": "assets/audio/hsk3-course/lesson-16/16-7.mp3"
+        },
+        "lines": [
+          {
+            "id": "hsk3-course-l16-t025",
+            "speaker": null,
+            "hanzi": "今天我带小雪和小明去动物园玩了。",
+            "pinyin": null,
+            "translation": "Today, I took Xiaoxue and Xiaoming to the zoo.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 162,
+              "printed_page": 150
+            }
+          },
+          {
+            "id": "hsk3-course-l16-t026",
+            "speaker": null,
+            "hanzi": "北京动物园是中国很有名的动物园，里面有非常多的动物，当然，大人和孩子最喜爱的还是大熊猫。",
+            "pinyin": null,
+            "translation": "The Beijing Zoo is one of the most famous zoos in China and is home to a wide variety of animals. Of course, the giant pandas are favorites among both adults and children.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 162,
+              "printed_page": 150
+            }
+          },
+          {
+            "id": "hsk3-course-l16-t027",
+            "speaker": null,
+            "hanzi": "每天有很多游客去熊猫馆，他们带着相机去给可爱的大熊猫拍照。",
+            "pinyin": null,
+            "translation": "Every day, many visitors flock to the Panda House, bringing their cameras to take photos of these adorable animals.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 162,
+              "printed_page": 150
+            }
+          },
+          {
+            "id": "hsk3-course-l16-t028",
+            "speaker": null,
+            "hanzi": "动物园早上七点半开门，晚上七点关门，冬天比夏天游客少，所以也比平时早关门一个小时。",
+            "pinyin": null,
+            "translation": "The zoo opens at 7:30 a.m. and closes at 7:00 p.m. In winter, there are fewer visitors than in summer, so it closes an hour earlier.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 162,
+              "printed_page": 150
+            }
+          },
+          {
+            "id": "hsk3-course-l16-t029",
+            "speaker": null,
+            "hanzi": "如果第一次来北京旅游，跟家人一起去北京动物园是个不错的选择。",
+            "pinyin": null,
+            "translation": "If it’s your first time visiting Beijing, a trip to the Beijing Zoo with your family is definitely a great choice.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 162,
+              "printed_page": 150
+            }
+          }
+        ],
+        "comprehension_questions": [
+          {
+            "id": "hsk3-course-l16-q10",
+            "number": 1,
+            "question_zh": "今天王一雪带孩子们去哪儿了？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 163,
+              "printed_page": 151
+            }
+          },
+          {
+            "id": "hsk3-course-l16-q11",
+            "number": 2,
+            "question_zh": "很多游客去动物园做什么？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 163,
+              "printed_page": 151
+            }
+          },
+          {
+            "id": "hsk3-course-l16-q12",
+            "number": 3,
+            "question_zh": "北京动物园夏天和冬天的关门时间有什么不同？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 163,
+              "printed_page": 151
+            }
+          }
+        ],
+        "comprehension_prompt": {
+          "zh": "朗读课文，读后回答问题。",
+          "en": "Read the text and then answer the questions."
+        }
+      }
+    },
+    {
+      "id": "hsk3-course-l16-s20",
+      "type": "vocabulary",
+      "order": 20,
+      "title": {
+        "zh": "生词",
+        "en": "New Words"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 162,
+        "printed_page": 150
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "16-8",
+        "audio": {
+          "track_indicator": "16-8",
+          "available": true,
+          "asset_uri": "assets/audio/hsk3-course/lesson-16/16-8.mp3"
+        },
+        "entries": [
+          {
+            "id": "hsk3-course-l16-v025",
+            "item_number": 25,
+            "hanzi": "大人",
+            "pinyin": "dàren",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "adult"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 162,
+              "printed_page": 150
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l16-v026",
+            "item_number": 26,
+            "hanzi": "喜爱",
+            "pinyin": "xǐ’ài",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "love; be fond of"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 162,
+              "printed_page": 150
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l16-s21",
+      "type": "grammar",
+      "order": 21,
+      "title": {
+        "zh": "小语讲堂",
+        "en": "Xiaoyu’s Classroom"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 163,
+        "printed_page": 151
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "points": [
+          {
+            "id": "hsk3-course-l16-g04",
+            "number": 4,
+            "topic_zh": "比较句（11）",
+            "topic_en": "Comparative Sentences (11)",
+            "explanation_zh": "用“比”表示的比较句中，谓语为一般动词时，前面可以用“多、少、早、晚”，表示两者在数量或时间上的差异。基本结构：A比B+多/少/早/晚+动词+数量短语。例如：",
+            "explanation_en": "In comparative sentences using “比”, when the predicate is a general verb, “多”, “少”, “早”, or “晚” can be placed before the verb to indicate a difference in quantity or time between two things. Basic structure: A比B+多/少/早/晚+Verb+Numeral-Measure Word Phrase. For example:",
+            "examples": [
+              {
+                "id": "hsk3-course-l16-ge10",
+                "number": 1,
+                "hanzi": "冬天比夏天早关门一个小时。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk3-course-pdf",
+                  "pdf_page": 163,
+                  "printed_page": 151
+                }
+              },
+              {
+                "id": "hsk3-course-l16-ge11",
+                "number": 2,
+                "hanzi": "哥哥比弟弟多吃了三个饺子。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk3-course-pdf",
+                  "pdf_page": 163,
+                  "printed_page": 151
+                }
+              },
+              {
+                "id": "hsk3-course-l16-ge12",
+                "number": 3,
+                "hanzi": "我比他晚到了十分钟。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk3-course-pdf",
+                  "pdf_page": 163,
+                  "printed_page": 151
+                }
+              }
+            ],
+            "table": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 163,
+              "printed_page": 151
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l16-s22",
+      "type": "exercise",
+      "order": 22,
+      "title": {
+        "zh": "完成对话",
+        "en": "Complete the dialogues"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 163,
+        "printed_page": 151
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk3-course-l16-ex10",
+            "number": 1,
+            "prompt_zh": "完成对话。",
+            "prompt_en": "Complete the dialogues.",
+            "exercise_type": "dialogue_completion",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk3-course-l16-ex10-i01",
+                "number": 1,
+                "prompt_zh": "A：你今天怎么来得这么早？\nB：我是坐地铁来的，所以____。"
+              },
+              {
+                "id": "hsk3-course-l16-ex10-i02",
+                "number": 2,
+                "prompt_zh": "A：已经十一点了，你怎么还不睡？\nB：明天不上课，我想____。"
+              },
+              {
+                "id": "hsk3-course-l16-ex10-i03",
+                "number": 3,
+                "prompt_zh": "A：我们该还信用卡了。\nB：对，这个月____。"
+              }
+            ],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 163,
+              "printed_page": 151
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l16-s23",
+      "type": "exercise",
+      "order": 23,
+      "title": {
+        "zh": "综合练习",
+        "en": "Comprehensive Exercises"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 163,
+        "printed_page": 151
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk3-course-l16-ex11",
+            "number": 1,
+            "prompt_zh": "选词填空。",
+            "prompt_en": "Choose the proper words to fill in the blanks.",
+            "exercise_type": "fill_in_the_blank",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk3-course-l16-ex11-i01",
+                "number": 1,
+                "prompt_zh": "小猫看到妈妈后马上____开嘴要吃的。"
+              },
+              {
+                "id": "hsk3-course-l16-ex11-i02",
+                "number": 2,
+                "prompt_zh": "这个电影介绍了怎么____离开爸爸妈妈的小动物。"
+              },
+              {
+                "id": "hsk3-course-l16-ex11-i03",
+                "number": 3,
+                "prompt_zh": "这只大熊猫没吃____，你看它还在找吃的东西呢。"
+              },
+              {
+                "id": "hsk3-course-l16-ex11-i04",
+                "number": 4,
+                "prompt_zh": "这个饭馆的桌子这么____，碗也不干净，咱们换一家吧。"
+              },
+              {
+                "id": "hsk3-course-l16-ex11-i05",
+                "number": 5,
+                "prompt_zh": "这只鸟好像飞不起来，而且吃东西的时候看起来也很____。"
+              }
+            ],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 163,
+              "printed_page": 151
+            },
+            "word_bank": [
+              {
+                "label": "A",
+                "hanzi": "照顾"
+              },
+              {
+                "label": "B",
+                "hanzi": "张"
+              },
+              {
+                "label": "C",
+                "hanzi": "饱"
+              },
+              {
+                "label": "D",
+                "hanzi": "奇怪"
+              },
+              {
+                "label": "E",
+                "hanzi": "脏"
+              }
+            ]
+          },
+          {
+            "id": "hsk3-course-l16-ex12",
+            "number": 2,
+            "prompt_zh": "选词填空。",
+            "prompt_en": "Choose the proper words to fill in the blanks.",
+            "exercise_type": "fill_in_the_blank",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk3-course-l16-ex12-i01",
+                "number": 6,
+                "prompt_zh": "A：小王，你在找什么？\nB：我的手机不见了，我找了____也没找到。"
+              },
+              {
+                "id": "hsk3-course-l16-ex12-i02",
+                "number": 7,
+                "prompt_zh": "A：你想借哪本书？\nB：我忘了名字，是一本____动物的书。"
+              },
+              {
+                "id": "hsk3-course-l16-ex12-i03",
+                "number": 8,
+                "prompt_zh": "A：这只小猫在小区里好几天了，是不是找不到家了？\nB：我____它，这是我邻居家的小猫。"
+              },
+              {
+                "id": "hsk3-course-l16-ex12-i04",
+                "number": 9,
+                "prompt_zh": "A：你周末带孩子做什么？\nB：如果天气好，我____带孩子去公园里玩。"
+              },
+              {
+                "id": "hsk3-course-l16-ex12-i05",
+                "number": 10,
+                "prompt_zh": "A：你怎么又去动物园了？\nB：____我也不想去，但是妈妈希望我和弟弟一起去。"
+              }
+            ],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 164,
+              "printed_page": 152
+            },
+            "word_bank": [
+              {
+                "label": "A",
+                "hanzi": "认得"
+              },
+              {
+                "label": "B",
+                "hanzi": "关于"
+              },
+              {
+                "label": "C",
+                "hanzi": "其实"
+              },
+              {
+                "label": "D",
+                "hanzi": "一般"
+              },
+              {
+                "label": "E",
+                "hanzi": "半天"
+              }
+            ],
+            "notes": [
+              {
+                "zh": "“又”表示又一次，后面的动词是重复的动作。",
+                "en": "“又” indicates “once again”, signifying that an action has been repeated."
+              }
+            ]
+          },
+          {
+            "id": "hsk3-course-l16-ex13",
+            "number": 3,
+            "prompt_zh": "用本课新学的词语和语言点描述图片。",
+            "prompt_en": "Describe the pictures using the newly-learned words and language points in this lesson.",
+            "exercise_type": "picture_description",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk3-course-l16-ex13-i01",
+                "number": 1,
+                "prompt_zh": "A：已经晚上11点了，你比以前____。\nB：我去动物医院帮忙____了。\nA：你看起来很累。\nB：今天新来了几只生病的小猫，一会儿____，____。我们都累得不得了。"
+              },
+              {
+                "id": "hsk3-course-l16-ex13-i02",
+                "number": 2,
+                "prompt_zh": "A：你看，那只大熊猫____，好像在找吃的。\nB：是啊，它身边的那只好像也____。\nA：它们刚才已经吃了半天了，应该吃饱了吧？\nB：____，它们一天要吃十几个小时呢。"
+              },
+              {
+                "id": "hsk3-course-l16-ex13-i03",
+                "number": 3,
+                "prompt_zh": "A：老师让我们写一个关于____，我还没想好写什么。\nB：我也没想好。动物园里什么动物都有，咱们去看看吧。\nA：都五点了，动物园是不是快关门了？\nB：夏天比冬天____。咱们现在就去。"
+              }
+            ],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 164,
+              "printed_page": 152
+            },
+            "visual": {
+              "available": false,
+              "note": "The printed pictures are not bundled."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l16-s24",
+      "type": "classroom_activity",
+      "order": 24,
+      "title": {
+        "zh": "课堂活动",
+        "en": "Classroom Activity"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 165,
+        "printed_page": 153
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "activity_title_zh": "多人活动",
+        "activity_title_en": "Group Work",
+        "instructions_zh": "四人一组，每组选一个比较有特色的动物，围绕以下问题进行讨论。最后，每组选一名代表向全班介绍，其他同学可以提问。回答时，使用本课所学的词语和语言点。",
+        "instructions_en": "Work in groups of four. Choose a distinctive animal and discuss the following questions. Then, each group selects one representative to introduce it to the class, and other students can ask questions. When responding, use the words and language points covered in this lesson.",
+        "items": [
+          {
+            "number": 1,
+            "zh": "这种动物长什么样？"
+          },
+          {
+            "number": 2,
+            "zh": "它们一般生活在什么地方？"
+          },
+          {
+            "number": 3,
+            "zh": "它们的生活习惯是什么样的？"
+          },
+          {
+            "number": 4,
+            "zh": "……"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l16-s25",
+      "type": "other",
+      "order": 25,
+      "title": {
+        "zh": "小语的彩蛋",
+        "en": "Xiaoyu’s Bonus Content"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 165,
+        "printed_page": 153
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "topic_zh": "大熊猫的“明星”生活",
+        "topic_en": "The “Celebrity” Life of the Giant Panda",
+        "video": {
+          "track_indicator": "16-1",
+          "available": false,
+          "asset_uri": null,
+          "note": "The printed page links to a video that is not bundled."
+        }
+      }
+    }
+  ]
+}

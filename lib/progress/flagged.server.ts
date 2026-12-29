@@ -1,22 +1,19 @@
 import type { Language } from "@/lib/i18n";
-import type { createRepository } from "@/lib/corpus/repository";
+import type { CorpusLibrary } from "@/lib/corpus/library";
 import { findRecord, object, text } from "@/lib/corpus/content";
 import type { FlaggedEntry } from "./flagged";
 import { withoutHiddenContent } from "@/lib/lessons/hidden-sections";
-import { lessonNumberOf, lessonSourceHref } from "@/lib/corpus/ids";
+import { lessonIdOf, lessonPath, lessonSourceHref } from "@/lib/corpus/ids";
 
-export async function resolveFlags(repository: Awaited<ReturnType<typeof createRepository>>, ids: readonly string[], locale: Language = "en"): Promise<FlaggedEntry[]> {
-  const numbers = [...new Set(ids.flatMap((id) => {
-    const number = lessonNumberOf(id);
-    return number ? [number] : [];
-  }))];
+export async function resolveFlags(library: CorpusLibrary, ids: readonly string[], locale: Language = "en"): Promise<FlaggedEntry[]> {
+  const lessonIds = [...new Set(ids.flatMap((id) => lessonIdOf(id) ?? []))];
   const [lessons, words, grammar, sentences, characters] = await Promise.all([
-    Promise.all(numbers.map(async (number) => {
-      const lesson = await repository.getLesson(number, locale);
+    Promise.all(lessonIds.map(async (lessonId) => {
+      const lesson = await library.getLesson(lessonId, locale);
       return lesson ? withoutHiddenContent(lesson, locale) : lesson;
     })),
-    repository.index("vocabulary", locale), repository.index("grammar", locale), repository.index("sentences", locale),
-    ids.some((id) => id.startsWith("character:")) ? repository.listCharacters(locale) : Promise.resolve([]),
+    library.index("vocabulary", locale), library.index("grammar", locale), library.index("sentences", locale),
+    ids.some((id) => id.startsWith("character:")) ? library.listCharacters(locale) : Promise.resolve([]),
   ]);
   const kinds = new Map<string, FlaggedEntry["kind"]>([
     ...words.map((entry) => [entry.id, "words"] as const),
@@ -39,8 +36,8 @@ export async function resolveFlags(repository: Awaited<ReturnType<typeof createR
           title: text(record.hanzi) ?? text(record.topic_zh) ?? text(object(record.title).zh) ?? text(object(record.title).en) ?? id,
           pinyin: text(record.pinyin),
           meaning: text(object(record.definitions).en) ?? text(record.translation) ?? text(record.english) ?? text(record.topic_en) ?? text(object(record.title).en),
-          href: id === section.id ? `/lessons/${lesson.lesson_number}?view=source#${id}` : lessonSourceHref(lesson.lesson_number, id),
-          lessonNumber: lesson.lesson_number,
+          href: id === section.id ? `${lessonPath(id)}?view=source#${id}` : lessonSourceHref(id),
+          lessonId: lesson.id,
         };
       }
     }

@@ -1,14 +1,14 @@
 # Importing HSK 2, HSK 3, HSK 4, and later content
 
-This guide describes the repository as checked on **2026-10-15**. It covers
+This guide describes the repository as checked on **2026-12-29**. It covers
 preparing source JSON, registering books, generating indexes, and publishing
 app-curated HSK collections in Express Learn.
 
 **There is no PDF/CSV upload or general-purpose HSK importer today.** Importing
 means preparing source-faithful corpus files and app-owned curation metadata.
-Express can discover multiple books, but several other parts of the application
-still assume the original book. A new book needs the compatibility work described
-below before the import can be accepted across the application.
+The lesson reader, search, writing, review, flags, and backups work with every
+book listed in `lessonBookIds` (`lib/corpus/ids.ts`). Section 8 lists what is
+done and what a further book still needs.
 
 ## 1. Choose the kind of import
 
@@ -18,7 +18,8 @@ below before the import can be accepted across the application.
 | Add another textbook or volume with new words, grammar, and sentences | New `books/<book-id>/` files, manifest registration, source evidence, generated outputs, and curation | Express discovery exists; indexing, validation, and other application paths need changes |
 | Claim verified alignment with a particular HSK syllabus | A reviewed syllabus-to-record mapping and a separately designed metadata contract | Not supported: the planet config records no alignment, and no syllabus mapping exists |
 
-The mounted source is *Developing Chinese (2nd Edition) Elementary Comprehensive
+Three books are registered: `dc2-ec1` (HSK 1), `hsk2-course` (15 lessons), and
+`hsk3-course` (18 lessons). The first is *Developing Chinese (2nd Edition) Elementary Comprehensive
 Course 1*, ID `dc2-ec1`. It contains 15 lessons and a partial appendix, with 501
 vocabulary, 54 grammar, and 334 sentence index records. It is not *HSK Standard
 Course 1*, and its metadata does not declare an HSK level or syllabus version.
@@ -514,34 +515,25 @@ lessons at runtime.
 
 ## 8. Complete the compatibility work for a new book
 
-**This section is required for a new-source import.** The corpus tools (index
-builder, validator, Python lookup) and the schemas now discover every manifest
-book; the rows marked **Done** need no further work. The remaining rows are
-application paths that still assume `dc2-ec1`.
+The corpus tools, the lesson pages, and the learner records handle several books.
+To add one more, register it in `manifest.json` and then do the steps below.
 
-| Area / implementation | Current behavior | Work required for a complete new-book import |
+| Area / implementation | Current behavior | Work for a further book |
 | --- | --- | --- |
-| `scripts/build_indexes.py` | **Done.** Discovers every manifest book; each entry carries `book_id`; ordering follows manifest book order, then lesson number | None; keep `tests/test_multi_book.py` passing |
-| `scripts/validate_corpus.py` | **Done.** Discovers every manifest book; checks identities, counts, global IDs, file listings against `book.json`, ID prefixes, per-book page bounds and `book_id` on every index entry | None; `reports/page-inventory.json` stays evidence for `dc2-ec1` only |
-| Source inventory / `scripts/inspect_source.py` | Existing inventory describes one PDF; inspection script is specific to it | Preserve old evidence and add actual new-source evidence with per-source lookup; the present validator loads the inventory but does not enforce its page assignments |
-| `schemas/lesson.schema.json`, `schemas/common.schema.json` | **Done.** No PDF page cap (the validator bounds pages by each book's `physical_page_count`); `lesson_number` runs 1–99 | Raise the 99 cap (and the `lNN` id pattern) only for a book that needs it; regenerate validators with `npm run corpus:types` |
-| `lib/corpus/repository.server.ts`, `repository.ts` | Default book is `dc2-ec1`; item/section lookup parses that prefix; search resolves by lesson number in the selected book | Introduce explicit book-aware selection/resolution and index filtering so two books' lesson 1 records cannot collide or resolve against the wrong source |
-| `scripts/corpus_lookup.py` | **Done.** Section and exercise lookup resolve the book from `manifest.json`, so any book ID shape works | None; index-based lookups still return entries from every book |
-| `app/lessons/[lessonNumber]/`, `app/api/corpus/` | Reader URLs omit book identity; several API ID checks require `dc2-ec1` | Add book-aware routes/API resolution where needed, retaining old links |
-| `lib/express/source-link.ts` | Original-source links are returned only for `dc2-ec1`; other books get `null` | Add a real source destination before promising reader navigation for imported books |
-| `scripts/prepare-hanzi-data.mjs`, `components/writing/WritingPage.tsx` | Asset preparation selects `dc2-ec1`; writing source acceptance also checks that prefix | Discover the imported characters and resolve source words for each book; keep unsupported geometry explicit |
-| `lib/progress/ids.ts` | Source study/flag IDs accept only `dc2-ec1`; character IDs are separate | Accept validated stable IDs for imported sources without changing existing keys |
-| `lib/storage/export-import.ts` | Backup validation restricts canonical IDs to `dc2-ec1` and lesson progress to lessons 1–15 | Make backup round trips work for imported progress, exercise/writing attempts, and review cards; preserve older backups and learner records |
-| Corpus and Express tests | Some assertions encode existing totals and Upcoming levels | Preserve source-specific regression checks and add multi-book fixtures, duplicate lesson-number cases, nulls, and backup/flag coverage |
+| `lib/corpus/ids.ts` (`lessonBookIds`) | Canonical IDs, lesson addresses, flags, progress, and backups accept the listed books. HSK 1 keeps `/lessons/7`; other books use `/lessons/hsk2-course-l07` | Add the book ID to `lessonBookIds` |
+| `lib/lessons/books.ts` | Names a lesson with its level, such as "HSK 2 · Lesson 7" | Add the book's HSK level to `hskLevels` |
+| `scripts/build_indexes.py`, `scripts/validate_corpus.py`, `scripts/corpus_lookup.py` | Discover every manifest book; index entries carry `book_id` | None; keep `tests/test_multi_book.py` passing |
+| `schemas/lesson.schema.json`, `schemas/common.schema.json` | `lesson_number` runs 1–99; the validator bounds pages by each book's `physical_page_count` | Raise the 99 cap only for a book that needs it, then run `npm run corpus:types` |
+| `lib/corpus/library.ts`, `repository.server.ts` | `getLibrary()` searches and resolves records across all books; `getRepository()` returns the first book, which the quiz uses | None |
+| `scripts/prepare-hanzi-data.mjs`, `scripts/prepare-hanzi-font.py` | Prepare characters of every manifest book | Run both after the import |
+| Textbook recordings | `app/api/corpus/audio/[sectionId]` streams the file that a section (or its listening exercise) names in `audio.asset_uri`. Files stay in the private, Git-ignored `assets/audio/<book-id>/lesson-NN/`; without them a text section uses the device voice | Copy the MP3 files to that folder on each machine |
+| Suggested answers | `books/<book-id>/answer-key-ai-draft.json` is laid over the lesson when it is read (`lib/exercises/answer-key.ts`). The book JSON keeps `answer: null`, and the exercise says that the answers are AI-suggested | Add a reviewed answer-key file; without one the exercises stay ungraded |
+| Reader layout | `components/source/PrintedBlocks.tsx` draws options, word banks, printed tables, objectives, and questions; `AppendixTables.tsx` draws word lists and text translations. Unknown shapes use the general renderer | Look at each new content shape in the browser |
+| `scripts/inspect_source.py`, `reports/page-inventory.json` | Specific to the `dc2-ec1` PDF | Add separate evidence for a new source |
+| `scripts/quiz-bank.mjs` | The quiz bank is written from `dc2-ec1` only | Author and review questions before you widen it |
+| Express worlds | HSK 2 and HSK 3 planets are previews with empty `bookIds`; the books' records are in the Express catalog | Author the regions, add the book to the planet's `bookIds`, then publish it (section 9) |
 
-Express's catalog builder and repository factory already accept manifest-discovered
-books and resolve lessons using book identity. Word-list navigation includes book
-IDs and the grammar screen has a book selector. That existing support does not
-make the other reader, writing, search, flag, or backup paths compatible.
-
-For an Express-only rollout, document exactly which source and learner actions
-are supported. Do not enable actions that cannot persist or survive backup.
-For full application support, complete the relevant rows above and verify them.
+Do not enable actions that cannot persist or survive backup.
 
 ## 9. Configure HSK courses and grammar categories
 
@@ -737,8 +729,8 @@ any of those acceptance results.
 | Unresolved topic or grammar reference | Check exact book/item IDs, course `bookIds`, and the source record's discoverable fields; drafts are validated too |
 | New grammar is counted but absent from a category | Add a reviewed `grammar.json` assignment; inspect `unclassified` coverage |
 | HSK 2 still says Upcoming | Publish the reviewed course, regenerate the catalog, and restart |
-| New source has no Original source link | Non-`dc2-ec1` links intentionally return null until book-aware reader routing exists |
-| New records display but flags or backup restore fail | Review fixed-prefix ID validation and lesson-number limits in progress/storage; presentation alone does not establish persistence support |
+| New source has no Original source link, or its flags and backups fail | Add the book to `lessonBookIds` in `lib/corpus/ids.ts` |
+| A recording does not play | Check that the MP3 file is at the section's `audio.asset_uri`; the files are not in Git |
 | New character has no writing data | Check multi-book asset discovery and the licensed inventory; some characters may remain unsupported |
 
 ## 13. Import review checklist

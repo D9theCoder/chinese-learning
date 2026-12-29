@@ -1,0 +1,2093 @@
+{
+  "schema_version": "1.0.0",
+  "id": "hsk2-course-l02",
+  "book_id": "hsk2-course",
+  "lesson_number": 2,
+  "title": {
+    "zh": "还是打车去北大吧",
+    "en": "Let's take a taxi to Peking University instead",
+    "pinyin": "Háishi dǎchē qù Běidà ba"
+  },
+  "source": {
+    "source_id": "hsk2-course-pdf",
+    "pdf_page_start": 26,
+    "pdf_page_end": 34,
+    "printed_page_start": 10,
+    "printed_page_end": 18
+  },
+  "extraction": {
+    "status": "completed",
+    "method": "ai_transcription_from_rendered_pages",
+    "extracted_date": "2026-12-29"
+  },
+  "sections": [
+    {
+      "id": "hsk2-course-l02-s01",
+      "type": "other",
+      "order": 1,
+      "title": {
+        "zh": "目标",
+        "en": "Objectives"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 26,
+        "printed_page": 10
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "objectives": [
+          {
+            "number": 1,
+            "zh": "能听懂并介绍学校的基本情况。",
+            "en": "Be able to understand and talk about basic information about a school."
+          },
+          {
+            "number": 2,
+            "zh": "能听懂并使用“多”表达大概的数量。",
+            "en": "Be able to understand and use “多” to express approximate quantities."
+          },
+          {
+            "number": 3,
+            "zh": "掌握固定格式“还是……吧”的用法，能表达选择。",
+            "en": "Master the use of the fixed pattern “还是……吧” to express choices."
+          },
+          {
+            "number": 4,
+            "zh": "了解中国著名学府——北京大学。",
+            "en": "Learn about Peking University, a prestigious university in China."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l02-s02",
+      "type": "exercise",
+      "order": 2,
+      "title": {
+        "zh": "热身",
+        "en": "Warm-Up"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 26,
+        "printed_page": 10
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk2-course-l02-ex01",
+            "number": 1,
+            "prompt_zh": "给下面的词语选择对应的图片。",
+            "prompt_en": "Match the words with the pictures.",
+            "exercise_type": "picture_matching",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 26,
+              "printed_page": 10
+            },
+            "visual": {
+              "available": false,
+              "note": "The printed pictures are not bundled."
+            },
+            "word_bank": [
+              {
+                "label": "A",
+                "hanzi": "票",
+                "pinyin": "piào"
+              },
+              {
+                "label": "B",
+                "hanzi": "教室",
+                "pinyin": "jiàoshì"
+              },
+              {
+                "label": "C",
+                "hanzi": "打车",
+                "pinyin": "dǎchē"
+              },
+              {
+                "label": "D",
+                "hanzi": "公交车",
+                "pinyin": "gōngjiāochē"
+              }
+            ]
+          },
+          {
+            "id": "hsk2-course-l02-ex02",
+            "number": 2,
+            "prompt_zh": "说说下列情况中，你更喜欢哪种方式。",
+            "prompt_en": "Think about the following situations and say which way you prefer.",
+            "exercise_type": "speaking",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 26,
+              "printed_page": 10
+            },
+            "table": {
+              "columns": [
+                "情况 Situations",
+                "方式1 Option 1",
+                "方式2 Option 2"
+              ],
+              "rows": [
+                [
+                  "去旅游的时候",
+                  "坐火车去",
+                  "坐飞机去"
+                ],
+                [
+                  "很晚下班的时候",
+                  "回家做饭",
+                  "去饭店吃饭"
+                ],
+                [
+                  "星期六的晚上",
+                  "在家休息",
+                  "去看电影"
+                ]
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l02-s03",
+      "type": "exercise",
+      "order": 3,
+      "title": {
+        "zh": "课文1",
+        "en": "Text 1"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 27,
+        "printed_page": 11
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk2-course-l02-ex03",
+            "number": 1,
+            "prompt_zh": "听两遍对话，选择正确答案。",
+            "prompt_en": "Listen to the dialogue twice and choose the correct answer.",
+            "exercise_type": "multiple_choice",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk2-course-l02-ex03-i01",
+                "number": 1,
+                "prompt_zh": "白家月和安妮想去哪儿？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "饭店"
+                  },
+                  {
+                    "label": "B",
+                    "text": "车站"
+                  },
+                  {
+                    "label": "C",
+                    "text": "北京大学"
+                  }
+                ]
+              },
+              {
+                "id": "hsk2-course-l02-ex03-i02",
+                "number": 2,
+                "prompt_zh": "白家月和安妮怎么去那儿？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "开车"
+                  },
+                  {
+                    "label": "B",
+                    "text": "坐出租车"
+                  },
+                  {
+                    "label": "C",
+                    "text": "坐公交车"
+                  }
+                ]
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 27,
+              "printed_page": 11
+            },
+            "audio": {
+              "track_indicator": "2-1",
+              "available": true,
+              "asset_uri": "assets/audio/hsk2-course/lesson-02/2-1.mp3"
+            }
+          }
+        ],
+        "context": {
+          "zh": "在宾馆前台，白家月和安妮向服务员咨询。",
+          "en": "At the hotel reception, Bai Jiayue and Annie were asking the receptionist for information."
+        }
+      }
+    },
+    {
+      "id": "hsk2-course-l02-s04",
+      "type": "text",
+      "order": 4,
+      "title": {
+        "zh": "课文1",
+        "en": "Text 1"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 27,
+        "printed_page": 11
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "subtype": "dialogue",
+        "context": {
+          "zh": "在宾馆前台，白家月和安妮向服务员咨询。",
+          "en": "At the hotel reception, Bai Jiayue and Annie were asking the receptionist for information."
+        },
+        "track_indicator": "2-1",
+        "audio": {
+          "track_indicator": "2-1",
+          "available": true,
+          "asset_uri": "assets/audio/hsk2-course/lesson-02/2-1.mp3"
+        },
+        "lines": [
+          {
+            "id": "hsk2-course-l02-t001",
+            "speaker": "白家月",
+            "hanzi": "请问，这儿有到北京大学的公交车吗？",
+            "pinyin": "Qǐngwèn, zhèr yǒu dào Běijīng Dàxué de gōngjiāochē ma?",
+            "translation": "Excuse me, is there a bus from here to Peking University?",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 27,
+              "printed_page": 11
+            }
+          },
+          {
+            "id": "hsk2-course-l02-t002",
+            "speaker": "服务员",
+            "hanzi": "有，但车站有点儿远。",
+            "pinyin": "Yǒu, dàn chēzhàn yǒudiǎnr yuǎn.",
+            "translation": "Yes, but the bus stop is a bit far.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 27,
+              "printed_page": 11
+            }
+          },
+          {
+            "id": "hsk2-course-l02-t003",
+            "speaker": "白家月",
+            "hanzi": "这儿好打车吗？",
+            "pinyin": "Zhèr hǎo dǎchē ma?",
+            "translation": "Is it easy to get a taxi around here?",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 27,
+              "printed_page": 11
+            }
+          },
+          {
+            "id": "hsk2-course-l02-t004",
+            "speaker": "服务员",
+            "hanzi": "好打车。",
+            "pinyin": "Hǎo dǎchē.",
+            "translation": "Yes, it is.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 27,
+              "printed_page": 11
+            }
+          },
+          {
+            "id": "hsk2-course-l02-t005",
+            "speaker": "白家月",
+            "hanzi": "谢谢。安妮，我们还是打车去吧。",
+            "pinyin": "Xièxie. Ānnī, wǒmen háishi dǎchē qù ba.",
+            "translation": "Thank you. Annie, let’s take a taxi instead.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 27,
+              "printed_page": 11
+            }
+          },
+          {
+            "id": "hsk2-course-l02-t006",
+            "speaker": "安妮",
+            "hanzi": "好，没问题。",
+            "pinyin": "Hǎo, méi wèntí.",
+            "translation": "Okay, no problem.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 27,
+              "printed_page": 11
+            }
+          }
+        ],
+        "comprehension_questions": [
+          {
+            "id": "hsk2-course-l02-q01",
+            "number": 1,
+            "question_zh": "这儿有没有到北京大学的公交车？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 28,
+              "printed_page": 12
+            }
+          },
+          {
+            "id": "hsk2-course-l02-q02",
+            "number": 2,
+            "question_zh": "她们为什么打车去北京大学？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 28,
+              "printed_page": 12
+            }
+          }
+        ],
+        "notes": [
+          {
+            "zh": "这里“好”的意思是“容易”。",
+            "en": "Here, “好” means “easy”."
+          }
+        ],
+        "comprehension_prompt": {
+          "zh": "分角色朗读对话，读后回答问题。",
+          "en": "Role-play the dialogue and then answer the questions."
+        }
+      }
+    },
+    {
+      "id": "hsk2-course-l02-s05",
+      "type": "vocabulary",
+      "order": 5,
+      "title": {
+        "zh": "生词",
+        "en": "New Words"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 27,
+        "printed_page": 11
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "2-2",
+        "audio": {
+          "track_indicator": "2-2",
+          "available": true,
+          "asset_uri": "assets/audio/hsk2-course/lesson-02/2-2.mp3"
+        },
+        "entries": [
+          {
+            "id": "hsk2-course-l02-v001",
+            "item_number": 1,
+            "hanzi": "公交车",
+            "pinyin": "gōngjiāochē",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "bus"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 27,
+              "printed_page": 11
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l02-v002",
+            "item_number": 2,
+            "hanzi": "但",
+            "pinyin": "dàn",
+            "part_of_speech": [
+              "conj."
+            ],
+            "definitions": {
+              "en": "but; yet"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 27,
+              "printed_page": 11
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l02-v003",
+            "item_number": 3,
+            "hanzi": "车站",
+            "pinyin": "chēzhàn",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "stop; station"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 27,
+              "printed_page": 11
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l02-v004",
+            "item_number": 4,
+            "hanzi": "远",
+            "pinyin": "yuǎn",
+            "part_of_speech": [
+              "adj."
+            ],
+            "definitions": {
+              "en": "far away"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 27,
+              "printed_page": 11
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l02-v005",
+            "item_number": 5,
+            "hanzi": "打车",
+            "pinyin": "dǎchē",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "take/hail a taxi"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 27,
+              "printed_page": 11
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l02-v006",
+            "item_number": 6,
+            "hanzi": "还是",
+            "pinyin": "háishi",
+            "part_of_speech": [
+              "adv."
+            ],
+            "definitions": {
+              "en": "had better"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 27,
+              "printed_page": 11
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l02-v007",
+            "item_number": 1,
+            "hanzi": "北京大学",
+            "pinyin": "Běijīng Dàxué",
+            "part_of_speech": [],
+            "definitions": {
+              "en": "Peking University"
+            },
+            "group": "proper_name",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 27,
+              "printed_page": 11
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l02-s06",
+      "type": "grammar",
+      "order": 6,
+      "title": {
+        "zh": "小语讲堂",
+        "en": "Xiaoyu’s Classroom"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 28,
+        "printed_page": 12
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "points": [
+          {
+            "id": "hsk2-course-l02-g01",
+            "number": 1,
+            "topic_zh": "固定格式“还是……吧”",
+            "topic_en": "Fixed Pattern “还是……吧”",
+            "explanation_zh": "固定格式“还是……吧”表示倾向性选择，有“这么办比较好”的意思。例如：",
+            "explanation_en": "The fixed pattern “还是……吧” is used to express a preferential choice, with the connotation that “this way is better”. For example:",
+            "examples": [
+              {
+                "id": "hsk2-course-l02-ge01",
+                "number": 1,
+                "hanzi": "我们还是打车去吧。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 28,
+                  "printed_page": 12
+                }
+              },
+              {
+                "id": "hsk2-course-l02-ge02",
+                "number": 2,
+                "hanzi": "那件衣服很好看，还是买那件吧。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 28,
+                  "printed_page": 12
+                }
+              },
+              {
+                "id": "hsk2-course-l02-ge03",
+                "number": 3,
+                "hanzi": "你第一次去北京，还是找个人接你吧。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 28,
+                  "printed_page": 12
+                }
+              }
+            ],
+            "table": null,
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 28,
+              "printed_page": 12
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l02-s07",
+      "type": "exercise",
+      "order": 7,
+      "title": {
+        "zh": "完成对话",
+        "en": "Complete the dialogues"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 28,
+        "printed_page": 12
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk2-course-l02-ex04",
+            "number": 1,
+            "prompt_zh": "完成对话。",
+            "prompt_en": "Complete the dialogues.",
+            "exercise_type": "dialogue_completion",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk2-course-l02-ex04-i01",
+                "number": 1,
+                "prompt_zh": "A：今天你怎么去公司？\nB：打车太贵了，____。"
+              },
+              {
+                "id": "hsk2-course-l02-ex04-i02",
+                "number": 2,
+                "prompt_zh": "A：不好意思，我今天太忙了，你____。\nB：好的，我们去找天中帮忙。"
+              },
+              {
+                "id": "hsk2-course-l02-ex04-i03",
+                "number": 3,
+                "prompt_zh": "A：明天有雨，我们____。\nB：好的，那就今天去。"
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 28,
+              "printed_page": 12
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l02-s08",
+      "type": "exercise",
+      "order": 8,
+      "title": {
+        "zh": "课文2",
+        "en": "Text 2"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 28,
+        "printed_page": 12
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk2-course-l02-ex05",
+            "number": 1,
+            "prompt_zh": "听两遍对话，选择正确答案。",
+            "prompt_en": "Listen to the dialogue twice and choose the correct answer.",
+            "exercise_type": "multiple_choice",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk2-course-l02-ex05-i01",
+                "number": 1,
+                "prompt_zh": "北京大学有多少学生？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "三千多"
+                  },
+                  {
+                    "label": "B",
+                    "text": "四万多"
+                  },
+                  {
+                    "label": "C",
+                    "text": "十万多"
+                  }
+                ]
+              },
+              {
+                "id": "hsk2-course-l02-ex05-i02",
+                "number": 2,
+                "prompt_zh": "白家月想在北京大学做什么？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "玩"
+                  },
+                  {
+                    "label": "B",
+                    "text": "学习"
+                  },
+                  {
+                    "label": "C",
+                    "text": "找教室"
+                  }
+                ]
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 28,
+              "printed_page": 12
+            },
+            "audio": {
+              "track_indicator": "2-3",
+              "available": true,
+              "asset_uri": "assets/audio/hsk2-course/lesson-02/2-3.mp3"
+            }
+          }
+        ],
+        "context": {
+          "zh": "在北京大学，白家月和安妮在参观校园。",
+          "en": "At Peking University, Bai Jiayue and Annie were touring the campus."
+        }
+      }
+    },
+    {
+      "id": "hsk2-course-l02-s09",
+      "type": "text",
+      "order": 9,
+      "title": {
+        "zh": "课文2",
+        "en": "Text 2"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 29,
+        "printed_page": 13
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "subtype": "dialogue",
+        "context": {
+          "zh": "在北京大学，白家月和安妮在参观校园。",
+          "en": "At Peking University, Bai Jiayue and Annie were touring the campus."
+        },
+        "track_indicator": "2-3",
+        "audio": {
+          "track_indicator": "2-3",
+          "available": true,
+          "asset_uri": "assets/audio/hsk2-course/lesson-02/2-3.mp3"
+        },
+        "lines": [
+          {
+            "id": "hsk2-course-l02-t007",
+            "speaker": "白家月",
+            "hanzi": "学校里人真多啊！",
+            "pinyin": "Xuéxiào li rén zhēn duō a!",
+            "translation": "It’s so crowded on campus!",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 29,
+              "printed_page": 13
+            }
+          },
+          {
+            "id": "hsk2-course-l02-t008",
+            "speaker": "安妮",
+            "hanzi": "是啊，北京大学有四万多名学生呢！",
+            "pinyin": "Shì a, Běijīng Dàxué yǒu sìwàn duō míng xuéshēng ne!",
+            "translation": "Yeah! Peking University has over 40,000 students.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 29,
+              "printed_page": 13
+            }
+          },
+          {
+            "id": "hsk2-course-l02-t009",
+            "speaker": "白家月",
+            "hanzi": "你是怎么知道的？",
+            "pinyin": "Nǐ shì zěnme zhīdào de?",
+            "translation": "How do you know?",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 29,
+              "printed_page": 13
+            }
+          },
+          {
+            "id": "hsk2-course-l02-t010",
+            "speaker": "安妮",
+            "hanzi": "是网上说的，网上还说北京大学有三千多名外国学生。",
+            "pinyin": "Shì wǎngshang shuō de, wǎngshang hái shuō Běijīng Dàxué yǒu sānqiān duō míng wàiguó xuéshēng.",
+            "translation": "I read it online. It also says there are more than 3000 international students at Peking University.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 29,
+              "printed_page": 13
+            }
+          },
+          {
+            "id": "hsk2-course-l02-t011",
+            "speaker": "白家月",
+            "hanzi": "我也想来这儿学习。",
+            "pinyin": "Wǒ yě xiǎng lái zhèr xuéxí.",
+            "translation": "I’d love to study here too.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 29,
+              "printed_page": 13
+            }
+          },
+          {
+            "id": "hsk2-course-l02-t012",
+            "speaker": "安妮",
+            "hanzi": "那边就有一间教室，我们去看一下吧。",
+            "pinyin": "Nàbiān jiù yǒu yì jiān jiàoshì, wǒmen qù kàn yíxià ba.",
+            "translation": "There’s a classroom right over there. Let’s go and have a look.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 29,
+              "printed_page": 13
+            }
+          }
+        ],
+        "comprehension_questions": [
+          {
+            "id": "hsk2-course-l02-q03",
+            "number": 1,
+            "question_zh": "北京大学里人多不多？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 29,
+              "printed_page": 13
+            }
+          },
+          {
+            "id": "hsk2-course-l02-q04",
+            "number": 2,
+            "question_zh": "北京大学有多少外国学生？安妮是怎么知道的？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 29,
+              "printed_page": 13
+            }
+          }
+        ],
+        "comprehension_prompt": {
+          "zh": "分角色朗读对话，读后回答问题。",
+          "en": "Role-play the dialogue and then answer the questions."
+        }
+      }
+    },
+    {
+      "id": "hsk2-course-l02-s10",
+      "type": "vocabulary",
+      "order": 10,
+      "title": {
+        "zh": "生词",
+        "en": "New Words"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 29,
+        "printed_page": 13
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "2-4",
+        "audio": {
+          "track_indicator": "2-4",
+          "available": true,
+          "asset_uri": "assets/audio/hsk2-course/lesson-02/2-4.mp3"
+        },
+        "entries": [
+          {
+            "id": "hsk2-course-l02-v008",
+            "item_number": 7,
+            "hanzi": "啊",
+            "pinyin": "a",
+            "part_of_speech": [
+              "part."
+            ],
+            "definitions": {
+              "en": "used at the end of a sentence to express appreciation, agreement, etc."
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 29,
+              "printed_page": 13
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l02-v009",
+            "item_number": 8,
+            "hanzi": "万",
+            "pinyin": "wàn",
+            "part_of_speech": [
+              "num."
+            ],
+            "definitions": {
+              "en": "ten thousand"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 29,
+              "printed_page": 13
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l02-v010",
+            "item_number": 9,
+            "hanzi": "名",
+            "pinyin": "míng",
+            "part_of_speech": [
+              "m.",
+              "n."
+            ],
+            "definitions": {
+              "en": "used for people; place in a competition; name"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 29,
+              "printed_page": 13
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l02-v011",
+            "item_number": 10,
+            "hanzi": "网上",
+            "pinyin": "wǎngshang",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "online"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 29,
+              "printed_page": 13
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l02-v012",
+            "item_number": 11,
+            "hanzi": "外国",
+            "pinyin": "wàiguó",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "foreign country"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 29,
+              "printed_page": 13
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l02-v013",
+            "item_number": 12,
+            "hanzi": "间",
+            "pinyin": "jiān",
+            "part_of_speech": [
+              "m."
+            ],
+            "definitions": {
+              "en": "used of smallest units of housing"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 29,
+              "printed_page": 13
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l02-v014",
+            "item_number": 13,
+            "hanzi": "教室",
+            "pinyin": "jiàoshì",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "classroom"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 29,
+              "printed_page": 13
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l02-s11",
+      "type": "grammar",
+      "order": 11,
+      "title": {
+        "zh": "小语讲堂",
+        "en": "Xiaoyu’s Classroom"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 30,
+        "printed_page": 14
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "points": [
+          {
+            "id": "hsk2-course-l02-g02",
+            "number": 2,
+            "topic_zh": "用“多”表达概数",
+            "topic_en": "Expressing Approximate Numbers with “多”",
+            "explanation_zh": "“多”用在数词或数量词后，表示有零头。当数字是10的整数倍时，“多”一般用在数词后面；当数字不是10的整数倍时，“多”一般用在量词后面。例如：",
+            "explanation_en": "Adding “多” after a number or a numeral phrase indicates that the quantity is slightly greater than the stated number. When the number is a multiple of ten, “多” is usually placed directly after the numeral. When the number is not a multiple of ten, “多” is usually placed after the measure word. For example:",
+            "examples": [
+              {
+                "id": "hsk2-course-l02-ge04",
+                "number": 1,
+                "hanzi": "北京大学有四万多名学生呢！",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 30,
+                  "printed_page": 14
+                }
+              },
+              {
+                "id": "hsk2-course-l02-ge05",
+                "number": 2,
+                "hanzi": "教室里有二十多个学生。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 30,
+                  "printed_page": 14
+                }
+              },
+              {
+                "id": "hsk2-course-l02-ge06",
+                "number": 3,
+                "hanzi": "这两个苹果五块多钱。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 30,
+                  "printed_page": 14
+                }
+              }
+            ],
+            "table": null,
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 30,
+              "printed_page": 14
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l02-s12",
+      "type": "exercise",
+      "order": 12,
+      "title": {
+        "zh": "完成对话",
+        "en": "Complete the dialogues"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 30,
+        "printed_page": 14
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk2-course-l02-ex06",
+            "number": 1,
+            "prompt_zh": "完成对话。",
+            "prompt_en": "Complete the dialogues.",
+            "exercise_type": "dialogue_completion",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk2-course-l02-ex06-i01",
+                "number": 1,
+                "prompt_zh": "A：你这件衣服多少钱？\nB：____。"
+              },
+              {
+                "id": "hsk2-course-l02-ex06-i02",
+                "number": 2,
+                "prompt_zh": "A：家里还有苹果吗？\nB：还有____。"
+              },
+              {
+                "id": "hsk2-course-l02-ex06-i03",
+                "number": 3,
+                "prompt_zh": "A：你家的小狗几岁了？\nB：____。"
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 30,
+              "printed_page": 14
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l02-s13",
+      "type": "exercise",
+      "order": 13,
+      "title": {
+        "zh": "课文3",
+        "en": "Text 3"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 30,
+        "printed_page": 14
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk2-course-l02-ex07",
+            "number": 1,
+            "prompt_zh": "听两遍对话，选择正确答案。",
+            "prompt_en": "Listen to the dialogue twice and choose the correct answer.",
+            "exercise_type": "multiple_choice",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk2-course-l02-ex07-i01",
+                "number": 1,
+                "prompt_zh": "安妮说北京大学里有什么？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "银行"
+                  },
+                  {
+                    "label": "B",
+                    "text": "电影院"
+                  },
+                  {
+                    "label": "C",
+                    "text": "公交车站"
+                  }
+                ]
+              },
+              {
+                "id": "hsk2-course-l02-ex07-i02",
+                "number": 2,
+                "prompt_zh": "有的电影票还不到多少钱？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "十块钱"
+                  },
+                  {
+                    "label": "B",
+                    "text": "二十块钱"
+                  },
+                  {
+                    "label": "C",
+                    "text": "三十块钱"
+                  }
+                ]
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 30,
+              "printed_page": 14
+            },
+            "audio": {
+              "track_indicator": "2-5",
+              "available": true,
+              "asset_uri": "assets/audio/hsk2-course/lesson-02/2-5.mp3"
+            }
+          }
+        ],
+        "context": {
+          "zh": "在北京大学，白家月和安妮在参观校园。",
+          "en": "At Peking University, Bai Jiayue and Annie were touring the campus."
+        }
+      }
+    },
+    {
+      "id": "hsk2-course-l02-s14",
+      "type": "text",
+      "order": 14,
+      "title": {
+        "zh": "课文3",
+        "en": "Text 3"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 31,
+        "printed_page": 15
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "subtype": "dialogue",
+        "context": {
+          "zh": "在北京大学，白家月和安妮在参观校园。",
+          "en": "At Peking University, Bai Jiayue and Annie were touring the campus."
+        },
+        "track_indicator": "2-5",
+        "audio": {
+          "track_indicator": "2-5",
+          "available": true,
+          "asset_uri": "assets/audio/hsk2-course/lesson-02/2-5.mp3"
+        },
+        "lines": [
+          {
+            "id": "hsk2-course-l02-t013",
+            "speaker": "安妮",
+            "hanzi": "家月，你看，学校里有家电影院！",
+            "pinyin": "Jiāyuè, nǐ kàn, xuéxiào li yǒu jiā diànyǐngyuàn!",
+            "translation": "Jiayue, look! There is a cinema on campus!",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 31,
+              "printed_page": 15
+            }
+          },
+          {
+            "id": "hsk2-course-l02-t014",
+            "speaker": "白家月",
+            "hanzi": "是啊，电影院还不小。",
+            "pinyin": "Shì a, diànyǐngyuàn hái bù xiǎo.",
+            "translation": "Yeah, and it’s pretty big.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 31,
+              "printed_page": 15
+            }
+          },
+          {
+            "id": "hsk2-course-l02-t015",
+            "speaker": "安妮",
+            "hanzi": "他们卖的电影票也很便宜。",
+            "pinyin": "Tāmen mài de diànyǐngpiào yě hěn piányi.",
+            "translation": "The movie tickets they sell are also very affordable.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 31,
+              "printed_page": 15
+            }
+          },
+          {
+            "id": "hsk2-course-l02-t016",
+            "speaker": "白家月",
+            "hanzi": "天啊！有的还不到二十块钱。",
+            "pinyin": "Tiān a! Yǒude hái bú dào èrshí kuài qián.",
+            "translation": "Goodness! Some are less than 20 yuan.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 31,
+              "printed_page": 15
+            }
+          },
+          {
+            "id": "hsk2-course-l02-t017",
+            "speaker": "安妮",
+            "hanzi": "那你想不想去看个电影？",
+            "pinyin": "Nà nǐ xiǎng bu xiǎng qù kàn gè diànyǐng?",
+            "translation": "So, do you want to watch a movie?",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 31,
+              "printed_page": 15
+            }
+          },
+          {
+            "id": "hsk2-course-l02-t018",
+            "speaker": "白家月",
+            "hanzi": "还是别看电影了，北京大学就很好看！",
+            "pinyin": "Háishi bié kàn diànyǐng le, Běijīng Dàxué jiù hěn hǎokàn!",
+            "translation": "Let’s not watch a movie now. Peking University itself is already fascinating!",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 31,
+              "printed_page": 15
+            }
+          }
+        ],
+        "comprehension_questions": [
+          {
+            "id": "hsk2-course-l02-q05",
+            "number": 1,
+            "question_zh": "白家月和安妮觉得电影票贵不贵？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 31,
+              "printed_page": 15
+            }
+          },
+          {
+            "id": "hsk2-course-l02-q06",
+            "number": 2,
+            "question_zh": "白家月为什么不想去看电影？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 31,
+              "printed_page": 15
+            }
+          }
+        ],
+        "notes": [
+          {
+            "zh": "*这里实际上是北京大学百周年纪念讲堂，有时也播放电影。",
+            "en": "(This is actually Peking University Hall, where movies are sometimes shown.)"
+          },
+          {
+            "zh": "“天啊”表示惊讶。这里“到”是“达到”的意思。",
+            "en": "“天啊” is an exclamation showing surprise or amazement. Here, “到” means “reach”."
+          }
+        ],
+        "comprehension_prompt": {
+          "zh": "分角色朗读对话，读后回答问题。",
+          "en": "Role-play the dialogue and then answer the questions."
+        }
+      }
+    },
+    {
+      "id": "hsk2-course-l02-s15",
+      "type": "vocabulary",
+      "order": 15,
+      "title": {
+        "zh": "生词",
+        "en": "New Words"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 31,
+        "printed_page": 15
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "2-6",
+        "audio": {
+          "track_indicator": "2-6",
+          "available": true,
+          "asset_uri": "assets/audio/hsk2-course/lesson-02/2-6.mp3"
+        },
+        "entries": [
+          {
+            "id": "hsk2-course-l02-v015",
+            "item_number": 14,
+            "hanzi": "票",
+            "pinyin": "piào",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "ticket"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 31,
+              "printed_page": 15
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l02-v016",
+            "item_number": 15,
+            "hanzi": "别",
+            "pinyin": "bié",
+            "part_of_speech": [
+              "adv."
+            ],
+            "definitions": {
+              "en": "don’t; had better not"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 31,
+              "printed_page": 15
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l02-s16",
+      "type": "grammar",
+      "order": 16,
+      "title": {
+        "zh": "小语讲堂",
+        "en": "Xiaoyu’s Classroom"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 31,
+        "printed_page": 15
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "points": [
+          {
+            "id": "hsk2-course-l02-g03",
+            "number": 3,
+            "topic_zh": "动词或动词性短语、主谓短语作定语",
+            "topic_en": "Verbs, Verbal Phrases, and Subject-Predicate Phrases as Attributives",
+            "explanation_zh": "动词或动词性短语、主谓短语用在名词前面，表示名词的特征或状态。例如：",
+            "explanation_en": "Verbs, verbal phrases, or subject-predicate phrases can be placed before a noun to indicate the characteristics or state of that noun. For example:",
+            "examples": [
+              {
+                "id": "hsk2-course-l02-ge07",
+                "number": 1,
+                "hanzi": "他们卖的电影票也很便宜。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 32,
+                  "printed_page": 16
+                }
+              },
+              {
+                "id": "hsk2-course-l02-ge08",
+                "number": 2,
+                "hanzi": "现在学中文的学生很多。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 32,
+                  "printed_page": 16
+                }
+              },
+              {
+                "id": "hsk2-course-l02-ge09",
+                "number": 3,
+                "hanzi": "这是朋友给我的杯子。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 32,
+                  "printed_page": 16
+                }
+              }
+            ],
+            "table": null,
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 31,
+              "printed_page": 15
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l02-s17",
+      "type": "exercise",
+      "order": 17,
+      "title": {
+        "zh": "完成对话",
+        "en": "Complete the dialogues"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 32,
+        "printed_page": 16
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk2-course-l02-ex08",
+            "number": 1,
+            "prompt_zh": "完成对话。",
+            "prompt_en": "Complete the dialogues.",
+            "exercise_type": "dialogue_completion",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk2-course-l02-ex08-i01",
+                "number": 1,
+                "prompt_zh": "A：这是谁____的苹果？\nB：我买的，很好吃。"
+              },
+              {
+                "id": "hsk2-course-l02-ex08-i02",
+                "number": 2,
+                "prompt_zh": "A：我觉得____很好看。\nB：你穿也好看，想不想买一件？"
+              },
+              {
+                "id": "hsk2-course-l02-ex08-i03",
+                "number": 3,
+                "prompt_zh": "A：____？\nB：很好吃，我很喜欢你做的菜。"
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 32,
+              "printed_page": 16
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l02-s18",
+      "type": "exercise",
+      "order": 18,
+      "title": {
+        "zh": "课文4",
+        "en": "Text 4"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 32,
+        "printed_page": 16
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk2-course-l02-ex09",
+            "number": 1,
+            "prompt_zh": "听两遍课文，判断正误。",
+            "prompt_en": "Listen to the text twice and decide if the statements are true or false.",
+            "exercise_type": "true_false",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk2-course-l02-ex09-i01",
+                "number": 1,
+                "prompt_zh": "北京大学有四万多名外国学生。（ ）"
+              },
+              {
+                "id": "hsk2-course-l02-ex09-i02",
+                "number": 2,
+                "prompt_zh": "白家月和安妮现在要在北京大学看电影。（ ）"
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 32,
+              "printed_page": 16
+            },
+            "audio": {
+              "track_indicator": "2-7",
+              "available": true,
+              "asset_uri": "assets/audio/hsk2-course/lesson-02/2-7.mp3"
+            }
+          }
+        ],
+        "context": {
+          "zh": "在北京大学门口，白家月给陈天中发信息。",
+          "en": "At the gate of Peking University, Bai Jiayue was sending a message to Chen Tianzhong."
+        }
+      }
+    },
+    {
+      "id": "hsk2-course-l02-s19",
+      "type": "text",
+      "order": 19,
+      "title": {
+        "zh": "课文4",
+        "en": "Text 4"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 32,
+        "printed_page": 16
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "subtype": "passage",
+        "context": {
+          "zh": "在北京大学门口，白家月给陈天中发信息。",
+          "en": "At the gate of Peking University, Bai Jiayue was sending a message to Chen Tianzhong."
+        },
+        "track_indicator": "2-7",
+        "audio": {
+          "track_indicator": "2-7",
+          "available": true,
+          "asset_uri": "assets/audio/hsk2-course/lesson-02/2-7.mp3"
+        },
+        "lines": [
+          {
+            "id": "hsk2-course-l02-t019",
+            "speaker": null,
+            "hanzi": "北京大学很大，有四万多名学生。",
+            "pinyin": "Běijīng Dàxué hěn dà, yǒu sìwàn duō míng xuéshēng.",
+            "translation": "Peking University is large, with a student population of over 40,000.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 32,
+              "printed_page": 16
+            }
+          },
+          {
+            "id": "hsk2-course-l02-t020",
+            "speaker": null,
+            "hanzi": "学校很漂亮，里边还有家电影院，电影票也不贵，我们有时间还想再过来看个电影。",
+            "pinyin": "Xuéxiào hěn piàoliang, lǐbian hái yǒu jiā diànyǐngyuàn, diànyǐngpiào yě bú guì, wǒmen yǒu shíjiān hái xiǎng zài guòlái kàn gè diànyǐng.",
+            "translation": "The campus is beautiful, and there is a cinema on campus. Movie tickets are quite affordable, and when we have time, we’d like to come back to watch a movie.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 32,
+              "printed_page": 16
+            }
+          }
+        ],
+        "comprehension_questions": [
+          {
+            "id": "hsk2-course-l02-q07",
+            "number": 1,
+            "question_zh": "北京大学怎么样？（ ）",
+            "question_pinyin": null,
+            "options": [
+              {
+                "label": "A",
+                "text": "人不多"
+              },
+              {
+                "label": "B",
+                "text": "很漂亮"
+              },
+              {
+                "label": "C",
+                "text": "东西很贵"
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 33,
+              "printed_page": 17
+            }
+          },
+          {
+            "id": "hsk2-course-l02-q08",
+            "number": 2,
+            "question_zh": "白家月和安妮有时间还想再来北京大学做什么？（ ）",
+            "question_pinyin": null,
+            "options": [
+              {
+                "label": "A",
+                "text": "看学生"
+              },
+              {
+                "label": "B",
+                "text": "学中文"
+              },
+              {
+                "label": "C",
+                "text": "看电影"
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 33,
+              "printed_page": 17
+            }
+          }
+        ],
+        "comprehension_prompt": {
+          "zh": "朗读课文，读后选择正确答案。",
+          "en": "Read the text and then choose the correct answer."
+        }
+      }
+    },
+    {
+      "id": "hsk2-course-l02-s20",
+      "type": "vocabulary",
+      "order": 20,
+      "title": {
+        "zh": "生词",
+        "en": "New Words"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 32,
+        "printed_page": 16
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "2-8",
+        "audio": {
+          "track_indicator": "2-8",
+          "available": true,
+          "asset_uri": "assets/audio/hsk2-course/lesson-02/2-8.mp3"
+        },
+        "entries": [
+          {
+            "id": "hsk2-course-l02-v017",
+            "item_number": 16,
+            "hanzi": "过来",
+            "pinyin": "guòlái",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "come here"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 32,
+              "printed_page": 16
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l02-s21",
+      "type": "exercise",
+      "order": 21,
+      "title": {
+        "zh": "综合练习",
+        "en": "Comprehensive Exercises"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 33,
+        "printed_page": 17
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk2-course-l02-ex10",
+            "number": 1,
+            "prompt_zh": "选词填空。",
+            "prompt_en": "Choose the proper words to fill in the blanks.",
+            "exercise_type": "fill_in_the_blank",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk2-course-l02-ex10-i01",
+                "number": 1,
+                "prompt_zh": "你家太远了，我们是____过来的。"
+              },
+              {
+                "id": "hsk2-course-l02-ex10-i02",
+                "number": 2,
+                "prompt_zh": "那是一____大教室，我们明天要去那儿上课。"
+              },
+              {
+                "id": "hsk2-course-l02-ex10-i03",
+                "number": 3,
+                "prompt_zh": "李文让我去接他的朋友，____我太忙了，没时间。"
+              },
+              {
+                "id": "hsk2-course-l02-ex10-i04",
+                "number": 4,
+                "prompt_zh": "A：请问，去北京大学的____在哪儿？\nB：就在前边，不远。"
+              },
+              {
+                "id": "hsk2-course-l02-ex10-i05",
+                "number": 5,
+                "prompt_zh": "A：家月，我想请你____帮个忙，你有时间吗？\nB：不好意思，我在外边旅游呢。"
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 33,
+              "printed_page": 17
+            },
+            "word_bank": [
+              {
+                "label": "A",
+                "hanzi": "但"
+              },
+              {
+                "label": "B",
+                "hanzi": "间"
+              },
+              {
+                "label": "C",
+                "hanzi": "车站"
+              },
+              {
+                "label": "D",
+                "hanzi": "打车"
+              },
+              {
+                "label": "E",
+                "hanzi": "过来"
+              }
+            ]
+          },
+          {
+            "id": "hsk2-course-l02-ex11",
+            "number": 2,
+            "prompt_zh": "用本课新学的词语和语言点描述图片。",
+            "prompt_en": "Describe the pictures using the newly-learned words and language points in this lesson.",
+            "exercise_type": "picture_description",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk2-course-l02-ex11-i01",
+                "number": 1,
+                "prompt_zh": "今天不忙，你____在家吃早饭吧。"
+              },
+              {
+                "id": "hsk2-course-l02-ex11-i02",
+                "number": 2,
+                "prompt_zh": "这件衣服____。"
+              },
+              {
+                "id": "hsk2-course-l02-ex11-i03",
+                "number": 3,
+                "prompt_zh": "他在学习，我们____去找他玩了。"
+              },
+              {
+                "id": "hsk2-course-l02-ex11-i04",
+                "number": 4,
+                "prompt_zh": "新来的这个老师____岁。"
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 33,
+              "printed_page": 17
+            },
+            "visual": {
+              "available": false,
+              "note": "The printed pictures are not bundled."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l02-s22",
+      "type": "classroom_activity",
+      "order": 22,
+      "title": {
+        "zh": "课堂活动",
+        "en": "Classroom Activity"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 34,
+        "printed_page": 18
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "activity_title_zh": "角色扮演",
+        "activity_title_en": "Role-Play",
+        "instructions_zh": "两人一组，一人问路，一人回答。问路的人询问附近有没有到新新电影院的公交车，车站远不远，到电影院要多长时间，等等。尽可能使用本课所学生词和语法。",
+        "instructions_en": "Work in pairs. One student asks for directions, and the other answers. The student asking for directions asks questions such as whether there is a bus nearby to Xinxin Cinema, whether the bus stop is far, and how long it takes to get to the cinema. Try to use the vocabulary and grammar learned in this lesson as much as possible.",
+        "example": "A：请问，这儿有到新新电影院的公交车吗？\nB：有，但车站有点儿远。\n……"
+      }
+    },
+    {
+      "id": "hsk2-course-l02-s23",
+      "type": "other",
+      "order": 23,
+      "title": {
+        "zh": "小语的彩蛋",
+        "en": "Xiaoyu’s Bonus Content"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 34,
+        "printed_page": 18
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "topic_zh": "中国著名学府——北京大学",
+        "topic_en": "Peking University—A Prestigious University in China",
+        "video": {
+          "track_indicator": "2-1",
+          "available": false,
+          "asset_uri": null,
+          "note": "The printed page links to a video that is not bundled."
+        }
+      }
+    }
+  ]
+}

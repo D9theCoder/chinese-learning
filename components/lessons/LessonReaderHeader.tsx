@@ -15,6 +15,7 @@ import { SoundButton } from "@/components/pronunciation/Pronunciation";
 import { useT } from "@/lib/i18n/LanguageProvider";
 import { T } from "@/components/ui/T";
 import { LessonViewControls } from "./LessonViewControls";
+import { lessonLabel } from "@/lib/lessons/books";
 
 /** Set-once reading preferences (layout, pinyin, meanings) behind one View
  * button: they also live in Settings and need no permanent toolbar. */
@@ -116,7 +117,7 @@ export function LessonReaderHeader({
             ) : null}
           </div>
           <p className="small muted m-0 flex flex-wrap items-center gap-x-3 gap-y-1">
-            <T params={{ number: lesson.lesson_number }}>{"Lesson {number}"}</T>
+            <span>{lessonLabel(t, lesson.id)}</span>
             {lesson.extraction.status !== "completed" ? (
               <StatusMark state="partial">
                 <T>Partial content</T>

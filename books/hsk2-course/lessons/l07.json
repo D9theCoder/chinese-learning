@@ -1,0 +1,2074 @@
+{
+  "schema_version": "1.0.0",
+  "id": "hsk2-course-l07",
+  "book_id": "hsk2-course",
+  "lesson_number": 7,
+  "title": {
+    "zh": "他篮球打得很好",
+    "en": "He plays basketball very well",
+    "pinyin": "Tā lánqiú dǎ de hěn hǎo"
+  },
+  "source": {
+    "source_id": "hsk2-course-pdf",
+    "pdf_page_start": 72,
+    "pdf_page_end": 79,
+    "printed_page_start": 56,
+    "printed_page_end": 63
+  },
+  "extraction": {
+    "status": "completed",
+    "method": "ai_transcription_from_rendered_pages",
+    "extracted_date": "2026-12-29"
+  },
+  "sections": [
+    {
+      "id": "hsk2-course-l07-s01",
+      "type": "other",
+      "order": 1,
+      "title": {
+        "zh": "目标",
+        "en": "Objectives"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 72,
+        "printed_page": 56
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "objectives": [
+          {
+            "number": 1,
+            "zh": "能听懂并描述动作进行的状态。",
+            "en": "Be able to understand and describe the state of an ongoing action."
+          },
+          {
+            "number": 2,
+            "zh": "掌握紧缩复句“一……就……”的用法，能表达动作接连发生的意思。",
+            "en": "Master the use of the contracted complex sentence “一…… 就……” to express the meaning that actions occur in succession."
+          },
+          {
+            "number": 3,
+            "zh": "能谈论常做的运动。",
+            "en": "Be able to talk about regular physical activities."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l07-s02",
+      "type": "exercise",
+      "order": 2,
+      "title": {
+        "zh": "热身",
+        "en": "Warm-Up"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 72,
+        "printed_page": 56
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk2-course-l07-ex01",
+            "number": 1,
+            "prompt_zh": "给下面的词语选择对应的图片。",
+            "prompt_en": "Match the words with the pictures.",
+            "exercise_type": "picture_matching",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 72,
+              "printed_page": 56
+            },
+            "visual": {
+              "available": false,
+              "note": "The printed pictures are not bundled."
+            },
+            "word_bank": [
+              {
+                "label": "A",
+                "hanzi": "跑步",
+                "pinyin": "pǎobù"
+              },
+              {
+                "label": "B",
+                "hanzi": "篮球",
+                "pinyin": "lánqiú"
+              },
+              {
+                "label": "C",
+                "hanzi": "游泳",
+                "pinyin": "yóuyǒng"
+              },
+              {
+                "label": "D",
+                "hanzi": "足球",
+                "pinyin": "zúqiú"
+              }
+            ]
+          },
+          {
+            "id": "hsk2-course-l07-ex02",
+            "number": 2,
+            "prompt_zh": "说说你做完下列事情后马上会做什么。",
+            "prompt_en": "Talk about what you do immediately after finishing each of the following actions.",
+            "exercise_type": "speaking",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 72,
+              "printed_page": 56
+            },
+            "table": {
+              "columns": [
+                "动词性短语1 Verbal Phrase 1",
+                "动词性短语2 Verbal Phrase 2"
+              ],
+              "rows": [
+                [
+                  "吃完早饭",
+                  null
+                ],
+                [
+                  "下课",
+                  null
+                ],
+                [
+                  "回家",
+                  null
+                ]
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l07-s03",
+      "type": "exercise",
+      "order": 3,
+      "title": {
+        "zh": "课文1",
+        "en": "Text 1"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 73,
+        "printed_page": 57
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk2-course-l07-ex03",
+            "number": 1,
+            "prompt_zh": "听两遍对话，选择正确答案。",
+            "prompt_en": "Listen to the dialogue twice and choose the correct answer.",
+            "exercise_type": "multiple_choice",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk2-course-l07-ex03-i01",
+                "number": 1,
+                "prompt_zh": "安妮是什么时候回来的？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "昨天早上"
+                  },
+                  {
+                    "label": "B",
+                    "text": "昨天上午"
+                  },
+                  {
+                    "label": "C",
+                    "text": "昨天下午"
+                  }
+                ]
+              },
+              {
+                "id": "hsk2-course-l07-ex03-i02",
+                "number": 2,
+                "prompt_zh": "安妮想跟陈天中去做什么？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "去教室"
+                  },
+                  {
+                    "label": "B",
+                    "text": "打篮球"
+                  },
+                  {
+                    "label": "C",
+                    "text": "去北京"
+                  }
+                ]
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 73,
+              "printed_page": 57
+            },
+            "audio": {
+              "track_indicator": "7-1",
+              "available": true,
+              "asset_uri": "assets/audio/hsk2-course/lesson-07/7-1.mp3"
+            }
+          }
+        ],
+        "context": {
+          "zh": "在教室，安妮和陈天中在聊天儿。",
+          "en": "In the classroom, Annie and Chen Tianzhong were chatting."
+        }
+      }
+    },
+    {
+      "id": "hsk2-course-l07-s04",
+      "type": "text",
+      "order": 4,
+      "title": {
+        "zh": "课文1",
+        "en": "Text 1"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 73,
+        "printed_page": 57
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "subtype": "dialogue",
+        "context": {
+          "zh": "在教室，安妮和陈天中在聊天儿。",
+          "en": "In the classroom, Annie and Chen Tianzhong were chatting."
+        },
+        "track_indicator": "7-1",
+        "audio": {
+          "track_indicator": "7-1",
+          "available": true,
+          "asset_uri": "assets/audio/hsk2-course/lesson-07/7-1.mp3"
+        },
+        "lines": [
+          {
+            "id": "hsk2-course-l07-t001",
+            "speaker": "陈天中",
+            "hanzi": "安妮，你是什么时候从北京回来的？",
+            "pinyin": "Ānnī, nǐ shì shénme shíhou cóng Běijīng huílái de?",
+            "translation": "Annie, when did you get back from Beijing?",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 73,
+              "printed_page": 57
+            }
+          },
+          {
+            "id": "hsk2-course-l07-t002",
+            "speaker": "安妮",
+            "hanzi": "昨天下午。天中，你怎么一下课就往外跑？",
+            "pinyin": "Zuótiān xiàwǔ. Tiānzhōng, nǐ zěnme yí xiàkè jiù wǎng wài pǎo?",
+            "translation": "Yesterday afternoon. Tianzhong, why do you rush out as soon as class ends?",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 73,
+              "printed_page": 57
+            }
+          },
+          {
+            "id": "hsk2-course-l07-t003",
+            "speaker": "陈天中",
+            "hanzi": "我跟同学说好了，一起去打篮球。",
+            "pinyin": "Wǒ gēn tóngxué shuōhǎo le, yìqǐ qù dǎ lánqiú.",
+            "translation": "I made an appointment with my classmates to play basketball together.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 73,
+              "printed_page": 57
+            }
+          },
+          {
+            "id": "hsk2-course-l07-t004",
+            "speaker": "安妮",
+            "hanzi": "我也想跟你们一起玩。",
+            "pinyin": "Wǒ yě xiǎng gēn nǐmen yìqǐ wán.",
+            "translation": "I want to join you too.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 73,
+              "printed_page": 57
+            }
+          },
+          {
+            "id": "hsk2-course-l07-t005",
+            "speaker": "陈天中",
+            "hanzi": "没问题，走吧。",
+            "pinyin": "Méi wèntí, zǒu ba.",
+            "translation": "No problem, let’s go!",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 73,
+              "printed_page": 57
+            }
+          }
+        ],
+        "comprehension_questions": [
+          {
+            "id": "hsk2-course-l07-q01",
+            "number": 1,
+            "question_zh": "陈天中为什么一下课就往外跑？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 74,
+              "printed_page": 58
+            }
+          },
+          {
+            "id": "hsk2-course-l07-q02",
+            "number": 2,
+            "question_zh": "安妮想去做什么？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 74,
+              "printed_page": 58
+            }
+          }
+        ],
+        "comprehension_prompt": {
+          "zh": "分角色朗读对话，读后回答问题。",
+          "en": "Role-play the dialogue and then answer the questions."
+        }
+      }
+    },
+    {
+      "id": "hsk2-course-l07-s05",
+      "type": "vocabulary",
+      "order": 5,
+      "title": {
+        "zh": "生词",
+        "en": "New Words"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 73,
+        "printed_page": 57
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "7-2",
+        "audio": {
+          "track_indicator": "7-2",
+          "available": true,
+          "asset_uri": "assets/audio/hsk2-course/lesson-07/7-2.mp3"
+        },
+        "entries": [
+          {
+            "id": "hsk2-course-l07-v001",
+            "item_number": 1,
+            "hanzi": "从",
+            "pinyin": "cóng",
+            "part_of_speech": [
+              "prep."
+            ],
+            "definitions": {
+              "en": "from"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 73,
+              "printed_page": 57
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l07-v002",
+            "item_number": 2,
+            "hanzi": "往",
+            "pinyin": "wǎng",
+            "part_of_speech": [
+              "prep.",
+              "v."
+            ],
+            "definitions": {
+              "en": "towards; go"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 73,
+              "printed_page": 57
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l07-v003",
+            "item_number": 3,
+            "hanzi": "跑",
+            "pinyin": "pǎo",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "run; go to"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 73,
+              "printed_page": 57
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l07-v004",
+            "item_number": 4,
+            "hanzi": "打",
+            "pinyin": "dǎ",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "play (games); hit"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 73,
+              "printed_page": 57
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l07-v005",
+            "item_number": 5,
+            "hanzi": "篮球",
+            "pinyin": "lánqiú",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "basketball"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 73,
+              "printed_page": 57
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l07-s06",
+      "type": "grammar",
+      "order": 6,
+      "title": {
+        "zh": "小语讲堂",
+        "en": "Xiaoyu’s Classroom"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 74,
+        "printed_page": 58
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "points": [
+          {
+            "id": "hsk2-course-l07-g01",
+            "number": 1,
+            "topic_zh": "紧缩复句“一……就……”",
+            "topic_en": "Contracted Complex Sentence “一……就……”",
+            "explanation_zh": "紧缩复句“一……就……”表示后一动作紧跟着前一动作发生，也表示前一动作是条件和原因，后一动作是结果。主语相同时，主语在“一”或“就”前面；主语不同时，两个主语分别在“一”和“就”前面。例如：",
+            "explanation_en": "The contracted complex sentence “一…… 就……” indicates that the second action occurs immediately after the first; it also means the first action serves as the condition or cause, and the second as the result. When the subjects are the same, the subject is placed before “一” or “就”; when the subjects are different, the two subjects are placed before “一” and “就” respectively. For example:",
+            "examples": [
+              {
+                "id": "hsk2-course-l07-ge01",
+                "number": 1,
+                "hanzi": "你怎么一下课就往外跑？",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 74,
+                  "printed_page": 58
+                }
+              },
+              {
+                "id": "hsk2-course-l07-ge02",
+                "number": 2,
+                "hanzi": "我一到家，妈妈就打来电话了。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 74,
+                  "printed_page": 58
+                }
+              },
+              {
+                "id": "hsk2-course-l07-ge03",
+                "number": 3,
+                "hanzi": "一到星期六，陈天中就跟同学去打篮球。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 74,
+                  "printed_page": 58
+                }
+              }
+            ],
+            "table": null,
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 74,
+              "printed_page": 58
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l07-s07",
+      "type": "exercise",
+      "order": 7,
+      "title": {
+        "zh": "完成对话",
+        "en": "Complete the dialogues"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 74,
+        "printed_page": 58
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk2-course-l07-ex04",
+            "number": 1,
+            "prompt_zh": "完成对话。",
+            "prompt_en": "Complete the dialogues.",
+            "exercise_type": "dialogue_completion",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk2-course-l07-ex04-i01",
+                "number": 1,
+                "prompt_zh": "A：你今天早点儿回来。\nB：好的，我____就回来。"
+              },
+              {
+                "id": "hsk2-course-l07-ex04-i02",
+                "number": 2,
+                "prompt_zh": "A：我一下飞机，____。\nB：因为我给她打电话了，让她去接你。"
+              },
+              {
+                "id": "hsk2-course-l07-ex04-i03",
+                "number": 3,
+                "prompt_zh": "A：你看，小猫____就过来了。\nB：是啊，因为它爱吃鱼。"
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 74,
+              "printed_page": 58
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l07-s08",
+      "type": "exercise",
+      "order": 8,
+      "title": {
+        "zh": "课文2",
+        "en": "Text 2"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 74,
+        "printed_page": 58
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk2-course-l07-ex05",
+            "number": 1,
+            "prompt_zh": "听两遍对话，选择正确答案。",
+            "prompt_en": "Listen to the dialogue twice and choose the correct answer.",
+            "exercise_type": "multiple_choice",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk2-course-l07-ex05-i01",
+                "number": 1,
+                "prompt_zh": "星期天陈天中做什么？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "学中文"
+                  },
+                  {
+                    "label": "B",
+                    "text": "踢足球"
+                  },
+                  {
+                    "label": "C",
+                    "text": "打篮球"
+                  }
+                ]
+              },
+              {
+                "id": "hsk2-course-l07-ex05-i02",
+                "number": 2,
+                "prompt_zh": "星期天陈天中跟谁去玩？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "李文"
+                  },
+                  {
+                    "label": "B",
+                    "text": "同学们"
+                  },
+                  {
+                    "label": "C",
+                    "text": "朋友们"
+                  }
+                ]
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 74,
+              "printed_page": 58
+            },
+            "audio": {
+              "track_indicator": "7-3",
+              "available": true,
+              "asset_uri": "assets/audio/hsk2-course/lesson-07/7-3.mp3"
+            }
+          }
+        ],
+        "context": {
+          "zh": "在校园，安妮和陈天中边走边聊。",
+          "en": "On campus, Annie and Chen Tianzhong were chatting as they walked."
+        }
+      }
+    },
+    {
+      "id": "hsk2-course-l07-s09",
+      "type": "text",
+      "order": 9,
+      "title": {
+        "zh": "课文2",
+        "en": "Text 2"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 75,
+        "printed_page": 59
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "subtype": "dialogue",
+        "context": {
+          "zh": "在校园，安妮和陈天中边走边聊。",
+          "en": "On campus, Annie and Chen Tianzhong were chatting as they walked."
+        },
+        "track_indicator": "7-3",
+        "audio": {
+          "track_indicator": "7-3",
+          "available": true,
+          "asset_uri": "assets/audio/hsk2-course/lesson-07/7-3.mp3"
+        },
+        "lines": [
+          {
+            "id": "hsk2-course-l07-t006",
+            "speaker": "安妮",
+            "hanzi": "天中，你是不是很喜欢打篮球？",
+            "pinyin": "Tiānzhōng, nǐ shì bu shì hěn xǐhuan dǎ lánqiú?",
+            "translation": "Tianzhong, do you really like playing basketball?",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 75,
+              "printed_page": 59
+            }
+          },
+          {
+            "id": "hsk2-course-l07-t007",
+            "speaker": "陈天中",
+            "hanzi": "没错。",
+            "pinyin": "Méi cuò.",
+            "translation": "Yes, I do.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 75,
+              "printed_page": 59
+            }
+          },
+          {
+            "id": "hsk2-course-l07-t008",
+            "speaker": "安妮",
+            "hanzi": "你还喜欢什么运动？",
+            "pinyin": "Nǐ hái xǐhuan shénme yùndòng?",
+            "translation": "What other sports do you enjoy?",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 75,
+              "printed_page": 59
+            }
+          },
+          {
+            "id": "hsk2-course-l07-t009",
+            "speaker": "陈天中",
+            "hanzi": "我还喜欢踢足球，一到星期天就跟朋友们去踢球。",
+            "pinyin": "Wǒ hái xǐhuan tī zúqiú, yí dào Xīngqītiān jiù gēn péngyoumen qù tī qiú.",
+            "translation": "I also enjoy playing soccer. I play with my friends every Sunday.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 75,
+              "printed_page": 59
+            }
+          },
+          {
+            "id": "hsk2-course-l07-t010",
+            "speaker": "安妮",
+            "hanzi": "你踢得怎么样？",
+            "pinyin": "Nǐ tī de zěnmeyàng?",
+            "translation": "How well do you play?",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 75,
+              "printed_page": 59
+            }
+          },
+          {
+            "id": "hsk2-course-l07-t011",
+            "speaker": "陈天中",
+            "hanzi": "我踢得还可以。",
+            "pinyin": "Wǒ tī de hái kěyǐ.",
+            "translation": "Not bad.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 75,
+              "printed_page": 59
+            }
+          }
+        ],
+        "comprehension_questions": [
+          {
+            "id": "hsk2-course-l07-q03",
+            "number": 1,
+            "question_zh": "陈天中喜欢什么运动？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 75,
+              "printed_page": 59
+            }
+          },
+          {
+            "id": "hsk2-course-l07-q04",
+            "number": 2,
+            "question_zh": "陈天中踢球踢得怎么样？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 75,
+              "printed_page": 59
+            }
+          }
+        ],
+        "comprehension_prompt": {
+          "zh": "分角色朗读对话，读后回答问题。",
+          "en": "Role-play the dialogue and then answer the questions."
+        }
+      }
+    },
+    {
+      "id": "hsk2-course-l07-s10",
+      "type": "vocabulary",
+      "order": 10,
+      "title": {
+        "zh": "生词",
+        "en": "New Words"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 75,
+        "printed_page": 59
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "7-4",
+        "audio": {
+          "track_indicator": "7-4",
+          "available": true,
+          "asset_uri": "assets/audio/hsk2-course/lesson-07/7-4.mp3"
+        },
+        "entries": [
+          {
+            "id": "hsk2-course-l07-v006",
+            "item_number": 6,
+            "hanzi": "运动",
+            "pinyin": "yùndòng",
+            "part_of_speech": [
+              "n.",
+              "v."
+            ],
+            "definitions": {
+              "en": "sports; exercise"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 75,
+              "printed_page": 59
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l07-v007",
+            "item_number": 7,
+            "hanzi": "踢",
+            "pinyin": "tī",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "kick"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 75,
+              "printed_page": 59
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l07-v008",
+            "item_number": 8,
+            "hanzi": "足球",
+            "pinyin": "zúqiú",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "soccer; football"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 75,
+              "printed_page": 59
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l07-v009",
+            "item_number": 9,
+            "hanzi": "球",
+            "pinyin": "qiú",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "ball"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 75,
+              "printed_page": 59
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l07-v010",
+            "item_number": 10,
+            "hanzi": "得",
+            "pinyin": "de",
+            "part_of_speech": [
+              "part."
+            ],
+            "definitions": {
+              "en": "used between a verb or an adjective and its complement to indicate the result or degree"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 75,
+              "printed_page": 59
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l07-s11",
+      "type": "grammar",
+      "order": 11,
+      "title": {
+        "zh": "小语讲堂",
+        "en": "Xiaoyu’s Classroom"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 75,
+        "printed_page": 59
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "points": [
+          {
+            "id": "hsk2-course-l07-g02",
+            "number": 2,
+            "topic_zh": "状态补语（1）",
+            "topic_en": "Complement of State (1)",
+            "explanation_zh": "状态补语是在动词后边补充说明动作进行的状态的。基本结构：动词+得+形容词性短语。否定形式是在形容词的前面加“不”。例如：\n疑问形式有三种：（1）在句尾加“吗”；（2）动词+得+形容词+不+形容词；（3）动词+得+怎么样。例如：",
+            "explanation_en": "The complement of state follows a verb to supplement the state of the action. Basic structure: Verb+得+Adjectival Phrase. The negative form is to add “不” before the adjective. For example:\nThere are three interrogative forms: (1) add “吗” at the end of the sentence; (2) Verb+得+Adjective+不+Adjective; and (3) Verb+得+怎么样. For example:",
+            "examples": [
+              {
+                "id": "hsk2-course-l07-ge04",
+                "number": 1,
+                "hanzi": "我踢得还可以。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 76,
+                  "printed_page": 60
+                }
+              },
+              {
+                "id": "hsk2-course-l07-ge05",
+                "number": 2,
+                "hanzi": "他们玩得很高兴。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 76,
+                  "printed_page": 60
+                }
+              },
+              {
+                "id": "hsk2-course-l07-ge06",
+                "number": 3,
+                "hanzi": "白家月跑得不快。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 76,
+                  "printed_page": 60
+                }
+              },
+              {
+                "id": "hsk2-course-l07-ge07",
+                "number": 1,
+                "hanzi": "你跑得快吗？",
+                "pinyin": null,
+                "translation": null,
+                "group": 2,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 76,
+                  "printed_page": 60
+                }
+              },
+              {
+                "id": "hsk2-course-l07-ge08",
+                "number": 2,
+                "hanzi": "他来得早不早？",
+                "pinyin": null,
+                "translation": null,
+                "group": 2,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 76,
+                  "printed_page": 60
+                }
+              },
+              {
+                "id": "hsk2-course-l07-ge09",
+                "number": 3,
+                "hanzi": "他们玩得怎么样？",
+                "pinyin": null,
+                "translation": null,
+                "group": 2,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 76,
+                  "printed_page": 60
+                }
+              }
+            ],
+            "table": null,
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 75,
+              "printed_page": 59
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l07-s12",
+      "type": "exercise",
+      "order": 12,
+      "title": {
+        "zh": "完成对话",
+        "en": "Complete the dialogues"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 76,
+        "printed_page": 60
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk2-course-l07-ex06",
+            "number": 1,
+            "prompt_zh": "完成对话。",
+            "prompt_en": "Complete the dialogues.",
+            "exercise_type": "dialogue_completion",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk2-course-l07-ex06-i01",
+                "number": 1,
+                "prompt_zh": "A：你听，她唱得怎么样？\nB：____。"
+              },
+              {
+                "id": "hsk2-course-l07-ex06-i02",
+                "number": 2,
+                "prompt_zh": "A：妹妹喜欢吃这个菜吗？\nB：不太喜欢，她____。"
+              },
+              {
+                "id": "hsk2-course-l07-ex06-i03",
+                "number": 3,
+                "prompt_zh": "A：你昨天晚上____？（睡）\nB：____。"
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 76,
+              "printed_page": 60
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l07-s13",
+      "type": "exercise",
+      "order": 13,
+      "title": {
+        "zh": "课文3",
+        "en": "Text 3"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 76,
+        "printed_page": 60
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk2-course-l07-ex07",
+            "number": 1,
+            "prompt_zh": "听两遍对话，选择正确答案。",
+            "prompt_en": "Listen to the dialogue twice and choose the correct answer.",
+            "exercise_type": "multiple_choice",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk2-course-l07-ex07-i01",
+                "number": 1,
+                "prompt_zh": "安妮打篮球打得怎么样？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "很好"
+                  },
+                  {
+                    "label": "B",
+                    "text": "不好"
+                  },
+                  {
+                    "label": "C",
+                    "text": "还可以"
+                  }
+                ]
+              },
+              {
+                "id": "hsk2-course-l07-ex07-i02",
+                "number": 2,
+                "prompt_zh": "安妮喜欢做什么？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "游泳"
+                  },
+                  {
+                    "label": "B",
+                    "text": "跑步"
+                  },
+                  {
+                    "label": "C",
+                    "text": "踢球"
+                  }
+                ]
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 76,
+              "printed_page": 60
+            },
+            "audio": {
+              "track_indicator": "7-5",
+              "available": true,
+              "asset_uri": "assets/audio/hsk2-course/lesson-07/7-5.mp3"
+            }
+          }
+        ],
+        "context": {
+          "zh": "在校园，安妮和陈天中边走边聊。",
+          "en": "On campus, Annie and Chen Tianzhong were chatting as they walked."
+        }
+      }
+    },
+    {
+      "id": "hsk2-course-l07-s14",
+      "type": "text",
+      "order": 14,
+      "title": {
+        "zh": "课文3",
+        "en": "Text 3"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 77,
+        "printed_page": 61
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "subtype": "dialogue",
+        "context": {
+          "zh": "在校园，安妮和陈天中边走边聊。",
+          "en": "On campus, Annie and Chen Tianzhong were chatting as they walked."
+        },
+        "track_indicator": "7-5",
+        "audio": {
+          "track_indicator": "7-5",
+          "available": true,
+          "asset_uri": "assets/audio/hsk2-course/lesson-07/7-5.mp3"
+        },
+        "lines": [
+          {
+            "id": "hsk2-course-l07-t012",
+            "speaker": "陈天中",
+            "hanzi": "你篮球打得怎么样？",
+            "pinyin": "Nǐ lánqiú dǎ de zěnmeyàng?",
+            "translation": "How are your basketball skills?",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 77,
+              "printed_page": 61
+            }
+          },
+          {
+            "id": "hsk2-course-l07-t013",
+            "speaker": "安妮",
+            "hanzi": "打得还可以。",
+            "pinyin": "Dǎ de hái kěyǐ.",
+            "translation": "Not too bad.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 77,
+              "printed_page": 61
+            }
+          },
+          {
+            "id": "hsk2-course-l07-t014",
+            "speaker": "陈天中",
+            "hanzi": "跑步呢？你跑得快不快？",
+            "pinyin": "Pǎobù ne? Nǐ pǎo de kuài bu kuài?",
+            "translation": "What about running? Are you fast?",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 77,
+              "printed_page": 61
+            }
+          },
+          {
+            "id": "hsk2-course-l07-t015",
+            "speaker": "安妮",
+            "hanzi": "我跑得不快，也不太喜欢跑步。",
+            "pinyin": "Wǒ pǎo de bú kuài, yě bú tài xǐhuan pǎobù.",
+            "translation": "I’m not very fast, and I don’t really like running, either.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 77,
+              "printed_page": 61
+            }
+          },
+          {
+            "id": "hsk2-course-l07-t016",
+            "speaker": "陈天中",
+            "hanzi": "那你喜欢游泳吗？",
+            "pinyin": "Nà nǐ xǐhuan yóuyǒng ma?",
+            "translation": "Do you like swimming, then?",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 77,
+              "printed_page": 61
+            }
+          },
+          {
+            "id": "hsk2-course-l07-t017",
+            "speaker": "安妮",
+            "hanzi": "喜欢，但我游泳游得不快。",
+            "pinyin": "Xǐhuan, dàn wǒ yóuyǒng yóu de bú kuài.",
+            "translation": "I do, but I’m not very good at it, either.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 77,
+              "printed_page": 61
+            }
+          }
+        ],
+        "comprehension_questions": [
+          {
+            "id": "hsk2-course-l07-q05",
+            "number": 1,
+            "question_zh": "安妮跑步跑得怎么样？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 77,
+              "printed_page": 61
+            }
+          },
+          {
+            "id": "hsk2-course-l07-q06",
+            "number": 2,
+            "question_zh": "安妮游泳游得怎么样？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 77,
+              "printed_page": 61
+            }
+          }
+        ],
+        "comprehension_prompt": {
+          "zh": "分角色朗读对话，读后回答问题。",
+          "en": "Role-play the dialogue and then answer the questions."
+        }
+      }
+    },
+    {
+      "id": "hsk2-course-l07-s15",
+      "type": "vocabulary",
+      "order": 15,
+      "title": {
+        "zh": "生词",
+        "en": "New Words"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 77,
+        "printed_page": 61
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "7-6",
+        "audio": {
+          "track_indicator": "7-6",
+          "available": true,
+          "asset_uri": "assets/audio/hsk2-course/lesson-07/7-6.mp3"
+        },
+        "entries": [
+          {
+            "id": "hsk2-course-l07-v011",
+            "item_number": 11,
+            "hanzi": "跑步",
+            "pinyin": "pǎobù",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "run"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 77,
+              "printed_page": 61
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l07-v012",
+            "item_number": 12,
+            "hanzi": "游泳",
+            "pinyin": "yóuyǒng",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "swim"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 77,
+              "printed_page": 61
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l07-v013",
+            "item_number": 13,
+            "hanzi": "游",
+            "pinyin": "yóu",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "swim"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 77,
+              "printed_page": 61
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l07-s16",
+      "type": "grammar",
+      "order": 16,
+      "title": {
+        "zh": "小语讲堂",
+        "en": "Xiaoyu’s Classroom"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 77,
+        "printed_page": 61
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "points": [
+          {
+            "id": "hsk2-course-l07-g03",
+            "number": 3,
+            "topic_zh": "状态补语（2）",
+            "topic_en": "Complement of State (2)",
+            "explanation_zh": "带状态补语的句子中，如果动词是离合词，需要重复动词性语素。如果动词有宾语，可以把宾语提前，或者重复动词。例如：",
+            "explanation_en": "In sentences with a complement of state: if the verb is a separable word, the verbal morpheme needs to be repeated; if the verb takes an object, the object can be placed before the verb or the verb can be repeated. For example:",
+            "examples": [
+              {
+                "id": "hsk2-course-l07-ge10",
+                "number": 1,
+                "hanzi": "我游泳游得不快。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 77,
+                  "printed_page": 61
+                }
+              },
+              {
+                "id": "hsk2-course-l07-ge11",
+                "number": 2,
+                "hanzi": "你篮球打得怎么样？",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 77,
+                  "printed_page": 61
+                }
+              },
+              {
+                "id": "hsk2-course-l07-ge12",
+                "number": 3,
+                "hanzi": "白家月写汉字写得很好看。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 77,
+                  "printed_page": 61
+                }
+              }
+            ],
+            "table": null,
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 77,
+              "printed_page": 61
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l07-s17",
+      "type": "exercise",
+      "order": 17,
+      "title": {
+        "zh": "完成对话",
+        "en": "Complete the dialogues"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 77,
+        "printed_page": 61
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk2-course-l07-ex08",
+            "number": 1,
+            "prompt_zh": "完成对话。",
+            "prompt_en": "Complete the dialogues.",
+            "exercise_type": "dialogue_completion",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk2-course-l07-ex08-i01",
+                "number": 1,
+                "prompt_zh": "A：安妮唱歌唱得好听吗？\nB：____。"
+              },
+              {
+                "id": "hsk2-course-l07-ex08-i02",
+                "number": 2,
+                "prompt_zh": "A：你足球踢得____？\nB：____。"
+              },
+              {
+                "id": "hsk2-course-l07-ex08-i03",
+                "number": 3,
+                "prompt_zh": "A：家月中文说得____？\nB：____。"
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 77,
+              "printed_page": 61
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l07-s18",
+      "type": "exercise",
+      "order": 18,
+      "title": {
+        "zh": "课文4",
+        "en": "Text 4"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 78,
+        "printed_page": 62
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk2-course-l07-ex09",
+            "number": 1,
+            "prompt_zh": "听两遍课文，判断正误。",
+            "prompt_en": "Listen to the text twice and decide if the statements are true or false.",
+            "exercise_type": "true_false",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk2-course-l07-ex09-i01",
+                "number": 1,
+                "prompt_zh": "陈天中非常喜欢运动。（ ）"
+              },
+              {
+                "id": "hsk2-course-l07-ex09-i02",
+                "number": 2,
+                "prompt_zh": "陈天中游泳游得不快。（ ）"
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 78,
+              "printed_page": 62
+            },
+            "audio": {
+              "track_indicator": "7-7",
+              "available": true,
+              "asset_uri": "assets/audio/hsk2-course/lesson-07/7-7.mp3"
+            }
+          }
+        ],
+        "context": {
+          "zh": "在房间，陈天中在写日记。",
+          "en": "In the room, Chen Tianzhong was writing in his diary."
+        }
+      }
+    },
+    {
+      "id": "hsk2-course-l07-s19",
+      "type": "text",
+      "order": 19,
+      "title": {
+        "zh": "课文4",
+        "en": "Text 4"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 78,
+        "printed_page": 62
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "subtype": "passage",
+        "context": {
+          "zh": "在房间，陈天中在写日记。",
+          "en": "In the room, Chen Tianzhong was writing in his diary."
+        },
+        "track_indicator": "7-7",
+        "audio": {
+          "track_indicator": "7-7",
+          "available": true,
+          "asset_uri": "assets/audio/hsk2-course/lesson-07/7-7.mp3"
+        },
+        "lines": [
+          {
+            "id": "hsk2-course-l07-t018",
+            "speaker": null,
+            "hanzi": "我的爱好是运动。",
+            "pinyin": "Wǒ de àihào shì yùndòng.",
+            "translation": "My hobby is doing sports.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 78,
+              "printed_page": 62
+            }
+          },
+          {
+            "id": "hsk2-course-l07-t019",
+            "speaker": null,
+            "hanzi": "从上小学开始，我每天都跟爸爸去运动。",
+            "pinyin": "Cóng shàng xiǎoxué kāishǐ, wǒ měi tiān dōu gēn bàba qù yùndòng.",
+            "translation": "Since primary school, I’ve been exercising with my dad every day.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 78,
+              "printed_page": 62
+            }
+          },
+          {
+            "id": "hsk2-course-l07-t020",
+            "speaker": null,
+            "hanzi": "现在我篮球打得很好，足球踢得不错，游泳游得也很快。",
+            "pinyin": "Xiànzài wǒ lánqiú dǎ de hěn hǎo, zúqiú tī de búcuò, yóuyǒng yóu de yě hěn kuài.",
+            "translation": "Now I play basketball very well, play football quite well, and swim very fast.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 78,
+              "printed_page": 62
+            }
+          },
+          {
+            "id": "hsk2-course-l07-t021",
+            "speaker": null,
+            "hanzi": "我一有时间就去运动。",
+            "pinyin": "Wǒ yì yǒu shíjiān jiù qù yùndòng.",
+            "translation": "Whenever I have time, I go out to play sports.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 78,
+              "printed_page": 62
+            }
+          }
+        ],
+        "comprehension_questions": [
+          {
+            "id": "hsk2-course-l07-q07",
+            "number": 1,
+            "question_zh": "陈天中篮球打得怎么样？（ ）",
+            "question_pinyin": null,
+            "options": [
+              {
+                "label": "A",
+                "text": "很好"
+              },
+              {
+                "label": "B",
+                "text": "不好"
+              },
+              {
+                "label": "C",
+                "text": "还可以"
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 78,
+              "printed_page": 62
+            }
+          },
+          {
+            "id": "hsk2-course-l07-q08",
+            "number": 2,
+            "question_zh": "陈天中一有时间就做什么？（ ）",
+            "question_pinyin": null,
+            "options": [
+              {
+                "label": "A",
+                "text": "运动"
+              },
+              {
+                "label": "B",
+                "text": "休息"
+              },
+              {
+                "label": "C",
+                "text": "跟爸爸出去"
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 78,
+              "printed_page": 62
+            }
+          }
+        ],
+        "comprehension_prompt": {
+          "zh": "朗读课文，读后选择正确答案。",
+          "en": "Read the text and then choose the correct answer."
+        }
+      }
+    },
+    {
+      "id": "hsk2-course-l07-s20",
+      "type": "vocabulary",
+      "order": 20,
+      "title": {
+        "zh": "生词",
+        "en": "New Words"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 78,
+        "printed_page": 62
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "7-8",
+        "audio": {
+          "track_indicator": "7-8",
+          "available": true,
+          "asset_uri": "assets/audio/hsk2-course/lesson-07/7-8.mp3"
+        },
+        "entries": [
+          {
+            "id": "hsk2-course-l07-v014",
+            "item_number": 14,
+            "hanzi": "爱好",
+            "pinyin": "àihào",
+            "part_of_speech": [
+              "n.",
+              "v."
+            ],
+            "definitions": {
+              "en": "hobby; be fond of"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 78,
+              "printed_page": 62
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l07-v015",
+            "item_number": 15,
+            "hanzi": "开始",
+            "pinyin": "kāishǐ",
+            "part_of_speech": [
+              "v.",
+              "n."
+            ],
+            "definitions": {
+              "en": "start; beginning"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 78,
+              "printed_page": 62
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l07-s21",
+      "type": "exercise",
+      "order": 21,
+      "title": {
+        "zh": "综合练习",
+        "en": "Comprehensive Exercises"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 78,
+        "printed_page": 62
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk2-course-l07-ex10",
+            "number": 1,
+            "prompt_zh": "选词填空。",
+            "prompt_en": "Choose the proper words to fill in the blanks.",
+            "exercise_type": "fill_in_the_blank",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk2-course-l07-ex10-i01",
+                "number": 1,
+                "prompt_zh": "你看过她____吗？游得怎么样？"
+              },
+              {
+                "id": "hsk2-course-l07-ex10-i02",
+                "number": 2,
+                "prompt_zh": "我们9点____上课，你别来晚了。"
+              },
+              {
+                "id": "hsk2-course-l07-ex10-i03",
+                "number": 3,
+                "prompt_zh": "你____跑得快不快？我想跟你一起去运动。"
+              },
+              {
+                "id": "hsk2-course-l07-ex10-i04",
+                "number": 4,
+                "prompt_zh": "A：你喜欢什么____？\nB：足球、篮球什么的都喜欢。"
+              },
+              {
+                "id": "hsk2-course-l07-ex10-i05",
+                "number": 5,
+                "prompt_zh": "A：你喜欢学中文吗？\nB：喜欢，我____8岁就开始学中文了。"
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 78,
+              "printed_page": 62
+            },
+            "word_bank": [
+              {
+                "label": "A",
+                "hanzi": "跑步"
+              },
+              {
+                "label": "B",
+                "hanzi": "运动"
+              },
+              {
+                "label": "C",
+                "hanzi": "从"
+              },
+              {
+                "label": "D",
+                "hanzi": "开始"
+              },
+              {
+                "label": "E",
+                "hanzi": "游泳"
+              }
+            ]
+          },
+          {
+            "id": "hsk2-course-l07-ex11",
+            "number": 2,
+            "prompt_zh": "用本课新学的词语和语言点描述图片。",
+            "prompt_en": "Describe the pictures using the newly-learned words and language points in this lesson.",
+            "exercise_type": "picture_description",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk2-course-l07-ex11-i01",
+                "number": 1,
+                "prompt_zh": "她喜欢画画，____。"
+              },
+              {
+                "id": "hsk2-course-l07-ex11-i02",
+                "number": 2,
+                "prompt_zh": "她____有时间就____。"
+              },
+              {
+                "id": "hsk2-course-l07-ex11-i03",
+                "number": 3,
+                "prompt_zh": "我的____是唱歌，一有时间我就去唱歌。"
+              },
+              {
+                "id": "hsk2-course-l07-ex11-i04",
+                "number": 4,
+                "prompt_zh": "你们____这里____前走，那边更漂亮。"
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 79,
+              "printed_page": 63
+            },
+            "visual": {
+              "available": false,
+              "note": "The printed pictures are not bundled."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l07-s22",
+      "type": "classroom_activity",
+      "order": 22,
+      "title": {
+        "zh": "课堂活动",
+        "en": "Classroom Activity"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 79,
+        "printed_page": 63
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "activity_title_zh": "小组调查",
+        "activity_title_en": "Group Survey",
+        "instructions_zh": "三人一组，互相询问喜欢什么运动、星期天做什么、做得怎么样，等等。完成下面的表格，然后向全班报告。尽可能使用本课所学生词和语法。",
+        "instructions_en": "Work in groups of three. Ask one another about the sports you like, what you usually do on Sundays, how well you do them, and so on. Complete the table below and present your findings to the whole class. Try to use the vocabulary and grammar learned in this lesson as much as possible.",
+        "table": {
+          "columns": [
+            null,
+            "姓名",
+            "喜欢的运动",
+            "星期天做什么",
+            "做得怎么样"
+          ],
+          "rows": [
+            [
+              "1",
+              null,
+              null,
+              null,
+              null
+            ],
+            [
+              "2",
+              null,
+              null,
+              null,
+              null
+            ]
+          ]
+        },
+        "example": "A：天中，你有什么爱好？\nB：我喜欢打篮球。\n……"
+      }
+    }
+  ]
+}

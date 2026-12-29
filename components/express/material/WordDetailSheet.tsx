@@ -93,7 +93,7 @@ export function WordDetailSheet({
   const selectedLessonHref = shown
     ? (shown.sourceHref ??
       (selectedOccurrences[0]
-        ? lessonSourceHref(Number(selectedOccurrences[0].lesson_number), String(selectedOccurrences[0].id))
+        ? lessonSourceHref(String(selectedOccurrences[0].id))
         : null))
     : null;
 
@@ -223,7 +223,7 @@ export function WordDetailSheet({
                 {text(shown.record.hanzi) ? (
                   <VocabularyExamples
                     hanzi={selectedHanzi}
-                    lessonNumber={shown.locator.lessonNumber}
+                    lessonId={shown.locator.lessonId}
                     pronunciation
                     hidden={compactSheet && !examplesPage}
                     tight={compactSheet}

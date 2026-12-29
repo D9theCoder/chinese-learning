@@ -1,0 +1,2202 @@
+{
+  "schema_version": "1.0.0",
+  "id": "hsk2-course-l06",
+  "book_id": "hsk2-course",
+  "lesson_number": 6,
+  "title": {
+    "zh": "小雪，生日快乐！",
+    "en": "Happy birthday, Xiaoxue!",
+    "pinyin": "Xiǎoxuě, shēngrì kuàilè!"
+  },
+  "source": {
+    "source_id": "hsk2-course-pdf",
+    "pdf_page_start": 62,
+    "pdf_page_end": 71,
+    "printed_page_start": 46,
+    "printed_page_end": 55
+  },
+  "extraction": {
+    "status": "completed",
+    "method": "ai_transcription_from_rendered_pages",
+    "extracted_date": "2026-12-29"
+  },
+  "sections": [
+    {
+      "id": "hsk2-course-l06-s01",
+      "type": "other",
+      "order": 1,
+      "title": {
+        "zh": "目标",
+        "en": "Objectives"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 62,
+        "printed_page": 46
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "objectives": [
+          {
+            "number": 1,
+            "zh": "能听懂并使用形容词重叠形式描述性质或状态。",
+            "en": "Be able to understand and use reduplicated adjectives to describe qualities or states."
+          },
+          {
+            "number": 2,
+            "zh": "掌握固定短语“什么的”的用法，能表达列举未尽的意思。",
+            "en": "Master the use of the set phrase “什么的” to express incomplete enumeration."
+          },
+          {
+            "number": 3,
+            "zh": "掌握结构助词“地”的用法，能描述动作进行的方式或状态。",
+            "en": "Master the use of the structural particle “地” to describe the manner or state in which an action is carried out."
+          },
+          {
+            "number": 4,
+            "zh": "了解中国人庆祝生日的习俗。",
+            "en": "Understand how Chinese people celebrate birthdays and their related customs."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l06-s02",
+      "type": "exercise",
+      "order": 2,
+      "title": {
+        "zh": "热身",
+        "en": "Warm-Up"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 62,
+        "printed_page": 46
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk2-course-l06-ex01",
+            "number": 1,
+            "prompt_zh": "给下面的词语选择对应的图片。",
+            "prompt_en": "Match the words with the pictures.",
+            "exercise_type": "picture_matching",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 62,
+              "printed_page": 46
+            },
+            "visual": {
+              "available": false,
+              "note": "The printed pictures are not bundled."
+            },
+            "word_bank": [
+              {
+                "label": "A",
+                "hanzi": "鱼",
+                "pinyin": "yú"
+              },
+              {
+                "label": "B",
+                "hanzi": "画笔",
+                "pinyin": "huàbǐ"
+              },
+              {
+                "label": "C",
+                "hanzi": "床",
+                "pinyin": "chuáng"
+              },
+              {
+                "label": "D",
+                "hanzi": "快乐",
+                "pinyin": "kuàilè"
+              }
+            ]
+          },
+          {
+            "id": "hsk2-course-l06-ex02",
+            "number": 2,
+            "prompt_zh": "给下面的词语选择对应的图片。",
+            "prompt_en": "Match the words/phrases with the pictures.",
+            "exercise_type": "picture_matching",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 62,
+              "printed_page": 46
+            },
+            "visual": {
+              "available": false,
+              "note": "The printed pictures are not bundled."
+            },
+            "word_bank": [
+              {
+                "label": "A",
+                "hanzi": "画画",
+                "pinyin": "huà huà"
+              },
+              {
+                "label": "B",
+                "hanzi": "过生日",
+                "pinyin": "guò shēngrì"
+              },
+              {
+                "label": "C",
+                "hanzi": "很舒服",
+                "pinyin": "hěn shūfu"
+              },
+              {
+                "label": "D",
+                "hanzi": "打开礼物",
+                "pinyin": "dǎkāi lǐwù"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l06-s03",
+      "type": "exercise",
+      "order": 3,
+      "title": {
+        "zh": "课文1",
+        "en": "Text 1"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 63,
+        "printed_page": 47
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk2-course-l06-ex03",
+            "number": 1,
+            "prompt_zh": "听两遍对话，选择正确答案。",
+            "prompt_en": "Listen to the dialogue twice and choose the correct answer.",
+            "exercise_type": "multiple_choice",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk2-course-l06-ex03-i01",
+                "number": 1,
+                "prompt_zh": "王一雪和刘明要准备什么礼物？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "画"
+                  },
+                  {
+                    "label": "B",
+                    "text": "衣服"
+                  },
+                  {
+                    "label": "C",
+                    "text": "画笔"
+                  }
+                ]
+              },
+              {
+                "id": "hsk2-course-l06-ex03-i02",
+                "number": 2,
+                "prompt_zh": "王一雪什么时候去买礼物？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "明天早上"
+                  },
+                  {
+                    "label": "B",
+                    "text": "明天上午"
+                  },
+                  {
+                    "label": "C",
+                    "text": "明天晚上"
+                  }
+                ]
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 63,
+              "printed_page": 47
+            },
+            "audio": {
+              "track_indicator": "6-1",
+              "available": true,
+              "asset_uri": "assets/audio/hsk2-course/lesson-06/6-1.mp3"
+            }
+          }
+        ],
+        "context": {
+          "zh": "在家里，刘明和王一雪在聊天儿。",
+          "en": "At home, Liu Ming and Wang Yixue were chatting."
+        }
+      }
+    },
+    {
+      "id": "hsk2-course-l06-s04",
+      "type": "text",
+      "order": 4,
+      "title": {
+        "zh": "课文1",
+        "en": "Text 1"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 63,
+        "printed_page": 47
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "subtype": "dialogue",
+        "context": {
+          "zh": "在家里，刘明和王一雪在聊天儿。",
+          "en": "At home, Liu Ming and Wang Yixue were chatting."
+        },
+        "track_indicator": "6-1",
+        "audio": {
+          "track_indicator": "6-1",
+          "available": true,
+          "asset_uri": "assets/audio/hsk2-course/lesson-06/6-1.mp3"
+        },
+        "lines": [
+          {
+            "id": "hsk2-course-l06-t001",
+            "speaker": "王一雪",
+            "hanzi": "明天就是女儿的生日了。",
+            "pinyin": "Míngtiān jiù shì nǚ’ér de shēngrì le.",
+            "translation": "Tomorrow is our daughter’s birthday.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 63,
+              "printed_page": 47
+            }
+          },
+          {
+            "id": "hsk2-course-l06-t002",
+            "speaker": "刘明",
+            "hanzi": "你不说，我还真忘了。我们给她准备个什么礼物呢？",
+            "pinyin": "Nǐ bù shuō, wǒ hái zhēn wàng le. Wǒmen gěi tā zhǔnbèi gè shénme lǐwù ne?",
+            "translation": "I would have totally forgotten if you hadn’t reminded me. What should we get her as a gift?",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 63,
+              "printed_page": 47
+            }
+          },
+          {
+            "id": "hsk2-course-l06-t003",
+            "speaker": "王一雪",
+            "hanzi": "她喜欢画画，你觉得画笔怎么样？",
+            "pinyin": "Tā xǐhuan huà huà, nǐ juéde huàbǐ zěnmeyàng?",
+            "translation": "She likes drawing. How about some color pens?",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 63,
+              "printed_page": 47
+            }
+          },
+          {
+            "id": "hsk2-course-l06-t004",
+            "speaker": "刘明",
+            "hanzi": "就送画笔吧！",
+            "pinyin": "Jiù sòng huàbǐ ba!",
+            "translation": "Let’s get her color pens!",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 63,
+              "printed_page": 47
+            }
+          },
+          {
+            "id": "hsk2-course-l06-t005",
+            "speaker": "王一雪",
+            "hanzi": "那我明天上午就去买。",
+            "pinyin": "Nà wǒ míngtiān shàngwǔ jiù qù mǎi.",
+            "translation": "I’ll go buy them tomorrow morning.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 63,
+              "printed_page": 47
+            }
+          },
+          {
+            "id": "hsk2-course-l06-t006",
+            "speaker": "刘明",
+            "hanzi": "好的！我再给她买个大大的生日蛋糕。",
+            "pinyin": "Hǎo de! Wǒ zài gěi tā mǎi gè dàdà de shēngrì dàngāo.",
+            "translation": "Sure! I’ll also get her a big birthday cake.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 63,
+              "printed_page": 47
+            }
+          }
+        ],
+        "comprehension_questions": [
+          {
+            "id": "hsk2-course-l06-q01",
+            "number": 1,
+            "question_zh": "明天是谁的生日？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 64,
+              "printed_page": 48
+            }
+          },
+          {
+            "id": "hsk2-course-l06-q02",
+            "number": 2,
+            "question_zh": "他们为什么觉得画笔是很好的礼物？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 64,
+              "printed_page": 48
+            }
+          }
+        ],
+        "comprehension_prompt": {
+          "zh": "分角色朗读对话，读后回答问题。",
+          "en": "Role-play the dialogue and then answer the questions."
+        }
+      }
+    },
+    {
+      "id": "hsk2-course-l06-s05",
+      "type": "vocabulary",
+      "order": 5,
+      "title": {
+        "zh": "生词",
+        "en": "New Words"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 63,
+        "printed_page": 47
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "6-2",
+        "audio": {
+          "track_indicator": "6-2",
+          "available": true,
+          "asset_uri": "assets/audio/hsk2-course/lesson-06/6-2.mp3"
+        },
+        "entries": [
+          {
+            "id": "hsk2-course-l06-v001",
+            "item_number": 1,
+            "hanzi": "生日",
+            "pinyin": "shēngrì",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "birthday"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 63,
+              "printed_page": 47
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l06-v002",
+            "item_number": 2,
+            "hanzi": "忘",
+            "pinyin": "wàng",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "forget"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 63,
+              "printed_page": 47
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l06-v003",
+            "item_number": 3,
+            "hanzi": "画",
+            "pinyin": "huà",
+            "part_of_speech": [
+              "v.",
+              "n."
+            ],
+            "definitions": {
+              "en": "draw; painting"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 63,
+              "printed_page": 47
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l06-v004",
+            "item_number": 4,
+            "hanzi": "画笔",
+            "pinyin": "huàbǐ",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "color pen; paintbrush"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 63,
+              "printed_page": 47
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l06-v005",
+            "item_number": 5,
+            "hanzi": "蛋糕",
+            "pinyin": "dàngāo",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "cake"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 63,
+              "printed_page": 47
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l06-s06",
+      "type": "grammar",
+      "order": 6,
+      "title": {
+        "zh": "小语讲堂",
+        "en": "Xiaoyu’s Classroom"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 64,
+        "printed_page": 48
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "points": [
+          {
+            "id": "hsk2-course-l06-g01",
+            "number": 1,
+            "topic_zh": "形容词重叠",
+            "topic_en": "Adjective Reduplication",
+            "explanation_zh": "单音节形容词“A”的重叠形式为“AA”，双音节形容词“AB”的重叠形式一般为“AABB”。形容词重叠表示程度深或者表达喜爱的情感。例如：",
+            "explanation_en": "The reduplicated form of a monosyllabic adjective “A” is “AA”, while the reduplicated form of a disyllabic adjective “AB” is generally “AABB”. Adjective reduplication is often used to intensify the degree of the adjective or to express feelings of fondness or affection. For example:",
+            "examples": [
+              {
+                "id": "hsk2-course-l06-ge01",
+                "number": 1,
+                "hanzi": "我再给她买个大大的生日蛋糕。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 64,
+                  "printed_page": 48
+                }
+              },
+              {
+                "id": "hsk2-course-l06-ge02",
+                "number": 2,
+                "hanzi": "这只猫小小的，真让人喜欢。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 64,
+                  "printed_page": 48
+                }
+              },
+              {
+                "id": "hsk2-course-l06-ge03",
+                "number": 3,
+                "hanzi": "一雪的女儿每天都漂漂亮亮的。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 64,
+                  "printed_page": 48
+                }
+              }
+            ],
+            "table": null,
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 64,
+              "printed_page": 48
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l06-s07",
+      "type": "exercise",
+      "order": 7,
+      "title": {
+        "zh": "完成对话",
+        "en": "Complete the dialogues"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 64,
+        "printed_page": 48
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk2-course-l06-ex04",
+            "number": 1,
+            "prompt_zh": "完成对话。",
+            "prompt_en": "Complete the dialogues.",
+            "exercise_type": "dialogue_completion",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk2-course-l06-ex04-i01",
+                "number": 1,
+                "prompt_zh": "A：今天买的苹果____。\nB：我吃了一个，也很好吃。"
+              },
+              {
+                "id": "hsk2-course-l06-ex04-i02",
+                "number": 2,
+                "prompt_zh": "A：这家饭店的饺子____，我一次能吃二十个。\nB：吃吧，我知道你爱吃饺子。"
+              },
+              {
+                "id": "hsk2-course-l06-ex04-i03",
+                "number": 3,
+                "prompt_zh": "A：这几天你在家____休息，别出去了。\nB：好的，我也觉得太累了。"
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 64,
+              "printed_page": 48
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l06-s08",
+      "type": "exercise",
+      "order": 8,
+      "title": {
+        "zh": "课文2",
+        "en": "Text 2"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 64,
+        "printed_page": 48
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk2-course-l06-ex05",
+            "number": 1,
+            "prompt_zh": "听两遍对话，选择正确答案。",
+            "prompt_en": "Listen to the dialogue twice and choose the correct answer.",
+            "exercise_type": "multiple_choice",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk2-course-l06-ex05-i01",
+                "number": 1,
+                "prompt_zh": "刘小雪想画什么？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "黑色的狗"
+                  },
+                  {
+                    "label": "B",
+                    "text": "黑色的猫"
+                  },
+                  {
+                    "label": "C",
+                    "text": "白色的衣服"
+                  }
+                ]
+              },
+              {
+                "id": "hsk2-course-l06-ex05-i02",
+                "number": 2,
+                "prompt_zh": "刘小明想画什么？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "爸爸"
+                  },
+                  {
+                    "label": "B",
+                    "text": "妈妈"
+                  },
+                  {
+                    "label": "C",
+                    "text": "姐姐"
+                  }
+                ]
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 64,
+              "printed_page": 48
+            },
+            "audio": {
+              "track_indicator": "6-3",
+              "available": true,
+              "asset_uri": "assets/audio/hsk2-course/lesson-06/6-3.mp3"
+            }
+          }
+        ],
+        "context": {
+          "zh": "在客厅，刘明一家人在聊天儿。",
+          "en": "In the living room, Liu Ming and his family were chatting."
+        }
+      }
+    },
+    {
+      "id": "hsk2-course-l06-s09",
+      "type": "text",
+      "order": 9,
+      "title": {
+        "zh": "课文2",
+        "en": "Text 2"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 65,
+        "printed_page": 49
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "subtype": "dialogue",
+        "context": {
+          "zh": "在客厅，刘明一家人在聊天儿。",
+          "en": "In the living room, Liu Ming and his family were chatting."
+        },
+        "track_indicator": "6-3",
+        "audio": {
+          "track_indicator": "6-3",
+          "available": true,
+          "asset_uri": "assets/audio/hsk2-course/lesson-06/6-3.mp3"
+        },
+        "lines": [
+          {
+            "id": "hsk2-course-l06-t007",
+            "speaker": "刘明",
+            "hanzi": "小雪，生日快乐！",
+            "pinyin": "Xiǎoxuě, shēngrì kuàilè!",
+            "translation": "Happy birthday, Xiaoxue!",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 65,
+              "printed_page": 49
+            }
+          },
+          {
+            "id": "hsk2-course-l06-t008",
+            "speaker": "刘小明",
+            "hanzi": "姐姐，生日快乐！",
+            "pinyin": "Jiějie, shēngrì kuàilè!",
+            "translation": "Happy birthday, sister!",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 65,
+              "printed_page": 49
+            }
+          },
+          {
+            "id": "hsk2-course-l06-t009",
+            "speaker": "王一雪",
+            "hanzi": "小雪，这是爸爸、妈妈送你的礼物。",
+            "pinyin": "Xiǎoxuě, zhè shì bàba, māma sòng nǐ de lǐwù.",
+            "translation": "Xiaoxue, here’s a gift from dad and mom.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 65,
+              "printed_page": 49
+            }
+          },
+          {
+            "id": "hsk2-course-l06-t010",
+            "speaker": "刘明",
+            "hanzi": "你打开看看喜欢不喜欢。",
+            "pinyin": "Nǐ dǎkāi kànkan xǐhuan bu xǐhuan.",
+            "translation": "Go ahead and open it—see if you like it.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 65,
+              "printed_page": 49
+            }
+          },
+          {
+            "id": "hsk2-course-l06-t011",
+            "speaker": "刘小雪",
+            "hanzi": "画笔！我很喜欢！",
+            "pinyin": "Huàbǐ! Wǒ hěn xǐhuan!",
+            "translation": "Color pens! I love them!",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 65,
+              "printed_page": 49
+            }
+          },
+          {
+            "id": "hsk2-course-l06-t012",
+            "speaker": "王一雪",
+            "hanzi": "那你想画点儿什么？",
+            "pinyin": "Nà nǐ xiǎng huà diǎnr shénme?",
+            "translation": "What would you like to draw?",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 65,
+              "printed_page": 49
+            }
+          },
+          {
+            "id": "hsk2-course-l06-t013",
+            "speaker": "刘小雪",
+            "hanzi": "画我们的家！有爸爸、妈妈、弟弟，还有黑色的狗、白色的猫什么的。",
+            "pinyin": "Huà wǒmen de jiā! Yǒu bàba, māma, dìdi, hái yǒu hēisè de gǒu, báisè de māo shénmede.",
+            "translation": "Our home! With dad, mom, my little brother, and our black dog, white cat, and all the others.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 65,
+              "printed_page": 49
+            }
+          },
+          {
+            "id": "hsk2-course-l06-t014",
+            "speaker": "刘小明",
+            "hanzi": "那我要画一个穿白色衣服的姐姐。",
+            "pinyin": "Nà wǒ yào huà yí gè chuān báisè yīfu de jiějie.",
+            "translation": "Then I’ll draw a sister in white clothes.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 65,
+              "printed_page": 49
+            }
+          }
+        ],
+        "comprehension_questions": [
+          {
+            "id": "hsk2-course-l06-q03",
+            "number": 1,
+            "question_zh": "爸爸、妈妈送了小雪什么礼物？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 65,
+              "printed_page": 49
+            }
+          },
+          {
+            "id": "hsk2-course-l06-q04",
+            "number": 2,
+            "question_zh": "小雪喜欢这个礼物吗？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 65,
+              "printed_page": 49
+            }
+          }
+        ],
+        "comprehension_prompt": {
+          "zh": "分角色朗读对话，读后回答问题。",
+          "en": "Role-play the dialogue and then answer the questions."
+        }
+      }
+    },
+    {
+      "id": "hsk2-course-l06-s10",
+      "type": "vocabulary",
+      "order": 10,
+      "title": {
+        "zh": "生词",
+        "en": "New Words"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 65,
+        "printed_page": 49
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "6-4",
+        "audio": {
+          "track_indicator": "6-4",
+          "available": true,
+          "asset_uri": "assets/audio/hsk2-course/lesson-06/6-4.mp3"
+        },
+        "entries": [
+          {
+            "id": "hsk2-course-l06-v006",
+            "item_number": 6,
+            "hanzi": "快乐",
+            "pinyin": "kuàilè",
+            "part_of_speech": [
+              "adj."
+            ],
+            "definitions": {
+              "en": "happy"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 65,
+              "printed_page": 49
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l06-v007",
+            "item_number": 7,
+            "hanzi": "打开",
+            "pinyin": "dǎkāi",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "open"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 65,
+              "printed_page": 49
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l06-s11",
+      "type": "grammar",
+      "order": 11,
+      "title": {
+        "zh": "小语讲堂",
+        "en": "Xiaoyu’s Classroom"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 66,
+        "printed_page": 50
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "points": [
+          {
+            "id": "hsk2-course-l06-g02",
+            "number": 2,
+            "topic_zh": "固定短语“什么的”",
+            "topic_en": "Set Phrase “什么的”",
+            "explanation_zh": "固定短语“什么的”表示“……之类”的意思。基本结构：……什么的。例如：",
+            "explanation_en": "The set phrase “什么的” indicates “and so on” or “and the like”. Basic structure: ……什么的. For example:",
+            "examples": [
+              {
+                "id": "hsk2-course-l06-ge04",
+                "number": 1,
+                "hanzi": "画我们的家！有爸爸、妈妈、弟弟，还有黑色的狗、白色的猫什么的。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 66,
+                  "printed_page": 50
+                }
+              },
+              {
+                "id": "hsk2-course-l06-ge05",
+                "number": 2,
+                "hanzi": "桌子上有电脑、杯子、书和画笔什么的。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 66,
+                  "printed_page": 50
+                }
+              },
+              {
+                "id": "hsk2-course-l06-ge06",
+                "number": 3,
+                "hanzi": "她拿来了一些水、面包和苹果什么的。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 66,
+                  "printed_page": 50
+                }
+              }
+            ],
+            "table": null,
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 66,
+              "printed_page": 50
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l06-s12",
+      "type": "exercise",
+      "order": 12,
+      "title": {
+        "zh": "完成对话",
+        "en": "Complete the dialogues"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 66,
+        "printed_page": 50
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk2-course-l06-ex06",
+            "number": 1,
+            "prompt_zh": "完成对话。",
+            "prompt_en": "Complete the dialogues.",
+            "exercise_type": "dialogue_completion",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk2-course-l06-ex06-i01",
+                "number": 1,
+                "prompt_zh": "A：你爱吃什么？\nB：____，我都爱吃。"
+              },
+              {
+                "id": "hsk2-course-l06-ex06-i02",
+                "number": 2,
+                "prompt_zh": "A：那间教室里有些什么？\nB：____。"
+              },
+              {
+                "id": "hsk2-course-l06-ex06-i03",
+                "number": 3,
+                "prompt_zh": "A：休息的时候，你喜欢做些什么？\nB：____。"
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 66,
+              "printed_page": 50
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l06-s13",
+      "type": "exercise",
+      "order": 13,
+      "title": {
+        "zh": "课文3",
+        "en": "Text 3"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 66,
+        "printed_page": 50
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk2-course-l06-ex07",
+            "number": 1,
+            "prompt_zh": "听两遍对话，选择正确答案。",
+            "prompt_en": "Listen to the dialogue twice and choose the correct answer.",
+            "exercise_type": "multiple_choice",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk2-course-l06-ex07-i01",
+                "number": 1,
+                "prompt_zh": "今天的东西都是谁爱吃的？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "爸爸"
+                  },
+                  {
+                    "label": "B",
+                    "text": "妈妈"
+                  },
+                  {
+                    "label": "C",
+                    "text": "小雪"
+                  }
+                ]
+              },
+              {
+                "id": "hsk2-course-l06-ex07-i02",
+                "number": 2,
+                "prompt_zh": "他们吃完饭要做什么？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "休息"
+                  },
+                  {
+                    "label": "B",
+                    "text": "买蛋糕"
+                  },
+                  {
+                    "label": "C",
+                    "text": "出去玩"
+                  }
+                ]
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 66,
+              "printed_page": 50
+            },
+            "audio": {
+              "track_indicator": "6-5",
+              "available": true,
+              "asset_uri": "assets/audio/hsk2-course/lesson-06/6-5.mp3"
+            }
+          }
+        ],
+        "context": {
+          "zh": "在客厅，刘明一家人在给刘小雪过生日。",
+          "en": "In the living room, Liu Ming and his family were celebrating Liu Xiaoxue’s birthday."
+        }
+      }
+    },
+    {
+      "id": "hsk2-course-l06-s14",
+      "type": "text",
+      "order": 14,
+      "title": {
+        "zh": "课文3",
+        "en": "Text 3"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 67,
+        "printed_page": 51
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "subtype": "dialogue",
+        "context": {
+          "zh": "在客厅，刘明一家人在给刘小雪过生日。",
+          "en": "In the living room, Liu Ming and his family were celebrating Liu Xiaoxue’s birthday."
+        },
+        "track_indicator": "6-5",
+        "audio": {
+          "track_indicator": "6-5",
+          "available": true,
+          "asset_uri": "assets/audio/hsk2-course/lesson-06/6-5.mp3"
+        },
+        "lines": [
+          {
+            "id": "hsk2-course-l06-t015",
+            "speaker": "刘明",
+            "hanzi": "小雪，看看今天有什么好吃的。",
+            "pinyin": "Xiǎoxuě, kànkan jīntiān yǒu shénme hǎochī de.",
+            "translation": "Xiaoxue, take a look at all the delicious food we have today.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 67,
+              "printed_page": 51
+            }
+          },
+          {
+            "id": "hsk2-course-l06-t016",
+            "speaker": "刘小雪",
+            "hanzi": "长长的面条儿，大大的蛋糕。",
+            "pinyin": "Chángcháng de miàntiáor, dàdà de dàngāo.",
+            "translation": "Long noodles and a big cake.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 67,
+              "printed_page": 51
+            }
+          },
+          {
+            "id": "hsk2-course-l06-t017",
+            "speaker": "刘明",
+            "hanzi": "你看，还有鱼啊肉啊什么的，都是你喜欢吃的。",
+            "pinyin": "Nǐ kàn, hái yǒu yú a ròu a shénmede, dōu shì nǐ xǐhuan chī de.",
+            "translation": "Look, there’s fish, meat, and other dishes too. They’re all your favorites.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 67,
+              "printed_page": 51
+            }
+          },
+          {
+            "id": "hsk2-course-l06-t018",
+            "speaker": "刘小雪",
+            "hanzi": "谢谢爸爸、妈妈！",
+            "pinyin": "Xièxie bàba, māma!",
+            "translation": "Thank you, Dad and Mom!",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 67,
+              "printed_page": 51
+            }
+          },
+          {
+            "id": "hsk2-course-l06-t019",
+            "speaker": "王一雪",
+            "hanzi": "快去叫弟弟过来吃饭吧，吃完饭我们还要出去玩呢。",
+            "pinyin": "Kuài qù jiào dìdi guòlái chī fàn ba, chīwán fàn wǒmen hái yào chūqù wán ne.",
+            "translation": "Go call your little brother to come and eat. After dinner, we’ll go out and have some fun!",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 67,
+              "printed_page": 51
+            }
+          },
+          {
+            "id": "hsk2-course-l06-t020",
+            "speaker": "刘小雪",
+            "hanzi": "过生日真好啊！",
+            "pinyin": "Guò shēngrì zhēn hǎo a!",
+            "translation": "Birthdays are so wonderful!",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 67,
+              "printed_page": 51
+            }
+          },
+          {
+            "id": "hsk2-course-l06-t021",
+            "speaker": "王一雪",
+            "hanzi": "是的，过生日就要吃好吃的，还要高高兴兴地玩。",
+            "pinyin": "Shì de, guò shēngrì jiù yào chī hǎochī de, hái yào gāogāoxìngxìng de wán.",
+            "translation": "That’s right! On your birthday, you should enjoy good food and have lots of fun.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 67,
+              "printed_page": 51
+            }
+          }
+        ],
+        "comprehension_questions": [
+          {
+            "id": "hsk2-course-l06-q05",
+            "number": 1,
+            "question_zh": "刘明和王一雪准备了哪些吃的？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 67,
+              "printed_page": 51
+            }
+          },
+          {
+            "id": "hsk2-course-l06-q06",
+            "number": 2,
+            "question_zh": "刘小雪为什么觉得过生日真好？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 67,
+              "printed_page": 51
+            }
+          }
+        ],
+        "notes": [
+          {
+            "zh": "中国人过生日的时候一般要吃面条儿，因为面条儿长长的，寓意“长寿”。",
+            "en": "When celebrating birthdays, Chinese people usually eat noodles, as their length symbolizes longevity."
+          }
+        ],
+        "comprehension_prompt": {
+          "zh": "分角色朗读对话，读后回答问题。",
+          "en": "Role-play the dialogue and then answer the questions."
+        }
+      }
+    },
+    {
+      "id": "hsk2-course-l06-s15",
+      "type": "vocabulary",
+      "order": 15,
+      "title": {
+        "zh": "生词",
+        "en": "New Words"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 67,
+        "printed_page": 51
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "6-6",
+        "audio": {
+          "track_indicator": "6-6",
+          "available": true,
+          "asset_uri": "assets/audio/hsk2-course/lesson-06/6-6.mp3"
+        },
+        "entries": [
+          {
+            "id": "hsk2-course-l06-v008",
+            "item_number": 8,
+            "hanzi": "长",
+            "pinyin": "cháng",
+            "part_of_speech": [
+              "adj."
+            ],
+            "definitions": {
+              "en": "long"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 67,
+              "printed_page": 51
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l06-v009",
+            "item_number": 9,
+            "hanzi": "鱼",
+            "pinyin": "yú",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "fish"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 67,
+              "printed_page": 51
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l06-v010",
+            "item_number": 10,
+            "hanzi": "肉",
+            "pinyin": "ròu",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "meat"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 67,
+              "printed_page": 51
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l06-v011",
+            "item_number": 11,
+            "hanzi": "过",
+            "pinyin": "guò",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "spend time"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 67,
+              "printed_page": 51
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l06-v012",
+            "item_number": 12,
+            "hanzi": "地",
+            "pinyin": "de",
+            "part_of_speech": [
+              "part."
+            ],
+            "definitions": {
+              "en": "used with an adverb or adverbial phrase"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 67,
+              "printed_page": 51
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l06-s16",
+      "type": "grammar",
+      "order": 16,
+      "title": {
+        "zh": "小语讲堂",
+        "en": "Xiaoyu’s Classroom"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 67,
+        "printed_page": 51
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "points": [
+          {
+            "id": "hsk2-course-l06-g03",
+            "number": 3,
+            "topic_zh": "结构助词“地”",
+            "topic_en": "Structural Particle “地”",
+            "explanation_zh": "结构助词“地”一般用在形容词和动词中间，表示动作行为的状态或方式。例如：",
+            "explanation_en": "The structural particle “地” is generally placed between an adjective and a verb to indicate the manner or state in which an action is performed. For example:",
+            "examples": [
+              {
+                "id": "hsk2-course-l06-ge07",
+                "number": 1,
+                "hanzi": "过生日就要吃好吃的，还要高高兴兴地玩。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 68,
+                  "printed_page": 52
+                }
+              },
+              {
+                "id": "hsk2-course-l06-ge08",
+                "number": 2,
+                "hanzi": "老师早早地到了教室。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 68,
+                  "printed_page": 52
+                }
+              },
+              {
+                "id": "hsk2-course-l06-ge09",
+                "number": 3,
+                "hanzi": "爸爸很快地吃完早饭，就去上班了。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 68,
+                  "printed_page": 52
+                }
+              }
+            ],
+            "table": null,
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 67,
+              "printed_page": 51
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l06-s17",
+      "type": "exercise",
+      "order": 17,
+      "title": {
+        "zh": "完成对话",
+        "en": "Complete the dialogues"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 68,
+        "printed_page": 52
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk2-course-l06-ex08",
+            "number": 1,
+            "prompt_zh": "完成对话。",
+            "prompt_en": "Complete the dialogues.",
+            "exercise_type": "dialogue_completion",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk2-course-l06-ex08-i01",
+                "number": 1,
+                "prompt_zh": "A：你姐姐去哪儿了？\nB：她生病了，____回房间休息了。（早）"
+              },
+              {
+                "id": "hsk2-course-l06-ex08-i02",
+                "number": 2,
+                "prompt_zh": "A：你回家____睡一觉，明天也别来上班了。（好）\nB：好的，您也别太累了。"
+              },
+              {
+                "id": "hsk2-course-l06-ex08-i03",
+                "number": 3,
+                "prompt_zh": "A：小明喜欢你送的礼物吗？\nB：喜欢，他拿到礼物____说：“这个礼物太好了！”（高兴）"
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 68,
+              "printed_page": 52
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l06-s18",
+      "type": "exercise",
+      "order": 18,
+      "title": {
+        "zh": "课文4",
+        "en": "Text 4"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 68,
+        "printed_page": 52
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk2-course-l06-ex09",
+            "number": 1,
+            "prompt_zh": "听两遍课文，判断正误。",
+            "prompt_en": "Listen to the text twice and decide if the statements are true or false.",
+            "exercise_type": "true_false",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk2-course-l06-ex09-i01",
+                "number": 1,
+                "prompt_zh": "女儿学会做面条儿了。（ ）"
+              },
+              {
+                "id": "hsk2-course-l06-ex09-i02",
+                "number": 2,
+                "prompt_zh": "王一雪今天高高兴兴地过了个生日。（ ）"
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 68,
+              "printed_page": 52
+            },
+            "audio": {
+              "track_indicator": "6-7",
+              "available": true,
+              "asset_uri": "assets/audio/hsk2-course/lesson-06/6-7.mp3"
+            }
+          }
+        ],
+        "context": {
+          "zh": "在房间，王一雪在写日记。",
+          "en": "In the room, Wang Yixue was writing in her diary."
+        }
+      }
+    },
+    {
+      "id": "hsk2-course-l06-s19",
+      "type": "text",
+      "order": 19,
+      "title": {
+        "zh": "课文4",
+        "en": "Text 4"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 68,
+        "printed_page": 52
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "subtype": "passage",
+        "context": {
+          "zh": "在房间，王一雪在写日记。",
+          "en": "In the room, Wang Yixue was writing in her diary."
+        },
+        "track_indicator": "6-7",
+        "audio": {
+          "track_indicator": "6-7",
+          "available": true,
+          "asset_uri": "assets/audio/hsk2-course/lesson-06/6-7.mp3"
+        },
+        "lines": [
+          {
+            "id": "hsk2-course-l06-t022",
+            "speaker": null,
+            "hanzi": "今天是女儿的生日。",
+            "pinyin": "Jīntiān shì nǚ’ér de shēngrì.",
+            "translation": "Today was our daughter’s birthday.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 68,
+              "printed_page": 52
+            }
+          },
+          {
+            "id": "hsk2-course-l06-t023",
+            "speaker": null,
+            "hanzi": "我们买了蛋糕，做了面条儿，还做了鱼啊肉啊什么的。",
+            "pinyin": "Wǒmen mǎile dàngāo, zuòle miàntiáor, hái zuòle yú a ròu a shénmede.",
+            "translation": "We bought a cake, made noodles, and prepared dishes such as fish, meat, and others.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 68,
+              "printed_page": 52
+            }
+          },
+          {
+            "id": "hsk2-course-l06-t024",
+            "speaker": null,
+            "hanzi": "吃完晚饭，一家人去看了个电影。",
+            "pinyin": "Chīwán wǎnfàn, yì jiā rén qù kànle gè diànyǐng.",
+            "translation": "After dinner, our whole family went to watch a movie.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 68,
+              "printed_page": 52
+            }
+          },
+          {
+            "id": "hsk2-course-l06-t025",
+            "speaker": null,
+            "hanzi": "回家后，孩子们早早地就上床了。",
+            "pinyin": "Huí jiā hòu, háizimen zǎozǎo de jiù shàng chuáng le.",
+            "translation": "When we got home, the children went to bed early.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 68,
+              "printed_page": 52
+            }
+          },
+          {
+            "id": "hsk2-course-l06-t026",
+            "speaker": null,
+            "hanzi": "明天不上学，他们说要舒舒服服地睡一觉，让我们晚点儿叫他们起床。",
+            "pinyin": "Míngtiān bú shàngxué, tāmen shuō yào shūshūfúfú de shuì yí jiào, ràng wǒmen wǎn diǎnr jiào tāmen qǐchuáng.",
+            "translation": "Since there’s no school tomorrow, they said they wanted to sleep soundly and comfortably, and asked us to wake them up later.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 68,
+              "printed_page": 52
+            }
+          },
+          {
+            "id": "hsk2-course-l06-t027",
+            "speaker": null,
+            "hanzi": "这是很忙、很累，但很快乐的一天。",
+            "pinyin": "Zhè shì hěn máng, hěn lèi, dàn hěn kuàilè de yì tiān.",
+            "translation": "It was a busy and tiring day, but full of joy.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 68,
+              "printed_page": 52
+            }
+          }
+        ],
+        "comprehension_questions": [
+          {
+            "id": "hsk2-course-l06-q07",
+            "number": 1,
+            "question_zh": "今天他们一起做什么了？（ ）",
+            "question_pinyin": null,
+            "options": [
+              {
+                "label": "A",
+                "text": "看电影"
+              },
+              {
+                "label": "B",
+                "text": "做蛋糕"
+              },
+              {
+                "label": "C",
+                "text": "出去吃饭"
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 69,
+              "printed_page": 53
+            }
+          },
+          {
+            "id": "hsk2-course-l06-q08",
+            "number": 2,
+            "question_zh": "孩子们明天为什么要晚点儿起床？（ ）",
+            "question_pinyin": null,
+            "options": [
+              {
+                "label": "A",
+                "text": "太累了"
+              },
+              {
+                "label": "B",
+                "text": "不上学"
+              },
+              {
+                "label": "C",
+                "text": "过生日"
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 69,
+              "printed_page": 53
+            }
+          }
+        ],
+        "comprehension_prompt": {
+          "zh": "朗读课文，读后选择正确答案。",
+          "en": "Read the text and then choose the correct answer."
+        }
+      }
+    },
+    {
+      "id": "hsk2-course-l06-s20",
+      "type": "vocabulary",
+      "order": 20,
+      "title": {
+        "zh": "生词",
+        "en": "New Words"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 68,
+        "printed_page": 52
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "6-8",
+        "audio": {
+          "track_indicator": "6-8",
+          "available": true,
+          "asset_uri": "assets/audio/hsk2-course/lesson-06/6-8.mp3"
+        },
+        "entries": [
+          {
+            "id": "hsk2-course-l06-v013",
+            "item_number": 13,
+            "hanzi": "床",
+            "pinyin": "chuáng",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "bed"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 68,
+              "printed_page": 52
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l06-v014",
+            "item_number": 14,
+            "hanzi": "舒服",
+            "pinyin": "shūfu",
+            "part_of_speech": [
+              "adj."
+            ],
+            "definitions": {
+              "en": "comfortable"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 68,
+              "printed_page": 52
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l06-s21",
+      "type": "exercise",
+      "order": 21,
+      "title": {
+        "zh": "综合练习",
+        "en": "Comprehensive Exercises"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 69,
+        "printed_page": 53
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk2-course-l06-ex10",
+            "number": 1,
+            "prompt_zh": "选词填空。",
+            "prompt_en": "Choose the proper words to fill in the blanks.",
+            "exercise_type": "fill_in_the_blank",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk2-course-l06-ex10-i01",
+                "number": 1,
+                "prompt_zh": "明天10点去小雪家，你别____了。"
+              },
+              {
+                "id": "hsk2-course-l06-ex10-i02",
+                "number": 2,
+                "prompt_zh": "衣服在____上，你看看想穿哪一件？"
+              },
+              {
+                "id": "hsk2-course-l06-ex10-i03",
+                "number": 3,
+                "prompt_zh": "看，这是我妹妹____的，漂亮不漂亮？"
+              },
+              {
+                "id": "hsk2-course-l06-ex10-i04",
+                "number": 4,
+                "prompt_zh": "A：这是什么？\nB：送你的礼物，快____看看。"
+              },
+              {
+                "id": "hsk2-course-l06-ex10-i05",
+                "number": 5,
+                "prompt_zh": "A：今天我过了一个非常____的生日，谢谢爸爸、妈妈！\nB：不客气！我们都很爱你！"
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 69,
+              "printed_page": 53
+            },
+            "word_bank": [
+              {
+                "label": "A",
+                "hanzi": "忘"
+              },
+              {
+                "label": "B",
+                "hanzi": "快乐"
+              },
+              {
+                "label": "C",
+                "hanzi": "打开"
+              },
+              {
+                "label": "D",
+                "hanzi": "画"
+              },
+              {
+                "label": "E",
+                "hanzi": "床"
+              }
+            ]
+          },
+          {
+            "id": "hsk2-course-l06-ex11",
+            "number": 2,
+            "prompt_zh": "用本课新学的词语和语言点描述图片。",
+            "prompt_en": "Describe the pictures using the newly-learned words and language points in this lesson.",
+            "exercise_type": "picture_description",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk2-course-l06-ex11-i01",
+                "number": 1,
+                "prompt_zh": "大家高高兴兴地给他____。"
+              },
+              {
+                "id": "hsk2-course-l06-ex11-i02",
+                "number": 2,
+                "prompt_zh": "桌子上有电脑、杯子____。"
+              },
+              {
+                "id": "hsk2-course-l06-ex11-i03",
+                "number": 3,
+                "prompt_zh": "爷爷过生日，爸爸给他做了____的面条儿。"
+              },
+              {
+                "id": "hsk2-course-l06-ex11-i04",
+                "number": 4,
+                "prompt_zh": "下班了，他____在家休息。"
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 69,
+              "printed_page": 53
+            },
+            "visual": {
+              "available": false,
+              "note": "The printed pictures are not bundled."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l06-s22",
+      "type": "classroom_activity",
+      "order": 22,
+      "title": {
+        "zh": "课堂活动",
+        "en": "Classroom Activity"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 70,
+        "printed_page": 54
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "activity_title_zh": "角色扮演",
+        "activity_title_en": "Role-Play",
+        "instructions_zh": "三人一组，一人扮演过生日的人，两人扮演朋友，三人一起庆祝生日。朋友们说生日祝福、送礼物、问生日愿望。过生日的人表达想吃什么、想去哪儿玩，等等。尽可能使用本课所学生词和语法。",
+        "instructions_en": "Work in groups of three. One student plays the birthday person, and the other two play friends. The three celebrate the birthday together. The friends give birthday wishes, present gifts, and ask about the birthday person’s wishes. The birthday person talks about what they’d like to eat, where they want to go, and other ideas. Try to use the vocabulary and grammar learned in this lesson as much as possible.",
+        "example": "A：明明，今天是你的生日！\nB：生日快乐！\n……"
+      }
+    },
+    {
+      "id": "hsk2-course-l06-s23",
+      "type": "other",
+      "order": 23,
+      "title": {
+        "zh": "小语的彩蛋",
+        "en": "Xiaoyu’s Bonus Content"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 70,
+        "printed_page": 54
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "topic_zh": "生日特色食物",
+        "topic_en": "Special Foods for Birthdays",
+        "video": {
+          "track_indicator": "6-1",
+          "available": false,
+          "asset_uri": null,
+          "note": "The printed page links to a video that is not bundled."
+        }
+      }
+    },
+    {
+      "id": "hsk2-course-l06-s24",
+      "type": "summary",
+      "order": 24,
+      "title": {
+        "zh": "学习小结",
+        "en": "Learning Summary"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 71,
+        "printed_page": 55
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": [
+          "The page prints 'remenbered' for 'remembered' in the vocabulary-learning table; the standard heading is stored with the correct spelling."
+        ]
+      },
+      "content": {
+        "intro_zh": "4~6课我的学习情况：",
+        "intro_en": "My learning performance from Lessons 4–6:",
+        "vocabulary_learning": {
+          "title_zh": "词语学习",
+          "title_en": "Vocabulary Learning",
+          "rows": [
+            {
+              "zh": "我已经记住并会使用的词语",
+              "en": "The words I have remembered and can use"
+            },
+            {
+              "zh": "我还没记住的词语",
+              "en": "The words I haven’t remembered"
+            }
+          ]
+        },
+        "checklist_title_zh": "我理解并会用",
+        "checklist_title_en": "I Understand and Can Use",
+        "checklist_columns": [
+          {
+            "zh": "理解",
+            "en": "I understand"
+          },
+          {
+            "zh": "会用",
+            "en": "I can use"
+          }
+        ],
+        "items": [
+          {
+            "zh": "动态助词“过”",
+            "en": "Aspect Particle “过”",
+            "example": "我去过北京。"
+          },
+          {
+            "zh": "因果复句“因为……，所以……”",
+            "en": "Causal Complex Sentence “因为……，所以……”",
+            "example": "因为我生病了，所以没去上班。"
+          },
+          {
+            "zh": "“的”字短语",
+            "en": "“的” Phrase",
+            "example": "红色的好看。"
+          },
+          {
+            "zh": "简单趋向补语（1）",
+            "en": "Simple Complement of Direction (1)",
+            "example": "你过来吧。"
+          },
+          {
+            "zh": "简单趋向补语（2）",
+            "en": "Simple Complement of Direction (2)",
+            "example": "王老师进教室去了。"
+          },
+          {
+            "zh": "固定格式“都……了”",
+            "en": "Fixed Pattern “都……了”",
+            "example": "都12点了，你快睡觉吧。"
+          },
+          {
+            "zh": "形容词重叠",
+            "en": "Adjective Reduplication",
+            "example": "他每天都高高兴兴的。"
+          },
+          {
+            "zh": "固定短语“什么的”",
+            "en": "Set Phrase “什么的”",
+            "example": "妈妈做了鱼啊肉啊什么的。"
+          },
+          {
+            "zh": "结构助词“地”",
+            "en": "Structural Particle “地”",
+            "example": "他早早地到了教室。"
+          }
+        ],
+        "improve_title_zh": "我需要努力的",
+        "improve_title_en": "Points I Need to Improve"
+      }
+    }
+  ]
+}

@@ -1,0 +1,2275 @@
+{
+  "schema_version": "1.0.0",
+  "id": "hsk2-course-l09",
+  "book_id": "hsk2-course",
+  "lesson_number": 9,
+  "title": {
+    "zh": "我去买杯奶茶",
+    "en": "I'm going to buy a cup of bubble tea",
+    "pinyin": "Wǒ qù mǎi bēi nǎichá"
+  },
+  "source": {
+    "source_id": "hsk2-course-pdf",
+    "pdf_page_start": 89,
+    "pdf_page_end": 99,
+    "printed_page_start": 73,
+    "printed_page_end": 83
+  },
+  "extraction": {
+    "status": "completed",
+    "method": "ai_transcription_from_rendered_pages",
+    "extracted_date": "2026-12-29"
+  },
+  "sections": [
+    {
+      "id": "hsk2-course-l09-s01",
+      "type": "other",
+      "order": 1,
+      "title": {
+        "zh": "目标",
+        "en": "Objectives"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 89,
+        "printed_page": 73
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "objectives": [
+          {
+            "number": 1,
+            "zh": "能听懂并使用“没有”描述事物之间的差别。",
+            "en": "Be able to understand and use “没有” to describe differences between things."
+          },
+          {
+            "number": 2,
+            "zh": "掌握动词“离”的用法，能表达处所或时间的距离。",
+            "en": "Master the use of the verb “离” to express spatial or temporal distance."
+          },
+          {
+            "number": 3,
+            "zh": "掌握时量补语（1）的用法，能描述动作持续的时间。",
+            "en": "Master the use of the complement of duration (1) to describe how long an action lasts."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l09-s02",
+      "type": "exercise",
+      "order": 2,
+      "title": {
+        "zh": "热身",
+        "en": "Warm-Up"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 89,
+        "printed_page": 73
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk2-course-l09-ex01",
+            "number": 1,
+            "prompt_zh": "给下面的词语选择对应的图片。",
+            "prompt_en": "Match the words with the pictures.",
+            "exercise_type": "picture_matching",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 89,
+              "printed_page": 73
+            },
+            "visual": {
+              "available": false,
+              "note": "The printed pictures are not bundled."
+            },
+            "word_bank": [
+              {
+                "label": "A",
+                "hanzi": "个子",
+                "pinyin": "gèzi"
+              },
+              {
+                "label": "B",
+                "hanzi": "走路",
+                "pinyin": "zǒulù"
+              },
+              {
+                "label": "C",
+                "hanzi": "咖啡",
+                "pinyin": "kāfēi"
+              },
+              {
+                "label": "D",
+                "hanzi": "门口",
+                "pinyin": "ménkǒu"
+              }
+            ]
+          },
+          {
+            "id": "hsk2-course-l09-ex02",
+            "number": 2,
+            "prompt_zh": "根据实际情况，完成下面的表格。",
+            "prompt_en": "Complete the following table based on real-life situations.",
+            "exercise_type": "table_completion",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 89,
+              "printed_page": 73
+            },
+            "table": {
+              "columns": [
+                null,
+                null,
+                null
+              ],
+              "rows": [
+                [
+                  "气温 Temperature",
+                  "今天____℃",
+                  "昨天____℃"
+                ],
+                [
+                  "价格 Price",
+                  "咖啡____/杯",
+                  "奶茶____/杯"
+                ],
+                [
+                  "味道 Taste",
+                  "包子（非常、很、不）好吃",
+                  "饺子（非常、很、不）好吃"
+                ],
+                [
+                  "偏好 Preference",
+                  "看电视（非常、很、没）有意思",
+                  "看电影（非常、很、没）有意思"
+                ]
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l09-s03",
+      "type": "exercise",
+      "order": 3,
+      "title": {
+        "zh": "课文1",
+        "en": "Text 1"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 90,
+        "printed_page": 74
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk2-course-l09-ex03",
+            "number": 1,
+            "prompt_zh": "听两遍对话，选择正确答案。",
+            "prompt_en": "Listen to the dialogue twice and choose the correct answer.",
+            "exercise_type": "multiple_choice",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk2-course-l09-ex03-i01",
+                "number": 1,
+                "prompt_zh": "王一雪为什么想给儿子买裤子？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "儿子的裤子坏了"
+                  },
+                  {
+                    "label": "B",
+                    "text": "儿子喜欢新裤子"
+                  },
+                  {
+                    "label": "C",
+                    "text": "儿子明天过生日"
+                  }
+                ]
+              },
+              {
+                "id": "hsk2-course-l09-ex03-i02",
+                "number": 2,
+                "prompt_zh": "刘明觉得哪条裤子好看？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "黑色的裤子"
+                  },
+                  {
+                    "label": "B",
+                    "text": "白色的裤子"
+                  },
+                  {
+                    "label": "C",
+                    "text": "上次买的裤子"
+                  }
+                ]
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 90,
+              "printed_page": 74
+            },
+            "audio": {
+              "track_indicator": "9-1",
+              "available": true,
+              "asset_uri": "assets/audio/hsk2-course/lesson-09/9-1.mp3"
+            }
+          }
+        ],
+        "context": {
+          "zh": "在商店，王一雪和刘明在看裤子。",
+          "en": "In the store, Wang Yixue and Liu Ming were looking at pants."
+        }
+      }
+    },
+    {
+      "id": "hsk2-course-l09-s04",
+      "type": "text",
+      "order": 4,
+      "title": {
+        "zh": "课文1",
+        "en": "Text 1"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 90,
+        "printed_page": 74
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "subtype": "dialogue",
+        "context": {
+          "zh": "在商店，王一雪和刘明在看裤子。",
+          "en": "In the store, Wang Yixue and Liu Ming were looking at pants."
+        },
+        "track_indicator": "9-1",
+        "audio": {
+          "track_indicator": "9-1",
+          "available": true,
+          "asset_uri": "assets/audio/hsk2-course/lesson-09/9-1.mp3"
+        },
+        "lines": [
+          {
+            "id": "hsk2-course-l09-t001",
+            "speaker": "王一雪",
+            "hanzi": "儿子的裤子坏了，我们给他买条新的吧。",
+            "pinyin": "Érzi de kùzi huài le, wǒmen gěi tā mǎi tiáo xīn de ba.",
+            "translation": "Our son’s pants are torn. Let’s buy him a new pair.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 90,
+              "printed_page": 74
+            }
+          },
+          {
+            "id": "hsk2-course-l09-t002",
+            "speaker": "刘明",
+            "hanzi": "好啊。",
+            "pinyin": "Hǎo a.",
+            "translation": "Okay.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 90,
+              "printed_page": 74
+            }
+          },
+          {
+            "id": "hsk2-course-l09-t003",
+            "speaker": "王一雪",
+            "hanzi": "你看这条黑色的怎么样？",
+            "pinyin": "Nǐ kàn zhè tiáo hēisè de zěnmeyàng?",
+            "translation": "How about this pair of black ones?",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 90,
+              "printed_page": 74
+            }
+          },
+          {
+            "id": "hsk2-course-l09-t004",
+            "speaker": "刘明",
+            "hanzi": "没有你上次买的那条好看。",
+            "pinyin": "Méiyǒu nǐ shàng cì mǎi de nà tiáo hǎokàn.",
+            "translation": "They’re not as nice as the ones you bought last time.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 90,
+              "printed_page": 74
+            }
+          },
+          {
+            "id": "hsk2-course-l09-t005",
+            "speaker": "王一雪",
+            "hanzi": "旁边那个男孩儿就穿了这样的裤子，我觉得很好看啊！",
+            "pinyin": "Pángbiān nàge nánháir jiù chuānle zhèyàng de kùzi, wǒ juéde hěn hǎokàn a!",
+            "translation": "The boy next to us is wearing pants like these, and I think they look great!",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 90,
+              "printed_page": 74
+            }
+          },
+          {
+            "id": "hsk2-course-l09-t006",
+            "speaker": "刘明",
+            "hanzi": "儿子的个子没有他那么高，穿上就不会太好看。",
+            "pinyin": "Érzi de gèzi méiyǒu tā nàme gāo, chuānshàng jiù bú huì tài hǎokàn.",
+            "translation": "Our son isn’t as tall as him, so they wouldn’t look so good on him.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 90,
+              "printed_page": 74
+            }
+          },
+          {
+            "id": "hsk2-course-l09-t007",
+            "speaker": "王一雪",
+            "hanzi": "好吧，我们再去那边看看。",
+            "pinyin": "Hǎo ba, wǒmen zài qù nàbiān kànkan.",
+            "translation": "Alright, let’s go over there and take another look.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 90,
+              "printed_page": 74
+            }
+          }
+        ],
+        "comprehension_questions": [
+          {
+            "id": "hsk2-course-l09-q01",
+            "number": 1,
+            "question_zh": "刘明觉得儿子穿这条裤子好看吗？为什么？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 91,
+              "printed_page": 75
+            }
+          },
+          {
+            "id": "hsk2-course-l09-q02",
+            "number": 2,
+            "question_zh": "王一雪和刘明给儿子买裤子了吗？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 91,
+              "printed_page": 75
+            }
+          }
+        ],
+        "notes": [
+          {
+            "zh": "这里“会”是“可能”的意思。",
+            "en": "Here, “会” expresses the meaning of possibility."
+          }
+        ],
+        "comprehension_prompt": {
+          "zh": "分角色朗读对话，读后回答问题。",
+          "en": "Role-play the dialogue and then answer the questions."
+        }
+      }
+    },
+    {
+      "id": "hsk2-course-l09-s05",
+      "type": "vocabulary",
+      "order": 5,
+      "title": {
+        "zh": "生词",
+        "en": "New Words"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 90,
+        "printed_page": 74
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "9-2",
+        "audio": {
+          "track_indicator": "9-2",
+          "available": true,
+          "asset_uri": "assets/audio/hsk2-course/lesson-09/9-2.mp3"
+        },
+        "entries": [
+          {
+            "id": "hsk2-course-l09-v001",
+            "item_number": 1,
+            "hanzi": "坏",
+            "pinyin": "huài",
+            "part_of_speech": [
+              "adj."
+            ],
+            "definitions": {
+              "en": "bad; ruined"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 90,
+              "printed_page": 74
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l09-v002",
+            "item_number": 2,
+            "hanzi": "旁边",
+            "pinyin": "pángbiān",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "side; adjacent place"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 90,
+              "printed_page": 74
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l09-v003",
+            "item_number": 3,
+            "hanzi": "男孩儿",
+            "pinyin": "nánháir",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "boy"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 90,
+              "printed_page": 74
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l09-v004",
+            "item_number": 4,
+            "hanzi": "这样",
+            "pinyin": "zhèyàng",
+            "part_of_speech": [
+              "pron."
+            ],
+            "definitions": {
+              "en": "such; like this; so"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 90,
+              "printed_page": 74
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l09-v005",
+            "item_number": 5,
+            "hanzi": "个子",
+            "pinyin": "gèzi",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "height"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 90,
+              "printed_page": 74
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l09-v006",
+            "item_number": 6,
+            "hanzi": "那么",
+            "pinyin": "nàme",
+            "part_of_speech": [
+              "pron."
+            ],
+            "definitions": {
+              "en": "like that"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 90,
+              "printed_page": 74
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l09-v007",
+            "item_number": 7,
+            "hanzi": "高",
+            "pinyin": "gāo",
+            "part_of_speech": [
+              "adj."
+            ],
+            "definitions": {
+              "en": "tall; high"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 90,
+              "printed_page": 74
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l09-s06",
+      "type": "grammar",
+      "order": 6,
+      "title": {
+        "zh": "小语讲堂",
+        "en": "Xiaoyu’s Classroom"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 91,
+        "printed_page": 75
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "points": [
+          {
+            "id": "hsk2-course-l09-g01",
+            "number": 1,
+            "topic_zh": "比较句（3）",
+            "topic_en": "Comparative Sentences (3)",
+            "explanation_zh": "本课学习用“没有”表示比较的比较句，意思是“不如”“不及”。基本结构：A没有B+形容词或形容词性短语。形容词前面可以加“这么”或者“那么”，表示B的程度更高。例如：\n“没有”的肯定形式“有”常用在表示比较的疑问句中。例如：",
+            "explanation_en": "In this lesson, we learn to use “没有” in comparative sentences to express the meaning of “not as...as” or “inferior to”. Basic structure: A没有B+Adjective or Adjectival Phrase. The adjective can be preceded by “这么” or “那么” to indicate that B has a higher degree. For example:\nThe affirmative form of “没有”, which is “有”, is often used in interrogative sentences to indicate comparison. For example:",
+            "examples": [
+              {
+                "id": "hsk2-course-l09-ge01",
+                "number": 1,
+                "hanzi": "儿子的个子没有他那么高。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 91,
+                  "printed_page": 75
+                }
+              },
+              {
+                "id": "hsk2-course-l09-ge02",
+                "number": 2,
+                "hanzi": "昨天没有今天这么冷。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 91,
+                  "printed_page": 75
+                }
+              },
+              {
+                "id": "hsk2-course-l09-ge03",
+                "number": 3,
+                "hanzi": "这块手表没有那块好看。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 91,
+                  "printed_page": 75
+                }
+              },
+              {
+                "id": "hsk2-course-l09-ge04",
+                "number": 1,
+                "hanzi": "妹妹有姐姐高吗？",
+                "pinyin": null,
+                "translation": null,
+                "group": 2,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 91,
+                  "printed_page": 75
+                }
+              },
+              {
+                "id": "hsk2-course-l09-ge05",
+                "number": 2,
+                "hanzi": "那件衣服有这件好看吗？",
+                "pinyin": null,
+                "translation": null,
+                "group": 2,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 91,
+                  "printed_page": 75
+                }
+              }
+            ],
+            "table": null,
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 91,
+              "printed_page": 75
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l09-s07",
+      "type": "exercise",
+      "order": 7,
+      "title": {
+        "zh": "完成对话",
+        "en": "Complete the dialogues"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 91,
+        "printed_page": 75
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk2-course-l09-ex04",
+            "number": 1,
+            "prompt_zh": "完成对话。",
+            "prompt_en": "Complete the dialogues.",
+            "exercise_type": "dialogue_completion",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk2-course-l09-ex04-i01",
+                "number": 1,
+                "prompt_zh": "A：我女儿今年六岁多了，你儿子几岁了？\nB：四岁多，没有____。"
+              },
+              {
+                "id": "hsk2-course-l09-ex04-i02",
+                "number": 2,
+                "prompt_zh": "A：这件黑色的衣服好看吗？\nB：好看，但____，还是买那件白色的吧。"
+              },
+              {
+                "id": "hsk2-course-l09-ex04-i03",
+                "number": 3,
+                "prompt_zh": "A：今天____昨天那么____吗？\nB：没有，我觉得昨天更热。"
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 91,
+              "printed_page": 75
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l09-s08",
+      "type": "exercise",
+      "order": 8,
+      "title": {
+        "zh": "课文2",
+        "en": "Text 2"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 92,
+        "printed_page": 76
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk2-course-l09-ex05",
+            "number": 1,
+            "prompt_zh": "听两遍对话，选择正确答案。",
+            "prompt_en": "Listen to the dialogue twice and choose the correct answer.",
+            "exercise_type": "multiple_choice",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk2-course-l09-ex05-i01",
+                "number": 1,
+                "prompt_zh": "王一雪想喝什么？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "牛奶"
+                  },
+                  {
+                    "label": "B",
+                    "text": "奶茶"
+                  },
+                  {
+                    "label": "C",
+                    "text": "咖啡"
+                  }
+                ]
+              },
+              {
+                "id": "hsk2-course-l09-ex05-i02",
+                "number": 2,
+                "prompt_zh": "刘明现在想去哪儿？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "家里"
+                  },
+                  {
+                    "label": "B",
+                    "text": "奶茶店"
+                  },
+                  {
+                    "label": "C",
+                    "text": "咖啡店"
+                  }
+                ]
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 92,
+              "printed_page": 76
+            },
+            "audio": {
+              "track_indicator": "9-3",
+              "available": true,
+              "asset_uri": "assets/audio/hsk2-course/lesson-09/9-3.mp3"
+            }
+          }
+        ],
+        "context": {
+          "zh": "在商店门口，王一雪和刘明往外走。",
+          "en": "At the entrance of the store, Wang Yixue and Liu Ming were walking out."
+        }
+      }
+    },
+    {
+      "id": "hsk2-course-l09-s09",
+      "type": "text",
+      "order": 9,
+      "title": {
+        "zh": "课文2",
+        "en": "Text 2"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 92,
+        "printed_page": 76
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "subtype": "dialogue",
+        "context": {
+          "zh": "在商店门口，王一雪和刘明往外走。",
+          "en": "At the entrance of the store, Wang Yixue and Liu Ming were walking out."
+        },
+        "track_indicator": "9-3",
+        "audio": {
+          "track_indicator": "9-3",
+          "available": true,
+          "asset_uri": "assets/audio/hsk2-course/lesson-09/9-3.mp3"
+        },
+        "lines": [
+          {
+            "id": "hsk2-course-l09-t008",
+            "speaker": "王一雪",
+            "hanzi": "门口有家奶茶店。你想喝杯奶茶吗？",
+            "pinyin": "Ménkǒu yǒu jiā nǎichádiàn. Nǐ xiǎng hē bēi nǎichá ma?",
+            "translation": "There’s a bubble tea shop at the entrance. Do you want a cup of bubble tea?",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 92,
+              "printed_page": 76
+            }
+          },
+          {
+            "id": "hsk2-course-l09-t009",
+            "speaker": "刘明",
+            "hanzi": "我想喝咖啡，还是去咖啡店吧。",
+            "pinyin": "Wǒ xiǎng hē kāfēi, háishi qù kāfēidiàn ba.",
+            "translation": "I’d prefer coffee. Let’s go to a coffee shop.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 92,
+              "printed_page": 76
+            }
+          },
+          {
+            "id": "hsk2-course-l09-t010",
+            "speaker": "王一雪",
+            "hanzi": "咖啡店离这儿有点儿远。",
+            "pinyin": "Kāfēidiàn lí zhèr yǒudiǎnr yuǎn.",
+            "translation": "The coffee shop is a bit far from here.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 92,
+              "printed_page": 76
+            }
+          },
+          {
+            "id": "hsk2-course-l09-t011",
+            "speaker": "刘明",
+            "hanzi": "没关系，那家店的咖啡很好喝。",
+            "pinyin": "Méi guānxi, nà jiā diàn de kāfēi hěn hǎo hē.",
+            "translation": "That’s fine. The coffee in that shop is very good.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 92,
+              "printed_page": 76
+            }
+          },
+          {
+            "id": "hsk2-course-l09-t012",
+            "speaker": "王一雪",
+            "hanzi": "那你等一下，我去买杯奶茶。",
+            "pinyin": "Nà nǐ děng yíxià, wǒ qù mǎi bēi nǎichá.",
+            "translation": "Then wait here for a moment while I go and buy a cup of bubble tea.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 92,
+              "printed_page": 76
+            }
+          },
+          {
+            "id": "hsk2-course-l09-t013",
+            "speaker": "刘明",
+            "hanzi": "你不想喝咖啡吗？",
+            "pinyin": "Nǐ bù xiǎng hē kāfēi ma?",
+            "translation": "Don’t you want to drink coffee?",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 92,
+              "printed_page": 76
+            }
+          },
+          {
+            "id": "hsk2-course-l09-t014",
+            "speaker": "王一雪",
+            "hanzi": "喝了咖啡，晚上就别想睡觉了。",
+            "pinyin": "Hēle kāfēi, wǎnshang jiù bié xiǎng shuìjiào le.",
+            "translation": "I can’t fall asleep if I drink coffee.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 92,
+              "printed_page": 76
+            }
+          }
+        ],
+        "comprehension_questions": [
+          {
+            "id": "hsk2-course-l09-q03",
+            "number": 1,
+            "question_zh": "咖啡店离这儿远不远？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 93,
+              "printed_page": 77
+            }
+          },
+          {
+            "id": "hsk2-course-l09-q04",
+            "number": 2,
+            "question_zh": "王一雪为什么不想喝咖啡？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 93,
+              "printed_page": 77
+            }
+          }
+        ],
+        "comprehension_prompt": {
+          "zh": "分角色朗读对话，读后回答问题。",
+          "en": "Role-play the dialogue and then answer the questions."
+        }
+      }
+    },
+    {
+      "id": "hsk2-course-l09-s10",
+      "type": "vocabulary",
+      "order": 10,
+      "title": {
+        "zh": "生词",
+        "en": "New Words"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 92,
+        "printed_page": 76
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "9-4",
+        "audio": {
+          "track_indicator": "9-4",
+          "available": true,
+          "asset_uri": "assets/audio/hsk2-course/lesson-09/9-4.mp3"
+        },
+        "entries": [
+          {
+            "id": "hsk2-course-l09-v008",
+            "item_number": 8,
+            "hanzi": "门口",
+            "pinyin": "ménkǒu",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "doorway; entrance"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 92,
+              "printed_page": 76
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l09-v009",
+            "item_number": 9,
+            "hanzi": "咖啡",
+            "pinyin": "kāfēi",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "coffee"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 92,
+              "printed_page": 76
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l09-v010",
+            "item_number": 10,
+            "hanzi": "离",
+            "pinyin": "lí",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "be apart/away from"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 92,
+              "printed_page": 76
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l09-s11",
+      "type": "grammar",
+      "order": 11,
+      "title": {
+        "zh": "小语讲堂",
+        "en": "Xiaoyu’s Classroom"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 93,
+        "printed_page": 77
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "points": [
+          {
+            "id": "hsk2-course-l09-g02",
+            "number": 2,
+            "topic_zh": "动词“离”",
+            "topic_en": "Verb “离”",
+            "explanation_zh": "动词“离”表示处所、时间的距离。基本结构：A离B……。例如：",
+            "explanation_en": "The verb “离” is used to indicate spatial or temporal distance. Basic structure: A离B……. For example:",
+            "examples": [
+              {
+                "id": "hsk2-course-l09-ge06",
+                "number": 1,
+                "hanzi": "咖啡店离这儿有点儿远。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 93,
+                  "printed_page": 77
+                }
+              },
+              {
+                "id": "hsk2-course-l09-ge07",
+                "number": 2,
+                "hanzi": "学校离医院不远。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 93,
+                  "printed_page": 77
+                }
+              },
+              {
+                "id": "hsk2-course-l09-ge08",
+                "number": 3,
+                "hanzi": "现在离我的生日还有三天。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 93,
+                  "printed_page": 77
+                }
+              }
+            ],
+            "table": null,
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 93,
+              "printed_page": 77
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l09-s12",
+      "type": "exercise",
+      "order": 12,
+      "title": {
+        "zh": "完成对话",
+        "en": "Complete the dialogues"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 93,
+        "printed_page": 77
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk2-course-l09-ex06",
+            "number": 1,
+            "prompt_zh": "完成对话。",
+            "prompt_en": "Complete the dialogues.",
+            "exercise_type": "dialogue_completion",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk2-course-l09-ex06-i01",
+                "number": 1,
+                "prompt_zh": "A：你每天都开车去上班吗？\nB：是啊，公司____。"
+              },
+              {
+                "id": "hsk2-course-l09-ex06-i02",
+                "number": 2,
+                "prompt_zh": "A：我们酒店____。\nB：太好了，我很想去商场看看。"
+              },
+              {
+                "id": "hsk2-course-l09-ex06-i03",
+                "number": 3,
+                "prompt_zh": "A：现在____还有一个小时。\nB：那想想下班后我们去哪儿吃饭吧。"
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 93,
+              "printed_page": 77
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l09-s13",
+      "type": "exercise",
+      "order": 13,
+      "title": {
+        "zh": "课文3",
+        "en": "Text 3"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 93,
+        "printed_page": 77
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk2-course-l09-ex07",
+            "number": 1,
+            "prompt_zh": "听两遍对话，选择正确答案。",
+            "prompt_en": "Listen to the dialogue twice and choose the correct answer.",
+            "exercise_type": "multiple_choice",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk2-course-l09-ex07-i01",
+                "number": 1,
+                "prompt_zh": "刘明想怎么回家？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "打车"
+                  },
+                  {
+                    "label": "B",
+                    "text": "走路"
+                  },
+                  {
+                    "label": "C",
+                    "text": "跑步"
+                  }
+                ]
+              },
+              {
+                "id": "hsk2-course-l09-ex07-i02",
+                "number": 2,
+                "prompt_zh": "走路回家要多长时间？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "半个多小时"
+                  },
+                  {
+                    "label": "B",
+                    "text": "一个多小时"
+                  },
+                  {
+                    "label": "C",
+                    "text": "一个半小时"
+                  }
+                ]
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 93,
+              "printed_page": 77
+            },
+            "audio": {
+              "track_indicator": "9-5",
+              "available": true,
+              "asset_uri": "assets/audio/hsk2-course/lesson-09/9-5.mp3"
+            }
+          }
+        ],
+        "context": {
+          "zh": "在咖啡店门口，王一雪和刘明在聊天儿。",
+          "en": "At the entrance of a coffee shop, Wang Yixue and Liu Ming were chatting."
+        }
+      }
+    },
+    {
+      "id": "hsk2-course-l09-s14",
+      "type": "text",
+      "order": 14,
+      "title": {
+        "zh": "课文3",
+        "en": "Text 3"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 94,
+        "printed_page": 78
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "subtype": "dialogue",
+        "context": {
+          "zh": "在咖啡店门口，王一雪和刘明在聊天儿。",
+          "en": "At the entrance of a coffee shop, Wang Yixue and Liu Ming were chatting."
+        },
+        "track_indicator": "9-5",
+        "audio": {
+          "track_indicator": "9-5",
+          "available": true,
+          "asset_uri": "assets/audio/hsk2-course/lesson-09/9-5.mp3"
+        },
+        "lines": [
+          {
+            "id": "hsk2-course-l09-t015",
+            "speaker": "刘明",
+            "hanzi": "我们打车回去吧。",
+            "pinyin": "Wǒmen dǎchē huíqù ba.",
+            "translation": "Let’s take a taxi home.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 94,
+              "printed_page": 78
+            }
+          },
+          {
+            "id": "hsk2-course-l09-t016",
+            "speaker": "王一雪",
+            "hanzi": "这里离家很近，还是走路吧。",
+            "pinyin": "Zhèlǐ lí jiā hěn jìn, háishi zǒulù ba.",
+            "translation": "It’s close to home. Let’s walk.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 94,
+              "printed_page": 78
+            }
+          },
+          {
+            "id": "hsk2-course-l09-t017",
+            "speaker": "刘明",
+            "hanzi": "要走多长时间？",
+            "pinyin": "Yào zǒu duō cháng shíjiān?",
+            "translation": "How long will it take?",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 94,
+              "printed_page": 78
+            }
+          },
+          {
+            "id": "hsk2-course-l09-t018",
+            "speaker": "王一雪",
+            "hanzi": "走半个多小时就到了。",
+            "pinyin": "Zǒu bàn gè duō xiǎoshí jiù dào le.",
+            "translation": "Walking will take a little more than half an hour.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 94,
+              "printed_page": 78
+            }
+          },
+          {
+            "id": "hsk2-course-l09-t019",
+            "speaker": "刘明",
+            "hanzi": "好的。每天上下班都坐车，今天运动运动吧。",
+            "pinyin": "Hǎo de. Měi tiān shàng xià bān dōu zuò chē, jīntiān yùndòng yùndòng ba.",
+            "translation": "Alright. I take the car to and from work every day, so I’ll get some exercise today.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 94,
+              "printed_page": 78
+            }
+          }
+        ],
+        "comprehension_questions": [
+          {
+            "id": "hsk2-course-l09-q05",
+            "number": 1,
+            "question_zh": "王一雪为什么想走路回家？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 94,
+              "printed_page": 78
+            }
+          },
+          {
+            "id": "hsk2-course-l09-q06",
+            "number": 2,
+            "question_zh": "刘明每天怎么上下班？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 94,
+              "printed_page": 78
+            }
+          }
+        ],
+        "comprehension_prompt": {
+          "zh": "分角色朗读对话，读后回答问题。",
+          "en": "Role-play the dialogue and then answer the questions."
+        }
+      }
+    },
+    {
+      "id": "hsk2-course-l09-s15",
+      "type": "vocabulary",
+      "order": 15,
+      "title": {
+        "zh": "生词",
+        "en": "New Words"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 94,
+        "printed_page": 78
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "9-6",
+        "audio": {
+          "track_indicator": "9-6",
+          "available": true,
+          "asset_uri": "assets/audio/hsk2-course/lesson-09/9-6.mp3"
+        },
+        "entries": [
+          {
+            "id": "hsk2-course-l09-v011",
+            "item_number": 11,
+            "hanzi": "近",
+            "pinyin": "jìn",
+            "part_of_speech": [
+              "adj."
+            ],
+            "definitions": {
+              "en": "close; nearby"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 94,
+              "printed_page": 78
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l09-v012",
+            "item_number": 12,
+            "hanzi": "走路",
+            "pinyin": "zǒulù",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "walk"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 94,
+              "printed_page": 78
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l09-s16",
+      "type": "grammar",
+      "order": 16,
+      "title": {
+        "zh": "小语讲堂",
+        "en": "Xiaoyu’s Classroom"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 94,
+        "printed_page": 78
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "points": [
+          {
+            "id": "hsk2-course-l09-g03",
+            "number": 3,
+            "topic_zh": "时量补语（1）",
+            "topic_en": "Complement of Duration (1)",
+            "explanation_zh": "表示时间段的词语用在动词后面构成时量补语，说明动作或状态持续的时间。基本结构：主语+动词+时量补语。例如：\n动词后带宾语时，宾语的位置有两种情况：（1）宾语是事物名词，一般在时量补语后；（2）宾语是称呼或代词，一般在时量补语前。例如：\n动词带宾语时，也可以重复动词后再加时量补语。例如：\n动词是离合词时，需要重复动词性语素，再加时量补语。例如：\n动词后有“了”，句尾还有语气助词“了”，表示动作仍在进行。例如：",
+            "explanation_en": "Time expressions are used after verbs to form complements of duration, indicating the length of time an action or a state lasts. Basic structure: Subject+Verb+Complement of Duration. For example:\nWhen a verb is followed by an object, the position of the object can be in two cases: (1) if the object is a thing noun, it is usually placed after the complement of duration; (2) if the object is a term of address or a pronoun, it is usually placed before the complement of duration. For example:\nWhen a verb is followed by an object, the verb can be repeated before adding the complement of duration. For example:\nWhen the verb is a separable word, the verbal morpheme needs to be repeated before adding the complement of duration. For example:\nWhen “了” follows the verb and another “了” appears at the end of the sentence as a modal particle, it indicates that the action is still ongoing. For example:",
+            "examples": [
+              {
+                "id": "hsk2-course-l09-ge09",
+                "number": 1,
+                "hanzi": "走半个多小时就到了。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 95,
+                  "printed_page": 79
+                }
+              },
+              {
+                "id": "hsk2-course-l09-ge10",
+                "number": 2,
+                "hanzi": "他们学了两年。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 95,
+                  "printed_page": 79
+                }
+              },
+              {
+                "id": "hsk2-course-l09-ge11",
+                "number": 3,
+                "hanzi": "我们休息十分钟。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 95,
+                  "printed_page": 79
+                }
+              },
+              {
+                "id": "hsk2-course-l09-ge12",
+                "number": 1,
+                "hanzi": "我看了一个晚上电视。",
+                "pinyin": null,
+                "translation": null,
+                "group": 2,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 95,
+                  "printed_page": 79
+                }
+              },
+              {
+                "id": "hsk2-course-l09-ge13",
+                "number": 2,
+                "hanzi": "李文等了她一个小时。",
+                "pinyin": null,
+                "translation": null,
+                "group": 2,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 95,
+                  "printed_page": 79
+                }
+              },
+              {
+                "id": "hsk2-course-l09-ge14",
+                "number": 3,
+                "hanzi": "我找了陈天中二十多分钟。",
+                "pinyin": null,
+                "translation": null,
+                "group": 2,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 95,
+                  "printed_page": 79
+                }
+              },
+              {
+                "id": "hsk2-course-l09-ge15",
+                "number": 1,
+                "hanzi": "他们学中文学了两年。",
+                "pinyin": null,
+                "translation": null,
+                "group": 3,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 95,
+                  "printed_page": 79
+                }
+              },
+              {
+                "id": "hsk2-course-l09-ge16",
+                "number": 2,
+                "hanzi": "李文等她等了一个小时。",
+                "pinyin": null,
+                "translation": null,
+                "group": 3,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 95,
+                  "printed_page": 79
+                }
+              },
+              {
+                "id": "hsk2-course-l09-ge17",
+                "number": 1,
+                "hanzi": "安妮游泳游了一个下午。",
+                "pinyin": null,
+                "translation": null,
+                "group": 4,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 95,
+                  "printed_page": 79
+                }
+              },
+              {
+                "id": "hsk2-course-l09-ge18",
+                "number": 2,
+                "hanzi": "陈天中跑步跑了两个小时。",
+                "pinyin": null,
+                "translation": null,
+                "group": 4,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 95,
+                  "printed_page": 79
+                }
+              },
+              {
+                "id": "hsk2-course-l09-ge19",
+                "number": 1,
+                "hanzi": "他写了半个小时汉字了。（他现在还在写汉字。）",
+                "pinyin": null,
+                "translation": null,
+                "group": 5,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 95,
+                  "printed_page": 79
+                }
+              },
+              {
+                "id": "hsk2-course-l09-ge20",
+                "number": 2,
+                "hanzi": "陈天中跑步跑了两个小时了。（陈天中还在跑步。）",
+                "pinyin": null,
+                "translation": null,
+                "group": 5,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 95,
+                  "printed_page": 79
+                }
+              }
+            ],
+            "table": null,
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 94,
+              "printed_page": 78
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l09-s17",
+      "type": "exercise",
+      "order": 17,
+      "title": {
+        "zh": "完成对话",
+        "en": "Complete the dialogues"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 95,
+        "printed_page": 79
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk2-course-l09-ex08",
+            "number": 1,
+            "prompt_zh": "完成对话。",
+            "prompt_en": "Complete the dialogues.",
+            "exercise_type": "dialogue_completion",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk2-course-l09-ex08-i01",
+                "number": 1,
+                "prompt_zh": "A：儿子今天出去打了____。（一下午）\nB：这是他的爱好，一有时间就去打球。"
+              },
+              {
+                "id": "hsk2-course-l09-ex08-i02",
+                "number": 2,
+                "prompt_zh": "A：你____，我去给你拿杯水来。（一会儿）\nB：你别忙了，我说完话就回去了。"
+              },
+              {
+                "id": "hsk2-course-l09-ex08-i03",
+                "number": 3,
+                "prompt_zh": "A：你的小猫找到了吗？\nB：没有，我都找____。（一天）"
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 95,
+              "printed_page": 79
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l09-s18",
+      "type": "exercise",
+      "order": 18,
+      "title": {
+        "zh": "课文4",
+        "en": "Text 4"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 96,
+        "printed_page": 80
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk2-course-l09-ex09",
+            "number": 1,
+            "prompt_zh": "听两遍课文，判断正误。",
+            "prompt_en": "Listen to the text twice and decide if the statements are true or false.",
+            "exercise_type": "true_false",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk2-course-l09-ex09-i01",
+                "number": 1,
+                "prompt_zh": "王一雪和刘明给儿子买了几件衣服。（ ）"
+              },
+              {
+                "id": "hsk2-course-l09-ex09-i02",
+                "number": 2,
+                "prompt_zh": "因为想运动，所以王一雪和刘明是走回家的。（ ）"
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 96,
+              "printed_page": 80
+            },
+            "audio": {
+              "track_indicator": "9-7",
+              "available": true,
+              "asset_uri": "assets/audio/hsk2-course/lesson-09/9-7.mp3"
+            }
+          }
+        ],
+        "context": {
+          "zh": "在房间，王一雪在写日记。",
+          "en": "In the room, Wang Yixue was writing in her diary."
+        }
+      }
+    },
+    {
+      "id": "hsk2-course-l09-s19",
+      "type": "text",
+      "order": 19,
+      "title": {
+        "zh": "课文4",
+        "en": "Text 4"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 96,
+        "printed_page": 80
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "subtype": "passage",
+        "context": {
+          "zh": "在房间，王一雪在写日记。",
+          "en": "In the room, Wang Yixue was writing in her diary."
+        },
+        "track_indicator": "9-7",
+        "audio": {
+          "track_indicator": "9-7",
+          "available": true,
+          "asset_uri": "assets/audio/hsk2-course/lesson-09/9-7.mp3"
+        },
+        "lines": [
+          {
+            "id": "hsk2-course-l09-t020",
+            "speaker": null,
+            "hanzi": "这周刘明休息，我下班后跟他去了一家商店。",
+            "pinyin": "Zhè zhōu Liú Míng xiūxi, wǒ xiàbān hòu gēn tā qùle yì jiā shāngdiàn.",
+            "translation": "Liu Ming has the whole week off, so I went to a store with him after work.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 96,
+              "printed_page": 80
+            }
+          },
+          {
+            "id": "hsk2-course-l09-t021",
+            "speaker": null,
+            "hanzi": "商店里边的衣服没有大商场里的好看。",
+            "pinyin": "Shāngdiàn lǐbian de yīfu méiyǒu dà shāngchǎng li de hǎokàn.",
+            "translation": "The clothes in the store weren’t as nice as those in big shopping malls.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 96,
+              "printed_page": 80
+            }
+          },
+          {
+            "id": "hsk2-course-l09-t022",
+            "speaker": null,
+            "hanzi": "我们没有买到喜欢的衣服，从商店出来就到咖啡店坐了坐。",
+            "pinyin": "Wǒmen méiyǒu mǎidào xǐhuan de yīfu, cóng shāngdiàn chūlái jiù dào kāfēidiàn zuòle zuò.",
+            "translation": "We didn’t find any clothes we liked, so after leaving the store, we went to a coffee shop to sit for a while.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 96,
+              "printed_page": 80
+            }
+          },
+          {
+            "id": "hsk2-course-l09-t023",
+            "speaker": null,
+            "hanzi": "因为想运动运动，所以喝完东西，我们就走回家了。",
+            "pinyin": "Yīnwèi xiǎng yùndòng yùndòng, suǒyǐ hēwán dōngxi, wǒmen jiù zǒuhuí jiā le.",
+            "translation": "Since we wanted to get some exercise, we walked home after finishing our drinks.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 96,
+              "printed_page": 80
+            }
+          }
+        ],
+        "comprehension_questions": [
+          {
+            "id": "hsk2-course-l09-q07",
+            "number": 1,
+            "question_zh": "王一雪和刘明没有买到什么？（ ）",
+            "question_pinyin": null,
+            "options": [
+              {
+                "label": "A",
+                "text": "衣服"
+              },
+              {
+                "label": "B",
+                "text": "水果"
+              },
+              {
+                "label": "C",
+                "text": "咖啡"
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 96,
+              "printed_page": 80
+            }
+          },
+          {
+            "id": "hsk2-course-l09-q08",
+            "number": 2,
+            "question_zh": "王一雪和刘明去哪儿坐了坐？（ ）",
+            "question_pinyin": null,
+            "options": [
+              {
+                "label": "A",
+                "text": "商店"
+              },
+              {
+                "label": "B",
+                "text": "商场"
+              },
+              {
+                "label": "C",
+                "text": "咖啡店"
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 96,
+              "printed_page": 80
+            }
+          }
+        ],
+        "notes": [
+          {
+            "zh": "“动词+到”表示动作达到了目的。",
+            "en": "“Verb+到” indicates that an action has achieved its purpose."
+          }
+        ],
+        "comprehension_prompt": {
+          "zh": "朗读课文，读后选择正确答案。",
+          "en": "Read the text and then choose the correct answer."
+        }
+      }
+    },
+    {
+      "id": "hsk2-course-l09-s20",
+      "type": "vocabulary",
+      "order": 20,
+      "title": {
+        "zh": "生词",
+        "en": "New Words"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 96,
+        "printed_page": 80
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "9-8",
+        "audio": {
+          "track_indicator": "9-8",
+          "available": true,
+          "asset_uri": "assets/audio/hsk2-course/lesson-09/9-8.mp3"
+        },
+        "entries": [
+          {
+            "id": "hsk2-course-l09-v013",
+            "item_number": 13,
+            "hanzi": "周",
+            "pinyin": "zhōu",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "week"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 96,
+              "printed_page": 80
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l09-s21",
+      "type": "exercise",
+      "order": 21,
+      "title": {
+        "zh": "综合练习",
+        "en": "Comprehensive Exercises"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 97,
+        "printed_page": 81
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk2-course-l09-ex10",
+            "number": 1,
+            "prompt_zh": "选词填空。",
+            "prompt_en": "Choose the proper words to fill in the blanks.",
+            "exercise_type": "fill_in_the_blank",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk2-course-l09-ex10-i01",
+                "number": 1,
+                "prompt_zh": "你女儿十多岁，____这么高啊！"
+              },
+              {
+                "id": "hsk2-course-l09-ex10-i02",
+                "number": 2,
+                "prompt_zh": "咖啡店不远，我们是____过去的。"
+              },
+              {
+                "id": "hsk2-course-l09-ex10-i03",
+                "number": 3,
+                "prompt_zh": "我们住的酒店____有个公交站，那儿有到火车站的公交车。"
+              },
+              {
+                "id": "hsk2-course-l09-ex10-i04",
+                "number": 4,
+                "prompt_zh": "A：我也喜欢____的茶杯，你是在哪儿买的？\nB：我是在公司门口那家商店买的。"
+              },
+              {
+                "id": "hsk2-course-l09-ex10-i05",
+                "number": 5,
+                "prompt_zh": "A：虽然今天的工作也不少，但是我觉得没有昨天____累。\nB：那我们出去走一走吧。"
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 97,
+              "printed_page": 81
+            },
+            "word_bank": [
+              {
+                "label": "A",
+                "hanzi": "旁边"
+              },
+              {
+                "label": "B",
+                "hanzi": "走路"
+              },
+              {
+                "label": "C",
+                "hanzi": "那么"
+              },
+              {
+                "label": "D",
+                "hanzi": "个子"
+              },
+              {
+                "label": "E",
+                "hanzi": "这样"
+              }
+            ]
+          },
+          {
+            "id": "hsk2-course-l09-ex11",
+            "number": 2,
+            "prompt_zh": "用本课新学的词语和语言点描述图片。",
+            "prompt_en": "Describe the pictures using the newly-learned words and language points in this lesson.",
+            "exercise_type": "picture_description",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk2-course-l09-ex11-i01",
+                "number": 1,
+                "prompt_zh": "我的桌子____教室门口很近。"
+              },
+              {
+                "id": "hsk2-course-l09-ex11-i02",
+                "number": 2,
+                "prompt_zh": "你看，超市____这儿____。"
+              },
+              {
+                "id": "hsk2-course-l09-ex11-i03",
+                "number": 3,
+                "prompt_zh": "她觉得那件衣服____这件衣服好看。"
+              },
+              {
+                "id": "hsk2-course-l09-ex11-i04",
+                "number": 4,
+                "prompt_zh": "左边的孩子____右边的孩子____。"
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 97,
+              "printed_page": 81
+            },
+            "visual": {
+              "available": false,
+              "note": "The printed pictures are not bundled."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l09-s22",
+      "type": "classroom_activity",
+      "order": 22,
+      "title": {
+        "zh": "课堂活动",
+        "en": "Classroom Activity"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 98,
+        "printed_page": 82
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "activity_title_zh": "双人活动",
+        "activity_title_en": "Pair Work",
+        "instructions_zh": "两人一组，商量一起旅游的出行方式，比较一下不同出行方式的优缺点。尽可能使用本课所学生词和语法。",
+        "instructions_en": "Work in pairs. Discuss travel methods for a trip and compare the advantages and disadvantages of different travel methods. Try to use the vocabulary and grammar learned in this lesson as much as possible.",
+        "example": "A：你想怎么去上海？\nB：我们都会开车，开车去吧。\n……"
+      }
+    },
+    {
+      "id": "hsk2-course-l09-s23",
+      "type": "other",
+      "order": 23,
+      "title": {
+        "zh": "小语的彩蛋",
+        "en": "Xiaoyu’s Bonus Content"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 98,
+        "printed_page": 82
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "topic_zh": "新中式茶饮",
+        "topic_en": "New Chinese Tea Drink",
+        "video": {
+          "track_indicator": "9-1",
+          "available": false,
+          "asset_uri": null,
+          "note": "The printed page links to a video that is not bundled."
+        }
+      }
+    },
+    {
+      "id": "hsk2-course-l09-s24",
+      "type": "summary",
+      "order": 24,
+      "title": {
+        "zh": "学习小结",
+        "en": "Learning Summary"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 98,
+        "printed_page": 82
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "intro_zh": "7~9课我的学习情况：",
+        "intro_en": "My learning performance from Lessons 7–9:",
+        "vocabulary_learning": {
+          "title_zh": "词语学习",
+          "title_en": "Vocabulary Learning",
+          "rows": [
+            {
+              "zh": "我已经记住并会使用的词语",
+              "en": "The words I have remembered and can use"
+            },
+            {
+              "zh": "我还没记住的词语",
+              "en": "The words I haven’t remembered"
+            }
+          ]
+        },
+        "checklist_title_zh": "我理解并会用",
+        "checklist_title_en": "I Understand and Can Use",
+        "checklist_columns": [
+          {
+            "zh": "理解",
+            "en": "I understand"
+          },
+          {
+            "zh": "会用",
+            "en": "I can use"
+          }
+        ],
+        "items": [
+          {
+            "zh": "紧缩复句“一……就……”",
+            "en": "Contracted Complex Sentence “一……就……”",
+            "example": "我一下飞机就给妈妈打电话。"
+          },
+          {
+            "zh": "状态补语（1）",
+            "en": "Complement of State (1)",
+            "example": "他跑得很快。"
+          },
+          {
+            "zh": "状态补语（2）",
+            "en": "Complement of State (2)",
+            "example": "他打篮球打得很好。"
+          },
+          {
+            "zh": "比较句（1）",
+            "en": "Comparative Sentences (1)",
+            "example": "今天比昨天冷。"
+          },
+          {
+            "zh": "比较句（2）",
+            "en": "Comparative Sentences (2)",
+            "example": "今天比昨天更冷。"
+          },
+          {
+            "zh": "转折复句“虽然……，但是……”",
+            "en": "Adversative Complex Sentence “虽然……，但是……”",
+            "example": "外边虽然下雪了，但是不冷。"
+          },
+          {
+            "zh": "比较句（3）",
+            "en": "Comparative Sentences (3)",
+            "example": "姐姐没有哥哥高。"
+          },
+          {
+            "zh": "动词“离”",
+            "en": "Verb “离”",
+            "example": "我家离学校很近。"
+          },
+          {
+            "zh": "时量补语（1）",
+            "en": "Complement of Duration (1)",
+            "example": "我们休息十分钟。"
+          }
+        ],
+        "improve_title_zh": "我需要努力的",
+        "improve_title_en": "Points I Need to Improve"
+      }
+    }
+  ]
+}

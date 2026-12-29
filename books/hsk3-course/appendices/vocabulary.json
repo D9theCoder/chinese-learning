@@ -1,0 +1,6859 @@
+{
+  "schema_version": "1.0.0",
+  "id": "hsk3-course-app-vocab",
+  "book_id": "hsk3-course",
+  "appendix_type": "vocabulary",
+  "title": {
+    "zh": "词语表",
+    "en": "Vocabulary"
+  },
+  "source": {
+    "source_id": "hsk3-course-pdf",
+    "pdf_page_start": 186,
+    "pdf_page_end": 194,
+    "printed_page_start": 174,
+    "printed_page_end": 182
+  },
+  "completeness": "complete",
+  "verification": {
+    "status": "machine_checked",
+    "source_origin": "textbook",
+    "issues": [
+      "PDF page 190 is scanned at an angle and its left edge is cut. Only the right edge of the star before 客气 is visible; it is recorded as a star."
+    ]
+  },
+  "content": {
+    "note_zh": "前面加“★”的是本级超纲词。",
+    "note_en": "Words marked with “★” are beyond the syllabus for this level.",
+    "entries": [
+      {
+        "letter": "A",
+        "hanzi": "阿姨",
+        "pinyin": "āyí",
+        "lessons": [
+          18
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 186,
+          "printed_page": 174
+        }
+      },
+      {
+        "letter": "A",
+        "hanzi": "矮",
+        "pinyin": "ǎi",
+        "lessons": [
+          7
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 186,
+          "printed_page": 174
+        }
+      },
+      {
+        "letter": "A",
+        "hanzi": "安静",
+        "pinyin": "ānjìng",
+        "lessons": [
+          6
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 186,
+          "printed_page": 174
+        }
+      },
+      {
+        "letter": "B",
+        "hanzi": "把",
+        "pinyin": "bǎ",
+        "lessons": [
+          10,
+          12
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 186,
+          "printed_page": 174
+        }
+      },
+      {
+        "letter": "B",
+        "hanzi": "班级",
+        "pinyin": "bānjí",
+        "lessons": [
+          14
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 186,
+          "printed_page": 174
+        }
+      },
+      {
+        "letter": "B",
+        "hanzi": "搬",
+        "pinyin": "bān",
+        "lessons": [
+          3
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 186,
+          "printed_page": 174
+        }
+      },
+      {
+        "letter": "B",
+        "hanzi": "搬家",
+        "pinyin": "bānjiā",
+        "lessons": [
+          3
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 187,
+          "printed_page": 175
+        }
+      },
+      {
+        "letter": "B",
+        "hanzi": "办",
+        "pinyin": "bàn",
+        "lessons": [
+          3
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 187,
+          "printed_page": 175
+        }
+      },
+      {
+        "letter": "B",
+        "hanzi": "办法",
+        "pinyin": "bànfǎ",
+        "lessons": [
+          11
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 187,
+          "printed_page": 175
+        }
+      },
+      {
+        "letter": "B",
+        "hanzi": "办公室",
+        "pinyin": "bàngōngshì",
+        "lessons": [
+          10
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 187,
+          "printed_page": 175
+        }
+      },
+      {
+        "letter": "B",
+        "hanzi": "半天",
+        "pinyin": "bàntiān",
+        "lessons": [
+          16
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 187,
+          "printed_page": 175
+        }
+      },
+      {
+        "letter": "B",
+        "hanzi": "帮助",
+        "pinyin": "bāngzhù",
+        "lessons": [
+          1
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 187,
+          "printed_page": 175
+        }
+      },
+      {
+        "letter": "B",
+        "hanzi": "饱",
+        "pinyin": "bǎo",
+        "lessons": [
+          16
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 187,
+          "printed_page": 175
+        }
+      },
+      {
+        "letter": "B",
+        "hanzi": "报纸",
+        "pinyin": "bàozhǐ",
+        "lessons": [
+          14
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 187,
+          "printed_page": 175
+        }
+      },
+      {
+        "letter": "B",
+        "hanzi": "北方",
+        "pinyin": "běifāng",
+        "lessons": [
+          13
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 187,
+          "printed_page": 175
+        }
+      },
+      {
+        "letter": "B",
+        "hanzi": "被",
+        "pinyin": "bèi",
+        "lessons": [
+          14
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 187,
+          "printed_page": 175
+        }
+      },
+      {
+        "letter": "B",
+        "hanzi": "比较",
+        "pinyin": "bǐjiào",
+        "lessons": [
+          5
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 187,
+          "printed_page": 175
+        }
+      },
+      {
+        "letter": "B",
+        "hanzi": "比如",
+        "pinyin": "bǐrú",
+        "lessons": [
+          17
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 187,
+          "printed_page": 175
+        }
+      },
+      {
+        "letter": "B",
+        "hanzi": "比赛",
+        "pinyin": "bǐsài",
+        "lessons": [
+          9
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 187,
+          "printed_page": 175
+        }
+      },
+      {
+        "letter": "B",
+        "hanzi": "笔记",
+        "pinyin": "bǐjì",
+        "lessons": [
+          10
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 187,
+          "printed_page": 175
+        }
+      },
+      {
+        "letter": "B",
+        "hanzi": "笔记本（电脑）",
+        "pinyin": "bǐjìběn (diànnǎo)",
+        "lessons": [
+          11
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 187,
+          "printed_page": 175
+        }
+      },
+      {
+        "letter": "B",
+        "hanzi": "必须",
+        "pinyin": "bìxū",
+        "lessons": [
+          6
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 187,
+          "printed_page": 175
+        }
+      },
+      {
+        "letter": "B",
+        "hanzi": "毕业",
+        "pinyin": "bìyè",
+        "lessons": [
+          18
+        ],
+        "beyond_syllabus": true,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 187,
+          "printed_page": 175
+        }
+      },
+      {
+        "letter": "B",
+        "hanzi": "变",
+        "pinyin": "biàn",
+        "lessons": [
+          12
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 187,
+          "printed_page": 175
+        }
+      },
+      {
+        "letter": "B",
+        "hanzi": "变成",
+        "pinyin": "biànchéng",
+        "lessons": [
+          12
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 187,
+          "printed_page": 175
+        }
+      },
+      {
+        "letter": "B",
+        "hanzi": "变化",
+        "pinyin": "biànhuà",
+        "lessons": [
+          12
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 187,
+          "printed_page": 175
+        }
+      },
+      {
+        "letter": "B",
+        "hanzi": "遍",
+        "pinyin": "biàn",
+        "lessons": [
+          10
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 187,
+          "printed_page": 175
+        }
+      },
+      {
+        "letter": "B",
+        "hanzi": "表演",
+        "pinyin": "biǎoyǎn",
+        "lessons": [
+          14
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 187,
+          "printed_page": 175
+        }
+      },
+      {
+        "letter": "B",
+        "hanzi": "别的",
+        "pinyin": "biéde",
+        "lessons": [
+          4
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 187,
+          "printed_page": 175
+        }
+      },
+      {
+        "letter": "B",
+        "hanzi": "别人",
+        "pinyin": "biérén",
+        "lessons": [
+          11
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 187,
+          "printed_page": 175
+        }
+      },
+      {
+        "letter": "B",
+        "hanzi": "宾馆",
+        "pinyin": "bīnguǎn",
+        "lessons": [
+          4
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 187,
+          "printed_page": 175
+        }
+      },
+      {
+        "letter": "B",
+        "hanzi": "冰",
+        "pinyin": "bīng",
+        "lessons": [
+          7
+        ],
+        "beyond_syllabus": true,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 187,
+          "printed_page": 175
+        }
+      },
+      {
+        "letter": "B",
+        "hanzi": "冰箱",
+        "pinyin": "bīngxiāng",
+        "lessons": [
+          3
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 187,
+          "printed_page": 175
+        }
+      },
+      {
+        "letter": "B",
+        "hanzi": "病人",
+        "pinyin": "bìngrén",
+        "lessons": [
+          8
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 187,
+          "printed_page": 175
+        }
+      },
+      {
+        "letter": "B",
+        "hanzi": "不但",
+        "pinyin": "búdàn",
+        "lessons": [
+          7
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 187,
+          "printed_page": 175
+        }
+      },
+      {
+        "letter": "B",
+        "hanzi": "不见",
+        "pinyin": "bújiàn",
+        "lessons": [
+          1
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 187,
+          "printed_page": 175
+        }
+      },
+      {
+        "letter": "B",
+        "hanzi": "不用",
+        "pinyin": "búyòng",
+        "lessons": [
+          2
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 187,
+          "printed_page": 175
+        }
+      },
+      {
+        "letter": "B",
+        "hanzi": "不久",
+        "pinyin": "bùjiǔ",
+        "lessons": [
+          18
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 187,
+          "printed_page": 175
+        }
+      },
+      {
+        "letter": "B",
+        "hanzi": "不同",
+        "pinyin": "bù tóng",
+        "lessons": [
+          13
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 187,
+          "printed_page": 175
+        }
+      },
+      {
+        "letter": "C",
+        "hanzi": "才",
+        "pinyin": "cái",
+        "lessons": [
+          3
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 187,
+          "printed_page": 175
+        }
+      },
+      {
+        "letter": "C",
+        "hanzi": "菜单",
+        "pinyin": "càidān",
+        "lessons": [
+          2
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 187,
+          "printed_page": 175
+        }
+      },
+      {
+        "letter": "C",
+        "hanzi": "参加",
+        "pinyin": "cānjiā",
+        "lessons": [
+          9
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 187,
+          "printed_page": 175
+        }
+      },
+      {
+        "letter": "C",
+        "hanzi": "草地",
+        "pinyin": "cǎodì",
+        "lessons": [
+          15
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 187,
+          "printed_page": 175
+        }
+      },
+      {
+        "letter": "C",
+        "hanzi": "草原",
+        "pinyin": "cǎoyuán",
+        "lessons": [
+          4
+        ],
+        "beyond_syllabus": true,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 187,
+          "printed_page": 175
+        }
+      },
+      {
+        "letter": "C",
+        "hanzi": "层",
+        "pinyin": "céng",
+        "lessons": [
+          3
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 187,
+          "printed_page": 175
+        }
+      },
+      {
+        "letter": "C",
+        "hanzi": "查",
+        "pinyin": "chá",
+        "lessons": [
+          17
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 187,
+          "printed_page": 175
+        }
+      },
+      {
+        "letter": "C",
+        "hanzi": "差",
+        "pinyin": "chà",
+        "lessons": [
+          10
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 187,
+          "printed_page": 175
+        }
+      },
+      {
+        "letter": "C",
+        "hanzi": "差不多",
+        "pinyin": "chàbuduō",
+        "lessons": [
+          8
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 187,
+          "printed_page": 175
+        }
+      },
+      {
+        "letter": "C",
+        "hanzi": "尝",
+        "pinyin": "cháng",
+        "lessons": [
+          2
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 187,
+          "printed_page": 175
+        }
+      },
+      {
+        "letter": "C",
+        "hanzi": "常",
+        "pinyin": "cháng",
+        "lessons": [
+          8
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 187,
+          "printed_page": 175
+        }
+      },
+      {
+        "letter": "C",
+        "hanzi": "常常",
+        "pinyin": "chángcháng",
+        "lessons": [
+          12
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 187,
+          "printed_page": 175
+        }
+      },
+      {
+        "letter": "C",
+        "hanzi": "常见",
+        "pinyin": "cháng jiàn",
+        "lessons": [
+          17
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 187,
+          "printed_page": 175
+        }
+      },
+      {
+        "letter": "C",
+        "hanzi": "常用",
+        "pinyin": "cháng yòng",
+        "lessons": [
+          6
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 187,
+          "printed_page": 175
+        }
+      },
+      {
+        "letter": "C",
+        "hanzi": "成绩",
+        "pinyin": "chéngjì",
+        "lessons": [
+          9
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 187,
+          "printed_page": 175
+        }
+      },
+      {
+        "letter": "C",
+        "hanzi": "城市",
+        "pinyin": "chéngshì",
+        "lessons": [
+          11
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 187,
+          "printed_page": 175
+        }
+      },
+      {
+        "letter": "C",
+        "hanzi": "迟到",
+        "pinyin": "chídào",
+        "lessons": [
+          6
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 187,
+          "printed_page": 175
+        }
+      },
+      {
+        "letter": "C",
+        "hanzi": "充电宝",
+        "pinyin": "chōngdiànbǎo",
+        "lessons": [
+          6
+        ],
+        "beyond_syllabus": true,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 187,
+          "printed_page": 175
+        }
+      },
+      {
+        "letter": "C",
+        "hanzi": "出发",
+        "pinyin": "chūfā",
+        "lessons": [
+          18
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 187,
+          "printed_page": 175
+        }
+      },
+      {
+        "letter": "C",
+        "hanzi": "出生",
+        "pinyin": "chūshēng",
+        "lessons": [
+          18
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 187,
+          "printed_page": 175
+        }
+      },
+      {
+        "letter": "C",
+        "hanzi": "出院",
+        "pinyin": "chūyuàn",
+        "lessons": [
+          8
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 187,
+          "printed_page": 175
+        }
+      },
+      {
+        "letter": "C",
+        "hanzi": "初中",
+        "pinyin": "chūzhōng",
+        "lessons": [
+          3
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 187,
+          "printed_page": 175
+        }
+      },
+      {
+        "letter": "C",
+        "hanzi": "除了",
+        "pinyin": "chúle",
+        "lessons": [
+          4
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 187,
+          "printed_page": 175
+        }
+      },
+      {
+        "letter": "C",
+        "hanzi": "船",
+        "pinyin": "chuán",
+        "lessons": [
+          12
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 187,
+          "printed_page": 175
+        }
+      },
+      {
+        "letter": "C",
+        "hanzi": "春天",
+        "pinyin": "chūntiān",
+        "lessons": [
+          12
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 187,
+          "printed_page": 175
+        }
+      },
+      {
+        "letter": "C",
+        "hanzi": "词典",
+        "pinyin": "cídiǎn",
+        "lessons": [
+          14
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 187,
+          "printed_page": 175
+        }
+      },
+      {
+        "letter": "C",
+        "hanzi": "聪明",
+        "pinyin": "cōngmíng",
+        "lessons": [
+          17
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 187,
+          "printed_page": 175
+        }
+      },
+      {
+        "letter": "C",
+        "hanzi": "错",
+        "pinyin": "cuò",
+        "lessons": [
+          17
+        ],
+        "beyond_syllabus": true,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 187,
+          "printed_page": 175
+        }
+      },
+      {
+        "letter": "D",
+        "hanzi": "打扫",
+        "pinyin": "dǎsǎo",
+        "lessons": [
+          3
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 187,
+          "printed_page": 175
+        }
+      },
+      {
+        "letter": "D",
+        "hanzi": "打算",
+        "pinyin": "dǎsuàn",
+        "lessons": [
+          6
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 187,
+          "printed_page": 175
+        }
+      },
+      {
+        "letter": "D",
+        "hanzi": "大概",
+        "pinyin": "dàgài",
+        "lessons": [
+          18
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 187,
+          "printed_page": 175
+        }
+      },
+      {
+        "letter": "D",
+        "hanzi": "大人",
+        "pinyin": "dàren",
+        "lessons": [
+          16
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 187,
+          "printed_page": 175
+        }
+      },
+      {
+        "letter": "D",
+        "hanzi": "大小",
+        "pinyin": "dàxiǎo",
+        "lessons": [
+          7
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 188,
+          "printed_page": 176
+        }
+      },
+      {
+        "letter": "D",
+        "hanzi": "大熊猫",
+        "pinyin": "dàxióngmāo",
+        "lessons": [
+          16
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 188,
+          "printed_page": 176
+        }
+      },
+      {
+        "letter": "D",
+        "hanzi": "大衣",
+        "pinyin": "dàyī",
+        "lessons": [
+          5
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 188,
+          "printed_page": 176
+        }
+      },
+      {
+        "letter": "D",
+        "hanzi": "带",
+        "pinyin": "dài",
+        "lessons": [
+          1
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 188,
+          "printed_page": 176
+        }
+      },
+      {
+        "letter": "D",
+        "hanzi": "担心",
+        "pinyin": "dānxīn",
+        "lessons": [
+          8
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 188,
+          "printed_page": 176
+        }
+      },
+      {
+        "letter": "D",
+        "hanzi": "蛋糕",
+        "pinyin": "dàngāo",
+        "lessons": [
+          2
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 188,
+          "printed_page": 176
+        }
+      },
+      {
+        "letter": "D",
+        "hanzi": "当然",
+        "pinyin": "dāngrán",
+        "lessons": [
+          10
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 188,
+          "printed_page": 176
+        }
+      },
+      {
+        "letter": "D",
+        "hanzi": "到处",
+        "pinyin": "dàochù",
+        "lessons": [
+          17
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 188,
+          "printed_page": 176
+        }
+      },
+      {
+        "letter": "D",
+        "hanzi": "的话",
+        "pinyin": "dehuà",
+        "lessons": [
+          13
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 188,
+          "printed_page": 176
+        }
+      },
+      {
+        "letter": "D",
+        "hanzi": "得到",
+        "pinyin": "dédào",
+        "lessons": [
+          9
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 188,
+          "printed_page": 176
+        }
+      },
+      {
+        "letter": "D",
+        "hanzi": "得分",
+        "pinyin": "défēn",
+        "lessons": [
+          9
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 188,
+          "printed_page": 176
+        }
+      },
+      {
+        "letter": "D",
+        "hanzi": "得",
+        "pinyin": "děi",
+        "lessons": [
+          8
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 188,
+          "printed_page": 176
+        }
+      },
+      {
+        "letter": "D",
+        "hanzi": "灯",
+        "pinyin": "dēng",
+        "lessons": [
+          3
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 188,
+          "printed_page": 176
+        }
+      },
+      {
+        "letter": "D",
+        "hanzi": "低",
+        "pinyin": "dī",
+        "lessons": [
+          8
+        ],
+        "beyond_syllabus": true,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 188,
+          "printed_page": 176
+        }
+      },
+      {
+        "letter": "D",
+        "hanzi": "地点",
+        "pinyin": "dìdiǎn",
+        "lessons": [
+          11
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 188,
+          "printed_page": 176
+        }
+      },
+      {
+        "letter": "D",
+        "hanzi": "地方",
+        "pinyin": "dìfang",
+        "lessons": [
+          12
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 188,
+          "printed_page": 176
+        }
+      },
+      {
+        "letter": "D",
+        "hanzi": "地图",
+        "pinyin": "dìtú",
+        "lessons": [
+          13
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 188,
+          "printed_page": 176
+        }
+      },
+      {
+        "letter": "D",
+        "hanzi": "点",
+        "pinyin": "diǎn",
+        "lessons": [
+          13
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 188,
+          "printed_page": 176
+        }
+      },
+      {
+        "letter": "D",
+        "hanzi": "电",
+        "pinyin": "diàn",
+        "lessons": [
+          5
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 188,
+          "printed_page": 176
+        }
+      },
+      {
+        "letter": "D",
+        "hanzi": "电梯",
+        "pinyin": "diàntī",
+        "lessons": [
+          6
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 188,
+          "printed_page": 176
+        }
+      },
+      {
+        "letter": "D",
+        "hanzi": "电子书",
+        "pinyin": "diànzǐshū",
+        "lessons": [
+          14
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 188,
+          "printed_page": 176
+        }
+      },
+      {
+        "letter": "D",
+        "hanzi": "丢",
+        "pinyin": "diū",
+        "lessons": [
+          1
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 188,
+          "printed_page": 176
+        }
+      },
+      {
+        "letter": "D",
+        "hanzi": "东方",
+        "pinyin": "dōngfāng",
+        "lessons": [
+          13
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 188,
+          "printed_page": 176
+        }
+      },
+      {
+        "letter": "D",
+        "hanzi": "冬天",
+        "pinyin": "dōngtiān",
+        "lessons": [
+          12
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 188,
+          "printed_page": 176
+        }
+      },
+      {
+        "letter": "D",
+        "hanzi": "懂得",
+        "pinyin": "dǒngde",
+        "lessons": [
+          18
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 188,
+          "printed_page": 176
+        }
+      },
+      {
+        "letter": "D",
+        "hanzi": "动物",
+        "pinyin": "dòngwù",
+        "lessons": [
+          16
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 188,
+          "printed_page": 176
+        }
+      },
+      {
+        "letter": "D",
+        "hanzi": "动物园",
+        "pinyin": "dòngwùyuán",
+        "lessons": [
+          16
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 188,
+          "printed_page": 176
+        }
+      },
+      {
+        "letter": "D",
+        "hanzi": "短",
+        "pinyin": "duǎn",
+        "lessons": [
+          1
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 188,
+          "printed_page": 176
+        }
+      },
+      {
+        "letter": "D",
+        "hanzi": "短裤",
+        "pinyin": "duǎnkù",
+        "lessons": [
+          7
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 188,
+          "printed_page": 176
+        }
+      },
+      {
+        "letter": "D",
+        "hanzi": "段",
+        "pinyin": "duàn",
+        "lessons": [
+          15
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 188,
+          "printed_page": 176
+        }
+      },
+      {
+        "letter": "D",
+        "hanzi": "锻炼",
+        "pinyin": "duànliàn",
+        "lessons": [
+          5
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 188,
+          "printed_page": 176
+        }
+      },
+      {
+        "letter": "D",
+        "hanzi": "对话",
+        "pinyin": "duìhuà",
+        "lessons": [
+          10
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 188,
+          "printed_page": 176
+        }
+      },
+      {
+        "letter": "E",
+        "hanzi": "饿",
+        "pinyin": "è",
+        "lessons": [
+          2
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 188,
+          "printed_page": 176
+        }
+      },
+      {
+        "letter": "E",
+        "hanzi": "而且",
+        "pinyin": "érqiě",
+        "lessons": [
+          7
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 188,
+          "printed_page": 176
+        }
+      },
+      {
+        "letter": "E",
+        "hanzi": "耳朵",
+        "pinyin": "ěrduo",
+        "lessons": [
+          8
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 188,
+          "printed_page": 176
+        }
+      },
+      {
+        "letter": "E",
+        "hanzi": "耳机",
+        "pinyin": "ěrjī",
+        "lessons": [
+          6
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 188,
+          "printed_page": 176
+        }
+      },
+      {
+        "letter": "F",
+        "hanzi": "发",
+        "pinyin": "fā",
+        "lessons": [
+          11
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 188,
+          "printed_page": 176
+        }
+      },
+      {
+        "letter": "F",
+        "hanzi": "发烧",
+        "pinyin": "fāshāo",
+        "lessons": [
+          8
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 188,
+          "printed_page": 176
+        }
+      },
+      {
+        "letter": "F",
+        "hanzi": "发生",
+        "pinyin": "fāshēng",
+        "lessons": [
+          18
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 188,
+          "printed_page": 176
+        }
+      },
+      {
+        "letter": "F",
+        "hanzi": "发现",
+        "pinyin": "fāxiàn",
+        "lessons": [
+          1
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 188,
+          "printed_page": 176
+        }
+      },
+      {
+        "letter": "F",
+        "hanzi": "发展",
+        "pinyin": "fāzhǎn",
+        "lessons": [
+          18
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 188,
+          "printed_page": 176
+        }
+      },
+      {
+        "letter": "F",
+        "hanzi": "方便",
+        "pinyin": "fāngbiàn",
+        "lessons": [
+          2
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 188,
+          "printed_page": 176
+        }
+      },
+      {
+        "letter": "F",
+        "hanzi": "方便面",
+        "pinyin": "fāngbiànmiàn",
+        "lessons": [
+          2
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 188,
+          "printed_page": 176
+        }
+      },
+      {
+        "letter": "F",
+        "hanzi": "方法",
+        "pinyin": "fāngfǎ",
+        "lessons": [
+          8
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 188,
+          "printed_page": 176
+        }
+      },
+      {
+        "letter": "F",
+        "hanzi": "方向",
+        "pinyin": "fāngxiàng",
+        "lessons": [
+          17
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 188,
+          "printed_page": 176
+        }
+      },
+      {
+        "letter": "F",
+        "hanzi": "房子",
+        "pinyin": "fángzi",
+        "lessons": [
+          3
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 188,
+          "printed_page": 176
+        }
+      },
+      {
+        "letter": "F",
+        "hanzi": "放",
+        "pinyin": "fàng",
+        "lessons": [
+          13
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 188,
+          "printed_page": 176
+        }
+      },
+      {
+        "letter": "F",
+        "hanzi": "放假",
+        "pinyin": "fàngjià",
+        "lessons": [
+          6
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 188,
+          "printed_page": 176
+        }
+      },
+      {
+        "letter": "F",
+        "hanzi": "放心",
+        "pinyin": "fàngxīn",
+        "lessons": [
+          13
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 188,
+          "printed_page": 176
+        }
+      },
+      {
+        "letter": "F",
+        "hanzi": "放学",
+        "pinyin": "fàngxué",
+        "lessons": [
+          15
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 188,
+          "printed_page": 176
+        }
+      },
+      {
+        "letter": "F",
+        "hanzi": "分开",
+        "pinyin": "fēnkāi",
+        "lessons": [
+          6
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 188,
+          "printed_page": 176
+        }
+      },
+      {
+        "letter": "F",
+        "hanzi": "风",
+        "pinyin": "fēng",
+        "lessons": [
+          12
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 188,
+          "printed_page": 176
+        }
+      },
+      {
+        "letter": "F",
+        "hanzi": "封",
+        "pinyin": "fēng",
+        "lessons": [
+          5
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 188,
+          "printed_page": 176
+        }
+      },
+      {
+        "letter": "F",
+        "hanzi": "夫妻",
+        "pinyin": "fūqī",
+        "lessons": [
+          13
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 188,
+          "printed_page": 176
+        }
+      },
+      {
+        "letter": "F",
+        "hanzi": "服务",
+        "pinyin": "fúwù",
+        "lessons": [
+          2
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 188,
+          "printed_page": 176
+        }
+      },
+      {
+        "letter": "F",
+        "hanzi": "服务台",
+        "pinyin": "fúwùtái",
+        "lessons": [
+          1
+        ],
+        "beyond_syllabus": true,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 188,
+          "printed_page": 176
+        }
+      },
+      {
+        "letter": "F",
+        "hanzi": "附近",
+        "pinyin": "fùjìn",
+        "lessons": [
+          15
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 188,
+          "printed_page": 176
+        }
+      },
+      {
+        "letter": "F",
+        "hanzi": "复习",
+        "pinyin": "fùxí",
+        "lessons": [
+          10
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 188,
+          "printed_page": 176
+        }
+      },
+      {
+        "letter": "G",
+        "hanzi": "该",
+        "pinyin": "gāi",
+        "lessons": [
+          6
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 188,
+          "printed_page": 176
+        }
+      },
+      {
+        "letter": "G",
+        "hanzi": "干净",
+        "pinyin": "gānjìng",
+        "lessons": [
+          4
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 188,
+          "printed_page": 176
+        }
+      },
+      {
+        "letter": "G",
+        "hanzi": "感到",
+        "pinyin": "gǎndào",
+        "lessons": [
+          13
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 188,
+          "printed_page": 176
+        }
+      },
+      {
+        "letter": "G",
+        "hanzi": "感冒",
+        "pinyin": "gǎnmào",
+        "lessons": [
+          8
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 188,
+          "printed_page": 176
+        }
+      },
+      {
+        "letter": "G",
+        "hanzi": "感兴趣",
+        "pinyin": "gǎn xìngqù",
+        "lessons": [
+          5
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 188,
+          "printed_page": 176
+        }
+      },
+      {
+        "letter": "G",
+        "hanzi": "干",
+        "pinyin": "gàn",
+        "lessons": [
+          5
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 188,
+          "printed_page": 176
+        }
+      },
+      {
+        "letter": "G",
+        "hanzi": "刚",
+        "pinyin": "gāng",
+        "lessons": [
+          18
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 188,
+          "printed_page": 176
+        }
+      },
+      {
+        "letter": "G",
+        "hanzi": "刚才",
+        "pinyin": "gāngcái",
+        "lessons": [
+          12
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 189,
+          "printed_page": 177
+        }
+      },
+      {
+        "letter": "G",
+        "hanzi": "刚刚",
+        "pinyin": "gānggāng",
+        "lessons": [
+          18
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 189,
+          "printed_page": 177
+        }
+      },
+      {
+        "letter": "G",
+        "hanzi": "高铁",
+        "pinyin": "gāotiě",
+        "lessons": [
+          6
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 189,
+          "printed_page": 177
+        }
+      },
+      {
+        "letter": "G",
+        "hanzi": "根据",
+        "pinyin": "gēnjù",
+        "lessons": [
+          15
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 189,
+          "printed_page": 177
+        }
+      },
+      {
+        "letter": "G",
+        "hanzi": "更",
+        "pinyin": "gèng",
+        "lessons": [
+          7
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 189,
+          "printed_page": 177
+        }
+      },
+      {
+        "letter": "G",
+        "hanzi": "工作日",
+        "pinyin": "gōngzuòrì",
+        "lessons": [
+          12
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 189,
+          "printed_page": 177
+        }
+      },
+      {
+        "letter": "G",
+        "hanzi": "公斤",
+        "pinyin": "gōngjīn",
+        "lessons": [
+          7
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 189,
+          "printed_page": 177
+        }
+      },
+      {
+        "letter": "G",
+        "hanzi": "公园",
+        "pinyin": "gōngyuán",
+        "lessons": [
+          12
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 189,
+          "printed_page": 177
+        }
+      },
+      {
+        "letter": "G",
+        "hanzi": "故事",
+        "pinyin": "gùshi",
+        "lessons": [
+          14
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 189,
+          "printed_page": 177
+        }
+      },
+      {
+        "letter": "G",
+        "hanzi": "刮",
+        "pinyin": "guā",
+        "lessons": [
+          12
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 189,
+          "printed_page": 177
+        }
+      },
+      {
+        "letter": "G",
+        "hanzi": "关",
+        "pinyin": "guān",
+        "lessons": [
+          3
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 189,
+          "printed_page": 177
+        }
+      },
+      {
+        "letter": "G",
+        "hanzi": "关机",
+        "pinyin": "guānjī",
+        "lessons": [
+          17
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 189,
+          "printed_page": 177
+        }
+      },
+      {
+        "letter": "G",
+        "hanzi": "关系",
+        "pinyin": "guānxì",
+        "lessons": [
+          15
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 189,
+          "printed_page": 177
+        }
+      },
+      {
+        "letter": "G",
+        "hanzi": "关心",
+        "pinyin": "guānxīn",
+        "lessons": [
+          8
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 189,
+          "printed_page": 177
+        }
+      },
+      {
+        "letter": "G",
+        "hanzi": "关于",
+        "pinyin": "guānyú",
+        "lessons": [
+          16
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 189,
+          "printed_page": 177
+        }
+      },
+      {
+        "letter": "G",
+        "hanzi": "关注",
+        "pinyin": "guānzhù",
+        "lessons": [
+          12
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 189,
+          "printed_page": 177
+        }
+      },
+      {
+        "letter": "G",
+        "hanzi": "国宝",
+        "pinyin": "guóbǎo",
+        "lessons": [
+          16
+        ],
+        "beyond_syllabus": true,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 189,
+          "printed_page": 177
+        }
+      },
+      {
+        "letter": "G",
+        "hanzi": "国家",
+        "pinyin": "guójiā",
+        "lessons": [
+          17
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 189,
+          "printed_page": 177
+        }
+      },
+      {
+        "letter": "G",
+        "hanzi": "过节",
+        "pinyin": "guòjié",
+        "lessons": [
+          18
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 189,
+          "printed_page": 177
+        }
+      },
+      {
+        "letter": "G",
+        "hanzi": "过去",
+        "pinyin": "guòqù",
+        "lessons": [
+          18
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 189,
+          "printed_page": 177
+        }
+      },
+      {
+        "letter": "H",
+        "hanzi": "哈哈",
+        "pinyin": "hāhā",
+        "lessons": [
+          5
+        ],
+        "beyond_syllabus": true,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 189,
+          "printed_page": 177
+        }
+      },
+      {
+        "letter": "H",
+        "hanzi": "海",
+        "pinyin": "hǎi",
+        "lessons": [
+          4
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 189,
+          "printed_page": 177
+        }
+      },
+      {
+        "letter": "H",
+        "hanzi": "害怕",
+        "pinyin": "hàipà",
+        "lessons": [
+          17
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 189,
+          "printed_page": 177
+        }
+      },
+      {
+        "letter": "H",
+        "hanzi": "好多",
+        "pinyin": "hǎoduō",
+        "lessons": [
+          9
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 189,
+          "printed_page": 177
+        }
+      },
+      {
+        "letter": "H",
+        "hanzi": "好久",
+        "pinyin": "hǎojiǔ",
+        "lessons": [
+          2
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 189,
+          "printed_page": 177
+        }
+      },
+      {
+        "letter": "H",
+        "hanzi": "好像",
+        "pinyin": "hǎoxiàng",
+        "lessons": [
+          1,
+          16
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 189,
+          "printed_page": 177
+        }
+      },
+      {
+        "letter": "H",
+        "hanzi": "号码",
+        "pinyin": "hàomǎ",
+        "lessons": [
+          1
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 189,
+          "printed_page": 177
+        }
+      },
+      {
+        "letter": "H",
+        "hanzi": "合适",
+        "pinyin": "héshì",
+        "lessons": [
+          7
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 189,
+          "printed_page": 177
+        }
+      },
+      {
+        "letter": "H",
+        "hanzi": "河",
+        "pinyin": "hé",
+        "lessons": [
+          15
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 189,
+          "printed_page": 177
+        }
+      },
+      {
+        "letter": "H",
+        "hanzi": "黑板",
+        "pinyin": "hēibǎn",
+        "lessons": [
+          10
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 189,
+          "printed_page": 177
+        }
+      },
+      {
+        "letter": "H",
+        "hanzi": "红绿灯",
+        "pinyin": "hóng-lǜdēng",
+        "lessons": [
+          6
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 189,
+          "printed_page": 177
+        }
+      },
+      {
+        "letter": "H",
+        "hanzi": "后来",
+        "pinyin": "hòulái",
+        "lessons": [
+          6
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 189,
+          "printed_page": 177
+        }
+      },
+      {
+        "letter": "H",
+        "hanzi": "后年",
+        "pinyin": "hòunián",
+        "lessons": [
+          10
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 189,
+          "printed_page": 177
+        }
+      },
+      {
+        "letter": "H",
+        "hanzi": "后天",
+        "pinyin": "hòutiān",
+        "lessons": [
+          11
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 189,
+          "printed_page": 177
+        }
+      },
+      {
+        "letter": "H",
+        "hanzi": "护照",
+        "pinyin": "hùzhào",
+        "lessons": [
+          1
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 189,
+          "printed_page": 177
+        }
+      },
+      {
+        "letter": "H",
+        "hanzi": "花园",
+        "pinyin": "huāyuán",
+        "lessons": [
+          3
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 189,
+          "printed_page": 177
+        }
+      },
+      {
+        "letter": "H",
+        "hanzi": "画家",
+        "pinyin": "huàjiā",
+        "lessons": [
+          13
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 189,
+          "printed_page": 177
+        }
+      },
+      {
+        "letter": "H",
+        "hanzi": "欢迎",
+        "pinyin": "huānyíng",
+        "lessons": [
+          4
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 189,
+          "printed_page": 177
+        }
+      },
+      {
+        "letter": "H",
+        "hanzi": "还",
+        "pinyin": "huán",
+        "lessons": [
+          3
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 189,
+          "printed_page": 177
+        }
+      },
+      {
+        "letter": "H",
+        "hanzi": "环境",
+        "pinyin": "huánjìng",
+        "lessons": [
+          3
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 189,
+          "printed_page": 177
+        }
+      },
+      {
+        "letter": "H",
+        "hanzi": "换",
+        "pinyin": "huàn",
+        "lessons": [
+          3
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 189,
+          "printed_page": 177
+        }
+      },
+      {
+        "letter": "H",
+        "hanzi": "黄色",
+        "pinyin": "huángsè",
+        "lessons": [
+          7
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 189,
+          "printed_page": 177
+        }
+      },
+      {
+        "letter": "H",
+        "hanzi": "回",
+        "pinyin": "huí",
+        "lessons": [
+          9
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 189,
+          "printed_page": 177
+        }
+      },
+      {
+        "letter": "H",
+        "hanzi": "回答",
+        "pinyin": "huídá",
+        "lessons": [
+          17
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 189,
+          "printed_page": 177
+        }
+      },
+      {
+        "letter": "H",
+        "hanzi": "会",
+        "pinyin": "huì",
+        "lessons": [
+          5
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 189,
+          "printed_page": 177
+        }
+      },
+      {
+        "letter": "H",
+        "hanzi": "会议",
+        "pinyin": "huìyì",
+        "lessons": [
+          11
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 189,
+          "printed_page": 177
+        }
+      },
+      {
+        "letter": "H",
+        "hanzi": "或",
+        "pinyin": "huò",
+        "lessons": [
+          11
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 189,
+          "printed_page": 177
+        }
+      },
+      {
+        "letter": "H",
+        "hanzi": "或者",
+        "pinyin": "huòzhě",
+        "lessons": [
+          11
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 189,
+          "printed_page": 177
+        }
+      },
+      {
+        "letter": "J",
+        "hanzi": "几乎",
+        "pinyin": "jīhū",
+        "lessons": [
+          9
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 189,
+          "printed_page": 177
+        }
+      },
+      {
+        "letter": "J",
+        "hanzi": "机会",
+        "pinyin": "jīhuì",
+        "lessons": [
+          11
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 189,
+          "printed_page": 177
+        }
+      },
+      {
+        "letter": "J",
+        "hanzi": "鸡",
+        "pinyin": "jī",
+        "lessons": [
+          2
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 189,
+          "printed_page": 177
+        }
+      },
+      {
+        "letter": "J",
+        "hanzi": "极",
+        "pinyin": "jí",
+        "lessons": [
+          7
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 189,
+          "printed_page": 177
+        }
+      },
+      {
+        "letter": "J",
+        "hanzi": "急",
+        "pinyin": "jí",
+        "lessons": [
+          6
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 189,
+          "printed_page": 177
+        }
+      },
+      {
+        "letter": "J",
+        "hanzi": "记",
+        "pinyin": "jì",
+        "lessons": [
+          2
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 189,
+          "printed_page": 177
+        }
+      },
+      {
+        "letter": "J",
+        "hanzi": "季节",
+        "pinyin": "jìjié",
+        "lessons": [
+          12
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 189,
+          "printed_page": 177
+        }
+      },
+      {
+        "letter": "J",
+        "hanzi": "继续",
+        "pinyin": "jìxù",
+        "lessons": [
+          17
+        ],
+        "beyond_syllabus": true,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 189,
+          "printed_page": 177
+        }
+      },
+      {
+        "letter": "J",
+        "hanzi": "加",
+        "pinyin": "jiā",
+        "lessons": [
+          13
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 189,
+          "printed_page": 177
+        }
+      },
+      {
+        "letter": "J",
+        "hanzi": "假期",
+        "pinyin": "jiàqī",
+        "lessons": [
+          4
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 189,
+          "printed_page": 177
+        }
+      },
+      {
+        "letter": "J",
+        "hanzi": "坚持",
+        "pinyin": "jiānchí",
+        "lessons": [
+          18
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 189,
+          "printed_page": 177
+        }
+      },
+      {
+        "letter": "J",
+        "hanzi": "检查",
+        "pinyin": "jiǎnchá",
+        "lessons": [
+          6
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 189,
+          "printed_page": 177
+        }
+      },
+      {
+        "letter": "J",
+        "hanzi": "检票",
+        "pinyin": "jiǎnpiào",
+        "lessons": [
+          6
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 189,
+          "printed_page": 177
+        }
+      },
+      {
+        "letter": "J",
+        "hanzi": "简单",
+        "pinyin": "jiǎndān",
+        "lessons": [
+          2
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 189,
+          "printed_page": 177
+        }
+      },
+      {
+        "letter": "J",
+        "hanzi": "见面",
+        "pinyin": "jiànmiàn",
+        "lessons": [
+          18
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 189,
+          "printed_page": 177
+        }
+      },
+      {
+        "letter": "J",
+        "hanzi": "健康",
+        "pinyin": "jiànkāng",
+        "lessons": [
+          8
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 189,
+          "printed_page": 177
+        }
+      },
+      {
+        "letter": "J",
+        "hanzi": "讲",
+        "pinyin": "jiǎng",
+        "lessons": [
+          10
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 189,
+          "printed_page": 177
+        }
+      },
+      {
+        "letter": "J",
+        "hanzi": "脚",
+        "pinyin": "jiǎo",
+        "lessons": [
+          16
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 189,
+          "printed_page": 177
+        }
+      },
+      {
+        "letter": "J",
+        "hanzi": "接",
+        "pinyin": "jiē",
+        "lessons": [
+          1
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 190,
+          "printed_page": 178
+        }
+      },
+      {
+        "letter": "J",
+        "hanzi": "街",
+        "pinyin": "jiē",
+        "lessons": [
+          12
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 190,
+          "printed_page": 178
+        }
+      },
+      {
+        "letter": "J",
+        "hanzi": "节",
+        "pinyin": "jié",
+        "lessons": [
+          14,
+          18
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 190,
+          "printed_page": 178
+        }
+      },
+      {
+        "letter": "J",
+        "hanzi": "节目",
+        "pinyin": "jiémù",
+        "lessons": [
+          14
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 190,
+          "printed_page": 178
+        }
+      },
+      {
+        "letter": "J",
+        "hanzi": "节日",
+        "pinyin": "jiérì",
+        "lessons": [
+          18
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 190,
+          "printed_page": 178
+        }
+      },
+      {
+        "letter": "J",
+        "hanzi": "结婚",
+        "pinyin": "jiéhūn",
+        "lessons": [
+          7
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 190,
+          "printed_page": 178
+        }
+      },
+      {
+        "letter": "J",
+        "hanzi": "结束",
+        "pinyin": "jiéshù",
+        "lessons": [
+          5
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 190,
+          "printed_page": 178
+        }
+      },
+      {
+        "letter": "J",
+        "hanzi": "解决",
+        "pinyin": "jiějué",
+        "lessons": [
+          11
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 190,
+          "printed_page": 178
+        }
+      },
+      {
+        "letter": "J",
+        "hanzi": "借",
+        "pinyin": "jiè",
+        "lessons": [
+          12
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 190,
+          "printed_page": 178
+        }
+      },
+      {
+        "letter": "J",
+        "hanzi": "斤",
+        "pinyin": "jīn",
+        "lessons": [
+          7
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 190,
+          "printed_page": 178
+        }
+      },
+      {
+        "letter": "J",
+        "hanzi": "紧张",
+        "pinyin": "jǐnzhāng",
+        "lessons": [
+          9
+        ],
+        "beyond_syllabus": true,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 190,
+          "printed_page": 178
+        }
+      },
+      {
+        "letter": "J",
+        "hanzi": "经过",
+        "pinyin": "jīngguò",
+        "lessons": [
+          15
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 190,
+          "printed_page": 178
+        }
+      },
+      {
+        "letter": "J",
+        "hanzi": "经理",
+        "pinyin": "jīnglǐ",
+        "lessons": [
+          11
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 190,
+          "printed_page": 178
+        }
+      },
+      {
+        "letter": "J",
+        "hanzi": "景点",
+        "pinyin": "jǐngdiǎn",
+        "lessons": [
+          15
+        ],
+        "beyond_syllabus": true,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 190,
+          "printed_page": 178
+        }
+      },
+      {
+        "letter": "J",
+        "hanzi": "久",
+        "pinyin": "jiǔ",
+        "lessons": [
+          4
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 190,
+          "printed_page": 178
+        }
+      },
+      {
+        "letter": "J",
+        "hanzi": "酒",
+        "pinyin": "jiǔ",
+        "lessons": [
+          13
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 190,
+          "printed_page": 178
+        }
+      },
+      {
+        "letter": "J",
+        "hanzi": "旧",
+        "pinyin": "jiù",
+        "lessons": [
+          7
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 190,
+          "printed_page": 178
+        }
+      },
+      {
+        "letter": "J",
+        "hanzi": "句",
+        "pinyin": "jù",
+        "lessons": [
+          10
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 190,
+          "printed_page": 178
+        }
+      },
+      {
+        "letter": "J",
+        "hanzi": "句子",
+        "pinyin": "jùzi",
+        "lessons": [
+          10
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 190,
+          "printed_page": 178
+        }
+      },
+      {
+        "letter": "J",
+        "hanzi": "决定",
+        "pinyin": "juédìng",
+        "lessons": [
+          7
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 190,
+          "printed_page": 178
+        }
+      },
+      {
+        "letter": "K",
+        "hanzi": "卡",
+        "pinyin": "kǎ",
+        "lessons": [
+          9
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 190,
+          "printed_page": 178
+        }
+      },
+      {
+        "letter": "K",
+        "hanzi": "开",
+        "pinyin": "kāi",
+        "lessons": [
+          8
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 190,
+          "printed_page": 178
+        }
+      },
+      {
+        "letter": "K",
+        "hanzi": "开花",
+        "pinyin": "kāihuā",
+        "lessons": [
+          12
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 190,
+          "printed_page": 178
+        }
+      },
+      {
+        "letter": "K",
+        "hanzi": "开会",
+        "pinyin": "kāihuì",
+        "lessons": [
+          11
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 190,
+          "printed_page": 178
+        }
+      },
+      {
+        "letter": "K",
+        "hanzi": "开机",
+        "pinyin": "kāijī",
+        "lessons": [
+          7
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 190,
+          "printed_page": 178
+        }
+      },
+      {
+        "letter": "K",
+        "hanzi": "开心",
+        "pinyin": "kāixīn",
+        "lessons": [
+          8
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 190,
+          "printed_page": 178
+        }
+      },
+      {
+        "letter": "K",
+        "hanzi": "看来",
+        "pinyin": "kànlái",
+        "lessons": [
+          11
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 190,
+          "printed_page": 178
+        }
+      },
+      {
+        "letter": "K",
+        "hanzi": "可",
+        "pinyin": "kě",
+        "lessons": [
+          17
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 190,
+          "printed_page": 178
+        }
+      },
+      {
+        "letter": "K",
+        "hanzi": "可爱",
+        "pinyin": "kě’ài",
+        "lessons": [
+          16
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 190,
+          "printed_page": 178
+        }
+      },
+      {
+        "letter": "K",
+        "hanzi": "可是",
+        "pinyin": "kěshì",
+        "lessons": [
+          15
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 190,
+          "printed_page": 178
+        }
+      },
+      {
+        "letter": "K",
+        "hanzi": "渴",
+        "pinyin": "kě",
+        "lessons": [
+          2
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 190,
+          "printed_page": 178
+        }
+      },
+      {
+        "letter": "K",
+        "hanzi": "刻",
+        "pinyin": "kè",
+        "lessons": [
+          4
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 190,
+          "printed_page": 178
+        }
+      },
+      {
+        "letter": "K",
+        "hanzi": "客气",
+        "pinyin": "kèqi",
+        "lessons": [
+          2
+        ],
+        "beyond_syllabus": true,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 190,
+          "printed_page": 178
+        }
+      },
+      {
+        "letter": "K",
+        "hanzi": "客人",
+        "pinyin": "kèrén",
+        "lessons": [
+          13
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 190,
+          "printed_page": 178
+        }
+      },
+      {
+        "letter": "K",
+        "hanzi": "空调",
+        "pinyin": "kōngtiáo",
+        "lessons": [
+          3
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 190,
+          "printed_page": 178
+        }
+      },
+      {
+        "letter": "K",
+        "hanzi": "筷子",
+        "pinyin": "kuàizi",
+        "lessons": [
+          2
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 190,
+          "printed_page": 178
+        }
+      },
+      {
+        "letter": "K",
+        "hanzi": "矿泉水",
+        "pinyin": "kuàngquánshuǐ",
+        "lessons": [
+          18
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 190,
+          "printed_page": 178
+        }
+      },
+      {
+        "letter": "L",
+        "hanzi": "来自",
+        "pinyin": "láizì",
+        "lessons": [
+          13
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 190,
+          "printed_page": 178
+        }
+      },
+      {
+        "letter": "L",
+        "hanzi": "蓝",
+        "pinyin": "lán",
+        "lessons": [
+          15
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 190,
+          "printed_page": 178
+        }
+      },
+      {
+        "letter": "L",
+        "hanzi": "老人",
+        "pinyin": "lǎorén",
+        "lessons": [
+          15
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 190,
+          "printed_page": 178
+        }
+      },
+      {
+        "letter": "L",
+        "hanzi": "离开",
+        "pinyin": "líkāi",
+        "lessons": [
+          11
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 190,
+          "printed_page": 178
+        }
+      },
+      {
+        "letter": "L",
+        "hanzi": "礼物",
+        "pinyin": "lǐwù",
+        "lessons": [
+          13
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 190,
+          "printed_page": 178
+        }
+      },
+      {
+        "letter": "L",
+        "hanzi": "历史",
+        "pinyin": "lìshǐ",
+        "lessons": [
+          10
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 190,
+          "printed_page": 178
+        }
+      },
+      {
+        "letter": "L",
+        "hanzi": "联欢",
+        "pinyin": "liánhuān",
+        "lessons": [
+          18
+        ],
+        "beyond_syllabus": true,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 190,
+          "printed_page": 178
+        }
+      },
+      {
+        "letter": "L",
+        "hanzi": "脸",
+        "pinyin": "liǎn",
+        "lessons": [
+          16
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 190,
+          "printed_page": 178
+        }
+      },
+      {
+        "letter": "L",
+        "hanzi": "练",
+        "pinyin": "liàn",
+        "lessons": [
+          9
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 190,
+          "printed_page": 178
+        }
+      },
+      {
+        "letter": "L",
+        "hanzi": "练习",
+        "pinyin": "liànxí",
+        "lessons": [
+          9
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 190,
+          "printed_page": 178
+        }
+      },
+      {
+        "letter": "L",
+        "hanzi": "凉快",
+        "pinyin": "liángkuai",
+        "lessons": [
+          12
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 190,
+          "printed_page": 178
+        }
+      },
+      {
+        "letter": "L",
+        "hanzi": "辆",
+        "pinyin": "liàng",
+        "lessons": [
+          7
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 190,
+          "printed_page": 178
+        }
+      },
+      {
+        "letter": "L",
+        "hanzi": "聊",
+        "pinyin": "liáo",
+        "lessons": [
+          15
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 190,
+          "printed_page": 178
+        }
+      },
+      {
+        "letter": "L",
+        "hanzi": "聊天儿",
+        "pinyin": "liáotiānr",
+        "lessons": [
+          13
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 190,
+          "printed_page": 178
+        }
+      },
+      {
+        "letter": "L",
+        "hanzi": "了解",
+        "pinyin": "liǎojiě",
+        "lessons": [
+          15
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 190,
+          "printed_page": 178
+        }
+      },
+      {
+        "letter": "L",
+        "hanzi": "邻居",
+        "pinyin": "línjū",
+        "lessons": [
+          13
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 190,
+          "printed_page": 178
+        }
+      },
+      {
+        "letter": "L",
+        "hanzi": "留学",
+        "pinyin": "liúxué",
+        "lessons": [
+          17
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 190,
+          "printed_page": 178
+        }
+      },
+      {
+        "letter": "L",
+        "hanzi": "留学生",
+        "pinyin": "liúxuéshēng",
+        "lessons": [
+          14
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 190,
+          "printed_page": 178
+        }
+      },
+      {
+        "letter": "L",
+        "hanzi": "楼梯",
+        "pinyin": "lóutī",
+        "lessons": [
+          17
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 190,
+          "printed_page": 178
+        }
+      },
+      {
+        "letter": "L",
+        "hanzi": "路口",
+        "pinyin": "lùkǒu",
+        "lessons": [
+          6
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 190,
+          "printed_page": 178
+        }
+      },
+      {
+        "letter": "M",
+        "hanzi": "马",
+        "pinyin": "mǎ",
+        "lessons": [
+          4
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 190,
+          "printed_page": 178
+        }
+      },
+      {
+        "letter": "M",
+        "hanzi": "马路",
+        "pinyin": "mǎlù",
+        "lessons": [
+          15
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 190,
+          "printed_page": 178
+        }
+      },
+      {
+        "letter": "M",
+        "hanzi": "马上",
+        "pinyin": "mǎshàng",
+        "lessons": [
+          2
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 190,
+          "printed_page": 178
+        }
+      },
+      {
+        "letter": "M",
+        "hanzi": "满意",
+        "pinyin": "mǎnyì",
+        "lessons": [
+          4
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 190,
+          "printed_page": 178
+        }
+      },
+      {
+        "letter": "M",
+        "hanzi": "毛",
+        "pinyin": "máo",
+        "lessons": [
+          7
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 190,
+          "printed_page": 178
+        }
+      },
+      {
+        "letter": "M",
+        "hanzi": "米",
+        "pinyin": "mǐ",
+        "lessons": [
+          1
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 190,
+          "printed_page": 178
+        }
+      },
+      {
+        "letter": "M",
+        "hanzi": "面前",
+        "pinyin": "miànqián",
+        "lessons": [
+          14
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 190,
+          "printed_page": 178
+        }
+      },
+      {
+        "letter": "M",
+        "hanzi": "名人",
+        "pinyin": "míngrén",
+        "lessons": [
+          14
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 190,
+          "printed_page": 178
+        }
+      },
+      {
+        "letter": "M",
+        "hanzi": "明白",
+        "pinyin": "míngbai",
+        "lessons": [
+          10
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 191,
+          "printed_page": 179
+        }
+      },
+      {
+        "letter": "M",
+        "hanzi": "目标",
+        "pinyin": "mùbiāo",
+        "lessons": [
+          18
+        ],
+        "beyond_syllabus": true,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 191,
+          "printed_page": 179
+        }
+      },
+      {
+        "letter": "N",
+        "hanzi": "男生",
+        "pinyin": "nánshēng",
+        "lessons": [
+          9
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 191,
+          "printed_page": 179
+        }
+      },
+      {
+        "letter": "N",
+        "hanzi": "南方",
+        "pinyin": "nánfāng",
+        "lessons": [
+          13
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 191,
+          "printed_page": 179
+        }
+      },
+      {
+        "letter": "N",
+        "hanzi": "难",
+        "pinyin": "nán",
+        "lessons": [
+          10
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 191,
+          "printed_page": 179
+        }
+      },
+      {
+        "letter": "N",
+        "hanzi": "难过",
+        "pinyin": "nánguò",
+        "lessons": [
+          5
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 191,
+          "printed_page": 179
+        }
+      },
+      {
+        "letter": "N",
+        "hanzi": "难看",
+        "pinyin": "nánkàn",
+        "lessons": [
+          5
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 191,
+          "printed_page": 179
+        }
+      },
+      {
+        "letter": "N",
+        "hanzi": "难题",
+        "pinyin": "nántí",
+        "lessons": [
+          17
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 191,
+          "printed_page": 179
+        }
+      },
+      {
+        "letter": "N",
+        "hanzi": "年级",
+        "pinyin": "niánjí",
+        "lessons": [
+          10
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 191,
+          "printed_page": 179
+        }
+      },
+      {
+        "letter": "N",
+        "hanzi": "年轻",
+        "pinyin": "niánqīng",
+        "lessons": [
+          1
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 191,
+          "printed_page": 179
+        }
+      },
+      {
+        "letter": "N",
+        "hanzi": "牛",
+        "pinyin": "niú",
+        "lessons": [
+          4
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 191,
+          "printed_page": 179
+        }
+      },
+      {
+        "letter": "N",
+        "hanzi": "努力",
+        "pinyin": "nǔlì",
+        "lessons": [
+          10
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 191,
+          "printed_page": 179
+        }
+      },
+      {
+        "letter": "N",
+        "hanzi": "女生",
+        "pinyin": "nǚshēng",
+        "lessons": [
+          14
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 191,
+          "printed_page": 179
+        }
+      },
+      {
+        "letter": "P",
+        "hanzi": "爬",
+        "pinyin": "pá",
+        "lessons": [
+          5
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 191,
+          "printed_page": 179
+        }
+      },
+      {
+        "letter": "P",
+        "hanzi": "怕",
+        "pinyin": "pà",
+        "lessons": [
+          11
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 191,
+          "printed_page": 179
+        }
+      },
+      {
+        "letter": "P",
+        "hanzi": "拍照",
+        "pinyin": "pāizhào",
+        "lessons": [
+          5
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 191,
+          "printed_page": 179
+        }
+      },
+      {
+        "letter": "P",
+        "hanzi": "盘子",
+        "pinyin": "pánzi",
+        "lessons": [
+          13
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 191,
+          "printed_page": 179
+        }
+      },
+      {
+        "letter": "P",
+        "hanzi": "胖",
+        "pinyin": "pàng",
+        "lessons": [
+          8
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 191,
+          "printed_page": 179
+        }
+      },
+      {
+        "letter": "P",
+        "hanzi": "啤酒",
+        "pinyin": "píjiǔ",
+        "lessons": [
+          9
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 191,
+          "printed_page": 179
+        }
+      },
+      {
+        "letter": "P",
+        "hanzi": "平时",
+        "pinyin": "píngshí",
+        "lessons": [
+          15
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 191,
+          "printed_page": 179
+        }
+      },
+      {
+        "letter": "Q",
+        "hanzi": "其实",
+        "pinyin": "qíshí",
+        "lessons": [
+          16
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 191,
+          "printed_page": 179
+        }
+      },
+      {
+        "letter": "Q",
+        "hanzi": "其他",
+        "pinyin": "qítā",
+        "lessons": [
+          8
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 191,
+          "printed_page": 179
+        }
+      },
+      {
+        "letter": "Q",
+        "hanzi": "奇怪",
+        "pinyin": "qíguài",
+        "lessons": [
+          16
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 191,
+          "printed_page": 179
+        }
+      },
+      {
+        "letter": "Q",
+        "hanzi": "骑",
+        "pinyin": "qí",
+        "lessons": [
+          4
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 191,
+          "printed_page": 179
+        }
+      },
+      {
+        "letter": "Q",
+        "hanzi": "起",
+        "pinyin": "qǐ",
+        "lessons": [
+          18
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 191,
+          "printed_page": 179
+        }
+      },
+      {
+        "letter": "Q",
+        "hanzi": "起飞",
+        "pinyin": "qǐfēi",
+        "lessons": [
+          4
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 191,
+          "printed_page": 179
+        }
+      },
+      {
+        "letter": "Q",
+        "hanzi": "前天",
+        "pinyin": "qiántiān",
+        "lessons": [
+          17
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 191,
+          "printed_page": 179
+        }
+      },
+      {
+        "letter": "Q",
+        "hanzi": "清楚",
+        "pinyin": "qīngchu",
+        "lessons": [
+          10
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 191,
+          "printed_page": 179
+        }
+      },
+      {
+        "letter": "Q",
+        "hanzi": "请假",
+        "pinyin": "qǐngjià",
+        "lessons": [
+          11
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 191,
+          "printed_page": 179
+        }
+      },
+      {
+        "letter": "Q",
+        "hanzi": "请客",
+        "pinyin": "qǐngkè",
+        "lessons": [
+          13
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 191,
+          "printed_page": 179
+        }
+      },
+      {
+        "letter": "Q",
+        "hanzi": "秋天",
+        "pinyin": "qiūtiān",
+        "lessons": [
+          12
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 191,
+          "printed_page": 179
+        }
+      },
+      {
+        "letter": "Q",
+        "hanzi": "球场",
+        "pinyin": "qiúchǎng",
+        "lessons": [
+          9
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 191,
+          "printed_page": 179
+        }
+      },
+      {
+        "letter": "Q",
+        "hanzi": "全",
+        "pinyin": "quán",
+        "lessons": [
+          16
+        ],
+        "beyond_syllabus": true,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 191,
+          "printed_page": 179
+        }
+      },
+      {
+        "letter": "Q",
+        "hanzi": "裙子",
+        "pinyin": "qúnzi",
+        "lessons": [
+          7
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 191,
+          "printed_page": 179
+        }
+      },
+      {
+        "letter": "R",
+        "hanzi": "然后",
+        "pinyin": "ránhòu",
+        "lessons": [
+          14
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 191,
+          "printed_page": 179
+        }
+      },
+      {
+        "letter": "R",
+        "hanzi": "热情",
+        "pinyin": "rèqíng",
+        "lessons": [
+          2
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 191,
+          "printed_page": 179
+        }
+      },
+      {
+        "letter": "R",
+        "hanzi": "认得",
+        "pinyin": "rènde",
+        "lessons": [
+          16
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 191,
+          "printed_page": 179
+        }
+      },
+      {
+        "letter": "R",
+        "hanzi": "认为",
+        "pinyin": "rènwéi",
+        "lessons": [
+          17
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 191,
+          "printed_page": 179
+        }
+      },
+      {
+        "letter": "R",
+        "hanzi": "认真",
+        "pinyin": "rènzhēn",
+        "lessons": [
+          10
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 191,
+          "printed_page": 179
+        }
+      },
+      {
+        "letter": "R",
+        "hanzi": "容易",
+        "pinyin": "róngyì",
+        "lessons": [
+          17
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 191,
+          "printed_page": 179
+        }
+      },
+      {
+        "letter": "R",
+        "hanzi": "如果",
+        "pinyin": "rúguǒ",
+        "lessons": [
+          6
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 191,
+          "printed_page": 179
+        }
+      },
+      {
+        "letter": "S",
+        "hanzi": "伞",
+        "pinyin": "sǎn",
+        "lessons": [
+          12
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 191,
+          "printed_page": 179
+        }
+      },
+      {
+        "letter": "S",
+        "hanzi": "沙发",
+        "pinyin": "shāfā",
+        "lessons": [
+          6
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 191,
+          "printed_page": 179
+        }
+      },
+      {
+        "letter": "S",
+        "hanzi": "山",
+        "pinyin": "shān",
+        "lessons": [
+          5
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 191,
+          "printed_page": 179
+        }
+      },
+      {
+        "letter": "S",
+        "hanzi": "勺子",
+        "pinyin": "sháozi",
+        "lessons": [
+          2
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 191,
+          "printed_page": 179
+        }
+      },
+      {
+        "letter": "S",
+        "hanzi": "身边",
+        "pinyin": "shēnbiān",
+        "lessons": [
+          16
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 191,
+          "printed_page": 179
+        }
+      },
+      {
+        "letter": "S",
+        "hanzi": "身高",
+        "pinyin": "shēngāo",
+        "lessons": [
+          1
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 191,
+          "printed_page": 179
+        }
+      },
+      {
+        "letter": "S",
+        "hanzi": "生活",
+        "pinyin": "shēnghuó",
+        "lessons": [
+          11
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 191,
+          "printed_page": 179
+        }
+      },
+      {
+        "letter": "S",
+        "hanzi": "生气",
+        "pinyin": "shēngqì",
+        "lessons": [
+          17
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 191,
+          "printed_page": 179
+        }
+      },
+      {
+        "letter": "S",
+        "hanzi": "声",
+        "pinyin": "shēng",
+        "lessons": [
+          7
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 191,
+          "printed_page": 179
+        }
+      },
+      {
+        "letter": "S",
+        "hanzi": "声音",
+        "pinyin": "shēngyīn",
+        "lessons": [
+          11
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 191,
+          "printed_page": 179
+        }
+      },
+      {
+        "letter": "S",
+        "hanzi": "世界",
+        "pinyin": "shìjiè",
+        "lessons": [
+          9
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 191,
+          "printed_page": 179
+        }
+      },
+      {
+        "letter": "S",
+        "hanzi": "试",
+        "pinyin": "shì",
+        "lessons": [
+          7
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 191,
+          "printed_page": 179
+        }
+      },
+      {
+        "letter": "S",
+        "hanzi": "视频",
+        "pinyin": "shìpín",
+        "lessons": [
+          14
+        ],
+        "beyond_syllabus": true,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 191,
+          "printed_page": 179
+        }
+      },
+      {
+        "letter": "S",
+        "hanzi": "室",
+        "pinyin": "shì",
+        "lessons": [
+          11
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 191,
+          "printed_page": 179
+        }
+      },
+      {
+        "letter": "S",
+        "hanzi": "收",
+        "pinyin": "shōu",
+        "lessons": [
+          18
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 191,
+          "printed_page": 179
+        }
+      },
+      {
+        "letter": "S",
+        "hanzi": "收到",
+        "pinyin": "shōudào",
+        "lessons": [
+          5
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 191,
+          "printed_page": 179
+        }
+      },
+      {
+        "letter": "S",
+        "hanzi": "受到",
+        "pinyin": "shòudào",
+        "lessons": [
+          9
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 191,
+          "printed_page": 179
+        }
+      },
+      {
+        "letter": "S",
+        "hanzi": "瘦",
+        "pinyin": "shòu",
+        "lessons": [
+          1
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 191,
+          "printed_page": 179
+        }
+      },
+      {
+        "letter": "S",
+        "hanzi": "叔叔",
+        "pinyin": "shūshu",
+        "lessons": [
+          18
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 191,
+          "printed_page": 179
+        }
+      },
+      {
+        "letter": "S",
+        "hanzi": "树",
+        "pinyin": "shù",
+        "lessons": [
+          5
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 191,
+          "printed_page": 179
+        }
+      },
+      {
+        "letter": "S",
+        "hanzi": "数学",
+        "pinyin": "shùxué",
+        "lessons": [
+          10
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 191,
+          "printed_page": 179
+        }
+      },
+      {
+        "letter": "S",
+        "hanzi": "刷",
+        "pinyin": "shuā",
+        "lessons": [
+          6
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 191,
+          "printed_page": 179
+        }
+      },
+      {
+        "letter": "S",
+        "hanzi": "双",
+        "pinyin": "shuāng",
+        "lessons": [
+          2
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 192,
+          "printed_page": 180
+        }
+      },
+      {
+        "letter": "S",
+        "hanzi": "水平",
+        "pinyin": "shuǐpíng",
+        "lessons": [
+          5
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 192,
+          "printed_page": 180
+        }
+      },
+      {
+        "letter": "S",
+        "hanzi": "司机",
+        "pinyin": "sījī",
+        "lessons": [
+          4
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 192,
+          "printed_page": 180
+        }
+      },
+      {
+        "letter": "S",
+        "hanzi": "四季",
+        "pinyin": "sìjì",
+        "lessons": [
+          12
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 192,
+          "printed_page": 180
+        }
+      },
+      {
+        "letter": "T",
+        "hanzi": "太阳",
+        "pinyin": "tàiyáng",
+        "lessons": [
+          5
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 192,
+          "printed_page": 180
+        }
+      },
+      {
+        "letter": "T",
+        "hanzi": "特别",
+        "pinyin": "tèbié",
+        "lessons": [
+          4
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 192,
+          "printed_page": 180
+        }
+      },
+      {
+        "letter": "T",
+        "hanzi": "提高",
+        "pinyin": "tígāo",
+        "lessons": [
+          10
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 192,
+          "printed_page": 180
+        }
+      },
+      {
+        "letter": "T",
+        "hanzi": "体育",
+        "pinyin": "tǐyù",
+        "lessons": [
+          9
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 192,
+          "printed_page": 180
+        }
+      },
+      {
+        "letter": "T",
+        "hanzi": "体育馆",
+        "pinyin": "tǐyùguǎn",
+        "lessons": [
+          8
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 192,
+          "printed_page": 180
+        }
+      },
+      {
+        "letter": "T",
+        "hanzi": "甜",
+        "pinyin": "tián",
+        "lessons": [
+          7
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 192,
+          "printed_page": 180
+        }
+      },
+      {
+        "letter": "T",
+        "hanzi": "跳",
+        "pinyin": "tiào",
+        "lessons": [
+          14
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 192,
+          "printed_page": 180
+        }
+      },
+      {
+        "letter": "T",
+        "hanzi": "听说",
+        "pinyin": "tīngshuō",
+        "lessons": [
+          3
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 192,
+          "printed_page": 180
+        }
+      },
+      {
+        "letter": "T",
+        "hanzi": "挺",
+        "pinyin": "tǐng",
+        "lessons": [
+          3
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 192,
+          "printed_page": 180
+        }
+      },
+      {
+        "letter": "T",
+        "hanzi": "同事",
+        "pinyin": "tóngshì",
+        "lessons": [
+          11
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 192,
+          "printed_page": 180
+        }
+      },
+      {
+        "letter": "T",
+        "hanzi": "同意",
+        "pinyin": "tóngyì",
+        "lessons": [
+          17
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 192,
+          "printed_page": 180
+        }
+      },
+      {
+        "letter": "T",
+        "hanzi": "头发",
+        "pinyin": "tóufa",
+        "lessons": [
+          1
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 192,
+          "printed_page": 180
+        }
+      },
+      {
+        "letter": "T",
+        "hanzi": "突然",
+        "pinyin": "tūrán",
+        "lessons": [
+          8
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 192,
+          "printed_page": 180
+        }
+      },
+      {
+        "letter": "T",
+        "hanzi": "图书馆",
+        "pinyin": "túshūguǎn",
+        "lessons": [
+          14
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 192,
+          "printed_page": 180
+        }
+      },
+      {
+        "letter": "T",
+        "hanzi": "腿",
+        "pinyin": "tuǐ",
+        "lessons": [
+          8
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 192,
+          "printed_page": 180
+        }
+      },
+      {
+        "letter": "W",
+        "hanzi": "外地",
+        "pinyin": "wàidì",
+        "lessons": [
+          15
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 192,
+          "printed_page": 180
+        }
+      },
+      {
+        "letter": "W",
+        "hanzi": "外卖",
+        "pinyin": "wàimài",
+        "lessons": [
+          2
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 192,
+          "printed_page": 180
+        }
+      },
+      {
+        "letter": "W",
+        "hanzi": "外语",
+        "pinyin": "wàiyǔ",
+        "lessons": [
+          10
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 192,
+          "printed_page": 180
+        }
+      },
+      {
+        "letter": "W",
+        "hanzi": "完成",
+        "pinyin": "wánchéng",
+        "lessons": [
+          18
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 192,
+          "printed_page": 180
+        }
+      },
+      {
+        "letter": "W",
+        "hanzi": "晚点",
+        "pinyin": "wǎndiǎn",
+        "lessons": [
+          4
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 192,
+          "printed_page": 180
+        }
+      },
+      {
+        "letter": "W",
+        "hanzi": "晚会",
+        "pinyin": "wǎnhuì",
+        "lessons": [
+          13
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 192,
+          "printed_page": 180
+        }
+      },
+      {
+        "letter": "W",
+        "hanzi": "碗",
+        "pinyin": "wǎn",
+        "lessons": [
+          2
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 192,
+          "printed_page": 180
+        }
+      },
+      {
+        "letter": "W",
+        "hanzi": "网球",
+        "pinyin": "wǎngqiú",
+        "lessons": [
+          9
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 192,
+          "printed_page": 180
+        }
+      },
+      {
+        "letter": "W",
+        "hanzi": "网站",
+        "pinyin": "wǎngzhàn",
+        "lessons": [
+          14
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 192,
+          "printed_page": 180
+        }
+      },
+      {
+        "letter": "W",
+        "hanzi": "忘记",
+        "pinyin": "wàngjì",
+        "lessons": [
+          14
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 192,
+          "printed_page": 180
+        }
+      },
+      {
+        "letter": "W",
+        "hanzi": "卫生间",
+        "pinyin": "wèishēngjiān",
+        "lessons": [
+          3
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 192,
+          "printed_page": 180
+        }
+      },
+      {
+        "letter": "W",
+        "hanzi": "为",
+        "pinyin": "wèi",
+        "lessons": [
+          11
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 192,
+          "printed_page": 180
+        }
+      },
+      {
+        "letter": "W",
+        "hanzi": "为了",
+        "pinyin": "wèile",
+        "lessons": [
+          9
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 192,
+          "printed_page": 180
+        }
+      },
+      {
+        "letter": "W",
+        "hanzi": "文化",
+        "pinyin": "wénhuà",
+        "lessons": [
+          13
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 192,
+          "printed_page": 180
+        }
+      },
+      {
+        "letter": "W",
+        "hanzi": "屋子",
+        "pinyin": "wūzi",
+        "lessons": [
+          17
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 192,
+          "printed_page": 180
+        }
+      },
+      {
+        "letter": "X",
+        "hanzi": "西北",
+        "pinyin": "xīběi",
+        "lessons": [
+          15
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 192,
+          "printed_page": 180
+        }
+      },
+      {
+        "letter": "X",
+        "hanzi": "西瓜",
+        "pinyin": "xīguā",
+        "lessons": [
+          7
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 192,
+          "printed_page": 180
+        }
+      },
+      {
+        "letter": "X",
+        "hanzi": "习惯",
+        "pinyin": "xíguàn",
+        "lessons": [
+          8
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 192,
+          "printed_page": 180
+        }
+      },
+      {
+        "letter": "X",
+        "hanzi": "洗衣机",
+        "pinyin": "xǐyījī",
+        "lessons": [
+          3
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 192,
+          "printed_page": 180
+        }
+      },
+      {
+        "letter": "X",
+        "hanzi": "喜爱",
+        "pinyin": "xǐ’ài",
+        "lessons": [
+          16
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 192,
+          "printed_page": 180
+        }
+      },
+      {
+        "letter": "X",
+        "hanzi": "夏天",
+        "pinyin": "xiàtiān",
+        "lessons": [
+          12
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 192,
+          "printed_page": 180
+        }
+      },
+      {
+        "letter": "X",
+        "hanzi": "先",
+        "pinyin": "xiān",
+        "lessons": [
+          4
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 192,
+          "printed_page": 180
+        }
+      },
+      {
+        "letter": "X",
+        "hanzi": "相信",
+        "pinyin": "xiāngxìn",
+        "lessons": [
+          14
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 192,
+          "printed_page": 180
+        }
+      },
+      {
+        "letter": "X",
+        "hanzi": "香蕉",
+        "pinyin": "xiāngjiāo",
+        "lessons": [
+          7
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 192,
+          "printed_page": 180
+        }
+      },
+      {
+        "letter": "X",
+        "hanzi": "箱子",
+        "pinyin": "xiāngzi",
+        "lessons": [
+          1
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 192,
+          "printed_page": 180
+        }
+      },
+      {
+        "letter": "X",
+        "hanzi": "向",
+        "pinyin": "xiàng",
+        "lessons": [
+          17
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 192,
+          "printed_page": 180
+        }
+      },
+      {
+        "letter": "X",
+        "hanzi": "相机",
+        "pinyin": "xiàngjī",
+        "lessons": [
+          4
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 192,
+          "printed_page": 180
+        }
+      },
+      {
+        "letter": "X",
+        "hanzi": "像",
+        "pinyin": "xiàng",
+        "lessons": [
+          1
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 192,
+          "printed_page": 180
+        }
+      },
+      {
+        "letter": "X",
+        "hanzi": "小区",
+        "pinyin": "xiǎoqū",
+        "lessons": [
+          3
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 192,
+          "printed_page": 180
+        }
+      },
+      {
+        "letter": "X",
+        "hanzi": "小心",
+        "pinyin": "xiǎoxīn",
+        "lessons": [
+          6
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 192,
+          "printed_page": 180
+        }
+      },
+      {
+        "letter": "X",
+        "hanzi": "校园",
+        "pinyin": "xiàoyuán",
+        "lessons": [
+          9
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 192,
+          "printed_page": 180
+        }
+      },
+      {
+        "letter": "X",
+        "hanzi": "校长",
+        "pinyin": "xiàozhǎng",
+        "lessons": [
+          14
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 192,
+          "printed_page": 180
+        }
+      },
+      {
+        "letter": "X",
+        "hanzi": "鞋",
+        "pinyin": "xié",
+        "lessons": [
+          5
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 192,
+          "printed_page": 180
+        }
+      },
+      {
+        "letter": "X",
+        "hanzi": "心里",
+        "pinyin": "xīnlǐ",
+        "lessons": [
+          8
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 192,
+          "printed_page": 180
+        }
+      },
+      {
+        "letter": "X",
+        "hanzi": "新年",
+        "pinyin": "xīnnián",
+        "lessons": [
+          14
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 192,
+          "printed_page": 180
+        }
+      },
+      {
+        "letter": "X",
+        "hanzi": "新闻",
+        "pinyin": "xīnwén",
+        "lessons": [
+          12
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 192,
+          "printed_page": 180
+        }
+      },
+      {
+        "letter": "X",
+        "hanzi": "新鲜",
+        "pinyin": "xīnxiān",
+        "lessons": [
+          7
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 192,
+          "printed_page": 180
+        }
+      },
+      {
+        "letter": "X",
+        "hanzi": "信用卡",
+        "pinyin": "xìnyòngkǎ",
+        "lessons": [
+          3
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 192,
+          "printed_page": 180
+        }
+      },
+      {
+        "letter": "X",
+        "hanzi": "行",
+        "pinyin": "xíng",
+        "lessons": [
+          6
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 192,
+          "printed_page": 180
+        }
+      },
+      {
+        "letter": "X",
+        "hanzi": "行李",
+        "pinyin": "xíngli",
+        "lessons": [
+          1
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 192,
+          "printed_page": 180
+        }
+      },
+      {
+        "letter": "X",
+        "hanzi": "兴趣",
+        "pinyin": "xìngqù",
+        "lessons": [
+          5
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 192,
+          "printed_page": 180
+        }
+      },
+      {
+        "letter": "X",
+        "hanzi": "休假",
+        "pinyin": "xiūjià",
+        "lessons": [
+          11
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 192,
+          "printed_page": 180
+        }
+      },
+      {
+        "letter": "X",
+        "hanzi": "需要",
+        "pinyin": "xūyào",
+        "lessons": [
+          3
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 192,
+          "printed_page": 180
+        }
+      },
+      {
+        "letter": "X",
+        "hanzi": "选",
+        "pinyin": "xuǎn",
+        "lessons": [
+          2
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 192,
+          "printed_page": 180
+        }
+      },
+      {
+        "letter": "X",
+        "hanzi": "选择",
+        "pinyin": "xuǎnzé",
+        "lessons": [
+          6
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 193,
+          "printed_page": 181
+        }
+      },
+      {
+        "letter": "X",
+        "hanzi": "学期",
+        "pinyin": "xuéqī",
+        "lessons": [
+          18
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 193,
+          "printed_page": 181
+        }
+      },
+      {
+        "letter": "Y",
+        "hanzi": "羊",
+        "pinyin": "yáng",
+        "lessons": [
+          4
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 193,
+          "printed_page": 181
+        }
+      },
+      {
+        "letter": "Y",
+        "hanzi": "养",
+        "pinyin": "yǎng",
+        "lessons": [
+          15
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 193,
+          "printed_page": 181
+        }
+      },
+      {
+        "letter": "Y",
+        "hanzi": "要求",
+        "pinyin": "yāoqiú",
+        "lessons": [
+          10
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 193,
+          "printed_page": 181
+        }
+      },
+      {
+        "letter": "Y",
+        "hanzi": "野生",
+        "pinyin": "yěshēng",
+        "lessons": [
+          16
+        ],
+        "beyond_syllabus": true,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 193,
+          "printed_page": 181
+        }
+      },
+      {
+        "letter": "Y",
+        "hanzi": "叶子",
+        "pinyin": "yèzi",
+        "lessons": [
+          12
+        ],
+        "beyond_syllabus": true,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 193,
+          "printed_page": 181
+        }
+      },
+      {
+        "letter": "Y",
+        "hanzi": "页",
+        "pinyin": "yè",
+        "lessons": [
+          10
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 193,
+          "printed_page": 181
+        }
+      },
+      {
+        "letter": "Y",
+        "hanzi": "一定",
+        "pinyin": "yídìng",
+        "lessons": [
+          4
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 193,
+          "printed_page": 181
+        }
+      },
+      {
+        "letter": "Y",
+        "hanzi": "一共",
+        "pinyin": "yígòng",
+        "lessons": [
+          7
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 193,
+          "printed_page": 181
+        }
+      },
+      {
+        "letter": "Y",
+        "hanzi": "一会儿",
+        "pinyin": "yíhuìr",
+        "lessons": [
+          16
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 193,
+          "printed_page": 181
+        }
+      },
+      {
+        "letter": "Y",
+        "hanzi": "一块儿",
+        "pinyin": "yíkuàir",
+        "lessons": [
+          14
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 193,
+          "printed_page": 181
+        }
+      },
+      {
+        "letter": "Y",
+        "hanzi": "一样",
+        "pinyin": "yíyàng",
+        "lessons": [
+          4
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 193,
+          "printed_page": 181
+        }
+      },
+      {
+        "letter": "Y",
+        "hanzi": "以后",
+        "pinyin": "yǐhòu",
+        "lessons": [
+          8
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 193,
+          "printed_page": 181
+        }
+      },
+      {
+        "letter": "Y",
+        "hanzi": "以前",
+        "pinyin": "yǐqián",
+        "lessons": [
+          6
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 193,
+          "printed_page": 181
+        }
+      },
+      {
+        "letter": "Y",
+        "hanzi": "以上",
+        "pinyin": "yǐshàng",
+        "lessons": [
+          15
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 193,
+          "printed_page": 181
+        }
+      },
+      {
+        "letter": "Y",
+        "hanzi": "以外",
+        "pinyin": "yǐwài",
+        "lessons": [
+          4
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 193,
+          "printed_page": 181
+        }
+      },
+      {
+        "letter": "Y",
+        "hanzi": "以为",
+        "pinyin": "yǐwéi",
+        "lessons": [
+          1
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 193,
+          "printed_page": 181
+        }
+      },
+      {
+        "letter": "Y",
+        "hanzi": "一般",
+        "pinyin": "yìbān",
+        "lessons": [
+          10
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 193,
+          "printed_page": 181
+        }
+      },
+      {
+        "letter": "Y",
+        "hanzi": "一边",
+        "pinyin": "yìbiān",
+        "lessons": [
+          13
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 193,
+          "printed_page": 181
+        }
+      },
+      {
+        "letter": "Y",
+        "hanzi": "一直",
+        "pinyin": "yìzhí",
+        "lessons": [
+          4
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 193,
+          "printed_page": 181
+        }
+      },
+      {
+        "letter": "Y",
+        "hanzi": "音乐",
+        "pinyin": "yīnyuè",
+        "lessons": [
+          5
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 193,
+          "printed_page": 181
+        }
+      },
+      {
+        "letter": "Y",
+        "hanzi": "银行",
+        "pinyin": "yínháng",
+        "lessons": [
+          3
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 193,
+          "printed_page": 181
+        }
+      },
+      {
+        "letter": "Y",
+        "hanzi": "饮料",
+        "pinyin": "yǐnliào",
+        "lessons": [
+          2
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 193,
+          "printed_page": 181
+        }
+      },
+      {
+        "letter": "Y",
+        "hanzi": "应该",
+        "pinyin": "yīnggāi",
+        "lessons": [
+          1
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 193,
+          "printed_page": 181
+        }
+      },
+      {
+        "letter": "Y",
+        "hanzi": "影响",
+        "pinyin": "yǐngxiǎng",
+        "lessons": [
+          9
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 193,
+          "printed_page": 181
+        }
+      },
+      {
+        "letter": "Y",
+        "hanzi": "用",
+        "pinyin": "yòng",
+        "lessons": [
+          2
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 193,
+          "printed_page": 181
+        }
+      },
+      {
+        "letter": "Y",
+        "hanzi": "邮件",
+        "pinyin": "yóujiàn",
+        "lessons": [
+          5
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 193,
+          "printed_page": 181
+        }
+      },
+      {
+        "letter": "Y",
+        "hanzi": "邮箱",
+        "pinyin": "yóuxiāng",
+        "lessons": [
+          11
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 193,
+          "printed_page": 181
+        }
+      },
+      {
+        "letter": "Y",
+        "hanzi": "游客",
+        "pinyin": "yóukè",
+        "lessons": [
+          15
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 193,
+          "printed_page": 181
+        }
+      },
+      {
+        "letter": "Y",
+        "hanzi": "游戏",
+        "pinyin": "yóuxì",
+        "lessons": [
+          15
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 193,
+          "printed_page": 181
+        }
+      },
+      {
+        "letter": "Y",
+        "hanzi": "有关",
+        "pinyin": "yǒuguān",
+        "lessons": [
+          17
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 193,
+          "printed_page": 181
+        }
+      },
+      {
+        "letter": "Y",
+        "hanzi": "有名",
+        "pinyin": "yǒumíng",
+        "lessons": [
+          15
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 193,
+          "printed_page": 181
+        }
+      },
+      {
+        "letter": "Y",
+        "hanzi": "有些",
+        "pinyin": "yǒuxiē",
+        "lessons": [
+          14
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 193,
+          "printed_page": 181
+        }
+      },
+      {
+        "letter": "Y",
+        "hanzi": "有用",
+        "pinyin": "yǒuyòng",
+        "lessons": [
+          17
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 193,
+          "printed_page": 181
+        }
+      },
+      {
+        "letter": "Y",
+        "hanzi": "又",
+        "pinyin": "yòu",
+        "lessons": [
+          2
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 193,
+          "printed_page": 181
+        }
+      },
+      {
+        "letter": "Y",
+        "hanzi": "羽毛球",
+        "pinyin": "yǔmáoqiú",
+        "lessons": [
+          8
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 193,
+          "printed_page": 181
+        }
+      },
+      {
+        "letter": "Y",
+        "hanzi": "雨衣",
+        "pinyin": "yǔyī",
+        "lessons": [
+          12
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 193,
+          "printed_page": 181
+        }
+      },
+      {
+        "letter": "Y",
+        "hanzi": "遇到",
+        "pinyin": "yùdào",
+        "lessons": [
+          10
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 193,
+          "printed_page": 181
+        }
+      },
+      {
+        "letter": "Y",
+        "hanzi": "遇见",
+        "pinyin": "yùjiàn",
+        "lessons": [
+          15
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 193,
+          "printed_page": 181
+        }
+      },
+      {
+        "letter": "Y",
+        "hanzi": "员",
+        "pinyin": "yuán",
+        "lessons": [
+          2
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 193,
+          "printed_page": 181
+        }
+      },
+      {
+        "letter": "Y",
+        "hanzi": "愿意",
+        "pinyin": "yuànyì",
+        "lessons": [
+          11
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 193,
+          "printed_page": 181
+        }
+      },
+      {
+        "letter": "Y",
+        "hanzi": "月亮",
+        "pinyin": "yuèliang",
+        "lessons": [
+          4
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 193,
+          "printed_page": 181
+        }
+      },
+      {
+        "letter": "Y",
+        "hanzi": "越",
+        "pinyin": "yuè",
+        "lessons": [
+          6
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 193,
+          "printed_page": 181
+        }
+      },
+      {
+        "letter": "Y",
+        "hanzi": "运动会",
+        "pinyin": "yùndònghuì",
+        "lessons": [
+          9
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 193,
+          "printed_page": 181
+        }
+      },
+      {
+        "letter": "Y",
+        "hanzi": "运动员",
+        "pinyin": "yùndòngyuán",
+        "lessons": [
+          9
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 193,
+          "printed_page": 181
+        }
+      },
+      {
+        "letter": "Z",
+        "hanzi": "咱们",
+        "pinyin": "zánmen",
+        "lessons": [
+          3
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 193,
+          "printed_page": 181
+        }
+      },
+      {
+        "letter": "Z",
+        "hanzi": "脏",
+        "pinyin": "zāng",
+        "lessons": [
+          16
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 193,
+          "printed_page": 181
+        }
+      },
+      {
+        "letter": "Z",
+        "hanzi": "怎么办",
+        "pinyin": "zěnme bàn",
+        "lessons": [
+          14
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 193,
+          "printed_page": 181
+        }
+      },
+      {
+        "letter": "Z",
+        "hanzi": "怎样",
+        "pinyin": "zěnyàng",
+        "lessons": [
+          18
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 193,
+          "printed_page": 181
+        }
+      },
+      {
+        "letter": "Z",
+        "hanzi": "站",
+        "pinyin": "zhàn",
+        "lessons": [
+          1
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 193,
+          "printed_page": 181
+        }
+      },
+      {
+        "letter": "Z",
+        "hanzi": "张",
+        "pinyin": "zhāng",
+        "lessons": [
+          2,
+          16
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 193,
+          "printed_page": 181
+        }
+      },
+      {
+        "letter": "Z",
+        "hanzi": "长",
+        "pinyin": "zhǎng",
+        "lessons": [
+          1
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 193,
+          "printed_page": 181
+        }
+      },
+      {
+        "letter": "Z",
+        "hanzi": "着急",
+        "pinyin": "zháojí",
+        "lessons": [
+          1
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 193,
+          "printed_page": 181
+        }
+      },
+      {
+        "letter": "Z",
+        "hanzi": "照",
+        "pinyin": "zhào",
+        "lessons": [
+          5
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 193,
+          "printed_page": 181
+        }
+      },
+      {
+        "letter": "Z",
+        "hanzi": "照顾",
+        "pinyin": "zhàogù",
+        "lessons": [
+          16
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 193,
+          "printed_page": 181
+        }
+      },
+      {
+        "letter": "Z",
+        "hanzi": "照片",
+        "pinyin": "zhàopiàn",
+        "lessons": [
+          1
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 193,
+          "printed_page": 181
+        }
+      },
+      {
+        "letter": "Z",
+        "hanzi": "照相",
+        "pinyin": "zhàoxiàng",
+        "lessons": [
+          5
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 193,
+          "printed_page": 181
+        }
+      },
+      {
+        "letter": "Z",
+        "hanzi": "真正",
+        "pinyin": "zhēnzhèng",
+        "lessons": [
+          17
+        ],
+        "beyond_syllabus": true,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 193,
+          "printed_page": 181
+        }
+      },
+      {
+        "letter": "Z",
+        "hanzi": "直到",
+        "pinyin": "zhídào",
+        "lessons": [
+          13
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 193,
+          "printed_page": 181
+        }
+      },
+      {
+        "letter": "Z",
+        "hanzi": "只",
+        "pinyin": "zhǐ",
+        "lessons": [
+          2
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 193,
+          "printed_page": 181
+        }
+      },
+      {
+        "letter": "Z",
+        "hanzi": "只能",
+        "pinyin": "zhǐ néng",
+        "lessons": [
+          11
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 193,
+          "printed_page": 181
+        }
+      },
+      {
+        "letter": "Z",
+        "hanzi": "只是",
+        "pinyin": "zhǐshì",
+        "lessons": [
+          9
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 193,
+          "printed_page": 181
+        }
+      },
+      {
+        "letter": "Z",
+        "hanzi": "只要",
+        "pinyin": "zhǐyào",
+        "lessons": [
+          18
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 193,
+          "printed_page": 181
+        }
+      },
+      {
+        "letter": "Z",
+        "hanzi": "只有",
+        "pinyin": "zhǐyǒu",
+        "lessons": [
+          17
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 193,
+          "printed_page": 181
+        }
+      },
+      {
+        "letter": "Z",
+        "hanzi": "纸",
+        "pinyin": "zhǐ",
+        "lessons": [
+          3
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 193,
+          "printed_page": 181
+        }
+      },
+      {
+        "letter": "Z",
+        "hanzi": "中间",
+        "pinyin": "zhōngjiān",
+        "lessons": [
+          1
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 194,
+          "printed_page": 182
+        }
+      },
+      {
+        "letter": "Z",
+        "hanzi": "终于",
+        "pinyin": "zhōngyú",
+        "lessons": [
+          5
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 194,
+          "printed_page": 182
+        }
+      },
+      {
+        "letter": "Z",
+        "hanzi": "种",
+        "pinyin": "zhǒng",
+        "lessons": [
+          8
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 194,
+          "printed_page": 182
+        }
+      },
+      {
+        "letter": "Z",
+        "hanzi": "重要",
+        "pinyin": "zhòngyào",
+        "lessons": [
+          1
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 194,
+          "printed_page": 182
+        }
+      },
+      {
+        "letter": "Z",
+        "hanzi": "周末",
+        "pinyin": "zhōumò",
+        "lessons": [
+          16
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 194,
+          "printed_page": 182
+        }
+      },
+      {
+        "letter": "Z",
+        "hanzi": "竹子",
+        "pinyin": "zhúzi",
+        "lessons": [
+          16
+        ],
+        "beyond_syllabus": true,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 194,
+          "printed_page": 182
+        }
+      },
+      {
+        "letter": "Z",
+        "hanzi": "主要",
+        "pinyin": "zhǔyào",
+        "lessons": [
+          9
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 194,
+          "printed_page": 182
+        }
+      },
+      {
+        "letter": "Z",
+        "hanzi": "主意",
+        "pinyin": "zhǔyi",
+        "lessons": [
+          4
+        ],
+        "beyond_syllabus": true,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 194,
+          "printed_page": 182
+        }
+      },
+      {
+        "letter": "Z",
+        "hanzi": "住院",
+        "pinyin": "zhùyuàn",
+        "lessons": [
+          8
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 194,
+          "printed_page": 182
+        }
+      },
+      {
+        "letter": "Z",
+        "hanzi": "注意",
+        "pinyin": "zhùyì",
+        "lessons": [
+          8
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 194,
+          "printed_page": 182
+        }
+      },
+      {
+        "letter": "Z",
+        "hanzi": "自行车",
+        "pinyin": "zìxíngchē",
+        "lessons": [
+          7
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 194,
+          "printed_page": 182
+        }
+      },
+      {
+        "letter": "Z",
+        "hanzi": "总",
+        "pinyin": "zǒng",
+        "lessons": [
+          18
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 194,
+          "printed_page": 182
+        }
+      },
+      {
+        "letter": "Z",
+        "hanzi": "总是",
+        "pinyin": "zǒngshì",
+        "lessons": [
+          5
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 194,
+          "printed_page": 182
+        }
+      },
+      {
+        "letter": "Z",
+        "hanzi": "嘴",
+        "pinyin": "zuǐ",
+        "lessons": [
+          16
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 194,
+          "printed_page": 182
+        }
+      },
+      {
+        "letter": "Z",
+        "hanzi": "最好",
+        "pinyin": "zuìhǎo",
+        "lessons": [
+          14
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 194,
+          "printed_page": 182
+        }
+      },
+      {
+        "letter": "Z",
+        "hanzi": "最后",
+        "pinyin": "zuìhòu",
+        "lessons": [
+          14
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 194,
+          "printed_page": 182
+        }
+      },
+      {
+        "letter": "Z",
+        "hanzi": "最近",
+        "pinyin": "zuìjìn",
+        "lessons": [
+          8
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 194,
+          "printed_page": 182
+        }
+      },
+      {
+        "letter": "Z",
+        "hanzi": "作业",
+        "pinyin": "zuòyè",
+        "lessons": [
+          10
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 194,
+          "printed_page": 182
+        }
+      },
+      {
+        "letter": "Z",
+        "hanzi": "做法",
+        "pinyin": "zuòfǎ",
+        "lessons": [
+          13
+        ],
+        "beyond_syllabus": true,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 194,
+          "printed_page": 182
+        }
+      },
+      {
+        "letter": "Z",
+        "hanzi": "做客",
+        "pinyin": "zuòkè",
+        "lessons": [
+          13
+        ],
+        "beyond_syllabus": false,
+        "source": {
+          "source_id": "hsk3-course-pdf",
+          "pdf_page": 194,
+          "printed_page": 182
+        }
+      }
+    ],
+    "proper_nouns": {
+      "title_zh": "专有名词",
+      "title_en": "Proper Nouns",
+      "entries": [
+        {
+          "letter": "A",
+          "hanzi": "奥运会",
+          "pinyin": "Àoyùnhuì",
+          "lessons": [
+            9
+          ],
+          "beyond_syllabus": false,
+          "source": {
+            "source_id": "hsk3-course-pdf",
+            "pdf_page": 194,
+            "printed_page": 182
+          }
+        },
+        {
+          "letter": "B",
+          "hanzi": "北京南站",
+          "pinyin": "Běijīng Nán Zhàn",
+          "lessons": [
+            6
+          ],
+          "beyond_syllabus": false,
+          "source": {
+            "source_id": "hsk3-course-pdf",
+            "pdf_page": 194,
+            "printed_page": 182
+          }
+        },
+        {
+          "letter": "C",
+          "hanzi": "春节",
+          "pinyin": "Chūnjié",
+          "lessons": [
+            18
+          ],
+          "beyond_syllabus": false,
+          "source": {
+            "source_id": "hsk3-course-pdf",
+            "pdf_page": 194,
+            "printed_page": 182
+          }
+        },
+        {
+          "letter": "H",
+          "hanzi": "黄河",
+          "pinyin": "Huáng Hé",
+          "lessons": [
+            15
+          ],
+          "beyond_syllabus": false,
+          "source": {
+            "source_id": "hsk3-course-pdf",
+            "pdf_page": 194,
+            "printed_page": 182
+          }
+        },
+        {
+          "letter": "L",
+          "hanzi": "老张",
+          "pinyin": "Lǎo Zhāng",
+          "lessons": [
+            11
+          ],
+          "beyond_syllabus": false,
+          "source": {
+            "source_id": "hsk3-course-pdf",
+            "pdf_page": 194,
+            "printed_page": 182
+          }
+        },
+        {
+          "letter": "L",
+          "hanzi": "刘长春",
+          "pinyin": "Liú Chángchūn",
+          "lessons": [
+            9
+          ],
+          "beyond_syllabus": false,
+          "source": {
+            "source_id": "hsk3-course-pdf",
+            "pdf_page": 194,
+            "printed_page": 182
+          }
+        },
+        {
+          "letter": "N",
+          "hanzi": "南京",
+          "pinyin": "Nánjīng",
+          "lessons": [
+            15
+          ],
+          "beyond_syllabus": false,
+          "source": {
+            "source_id": "hsk3-course-pdf",
+            "pdf_page": 194,
+            "printed_page": 182
+          }
+        },
+        {
+          "letter": "Y",
+          "hanzi": "英国",
+          "pinyin": "Yīngguó",
+          "lessons": [
+            13
+          ],
+          "beyond_syllabus": false,
+          "source": {
+            "source_id": "hsk3-course-pdf",
+            "pdf_page": 194,
+            "printed_page": 182
+          }
+        }
+      ]
+    }
+  }
+}

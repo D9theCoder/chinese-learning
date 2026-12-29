@@ -1,0 +1,2814 @@
+{
+  "schema_version": "1.0.0",
+  "id": "hsk3-course-l12",
+  "book_id": "hsk3-course",
+  "lesson_number": 12,
+  "title": {
+    "zh": "这个季节天气变化很快",
+    "en": "The weather changes rapidly in this season"
+  },
+  "source": {
+    "source_id": "hsk3-course-pdf",
+    "pdf_page_start": 116,
+    "pdf_page_end": 126,
+    "printed_page_start": 104,
+    "printed_page_end": 114
+  },
+  "extraction": {
+    "status": "completed",
+    "method": "ai_transcription_from_rendered_pages",
+    "extracted_date": "2026-12-29"
+  },
+  "sections": [
+    {
+      "id": "hsk3-course-l12-s01",
+      "type": "other",
+      "order": 1,
+      "title": {
+        "zh": "目标",
+        "en": "Objectives"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 116,
+        "printed_page": 104
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "objectives": [
+          {
+            "number": 1,
+            "zh": "能听懂并谈论天气变化。",
+            "en": "Be able to understand and talk about weather changes."
+          },
+          {
+            "number": 2,
+            "zh": "能听懂并介绍某地的气候情况及自己对季节的喜好。",
+            "en": "Be able to understand and describe the climate of a place, and express personal preferences for different seasons."
+          },
+          {
+            "number": 3,
+            "zh": "掌握“就”的用法，能强调数量少或例外情况。",
+            "en": "Master the use of “就” to emphasize small quantities or exceptions."
+          },
+          {
+            "number": 4,
+            "zh": "了解北京的四季特点。",
+            "en": "Understand the characteristics of the four seasons in Beijing."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l12-s02",
+      "type": "exercise",
+      "order": 2,
+      "title": {
+        "zh": "热身",
+        "en": "Warm-Up"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 116,
+        "printed_page": 104
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk3-course-l12-ex01",
+            "number": 1,
+            "prompt_zh": "给下面的词语选择对应的图片。",
+            "prompt_en": "Match the words with the pictures.",
+            "exercise_type": "picture_matching",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 116,
+              "printed_page": 104
+            },
+            "visual": {
+              "available": false,
+              "note": "The printed pictures are not bundled."
+            },
+            "word_bank": [
+              {
+                "label": "A",
+                "hanzi": "冬天",
+                "pinyin": "dōngtiān"
+              },
+              {
+                "label": "B",
+                "hanzi": "雨衣",
+                "pinyin": "yǔyī"
+              },
+              {
+                "label": "C",
+                "hanzi": "船",
+                "pinyin": "chuán"
+              },
+              {
+                "label": "D",
+                "hanzi": "雨伞",
+                "pinyin": "yǔsǎn"
+              },
+              {
+                "label": "E",
+                "hanzi": "公园",
+                "pinyin": "gōngyuán"
+              },
+              {
+                "label": "F",
+                "hanzi": "街",
+                "pinyin": "jiē"
+              }
+            ]
+          },
+          {
+            "id": "hsk3-course-l12-ex02",
+            "number": 2,
+            "prompt_zh": "两人一组，根据实际情况对话。",
+            "prompt_en": "Work in pairs and have a dialogue based on real-life situations.",
+            "exercise_type": "speaking",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk3-course-l12-ex02-i01",
+                "number": 1,
+                "prompt_zh": "对你来说，天气会影响你吗？",
+                "prompt_en": "Personally, does the weather affect you?"
+              },
+              {
+                "id": "hsk3-course-l12-ex02-i02",
+                "number": 2,
+                "prompt_zh": "你愿意生活在一年有两个季节的地方还是有四个季节的地方？",
+                "prompt_en": "Would you prefer to live in a place with two seasons or four seasons?"
+              }
+            ],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 116,
+              "printed_page": 104
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l12-s03",
+      "type": "exercise",
+      "order": 3,
+      "title": {
+        "zh": "课文1",
+        "en": "Text 1"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 117,
+        "printed_page": 105
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk3-course-l12-ex03",
+            "number": 1,
+            "prompt_zh": "听两遍对话，选择正确答案。",
+            "prompt_en": "Listen to the dialogue twice and choose the correct answer.",
+            "exercise_type": "multiple_choice",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk3-course-l12-ex03-i01",
+                "number": 1,
+                "prompt_zh": "这条街的环境怎么样？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "人很多"
+                  },
+                  {
+                    "label": "B",
+                    "text": "树很少"
+                  },
+                  {
+                    "label": "C",
+                    "text": "树都开花了"
+                  }
+                ]
+              },
+              {
+                "id": "hsk3-course-l12-ex03-i02",
+                "number": 2,
+                "prompt_zh": "她们今天为什么不去公园？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "今天天气不好"
+                  },
+                  {
+                    "label": "B",
+                    "text": "今天是工作日"
+                  },
+                  {
+                    "label": "C",
+                    "text": "王老师没时间"
+                  }
+                ]
+              }
+            ],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 117,
+              "printed_page": 105
+            },
+            "audio": {
+              "track_indicator": "12-1",
+              "available": true,
+              "asset_uri": "assets/audio/hsk3-course/lesson-12/12-1.mp3"
+            }
+          }
+        ],
+        "context": {
+          "zh": "在街上，王一飞和白家月边走边聊。",
+          "en": "On the street, Wang Yifei and Bai Jiayue were chatting while walking."
+        }
+      }
+    },
+    {
+      "id": "hsk3-course-l12-s04",
+      "type": "text",
+      "order": 4,
+      "title": {
+        "zh": "课文1",
+        "en": "Text 1"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 117,
+        "printed_page": 105
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": [
+          "The English translations of this text are printed in the appendix 课文英文翻译 (PDF page 204), not next to the text."
+        ]
+      },
+      "content": {
+        "subtype": "dialogue",
+        "context": {
+          "zh": "在街上，王一飞和白家月边走边聊。",
+          "en": "On the street, Wang Yifei and Bai Jiayue were chatting while walking."
+        },
+        "track_indicator": "12-1",
+        "audio": {
+          "track_indicator": "12-1",
+          "available": true,
+          "asset_uri": "assets/audio/hsk3-course/lesson-12/12-1.mp3"
+        },
+        "lines": [
+          {
+            "id": "hsk3-course-l12-t001",
+            "speaker": "白家月",
+            "hanzi": "王老师，您看，这条街上的树都开花了。",
+            "pinyin": null,
+            "translation": "Ms. Wang, look! The trees along this street are in bloom.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 117,
+              "printed_page": 105
+            }
+          },
+          {
+            "id": "hsk3-course-l12-t002",
+            "speaker": "王一飞",
+            "hanzi": "上周我去公园坐船了，公园里的花也开了。",
+            "pinyin": null,
+            "translation": "Last week, I went boating in the park—the flowers there were blooming, too.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 117,
+              "printed_page": 105
+            }
+          },
+          {
+            "id": "hsk3-course-l12-t003",
+            "speaker": "白家月",
+            "hanzi": "天气这么好，下午我也想去公园坐船。",
+            "pinyin": null,
+            "translation": "The weather is so nice. I’d like to go boating in the park this afternoon.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 117,
+              "printed_page": 105
+            }
+          },
+          {
+            "id": "hsk3-course-l12-t004",
+            "speaker": "王一飞",
+            "hanzi": "去吧！今天是工作日，人应该不多。",
+            "pinyin": null,
+            "translation": "Go ahead! It’s a weekday, so there probably won’t be many people.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 117,
+              "printed_page": 105
+            }
+          },
+          {
+            "id": "hsk3-course-l12-t005",
+            "speaker": "白家月",
+            "hanzi": "您有时间吗？我想跟您一起去。",
+            "pinyin": null,
+            "translation": "Do you have time? I’d like to go with you.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 117,
+              "printed_page": 105
+            }
+          },
+          {
+            "id": "hsk3-course-l12-t006",
+            "speaker": "王一飞",
+            "hanzi": "我今天下午有课，不能去太远的地方。",
+            "pinyin": null,
+            "translation": "I have classes this afternoon, so I can’t go too far.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 117,
+              "printed_page": 105
+            }
+          },
+          {
+            "id": "hsk3-course-l12-t007",
+            "speaker": "白家月",
+            "hanzi": "那咱们换一天去？",
+            "pinyin": null,
+            "translation": "Then shall we go another day?",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 117,
+              "printed_page": 105
+            }
+          },
+          {
+            "id": "hsk3-course-l12-t008",
+            "speaker": "王一飞",
+            "hanzi": "行。或者明天去，或者后天去，我给你打电话。",
+            "pinyin": null,
+            "translation": "Sure—either tomorrow or the day after. I’ll give you a call.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 117,
+              "printed_page": 105
+            }
+          }
+        ],
+        "comprehension_questions": [
+          {
+            "id": "hsk3-course-l12-q01",
+            "number": 1,
+            "question_zh": "上周王一飞去公园做什么了？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 117,
+              "printed_page": 105
+            }
+          },
+          {
+            "id": "hsk3-course-l12-q02",
+            "number": 2,
+            "question_zh": "白家月今天想做什么？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 117,
+              "printed_page": 105
+            }
+          },
+          {
+            "id": "hsk3-course-l12-q03",
+            "number": 3,
+            "question_zh": "她们可能什么时候去公园？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 117,
+              "printed_page": 105
+            }
+          }
+        ],
+        "comprehension_prompt": {
+          "zh": "分角色朗读对话，读后回答问题。",
+          "en": "Role-play the dialogue and then answer the questions."
+        }
+      }
+    },
+    {
+      "id": "hsk3-course-l12-s05",
+      "type": "vocabulary",
+      "order": 5,
+      "title": {
+        "zh": "生词",
+        "en": "New Words"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 117,
+        "printed_page": 105
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "12-2",
+        "audio": {
+          "track_indicator": "12-2",
+          "available": true,
+          "asset_uri": "assets/audio/hsk3-course/lesson-12/12-2.mp3"
+        },
+        "entries": [
+          {
+            "id": "hsk3-course-l12-v001",
+            "item_number": 1,
+            "hanzi": "街",
+            "pinyin": "jiē",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "street"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 117,
+              "printed_page": 105
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l12-v002",
+            "item_number": 2,
+            "hanzi": "开花",
+            "pinyin": "kāihuā",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "bloom"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 117,
+              "printed_page": 105
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l12-v003",
+            "item_number": 3,
+            "hanzi": "公园",
+            "pinyin": "gōngyuán",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "park"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 117,
+              "printed_page": 105
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l12-v004",
+            "item_number": 4,
+            "hanzi": "船",
+            "pinyin": "chuán",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "boat"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 117,
+              "printed_page": 105
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l12-v005",
+            "item_number": 5,
+            "hanzi": "工作日",
+            "pinyin": "gōngzuòrì",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "weekday"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 117,
+              "printed_page": 105
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l12-v006",
+            "item_number": 6,
+            "hanzi": "地方",
+            "pinyin": "dìfang",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "place"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 117,
+              "printed_page": 105
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l12-s06",
+      "type": "grammar",
+      "order": 6,
+      "title": {
+        "zh": "小语讲堂",
+        "en": "Xiaoyu’s Classroom"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 118,
+        "printed_page": 106
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "points": [
+          {
+            "id": "hsk3-course-l12-g01",
+            "number": 1,
+            "topic_zh": "选择复句“或者……，或者……”",
+            "topic_en": "Alternative Complex Sentence “或者……，或者……”",
+            "explanation_zh": "选择复句“或者……，或者……”表示在两个或多个可能的选项中选择一个，多用于口语。例如：",
+            "explanation_en": "The alternative complex sentence “或者……，或者……” indicates a choice between two or more possibilities. It is commonly used in colloquial speech. For example:",
+            "examples": [
+              {
+                "id": "hsk3-course-l12-ge01",
+                "number": 1,
+                "hanzi": "或者明天去，或者后天去，我给你打电话。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk3-course-pdf",
+                  "pdf_page": 118,
+                  "printed_page": 106
+                }
+              },
+              {
+                "id": "hsk3-course-l12-ge02",
+                "number": 2,
+                "hanzi": "我们或者今天去电影院看电影，或者明天在家看电影。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk3-course-pdf",
+                  "pdf_page": 118,
+                  "printed_page": 106
+                }
+              },
+              {
+                "id": "hsk3-course-l12-ge03",
+                "number": 3,
+                "hanzi": "晚饭你自己选，或者吃中国菜，或者吃日本菜，或者吃泰国菜。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk3-course-pdf",
+                  "pdf_page": 118,
+                  "printed_page": 106
+                }
+              }
+            ],
+            "table": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 118,
+              "printed_page": 106
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l12-s07",
+      "type": "exercise",
+      "order": 7,
+      "title": {
+        "zh": "完成句子",
+        "en": "Complete the sentences"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 118,
+        "printed_page": 106
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk3-course-l12-ex04",
+            "number": 1,
+            "prompt_zh": "完成句子。",
+            "prompt_en": "Complete the sentences.",
+            "exercise_type": "sentence_completion",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk3-course-l12-ex04-i01",
+                "number": 1,
+                "prompt_zh": "明天天气不错，你打算做什么？\n____。"
+              },
+              {
+                "id": "hsk3-course-l12-ex04-i02",
+                "number": 2,
+                "prompt_zh": "你每天下课回家以后做什么？\n____。"
+              },
+              {
+                "id": "hsk3-course-l12-ex04-i03",
+                "number": 3,
+                "prompt_zh": "考完试你有什么打算？\n____。"
+              }
+            ],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 118,
+              "printed_page": 106
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l12-s08",
+      "type": "exercise",
+      "order": 8,
+      "title": {
+        "zh": "课文2",
+        "en": "Text 2"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 118,
+        "printed_page": 106
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk3-course-l12-ex05",
+            "number": 1,
+            "prompt_zh": "听两遍对话，选择正确答案。",
+            "prompt_en": "Listen to the dialogue twice and choose the correct answer.",
+            "exercise_type": "multiple_choice",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk3-course-l12-ex05-i01",
+                "number": 1,
+                "prompt_zh": "新闻里说今天会是什么天气？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "晴天"
+                  },
+                  {
+                    "label": "B",
+                    "text": "下雪"
+                  },
+                  {
+                    "label": "C",
+                    "text": "下雨"
+                  }
+                ]
+              },
+              {
+                "id": "hsk3-course-l12-ex05-i02",
+                "number": 2,
+                "prompt_zh": "这个季节的天气是什么样的？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "变化很快"
+                  },
+                  {
+                    "label": "B",
+                    "text": "经常下雨"
+                  },
+                  {
+                    "label": "C",
+                    "text": "每天晴天"
+                  }
+                ]
+              }
+            ],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 118,
+              "printed_page": 106
+            },
+            "audio": {
+              "track_indicator": "12-3",
+              "available": true,
+              "asset_uri": "assets/audio/hsk3-course/lesson-12/12-3.mp3"
+            }
+          }
+        ],
+        "context": {
+          "zh": "在街上，王一飞和白家月一起散步。",
+          "en": "On the street, Wang Yifei and Bai Jiayue were taking a walk together."
+        }
+      }
+    },
+    {
+      "id": "hsk3-course-l12-s09",
+      "type": "text",
+      "order": 9,
+      "title": {
+        "zh": "课文2",
+        "en": "Text 2"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 119,
+        "printed_page": 107
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": [
+          "The English translations of this text are printed in the appendix 课文英文翻译 (PDF page 204), not next to the text."
+        ]
+      },
+      "content": {
+        "subtype": "dialogue",
+        "context": {
+          "zh": "在街上，王一飞和白家月一起散步。",
+          "en": "On the street, Wang Yifei and Bai Jiayue were taking a walk together."
+        },
+        "track_indicator": "12-3",
+        "audio": {
+          "track_indicator": "12-3",
+          "available": true,
+          "asset_uri": "assets/audio/hsk3-course/lesson-12/12-3.mp3"
+        },
+        "lines": [
+          {
+            "id": "hsk3-course-l12-t009",
+            "speaker": "白家月",
+            "hanzi": "刚才还是大晴天呢，怎么突然就刮起风来了？",
+            "pinyin": null,
+            "translation": "It was sunny just a moment ago. How did it suddenly get so windy?",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 119,
+              "printed_page": 107
+            }
+          },
+          {
+            "id": "hsk3-course-l12-t010",
+            "speaker": "王一飞",
+            "hanzi": "好像新闻里说今天有雨。",
+            "pinyin": null,
+            "translation": "I think the news said it’s going to rain today.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 119,
+              "printed_page": 107
+            }
+          },
+          {
+            "id": "hsk3-course-l12-t011",
+            "speaker": "白家月",
+            "hanzi": "啊？我每天书包里都放着雨伞，就今天没带。",
+            "pinyin": null,
+            "translation": "Really? I usually keep an umbrella in my bag, but I didn’t bring it today.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 119,
+              "printed_page": 107
+            }
+          },
+          {
+            "id": "hsk3-course-l12-t012",
+            "speaker": "王一飞",
+            "hanzi": "我可以借给你，我车里有一把伞和一件雨衣。",
+            "pinyin": null,
+            "translation": "I can lend you one—I have both an umbrella and a raincoat in my car.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 119,
+              "printed_page": 107
+            }
+          },
+          {
+            "id": "hsk3-course-l12-t013",
+            "speaker": "白家月",
+            "hanzi": "谢谢，希望下午天气能变好。",
+            "pinyin": null,
+            "translation": "Thanks! I hope the weather clears up this afternoon.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 119,
+              "printed_page": 107
+            }
+          },
+          {
+            "id": "hsk3-course-l12-t014",
+            "speaker": "王一飞",
+            "hanzi": "这个季节天气变化很快。",
+            "pinyin": null,
+            "translation": "The weather changes quickly at this time of year.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 119,
+              "printed_page": 107
+            }
+          },
+          {
+            "id": "hsk3-course-l12-t015",
+            "speaker": "白家月",
+            "hanzi": "雨已经下起来了，咱们快点儿走吧。",
+            "pinyin": null,
+            "translation": "It’s already starting to rain—let’s hurry and go.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 119,
+              "printed_page": 107
+            }
+          }
+        ],
+        "comprehension_questions": [
+          {
+            "id": "hsk3-course-l12-q04",
+            "number": 1,
+            "question_zh": "白家月今天带雨伞了吗？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 119,
+              "printed_page": 107
+            }
+          },
+          {
+            "id": "hsk3-course-l12-q05",
+            "number": 2,
+            "question_zh": "王一飞可以借给白家月什么？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 119,
+              "printed_page": 107
+            }
+          },
+          {
+            "id": "hsk3-course-l12-q06",
+            "number": 3,
+            "question_zh": "她们现在要做什么？为什么？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 119,
+              "printed_page": 107
+            }
+          }
+        ],
+        "comprehension_prompt": {
+          "zh": "分角色朗读对话，读后回答问题。",
+          "en": "Role-play the dialogue and then answer the questions."
+        }
+      }
+    },
+    {
+      "id": "hsk3-course-l12-s10",
+      "type": "vocabulary",
+      "order": 10,
+      "title": {
+        "zh": "生词",
+        "en": "New Words"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 119,
+        "printed_page": 107
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "12-4",
+        "audio": {
+          "track_indicator": "12-4",
+          "available": true,
+          "asset_uri": "assets/audio/hsk3-course/lesson-12/12-4.mp3"
+        },
+        "entries": [
+          {
+            "id": "hsk3-course-l12-v007",
+            "item_number": 7,
+            "hanzi": "刚才",
+            "pinyin": "gāngcái",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "a moment ago; just now"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 119,
+              "printed_page": 107
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l12-v008",
+            "item_number": 8,
+            "hanzi": "刮",
+            "pinyin": "guā",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "(of wind) blow"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 119,
+              "printed_page": 107
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l12-v009",
+            "item_number": 9,
+            "hanzi": "风",
+            "pinyin": "fēng",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "wind"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 119,
+              "printed_page": 107
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l12-v010",
+            "item_number": 10,
+            "hanzi": "新闻",
+            "pinyin": "xīnwén",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "news"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 119,
+              "printed_page": 107
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l12-v011",
+            "item_number": 11,
+            "hanzi": "伞",
+            "pinyin": "sǎn",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "umbrella"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 119,
+              "printed_page": 107
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l12-v012",
+            "item_number": 12,
+            "hanzi": "借",
+            "pinyin": "jiè",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "lend"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 119,
+              "printed_page": 107
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l12-v013",
+            "item_number": 13,
+            "hanzi": "把",
+            "pinyin": "bǎ",
+            "part_of_speech": [
+              "m."
+            ],
+            "definitions": {
+              "en": "for sth with a handle, or with its legs parted, etc."
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 119,
+              "printed_page": 107
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l12-v014",
+            "item_number": 14,
+            "hanzi": "雨衣",
+            "pinyin": "yǔyī",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "raincoat"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 119,
+              "printed_page": 107
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l12-v015",
+            "item_number": 15,
+            "hanzi": "变",
+            "pinyin": "biàn",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "change"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 119,
+              "printed_page": 107
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l12-v016",
+            "item_number": 16,
+            "hanzi": "季节",
+            "pinyin": "jìjié",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "season"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 119,
+              "printed_page": 107
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l12-v017",
+            "item_number": 17,
+            "hanzi": "变化",
+            "pinyin": "biànhuà",
+            "part_of_speech": [
+              "v.",
+              "n."
+            ],
+            "definitions": {
+              "en": "change; variation"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 119,
+              "printed_page": 107
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l12-s11",
+      "type": "grammar",
+      "order": 11,
+      "title": {
+        "zh": "小语讲堂",
+        "en": "Xiaoyu’s Classroom"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 119,
+        "printed_page": 107
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "points": [
+          {
+            "id": "hsk3-course-l12-g02",
+            "number": 2,
+            "topic_zh": "趋向补语的引申用法（2）",
+            "topic_en": "Extended Use of the Complement of Direction (2)",
+            "explanation_zh": "趋向补语“起来”用在动词或形容词后，表示动作开始进行或进入一个新的状态。如果动词带宾语，宾语应该在“起”和“来”的中间。例如：",
+            "explanation_en": "The complement of direction “起来” is used after a verb or an adjective to indicate the start of an action or the entry into a new state. If the verb takes an object, the object should be placed between “起” and “来”. For example:",
+            "examples": [
+              {
+                "id": "hsk3-course-l12-ge04",
+                "number": 1,
+                "hanzi": "雨已经下起来了。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk3-course-pdf",
+                  "pdf_page": 120,
+                  "printed_page": 108
+                }
+              },
+              {
+                "id": "hsk3-course-l12-ge05",
+                "number": 2,
+                "hanzi": "最近天气热起来了。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk3-course-pdf",
+                  "pdf_page": 120,
+                  "printed_page": 108
+                }
+              },
+              {
+                "id": "hsk3-course-l12-ge06",
+                "number": 3,
+                "hanzi": "怎么突然刮起风来了？",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk3-course-pdf",
+                  "pdf_page": 120,
+                  "printed_page": 108
+                }
+              }
+            ],
+            "table": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 119,
+              "printed_page": 107
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l12-s12",
+      "type": "exercise",
+      "order": 12,
+      "title": {
+        "zh": "完成句子",
+        "en": "Complete the sentences"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 120,
+        "printed_page": 108
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk3-course-l12-ex06",
+            "number": 1,
+            "prompt_zh": "完成句子。",
+            "prompt_en": "Complete the sentences.",
+            "exercise_type": "sentence_completion",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk3-course-l12-ex06-i01",
+                "number": 1,
+                "prompt_zh": "看到那张照片，大家都____。"
+              },
+              {
+                "id": "hsk3-course-l12-ex06-i02",
+                "number": 2,
+                "prompt_zh": "吃了药以后，他的身体____。"
+              },
+              {
+                "id": "hsk3-course-l12-ex06-i03",
+                "number": 3,
+                "prompt_zh": "他写完作业就____。"
+              }
+            ],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 120,
+              "printed_page": 108
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l12-s13",
+      "type": "exercise",
+      "order": 13,
+      "title": {
+        "zh": "课文3",
+        "en": "Text 3"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 120,
+        "printed_page": 108
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk3-course-l12-ex07",
+            "number": 1,
+            "prompt_zh": "听两遍对话，选择正确答案。",
+            "prompt_en": "Listen to the dialogue twice and choose the correct answer.",
+            "exercise_type": "multiple_choice",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk3-course-l12-ex07-i01",
+                "number": 1,
+                "prompt_zh": "王一飞来这里多长时间了？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "一年多了"
+                  },
+                  {
+                    "label": "B",
+                    "text": "两年多了"
+                  },
+                  {
+                    "label": "C",
+                    "text": "好多年了"
+                  }
+                ]
+              },
+              {
+                "id": "hsk3-course-l12-ex07-i02",
+                "number": 2,
+                "prompt_zh": "白家月是怎么知道今年很多地方都下雪少的？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "看新闻"
+                  },
+                  {
+                    "label": "B",
+                    "text": "问王老师"
+                  },
+                  {
+                    "label": "C",
+                    "text": "听朋友说"
+                  }
+                ]
+              }
+            ],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 120,
+              "printed_page": 108
+            },
+            "audio": {
+              "track_indicator": "12-5",
+              "available": true,
+              "asset_uri": "assets/audio/hsk3-course/lesson-12/12-5.mp3"
+            }
+          }
+        ],
+        "context": {
+          "zh": "在教室里，王一飞和白家月躲雨。",
+          "en": "In the classroom, Wang Yifei and Bai Jiayue were taking shelter from the rain."
+        }
+      }
+    },
+    {
+      "id": "hsk3-course-l12-s14",
+      "type": "text",
+      "order": 14,
+      "title": {
+        "zh": "课文3",
+        "en": "Text 3"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 120,
+        "printed_page": 108
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": [
+          "The English translations of this text are printed in the appendix 课文英文翻译 (PDF page 204), not next to the text."
+        ]
+      },
+      "content": {
+        "subtype": "dialogue",
+        "context": {
+          "zh": "在教室里，王一飞和白家月躲雨。",
+          "en": "In the classroom, Wang Yifei and Bai Jiayue were taking shelter from the rain."
+        },
+        "track_indicator": "12-5",
+        "audio": {
+          "track_indicator": "12-5",
+          "available": true,
+          "asset_uri": "assets/audio/hsk3-course/lesson-12/12-5.mp3"
+        },
+        "lines": [
+          {
+            "id": "hsk3-course-l12-t016",
+            "speaker": "白家月",
+            "hanzi": "您来这里已经一年多了，习惯了吧？",
+            "pinyin": null,
+            "translation": "You’ve been here for over a year now—have you gotten used to it?",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 120,
+              "printed_page": 108
+            }
+          },
+          {
+            "id": "hsk3-course-l12-t017",
+            "speaker": "王一飞",
+            "hanzi": "别的早就习惯了，就是天气我还不太习惯。",
+            "pinyin": null,
+            "translation": "I’ve gotten used to most things, but I’m still not quite used to the weather.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 120,
+              "printed_page": 108
+            }
+          },
+          {
+            "id": "hsk3-course-l12-t018",
+            "speaker": "白家月",
+            "hanzi": "为什么？您不喜欢这里的天气吗？",
+            "pinyin": null,
+            "translation": "Why? Don’t you like the weather here?",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 120,
+              "printed_page": 108
+            }
+          },
+          {
+            "id": "hsk3-course-l12-t019",
+            "speaker": "王一飞",
+            "hanzi": "我觉得冬天太冷了。",
+            "pinyin": null,
+            "translation": "I think the winters are too cold.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 120,
+              "printed_page": 108
+            }
+          },
+          {
+            "id": "hsk3-course-l12-t020",
+            "speaker": "白家月",
+            "hanzi": "冬天虽然冷，但是下雪的时候特别漂亮。",
+            "pinyin": null,
+            "translation": "Winter may be cold, but it’s especially beautiful when it snows.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 120,
+              "printed_page": 108
+            }
+          },
+          {
+            "id": "hsk3-course-l12-t021",
+            "speaker": "王一飞",
+            "hanzi": "我也喜欢雪。北京常常下雪，但听说今年就下了一次。",
+            "pinyin": null,
+            "translation": "I like snow too. It used to snow often in Beijing, but I heard it only snowed once this year.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 120,
+              "printed_page": 108
+            }
+          },
+          {
+            "id": "hsk3-course-l12-t022",
+            "speaker": "白家月",
+            "hanzi": "我没关注过北京的天气，但是新闻里说过，今年冬天很多地方雪下得都少了。",
+            "pinyin": null,
+            "translation": "I haven’t kept up with Beijing’s weather, but the news said that many places have had less snow this winter.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 120,
+              "printed_page": 108
+            }
+          }
+        ],
+        "comprehension_questions": [
+          {
+            "id": "hsk3-course-l12-q07",
+            "number": 1,
+            "question_zh": "王一飞对什么还不太习惯？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 121,
+              "printed_page": 109
+            }
+          },
+          {
+            "id": "hsk3-course-l12-q08",
+            "number": 2,
+            "question_zh": "白家月为什么喜欢冬天？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 121,
+              "printed_page": 109
+            }
+          },
+          {
+            "id": "hsk3-course-l12-q09",
+            "number": 3,
+            "question_zh": "新闻里说过什么？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 121,
+              "printed_page": 109
+            }
+          }
+        ],
+        "comprehension_prompt": {
+          "zh": "分角色朗读对话，读后回答问题。",
+          "en": "Role-play the dialogue and then answer the questions."
+        }
+      }
+    },
+    {
+      "id": "hsk3-course-l12-s15",
+      "type": "vocabulary",
+      "order": 15,
+      "title": {
+        "zh": "生词",
+        "en": "New Words"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 120,
+        "printed_page": 108
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "12-6",
+        "audio": {
+          "track_indicator": "12-6",
+          "available": true,
+          "asset_uri": "assets/audio/hsk3-course/lesson-12/12-6.mp3"
+        },
+        "entries": [
+          {
+            "id": "hsk3-course-l12-v018",
+            "item_number": 18,
+            "hanzi": "冬天",
+            "pinyin": "dōngtiān",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "winter"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 120,
+              "printed_page": 108
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l12-v019",
+            "item_number": 19,
+            "hanzi": "常常",
+            "pinyin": "chángcháng",
+            "part_of_speech": [
+              "adv."
+            ],
+            "definitions": {
+              "en": "often"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 120,
+              "printed_page": 108
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l12-v020",
+            "item_number": 20,
+            "hanzi": "关注",
+            "pinyin": "guānzhù",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "pay close attention"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 120,
+              "printed_page": 108
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l12-s16",
+      "type": "grammar",
+      "order": 16,
+      "title": {
+        "zh": "小语讲堂",
+        "en": "Xiaoyu’s Classroom"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 121,
+        "printed_page": 109
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "points": [
+          {
+            "id": "hsk3-course-l12-g03",
+            "number": 3,
+            "topic_zh": "范围副词“就”",
+            "topic_en": "Adverb of Scope “就”",
+            "explanation_zh": "范围副词“就”用在带有数量词的动词前面，表示说话人认为数量少、程度轻、时间短等意义。例如：\n“就”用在名词或名词性主语前，表示例外情况。例如：",
+            "explanation_en": "The adverb of scope “就” is used before a verb accompanied by a numeral-measure word to indicate that the speaker considers the quantity to be small, the degree low, or the duration short. For example:\n“就” is placed before a noun or a nominal subject to indicate an exception. For example:",
+            "examples": [
+              {
+                "id": "hsk3-course-l12-ge07",
+                "number": 1,
+                "hanzi": "北京常常下雪，但听说今年就下了一次。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk3-course-pdf",
+                  "pdf_page": 121,
+                  "printed_page": 109
+                }
+              },
+              {
+                "id": "hsk3-course-l12-ge08",
+                "number": 2,
+                "hanzi": "他昨天就看了十分钟书。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk3-course-pdf",
+                  "pdf_page": 121,
+                  "printed_page": 109
+                }
+              },
+              {
+                "id": "hsk3-course-l12-ge09",
+                "number": 1,
+                "hanzi": "我每天书包里都放着雨伞，就今天没带。",
+                "pinyin": null,
+                "translation": null,
+                "group": 2,
+                "source": {
+                  "source_id": "hsk3-course-pdf",
+                  "pdf_page": 121,
+                  "printed_page": 109
+                }
+              },
+              {
+                "id": "hsk3-course-l12-ge10",
+                "number": 2,
+                "hanzi": "你们点的菜都挺好吃的，就我点的这个菜不太好吃。",
+                "pinyin": null,
+                "translation": null,
+                "group": 2,
+                "source": {
+                  "source_id": "hsk3-course-pdf",
+                  "pdf_page": 121,
+                  "printed_page": 109
+                }
+              }
+            ],
+            "table": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 121,
+              "printed_page": 109
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l12-s17",
+      "type": "exercise",
+      "order": 17,
+      "title": {
+        "zh": "完成句子",
+        "en": "Complete the sentences"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 121,
+        "printed_page": 109
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk3-course-l12-ex08",
+            "number": 1,
+            "prompt_zh": "完成句子。",
+            "prompt_en": "Complete the sentences.",
+            "exercise_type": "sentence_completion",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk3-course-l12-ex08-i01",
+                "number": 1,
+                "prompt_zh": "我昨天没睡好，____。"
+              },
+              {
+                "id": "hsk3-course-l12-ex08-i02",
+                "number": 2,
+                "prompt_zh": "这次考试大家都考得很好，____。"
+              },
+              {
+                "id": "hsk3-course-l12-ex08-i03",
+                "number": 3,
+                "prompt_zh": "我们班同学几乎都会打篮球，____。"
+              }
+            ],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 121,
+              "printed_page": 109
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l12-s18",
+      "type": "exercise",
+      "order": 18,
+      "title": {
+        "zh": "课文4",
+        "en": "Text 4"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 121,
+        "printed_page": 109
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk3-course-l12-ex09",
+            "number": 1,
+            "prompt_zh": "听两遍课文，选择正确答案。",
+            "prompt_en": "Listen to the text twice and choose the correct answer.",
+            "exercise_type": "multiple_choice",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk3-course-l12-ex09-i01",
+                "number": 1,
+                "prompt_zh": "王一飞喜欢哪个城市的四季？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "北京"
+                  },
+                  {
+                    "label": "B",
+                    "text": "她工作的地方"
+                  },
+                  {
+                    "label": "C",
+                    "text": "没有冬天的城市"
+                  }
+                ]
+              },
+              {
+                "id": "hsk3-course-l12-ex09-i02",
+                "number": 2,
+                "prompt_zh": "王一飞觉得北京哪个季节最舒服？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "春天"
+                  },
+                  {
+                    "label": "B",
+                    "text": "夏天"
+                  },
+                  {
+                    "label": "C",
+                    "text": "秋天"
+                  }
+                ]
+              }
+            ],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 121,
+              "printed_page": 109
+            },
+            "audio": {
+              "track_indicator": "12-7",
+              "available": true,
+              "asset_uri": "assets/audio/hsk3-course/lesson-12/12-7.mp3"
+            }
+          }
+        ],
+        "context": {
+          "zh": "在家里，王一飞在写日记。",
+          "en": "At home, Wang Yifei was writing in her diary."
+        }
+      }
+    },
+    {
+      "id": "hsk3-course-l12-s19",
+      "type": "text",
+      "order": 19,
+      "title": {
+        "zh": "课文4",
+        "en": "Text 4"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 122,
+        "printed_page": 110
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": [
+          "The English translations of this text are printed in the appendix 课文英文翻译 (PDF page 204), not next to the text.",
+          "The printed English of Text 4 adds “which is why many people prefer going out after sunset”; the Chinese text has no such clause. Both are kept as printed."
+        ]
+      },
+      "content": {
+        "subtype": "passage",
+        "context": {
+          "zh": "在家里，王一飞在写日记。",
+          "en": "At home, Wang Yifei was writing in her diary."
+        },
+        "track_indicator": "12-7",
+        "audio": {
+          "track_indicator": "12-7",
+          "available": true,
+          "asset_uri": "assets/audio/hsk3-course/lesson-12/12-7.mp3"
+        },
+        "lines": [
+          {
+            "id": "hsk3-course-l12-t023",
+            "speaker": null,
+            "hanzi": "我离开北京到这里工作一年多了。",
+            "pinyin": null,
+            "translation": "It’s been over a year since I left Beijing to work here.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 122,
+              "printed_page": 110
+            }
+          },
+          {
+            "id": "hsk3-course-l12-t024",
+            "speaker": null,
+            "hanzi": "这一年多住下来，我还是更喜欢北京的四季。",
+            "pinyin": null,
+            "translation": "After living here for so long, I still prefer Beijing’s four distinct seasons.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 122,
+              "printed_page": 110
+            }
+          },
+          {
+            "id": "hsk3-course-l12-t025",
+            "speaker": null,
+            "hanzi": "北京的春天最舒服，天气不冷不热。",
+            "pinyin": null,
+            "translation": "Spring in Beijing is the most pleasant—it’s neither too cold nor too hot.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 122,
+              "printed_page": 110
+            }
+          },
+          {
+            "id": "hsk3-course-l12-t026",
+            "speaker": null,
+            "hanzi": "夏天白天很热，但是晚上比较凉快。",
+            "pinyin": null,
+            "translation": "Summer days can be scorching, but evenings are pleasantly cool, which is why many people prefer going out after sunset.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 122,
+              "printed_page": 110
+            }
+          },
+          {
+            "id": "hsk3-course-l12-t027",
+            "speaker": null,
+            "hanzi": "秋天树上的叶子都变成了红色、黄色，非常漂亮。",
+            "pinyin": null,
+            "translation": "In autumn, the leaves turn vibrant shades of red and yellow, creating stunning views.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 122,
+              "printed_page": 110
+            }
+          },
+          {
+            "id": "hsk3-course-l12-t028",
+            "speaker": null,
+            "hanzi": "冬天不但冷，而且风很大，我最不喜欢冬天。",
+            "pinyin": null,
+            "translation": "Winter, however, is not only bitterly cold but also extremely windy, making it my least favorite season.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 122,
+              "printed_page": 110
+            }
+          },
+          {
+            "id": "hsk3-course-l12-t029",
+            "speaker": null,
+            "hanzi": "每个人都有自己最喜欢的季节，你最喜欢哪个季节呢？",
+            "pinyin": null,
+            "translation": "Everyone has their own favorite season—which one do you like the most?",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 122,
+              "printed_page": 110
+            }
+          }
+        ],
+        "comprehension_questions": [
+          {
+            "id": "hsk3-course-l12-q10",
+            "number": 1,
+            "question_zh": "北京的夏天是什么样的？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 122,
+              "printed_page": 110
+            }
+          },
+          {
+            "id": "hsk3-course-l12-q11",
+            "number": 2,
+            "question_zh": "北京的秋天是什么样的？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 122,
+              "printed_page": 110
+            }
+          },
+          {
+            "id": "hsk3-course-l12-q12",
+            "number": 3,
+            "question_zh": "王一飞为什么最不喜欢冬天？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 122,
+              "printed_page": 110
+            }
+          }
+        ],
+        "notes": [
+          {
+            "zh": "“不A不B”表示某个状态介于A和B之间，既不是A，也不是B，表达适中的程度。常用的有：不大不小、不多不少、不胖不瘦、不冷不热等。",
+            "en": "“不A不B” indicates a state between A and B (neither A nor B), expressing a moderate degree. Common examples are 不大不小, 不多不少, 不胖不瘦, 不冷不热, and so on."
+          }
+        ],
+        "comprehension_prompt": {
+          "zh": "朗读课文，读后回答问题。",
+          "en": "Read the text and then answer the questions."
+        }
+      }
+    },
+    {
+      "id": "hsk3-course-l12-s20",
+      "type": "vocabulary",
+      "order": 20,
+      "title": {
+        "zh": "生词",
+        "en": "New Words"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 122,
+        "printed_page": 110
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "12-8",
+        "audio": {
+          "track_indicator": "12-8",
+          "available": true,
+          "asset_uri": "assets/audio/hsk3-course/lesson-12/12-8.mp3"
+        },
+        "entries": [
+          {
+            "id": "hsk3-course-l12-v021",
+            "item_number": 21,
+            "hanzi": "四季",
+            "pinyin": "sìjì",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "four seasons"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 122,
+              "printed_page": 110
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l12-v022",
+            "item_number": 22,
+            "hanzi": "春天",
+            "pinyin": "chūntiān",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "spring"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 122,
+              "printed_page": 110
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l12-v023",
+            "item_number": 23,
+            "hanzi": "夏天",
+            "pinyin": "xiàtiān",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "summer"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 122,
+              "printed_page": 110
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l12-v024",
+            "item_number": 24,
+            "hanzi": "凉快",
+            "pinyin": "liángkuai",
+            "part_of_speech": [
+              "adj."
+            ],
+            "definitions": {
+              "en": "comfortably cool"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 122,
+              "printed_page": 110
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l12-v025",
+            "item_number": 25,
+            "hanzi": "秋天",
+            "pinyin": "qiūtiān",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "autumn"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 122,
+              "printed_page": 110
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l12-v026",
+            "item_number": 26,
+            "hanzi": "叶子",
+            "pinyin": "yèzi",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "leaf"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 122,
+              "printed_page": 110
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l12-v027",
+            "item_number": 27,
+            "hanzi": "变成",
+            "pinyin": "biànchéng",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "become"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 122,
+              "printed_page": 110
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l12-s21",
+      "type": "grammar",
+      "order": 21,
+      "title": {
+        "zh": "小语讲堂",
+        "en": "Xiaoyu’s Classroom"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 122,
+        "printed_page": 110
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "points": [
+          {
+            "id": "hsk3-course-l12-g04",
+            "number": 4,
+            "topic_zh": "趋向补语的引申用法（3）",
+            "topic_en": "Extended Use of the Complement of Direction (3)",
+            "explanation_zh": "趋向补语“下来”用在动词后，表示完成一个费时、费力、需要克服一定困难的动作行为。例如：",
+            "explanation_en": "The complement of direction “下来” is used after a verb to indicate the completion of an action requiring considerable time, effort, or the overcoming of difficulties. For example:",
+            "examples": [
+              {
+                "id": "hsk3-course-l12-ge11",
+                "number": 1,
+                "hanzi": "这一年多住下来，我还是更喜欢北京的四季。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk3-course-pdf",
+                  "pdf_page": 123,
+                  "printed_page": 111
+                }
+              },
+              {
+                "id": "hsk3-course-l12-ge12",
+                "number": 2,
+                "hanzi": "这半年练下来，他画画的水平提高了不少。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk3-course-pdf",
+                  "pdf_page": 123,
+                  "printed_page": 111
+                }
+              },
+              {
+                "id": "hsk3-course-l12-ge13",
+                "number": 3,
+                "hanzi": "5000米的长跑比赛，没想到我跑下来了。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk3-course-pdf",
+                  "pdf_page": 123,
+                  "printed_page": 111
+                }
+              }
+            ],
+            "table": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 122,
+              "printed_page": 110
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l12-s22",
+      "type": "exercise",
+      "order": 22,
+      "title": {
+        "zh": "完成句子",
+        "en": "Complete the sentences"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 123,
+        "printed_page": 111
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk3-course-l12-ex10",
+            "number": 1,
+            "prompt_zh": "完成句子。",
+            "prompt_en": "Complete the sentences.",
+            "exercise_type": "sentence_completion",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk3-course-l12-ex10-i01",
+                "number": 1,
+                "prompt_zh": "谢谢你一直帮助我，才让我____。"
+              },
+              {
+                "id": "hsk3-course-l12-ex10-i02",
+                "number": 2,
+                "prompt_zh": "虽然外语很难学，可是我____。"
+              },
+              {
+                "id": "hsk3-course-l12-ex10-i03",
+                "number": 3,
+                "prompt_zh": "这本书对我来说很难，我用了一个月终于____。"
+              }
+            ],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 123,
+              "printed_page": 111
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l12-s23",
+      "type": "exercise",
+      "order": 23,
+      "title": {
+        "zh": "综合练习",
+        "en": "Comprehensive Exercises"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 123,
+        "printed_page": 111
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": [
+          "In picture item 3 of the comprehensive exercises the book prints two “B” lines one after the other; kept as printed."
+        ]
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk3-course-l12-ex11",
+            "number": 1,
+            "prompt_zh": "选词填空。",
+            "prompt_en": "Choose the proper words to fill in the blanks.",
+            "exercise_type": "fill_in_the_blank",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk3-course-l12-ex11-i01",
+                "number": 1,
+                "prompt_zh": "突然____起风来了，可能会下雨。"
+              },
+              {
+                "id": "hsk3-course-l12-ex11-i02",
+                "number": 2,
+                "prompt_zh": "我在昨天拍照的____等你，别走错了。"
+              },
+              {
+                "id": "hsk3-course-l12-ex11-i03",
+                "number": 3,
+                "prompt_zh": "这____雨伞不大不小，可以放在书包里。"
+              },
+              {
+                "id": "hsk3-course-l12-ex11-i04",
+                "number": 4,
+                "prompt_zh": "我把这件雨衣____给你吧，我开车不需要穿。"
+              },
+              {
+                "id": "hsk3-course-l12-ex11-i05",
+                "number": 5,
+                "prompt_zh": "这个____北京不冷不热，很多人都在这个时候来旅游。"
+              }
+            ],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 123,
+              "printed_page": 111
+            },
+            "word_bank": [
+              {
+                "label": "A",
+                "hanzi": "刮"
+              },
+              {
+                "label": "B",
+                "hanzi": "季节"
+              },
+              {
+                "label": "C",
+                "hanzi": "把"
+              },
+              {
+                "label": "D",
+                "hanzi": "借"
+              },
+              {
+                "label": "E",
+                "hanzi": "地方"
+              }
+            ]
+          },
+          {
+            "id": "hsk3-course-l12-ex12",
+            "number": 2,
+            "prompt_zh": "选词填空。",
+            "prompt_en": "Choose the proper words to fill in the blanks.",
+            "exercise_type": "fill_in_the_blank",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk3-course-l12-ex12-i01",
+                "number": 6,
+                "prompt_zh": "A：这里的冬天____下雪吗？\nB：不是，每年就二月雪最多。"
+              },
+              {
+                "id": "hsk3-course-l12-ex12-i02",
+                "number": 7,
+                "prompt_zh": "A：____下大雨了，天气凉快了很多。\nB：没错，每天都能这么凉快就好了。"
+              },
+              {
+                "id": "hsk3-course-l12-ex12-i03",
+                "number": 8,
+                "prompt_zh": "A：这几天天气不好，我怕下午的飞机会晚点。\nB：放心吧，我一直在____天气，下午是晴天。"
+              },
+              {
+                "id": "hsk3-course-l12-ex12-i04",
+                "number": 9,
+                "prompt_zh": "A：这里以前是一片草地（cǎodì, meadow），现在____了学校和医院。\nB：是啊，变化真大，都不认识了。"
+              },
+              {
+                "id": "hsk3-course-l12-ex12-i05",
+                "number": 10,
+                "prompt_zh": "A：下了一晚上的雪，外面全都____白了。\nB：是的，太漂亮了！我是第一次见到这么大的雪，咱们出去看看吧。"
+              }
+            ],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 123,
+              "printed_page": 111
+            },
+            "word_bank": [
+              {
+                "label": "A",
+                "hanzi": "刚才"
+              },
+              {
+                "label": "B",
+                "hanzi": "关注"
+              },
+              {
+                "label": "C",
+                "hanzi": "变成"
+              },
+              {
+                "label": "D",
+                "hanzi": "常常"
+              },
+              {
+                "label": "E",
+                "hanzi": "变"
+              }
+            ]
+          },
+          {
+            "id": "hsk3-course-l12-ex13",
+            "number": 3,
+            "prompt_zh": "用本课新学的词语和语言点描述图片。",
+            "prompt_en": "Describe the pictures using the newly-learned words and language points in this lesson.",
+            "exercise_type": "picture_description",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk3-course-l12-ex13-i01",
+                "number": 1,
+                "prompt_zh": "A：每次出门前我都会看一下天气，____忘了看。\nB：不用看也知道，现在____，可能要下雨。\nA：最近天气____。\nB：对，咱们还有很多时间，或者____，或者____去那里，对咱们来说都可以。"
+              },
+              {
+                "id": "hsk3-course-l12-ex13-i02",
+                "number": 2,
+                "prompt_zh": "A：今天早上还很热，刚才下完雨天气____多了。\nB：是啊，现在____，很舒服。\nA：下午可以出去拍照了吧？\nB：不一定，现在____，一会儿可能越刮越大。"
+              },
+              {
+                "id": "hsk3-course-l12-ex13-i03",
+                "number": 3,
+                "prompt_zh": "A：____说百花公园的花都开了，很多人都去拍照。\nB：____去过一次，看来我应该找机会去玩一玩。\nB：咱们今天下午就去吧？\nA：公园太大了，____要五个多小时，咱们还是周末（zhōumò, weekend）再去吧。"
+              }
+            ],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 124,
+              "printed_page": 112
+            },
+            "visual": {
+              "available": false,
+              "note": "The printed pictures are not bundled."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l12-s24",
+      "type": "classroom_activity",
+      "order": 24,
+      "title": {
+        "zh": "课堂活动",
+        "en": "Classroom Activity"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 124,
+        "printed_page": 112
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "activity_title_zh": "双人活动",
+        "activity_title_en": "Pair Work",
+        "instructions_zh": "两人一组，围绕以下问题讨论现在住的城市。回答时，使用本课所学的词语和语言点。",
+        "instructions_en": "Work in pairs to discuss the city you currently live in based on the following questions. When responding, use the words and language points covered in this lesson.",
+        "items": [
+          {
+            "number": 1,
+            "zh": "你在现在的城市已经住了多久了？"
+          },
+          {
+            "number": 2,
+            "zh": "在这里住下来以后，你习惯了吗？"
+          },
+          {
+            "number": 3,
+            "zh": "这个城市一年有几个季节？每个季节的天气是什么样的？"
+          },
+          {
+            "number": 4,
+            "zh": "现在是哪个季节？人们在这个季节喜欢做什么？"
+          },
+          {
+            "number": 5,
+            "zh": "你最喜欢哪个季节？为什么？"
+          },
+          {
+            "number": 6,
+            "zh": "你觉得今年的天气和以前比，有什么不一样？"
+          },
+          {
+            "number": 7,
+            "zh": "……"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l12-s25",
+      "type": "other",
+      "order": 25,
+      "title": {
+        "zh": "小语的彩蛋",
+        "en": "Xiaoyu’s Bonus Content"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 125,
+        "printed_page": 113
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "topic_zh": "中国四季的代表城市",
+        "topic_en": "Representative Cities of China’s Four Seasons",
+        "video": {
+          "track_indicator": "12-1",
+          "available": false,
+          "asset_uri": null,
+          "note": "The printed page links to a video that is not bundled."
+        }
+      }
+    },
+    {
+      "id": "hsk3-course-l12-s26",
+      "type": "summary",
+      "order": 26,
+      "title": {
+        "zh": "学习小结",
+        "en": "Learning Summary"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 125,
+        "printed_page": 113
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "intro_zh": "10~12课我的学习情况：",
+        "intro_en": "My learning performance from Lessons 10–12:",
+        "vocabulary_learning": {
+          "title_zh": "词语学习",
+          "title_en": "Vocabulary Learning",
+          "rows": [
+            {
+              "zh": "我已经记住并会使用的词语",
+              "en": "The words I have remembered and can use"
+            },
+            {
+              "zh": "我还没记住的词语",
+              "en": "The words I haven’t remembered"
+            }
+          ]
+        },
+        "checklist_title_zh": "我理解并会用",
+        "checklist_title_en": "I Understand and Can Use",
+        "checklist_columns": [
+          {
+            "zh": "理解",
+            "en": "I understand"
+          },
+          {
+            "zh": "会用",
+            "en": "I can use"
+          }
+        ],
+        "items": [
+          {
+            "zh": "“把”字句（1）",
+            "en": "“把” Sentence (1)",
+            "example": "我会把这些题都记在本子上。"
+          },
+          {
+            "zh": "固定格式“在……上/中/下”",
+            "en": "Fixed Pattern “在……上/中/下”",
+            "example": "在学习上，遇到什么问题都可以问我。"
+          },
+          {
+            "zh": "“把”字句（2）",
+            "en": "“把” Sentence (2)",
+            "example": "你明天再把书还给我。"
+          },
+          {
+            "zh": "“还是”和“或者”",
+            "en": "Comparison of “还是” and “或者”",
+            "example": "我们用会议室的电脑还是自己的笔记本电脑？"
+          },
+          {
+            "zh": "固定短语“看来”",
+            "en": "Set Phrase “看来”",
+            "example": "看来我没办法解决这个问题。"
+          },
+          {
+            "zh": "“把”字句（3）",
+            "en": "“把” Sentence (3)",
+            "example": "我跟您一起把这些工作做完。"
+          },
+          {
+            "zh": "固定格式“对……来说”",
+            "en": "Fixed Pattern “对……来说”",
+            "example": "对我来说，生活也很重要，我不愿意为工作或学习离开家人。"
+          },
+          {
+            "zh": "选择复句“或者……，或者……”",
+            "en": "Alternative Complex Sentence “或者……，或者……”",
+            "example": "或者明天去，或者后天去，我给你打电话。"
+          },
+          {
+            "zh": "趋向补语的引申用法（2）",
+            "en": "Extended Use of the Complement of Direction (2)",
+            "example": "雨已经下起来了。"
+          },
+          {
+            "zh": "范围副词“就”",
+            "en": "Adverb of Scope “就”",
+            "example": "北京常常下雪，但听说今年就下了一次。"
+          },
+          {
+            "zh": "趋向补语的引申用法（3）",
+            "en": "Extended Use of the Complement of Direction (3)",
+            "example": "这一年多住下来，我还是更喜欢北京的四季。"
+          }
+        ],
+        "improve_title_zh": "我需要努力的",
+        "improve_title_en": "Points I Need to Improve"
+      }
+    }
+  ]
+}

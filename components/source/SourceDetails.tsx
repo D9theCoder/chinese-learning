@@ -96,7 +96,7 @@ function AudioNotice({ content }: { content: SourceObject }) {
     <p className="small muted">
       <T>Audio track</T> {String(audio.track_indicator ?? content.track_indicator)}:{" "}
       {audio.available === true
-        ? "playback is unavailable until a licensed asset is configured."
+        ? "the recording is on this machine."
         : "not included in the supplied source."}
     </p>
   );

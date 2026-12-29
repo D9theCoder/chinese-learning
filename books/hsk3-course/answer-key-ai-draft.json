@@ -1,0 +1,1378 @@
+{
+  "book_id": "hsk3-course",
+  "status": "ai_suggested",
+  "source_origin": "generated",
+  "verification_status": "needs_review",
+  "disclaimer": "AI-suggested answers for the word-bank exercises (选词填空). The book prints no answer key, so these are not official answers and the lesson files keep answer: null. Check them against the official workbook before use.",
+  "total_items": 180,
+  "lessons": [
+    {
+      "lesson_number": 1,
+      "lesson_id": "hsk3-course-l01",
+      "exercises": [
+        {
+          "exercise_id": "hsk3-course-l01-ex10",
+          "items": [
+            {
+              "item_id": "hsk3-course-l01-ex10-i01",
+              "number": 1,
+              "answer": "E",
+              "word": "应该"
+            },
+            {
+              "item_id": "hsk3-course-l01-ex10-i02",
+              "number": 2,
+              "answer": "B",
+              "word": "接"
+            },
+            {
+              "item_id": "hsk3-course-l01-ex10-i03",
+              "number": 3,
+              "answer": "C",
+              "word": "丢"
+            },
+            {
+              "item_id": "hsk3-course-l01-ex10-i04",
+              "number": 4,
+              "answer": "D",
+              "word": "重要"
+            },
+            {
+              "item_id": "hsk3-course-l01-ex10-i05",
+              "number": 5,
+              "answer": "A",
+              "word": "带"
+            }
+          ]
+        },
+        {
+          "exercise_id": "hsk3-course-l01-ex11",
+          "items": [
+            {
+              "item_id": "hsk3-course-l01-ex11-i01",
+              "number": 6,
+              "answer": "B",
+              "word": "以为"
+            },
+            {
+              "item_id": "hsk3-course-l01-ex11-i02",
+              "number": 7,
+              "answer": "A",
+              "word": "发现"
+            },
+            {
+              "item_id": "hsk3-course-l01-ex11-i03",
+              "number": 8,
+              "answer": "D",
+              "word": "年轻"
+            },
+            {
+              "item_id": "hsk3-course-l01-ex11-i04",
+              "number": 9,
+              "answer": "E",
+              "word": "帮助"
+            },
+            {
+              "item_id": "hsk3-course-l01-ex11-i05",
+              "number": 10,
+              "answer": "C",
+              "word": "好像"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lesson_number": 2,
+      "lesson_id": "hsk3-course-l02",
+      "exercises": [
+        {
+          "exercise_id": "hsk3-course-l02-ex10",
+          "items": [
+            {
+              "item_id": "hsk3-course-l02-ex10-i01",
+              "number": 1,
+              "answer": "E",
+              "word": "用"
+            },
+            {
+              "item_id": "hsk3-course-l02-ex10-i02",
+              "number": 2,
+              "answer": "D",
+              "word": "记"
+            },
+            {
+              "item_id": "hsk3-course-l02-ex10-i03",
+              "number": 3,
+              "answer": "B",
+              "word": "只"
+            },
+            {
+              "item_id": "hsk3-course-l02-ex10-i04",
+              "number": 4,
+              "answer": "C",
+              "word": "菜单"
+            },
+            {
+              "item_id": "hsk3-course-l02-ex10-i05",
+              "number": 5,
+              "answer": "A",
+              "word": "尝"
+            }
+          ]
+        },
+        {
+          "exercise_id": "hsk3-course-l02-ex11",
+          "items": [
+            {
+              "item_id": "hsk3-course-l02-ex11-i01",
+              "number": 6,
+              "answer": "E",
+              "word": "马上"
+            },
+            {
+              "item_id": "hsk3-course-l02-ex11-i02",
+              "number": 7,
+              "answer": "B",
+              "word": "不用"
+            },
+            {
+              "item_id": "hsk3-course-l02-ex11-i03",
+              "number": 8,
+              "answer": "A",
+              "word": "饿"
+            },
+            {
+              "item_id": "hsk3-course-l02-ex11-i04",
+              "number": 9,
+              "answer": "D",
+              "word": "好久"
+            },
+            {
+              "item_id": "hsk3-course-l02-ex11-i05",
+              "number": 10,
+              "answer": "C",
+              "word": "简单"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lesson_number": 3,
+      "lesson_id": "hsk3-course-l03",
+      "exercises": [
+        {
+          "exercise_id": "hsk3-course-l03-ex10",
+          "items": [
+            {
+              "item_id": "hsk3-course-l03-ex10-i01",
+              "number": 1,
+              "answer": "D",
+              "word": "关"
+            },
+            {
+              "item_id": "hsk3-course-l03-ex10-i02",
+              "number": 2,
+              "answer": "C",
+              "word": "办"
+            },
+            {
+              "item_id": "hsk3-course-l03-ex10-i03",
+              "number": 3,
+              "answer": "B",
+              "word": "挺"
+            },
+            {
+              "item_id": "hsk3-course-l03-ex10-i04",
+              "number": 4,
+              "answer": "E",
+              "word": "还"
+            },
+            {
+              "item_id": "hsk3-course-l03-ex10-i05",
+              "number": 5,
+              "answer": "A",
+              "word": "才"
+            }
+          ]
+        },
+        {
+          "exercise_id": "hsk3-course-l03-ex11",
+          "items": [
+            {
+              "item_id": "hsk3-course-l03-ex11-i01",
+              "number": 6,
+              "answer": "E",
+              "word": "打扫"
+            },
+            {
+              "item_id": "hsk3-course-l03-ex11-i02",
+              "number": 7,
+              "answer": "A",
+              "word": "环境"
+            },
+            {
+              "item_id": "hsk3-course-l03-ex11-i03",
+              "number": 8,
+              "answer": "D",
+              "word": "听说"
+            },
+            {
+              "item_id": "hsk3-course-l03-ex11-i04",
+              "number": 9,
+              "answer": "C",
+              "word": "搬家"
+            },
+            {
+              "item_id": "hsk3-course-l03-ex11-i05",
+              "number": 10,
+              "answer": "B",
+              "word": "需要"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lesson_number": 4,
+      "lesson_id": "hsk3-course-l04",
+      "exercises": [
+        {
+          "exercise_id": "hsk3-course-l04-ex10",
+          "items": [
+            {
+              "item_id": "hsk3-course-l04-ex10-i01",
+              "number": 1,
+              "answer": "C",
+              "word": "刻"
+            },
+            {
+              "item_id": "hsk3-course-l04-ex10-i02",
+              "number": 2,
+              "answer": "B",
+              "word": "久"
+            },
+            {
+              "item_id": "hsk3-course-l04-ex10-i03",
+              "number": 3,
+              "answer": "A",
+              "word": "先"
+            },
+            {
+              "item_id": "hsk3-course-l04-ex10-i04",
+              "number": 4,
+              "answer": "D",
+              "word": "满意"
+            },
+            {
+              "item_id": "hsk3-course-l04-ex10-i05",
+              "number": 5,
+              "answer": "E",
+              "word": "特别"
+            }
+          ]
+        },
+        {
+          "exercise_id": "hsk3-course-l04-ex11",
+          "items": [
+            {
+              "item_id": "hsk3-course-l04-ex11-i01",
+              "number": 6,
+              "answer": "B",
+              "word": "一样"
+            },
+            {
+              "item_id": "hsk3-course-l04-ex11-i02",
+              "number": 7,
+              "answer": "D",
+              "word": "欢迎"
+            },
+            {
+              "item_id": "hsk3-course-l04-ex11-i03",
+              "number": 8,
+              "answer": "E",
+              "word": "别的"
+            },
+            {
+              "item_id": "hsk3-course-l04-ex11-i04",
+              "number": 9,
+              "answer": "A",
+              "word": "一直"
+            },
+            {
+              "item_id": "hsk3-course-l04-ex11-i05",
+              "number": 10,
+              "answer": "C",
+              "word": "一定"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lesson_number": 5,
+      "lesson_id": "hsk3-course-l05",
+      "exercises": [
+        {
+          "exercise_id": "hsk3-course-l05-ex11",
+          "items": [
+            {
+              "item_id": "hsk3-course-l05-ex11-i01",
+              "number": 1,
+              "answer": "C",
+              "word": "水平"
+            },
+            {
+              "item_id": "hsk3-course-l05-ex11-i02",
+              "number": 2,
+              "answer": "E",
+              "word": "收到"
+            },
+            {
+              "item_id": "hsk3-course-l05-ex11-i03",
+              "number": 3,
+              "answer": "B",
+              "word": "干"
+            },
+            {
+              "item_id": "hsk3-course-l05-ex11-i04",
+              "number": 4,
+              "answer": "A",
+              "word": "照"
+            },
+            {
+              "item_id": "hsk3-course-l05-ex11-i05",
+              "number": 5,
+              "answer": "D",
+              "word": "难看"
+            }
+          ]
+        },
+        {
+          "exercise_id": "hsk3-course-l05-ex12",
+          "items": [
+            {
+              "item_id": "hsk3-course-l05-ex12-i01",
+              "number": 6,
+              "answer": "C",
+              "word": "终于"
+            },
+            {
+              "item_id": "hsk3-course-l05-ex12-i02",
+              "number": 7,
+              "answer": "B",
+              "word": "总是"
+            },
+            {
+              "item_id": "hsk3-course-l05-ex12-i03",
+              "number": 8,
+              "answer": "A",
+              "word": "结束"
+            },
+            {
+              "item_id": "hsk3-course-l05-ex12-i04",
+              "number": 9,
+              "answer": "E",
+              "word": "比较"
+            },
+            {
+              "item_id": "hsk3-course-l05-ex12-i05",
+              "number": 10,
+              "answer": "D",
+              "word": "感兴趣"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lesson_number": 6,
+      "lesson_id": "hsk3-course-l06",
+      "exercises": [
+        {
+          "exercise_id": "hsk3-course-l06-ex10",
+          "items": [
+            {
+              "item_id": "hsk3-course-l06-ex10-i01",
+              "number": 1,
+              "answer": "B",
+              "word": "刷"
+            },
+            {
+              "item_id": "hsk3-course-l06-ex10-i02",
+              "number": 2,
+              "answer": "E",
+              "word": "以前"
+            },
+            {
+              "item_id": "hsk3-course-l06-ex10-i03",
+              "number": 3,
+              "answer": "A",
+              "word": "该"
+            },
+            {
+              "item_id": "hsk3-course-l06-ex10-i04",
+              "number": 4,
+              "answer": "C",
+              "word": "急"
+            },
+            {
+              "item_id": "hsk3-course-l06-ex10-i05",
+              "number": 5,
+              "answer": "D",
+              "word": "后来"
+            }
+          ]
+        },
+        {
+          "exercise_id": "hsk3-course-l06-ex11",
+          "items": [
+            {
+              "item_id": "hsk3-course-l06-ex11-i01",
+              "number": 6,
+              "answer": "C",
+              "word": "小心"
+            },
+            {
+              "item_id": "hsk3-course-l06-ex11-i02",
+              "number": 7,
+              "answer": "B",
+              "word": "检查"
+            },
+            {
+              "item_id": "hsk3-course-l06-ex11-i03",
+              "number": 8,
+              "answer": "E",
+              "word": "打算"
+            },
+            {
+              "item_id": "hsk3-course-l06-ex11-i04",
+              "number": 9,
+              "answer": "A",
+              "word": "选择"
+            },
+            {
+              "item_id": "hsk3-course-l06-ex11-i05",
+              "number": 10,
+              "answer": "D",
+              "word": "必须"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lesson_number": 7,
+      "lesson_id": "hsk3-course-l07",
+      "exercises": [
+        {
+          "exercise_id": "hsk3-course-l07-ex11",
+          "items": [
+            {
+              "item_id": "hsk3-course-l07-ex11-i01",
+              "number": 1,
+              "answer": "D",
+              "word": "旧"
+            },
+            {
+              "item_id": "hsk3-course-l07-ex11-i02",
+              "number": 2,
+              "answer": "C",
+              "word": "矮"
+            },
+            {
+              "item_id": "hsk3-course-l07-ex11-i03",
+              "number": 3,
+              "answer": "B",
+              "word": "更"
+            },
+            {
+              "item_id": "hsk3-course-l07-ex11-i04",
+              "number": 4,
+              "answer": "E",
+              "word": "声"
+            },
+            {
+              "item_id": "hsk3-course-l07-ex11-i05",
+              "number": 5,
+              "answer": "A",
+              "word": "试"
+            }
+          ]
+        },
+        {
+          "exercise_id": "hsk3-course-l07-ex12",
+          "items": [
+            {
+              "item_id": "hsk3-course-l07-ex12-i01",
+              "number": 6,
+              "answer": "B",
+              "word": "合适"
+            },
+            {
+              "item_id": "hsk3-course-l07-ex12-i02",
+              "number": 7,
+              "answer": "D",
+              "word": "结婚"
+            },
+            {
+              "item_id": "hsk3-course-l07-ex12-i03",
+              "number": 8,
+              "answer": "E",
+              "word": "开机"
+            },
+            {
+              "item_id": "hsk3-course-l07-ex12-i04",
+              "number": 9,
+              "answer": "C",
+              "word": "决定"
+            },
+            {
+              "item_id": "hsk3-course-l07-ex12-i05",
+              "number": 10,
+              "answer": "A",
+              "word": "一共"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lesson_number": 8,
+      "lesson_id": "hsk3-course-l08",
+      "exercises": [
+        {
+          "exercise_id": "hsk3-course-l08-ex11",
+          "items": [
+            {
+              "item_id": "hsk3-course-l08-ex11-i01",
+              "number": 1,
+              "answer": "D",
+              "word": "关心"
+            },
+            {
+              "item_id": "hsk3-course-l08-ex11-i02",
+              "number": 2,
+              "answer": "B",
+              "word": "得"
+            },
+            {
+              "item_id": "hsk3-course-l08-ex11-i03",
+              "number": 3,
+              "answer": "E",
+              "word": "方法"
+            },
+            {
+              "item_id": "hsk3-course-l08-ex11-i04",
+              "number": 4,
+              "answer": "A",
+              "word": "开"
+            },
+            {
+              "item_id": "hsk3-course-l08-ex11-i05",
+              "number": 5,
+              "answer": "C",
+              "word": "种"
+            }
+          ]
+        },
+        {
+          "exercise_id": "hsk3-course-l08-ex12",
+          "items": [
+            {
+              "item_id": "hsk3-course-l08-ex12-i01",
+              "number": 6,
+              "answer": "E",
+              "word": "以后"
+            },
+            {
+              "item_id": "hsk3-course-l08-ex12-i02",
+              "number": 7,
+              "answer": "B",
+              "word": "突然"
+            },
+            {
+              "item_id": "hsk3-course-l08-ex12-i03",
+              "number": 8,
+              "answer": "A",
+              "word": "注意"
+            },
+            {
+              "item_id": "hsk3-course-l08-ex12-i04",
+              "number": 9,
+              "answer": "D",
+              "word": "其他"
+            },
+            {
+              "item_id": "hsk3-course-l08-ex12-i05",
+              "number": 10,
+              "answer": "C",
+              "word": "差不多"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lesson_number": 9,
+      "lesson_id": "hsk3-course-l09",
+      "exercises": [
+        {
+          "exercise_id": "hsk3-course-l09-ex10",
+          "items": [
+            {
+              "item_id": "hsk3-course-l09-ex10-i01",
+              "number": 1,
+              "answer": "D",
+              "word": "参加"
+            },
+            {
+              "item_id": "hsk3-course-l09-ex10-i02",
+              "number": 2,
+              "answer": "C",
+              "word": "球场"
+            },
+            {
+              "item_id": "hsk3-course-l09-ex10-i03",
+              "number": 3,
+              "answer": "B",
+              "word": "成绩"
+            },
+            {
+              "item_id": "hsk3-course-l09-ex10-i04",
+              "number": 4,
+              "answer": "E",
+              "word": "影响"
+            },
+            {
+              "item_id": "hsk3-course-l09-ex10-i05",
+              "number": 5,
+              "answer": "A",
+              "word": "世界"
+            }
+          ]
+        },
+        {
+          "exercise_id": "hsk3-course-l09-ex11",
+          "items": [
+            {
+              "item_id": "hsk3-course-l09-ex11-i01",
+              "number": 6,
+              "answer": "B",
+              "word": "几乎"
+            },
+            {
+              "item_id": "hsk3-course-l09-ex11-i02",
+              "number": 7,
+              "answer": "C",
+              "word": "主要"
+            },
+            {
+              "item_id": "hsk3-course-l09-ex11-i03",
+              "number": 8,
+              "answer": "A",
+              "word": "只是"
+            },
+            {
+              "item_id": "hsk3-course-l09-ex11-i04",
+              "number": 9,
+              "answer": "E",
+              "word": "受到"
+            },
+            {
+              "item_id": "hsk3-course-l09-ex11-i05",
+              "number": 10,
+              "answer": "D",
+              "word": "得到"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lesson_number": 10,
+      "lesson_id": "hsk3-course-l10",
+      "exercises": [
+        {
+          "exercise_id": "hsk3-course-l10-ex10",
+          "items": [
+            {
+              "item_id": "hsk3-course-l10-ex10-i01",
+              "number": 1,
+              "answer": "A",
+              "word": "遍"
+            },
+            {
+              "item_id": "hsk3-course-l10-ex10-i02",
+              "number": 2,
+              "answer": "C",
+              "word": "差"
+            },
+            {
+              "item_id": "hsk3-course-l10-ex10-i03",
+              "number": 3,
+              "answer": "E",
+              "word": "清楚"
+            },
+            {
+              "item_id": "hsk3-course-l10-ex10-i04",
+              "number": 4,
+              "answer": "D",
+              "word": "讲"
+            },
+            {
+              "item_id": "hsk3-course-l10-ex10-i05",
+              "number": 5,
+              "answer": "B",
+              "word": "难"
+            }
+          ]
+        },
+        {
+          "exercise_id": "hsk3-course-l10-ex11",
+          "items": [
+            {
+              "item_id": "hsk3-course-l10-ex11-i01",
+              "number": 6,
+              "answer": "D",
+              "word": "要求"
+            },
+            {
+              "item_id": "hsk3-course-l10-ex11-i02",
+              "number": 7,
+              "answer": "C",
+              "word": "提高"
+            },
+            {
+              "item_id": "hsk3-course-l10-ex11-i03",
+              "number": 8,
+              "answer": "B",
+              "word": "复习"
+            },
+            {
+              "item_id": "hsk3-course-l10-ex11-i04",
+              "number": 9,
+              "answer": "E",
+              "word": "当然"
+            },
+            {
+              "item_id": "hsk3-course-l10-ex11-i05",
+              "number": 10,
+              "answer": "A",
+              "word": "认真"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lesson_number": 11,
+      "lesson_id": "hsk3-course-l11",
+      "exercises": [
+        {
+          "exercise_id": "hsk3-course-l11-ex11",
+          "items": [
+            {
+              "item_id": "hsk3-course-l11-ex11-i01",
+              "number": 1,
+              "answer": "C",
+              "word": "为"
+            },
+            {
+              "item_id": "hsk3-course-l11-ex11-i02",
+              "number": 2,
+              "answer": "A",
+              "word": "发"
+            },
+            {
+              "item_id": "hsk3-course-l11-ex11-i03",
+              "number": 3,
+              "answer": "D",
+              "word": "或者"
+            },
+            {
+              "item_id": "hsk3-course-l11-ex11-i04",
+              "number": 4,
+              "answer": "B",
+              "word": "怕"
+            },
+            {
+              "item_id": "hsk3-course-l11-ex11-i05",
+              "number": 5,
+              "answer": "E",
+              "word": "机会"
+            }
+          ]
+        },
+        {
+          "exercise_id": "hsk3-course-l11-ex12",
+          "items": [
+            {
+              "item_id": "hsk3-course-l11-ex12-i01",
+              "number": 6,
+              "answer": "D",
+              "word": "离开"
+            },
+            {
+              "item_id": "hsk3-course-l11-ex12-i02",
+              "number": 7,
+              "answer": "B",
+              "word": "解决"
+            },
+            {
+              "item_id": "hsk3-course-l11-ex12-i03",
+              "number": 8,
+              "answer": "A",
+              "word": "办法"
+            },
+            {
+              "item_id": "hsk3-course-l11-ex12-i04",
+              "number": 9,
+              "answer": "E",
+              "word": "愿意"
+            },
+            {
+              "item_id": "hsk3-course-l11-ex12-i05",
+              "number": 10,
+              "answer": "C",
+              "word": "只能"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lesson_number": 12,
+      "lesson_id": "hsk3-course-l12",
+      "exercises": [
+        {
+          "exercise_id": "hsk3-course-l12-ex11",
+          "items": [
+            {
+              "item_id": "hsk3-course-l12-ex11-i01",
+              "number": 1,
+              "answer": "A",
+              "word": "刮"
+            },
+            {
+              "item_id": "hsk3-course-l12-ex11-i02",
+              "number": 2,
+              "answer": "E",
+              "word": "地方"
+            },
+            {
+              "item_id": "hsk3-course-l12-ex11-i03",
+              "number": 3,
+              "answer": "C",
+              "word": "把"
+            },
+            {
+              "item_id": "hsk3-course-l12-ex11-i04",
+              "number": 4,
+              "answer": "D",
+              "word": "借"
+            },
+            {
+              "item_id": "hsk3-course-l12-ex11-i05",
+              "number": 5,
+              "answer": "B",
+              "word": "季节"
+            }
+          ]
+        },
+        {
+          "exercise_id": "hsk3-course-l12-ex12",
+          "items": [
+            {
+              "item_id": "hsk3-course-l12-ex12-i01",
+              "number": 6,
+              "answer": "D",
+              "word": "常常"
+            },
+            {
+              "item_id": "hsk3-course-l12-ex12-i02",
+              "number": 7,
+              "answer": "A",
+              "word": "刚才"
+            },
+            {
+              "item_id": "hsk3-course-l12-ex12-i03",
+              "number": 8,
+              "answer": "B",
+              "word": "关注"
+            },
+            {
+              "item_id": "hsk3-course-l12-ex12-i04",
+              "number": 9,
+              "answer": "C",
+              "word": "变成"
+            },
+            {
+              "item_id": "hsk3-course-l12-ex12-i05",
+              "number": 10,
+              "answer": "E",
+              "word": "变"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lesson_number": 13,
+      "lesson_id": "hsk3-course-l13",
+      "exercises": [
+        {
+          "exercise_id": "hsk3-course-l13-ex10",
+          "items": [
+            {
+              "item_id": "hsk3-course-l13-ex10-i01",
+              "number": 1,
+              "answer": "E",
+              "word": "聊天儿"
+            },
+            {
+              "item_id": "hsk3-course-l13-ex10-i02",
+              "number": 2,
+              "answer": "A",
+              "word": "加"
+            },
+            {
+              "item_id": "hsk3-course-l13-ex10-i03",
+              "number": 3,
+              "answer": "C",
+              "word": "请客"
+            },
+            {
+              "item_id": "hsk3-course-l13-ex10-i04",
+              "number": 4,
+              "answer": "D",
+              "word": "做客"
+            },
+            {
+              "item_id": "hsk3-course-l13-ex10-i05",
+              "number": 5,
+              "answer": "B",
+              "word": "放"
+            }
+          ]
+        },
+        {
+          "exercise_id": "hsk3-course-l13-ex11",
+          "items": [
+            {
+              "item_id": "hsk3-course-l13-ex11-i01",
+              "number": 6,
+              "answer": "B",
+              "word": "直到"
+            },
+            {
+              "item_id": "hsk3-course-l13-ex11-i02",
+              "number": 7,
+              "answer": "D",
+              "word": "感到"
+            },
+            {
+              "item_id": "hsk3-course-l13-ex11-i03",
+              "number": 8,
+              "answer": "C",
+              "word": "来自"
+            },
+            {
+              "item_id": "hsk3-course-l13-ex11-i04",
+              "number": 9,
+              "answer": "E",
+              "word": "放心"
+            },
+            {
+              "item_id": "hsk3-course-l13-ex11-i05",
+              "number": 10,
+              "answer": "A",
+              "word": "不同"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lesson_number": 14,
+      "lesson_id": "hsk3-course-l14",
+      "exercises": [
+        {
+          "exercise_id": "hsk3-course-l14-ex10",
+          "items": [
+            {
+              "item_id": "hsk3-course-l14-ex10-i01",
+              "number": 1,
+              "answer": "C",
+              "word": "有些"
+            },
+            {
+              "item_id": "hsk3-course-l14-ex10-i02",
+              "number": 2,
+              "answer": "A",
+              "word": "故事"
+            },
+            {
+              "item_id": "hsk3-course-l14-ex10-i03",
+              "number": 3,
+              "answer": "B",
+              "word": "最好"
+            },
+            {
+              "item_id": "hsk3-course-l14-ex10-i04",
+              "number": 4,
+              "answer": "D",
+              "word": "一块儿"
+            },
+            {
+              "item_id": "hsk3-course-l14-ex10-i05",
+              "number": 5,
+              "answer": "E",
+              "word": "表演"
+            }
+          ]
+        },
+        {
+          "exercise_id": "hsk3-course-l14-ex11",
+          "items": [
+            {
+              "item_id": "hsk3-course-l14-ex11-i01",
+              "number": 6,
+              "answer": "C",
+              "word": "相信"
+            },
+            {
+              "item_id": "hsk3-course-l14-ex11-i02",
+              "number": 7,
+              "answer": "E",
+              "word": "忘记"
+            },
+            {
+              "item_id": "hsk3-course-l14-ex11-i03",
+              "number": 8,
+              "answer": "D",
+              "word": "留学生"
+            },
+            {
+              "item_id": "hsk3-course-l14-ex11-i04",
+              "number": 9,
+              "answer": "B",
+              "word": "面前"
+            },
+            {
+              "item_id": "hsk3-course-l14-ex11-i05",
+              "number": 10,
+              "answer": "A",
+              "word": "最后"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lesson_number": 15,
+      "lesson_id": "hsk3-course-l15",
+      "exercises": [
+        {
+          "exercise_id": "hsk3-course-l15-ex11",
+          "items": [
+            {
+              "item_id": "hsk3-course-l15-ex11-i01",
+              "number": 1,
+              "answer": "B",
+              "word": "养"
+            },
+            {
+              "item_id": "hsk3-course-l15-ex11-i02",
+              "number": 2,
+              "answer": "D",
+              "word": "遇见"
+            },
+            {
+              "item_id": "hsk3-course-l15-ex11-i03",
+              "number": 3,
+              "answer": "C",
+              "word": "外地"
+            },
+            {
+              "item_id": "hsk3-course-l15-ex11-i04",
+              "number": 4,
+              "answer": "E",
+              "word": "有名"
+            },
+            {
+              "item_id": "hsk3-course-l15-ex11-i05",
+              "number": 5,
+              "answer": "A",
+              "word": "段"
+            }
+          ]
+        },
+        {
+          "exercise_id": "hsk3-course-l15-ex12",
+          "items": [
+            {
+              "item_id": "hsk3-course-l15-ex12-i01",
+              "number": 6,
+              "answer": "E",
+              "word": "平时"
+            },
+            {
+              "item_id": "hsk3-course-l15-ex12-i02",
+              "number": 7,
+              "answer": "B",
+              "word": "经过"
+            },
+            {
+              "item_id": "hsk3-course-l15-ex12-i03",
+              "number": 8,
+              "answer": "C",
+              "word": "可是"
+            },
+            {
+              "item_id": "hsk3-course-l15-ex12-i04",
+              "number": 9,
+              "answer": "D",
+              "word": "根据"
+            },
+            {
+              "item_id": "hsk3-course-l15-ex12-i05",
+              "number": 10,
+              "answer": "A",
+              "word": "了解"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lesson_number": 16,
+      "lesson_id": "hsk3-course-l16",
+      "exercises": [
+        {
+          "exercise_id": "hsk3-course-l16-ex11",
+          "items": [
+            {
+              "item_id": "hsk3-course-l16-ex11-i01",
+              "number": 1,
+              "answer": "B",
+              "word": "张"
+            },
+            {
+              "item_id": "hsk3-course-l16-ex11-i02",
+              "number": 2,
+              "answer": "A",
+              "word": "照顾"
+            },
+            {
+              "item_id": "hsk3-course-l16-ex11-i03",
+              "number": 3,
+              "answer": "C",
+              "word": "饱"
+            },
+            {
+              "item_id": "hsk3-course-l16-ex11-i04",
+              "number": 4,
+              "answer": "E",
+              "word": "脏"
+            },
+            {
+              "item_id": "hsk3-course-l16-ex11-i05",
+              "number": 5,
+              "answer": "D",
+              "word": "奇怪"
+            }
+          ]
+        },
+        {
+          "exercise_id": "hsk3-course-l16-ex12",
+          "items": [
+            {
+              "item_id": "hsk3-course-l16-ex12-i01",
+              "number": 6,
+              "answer": "E",
+              "word": "半天"
+            },
+            {
+              "item_id": "hsk3-course-l16-ex12-i02",
+              "number": 7,
+              "answer": "B",
+              "word": "关于"
+            },
+            {
+              "item_id": "hsk3-course-l16-ex12-i03",
+              "number": 8,
+              "answer": "A",
+              "word": "认得"
+            },
+            {
+              "item_id": "hsk3-course-l16-ex12-i04",
+              "number": 9,
+              "answer": "D",
+              "word": "一般"
+            },
+            {
+              "item_id": "hsk3-course-l16-ex12-i05",
+              "number": 10,
+              "answer": "C",
+              "word": "其实"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lesson_number": 17,
+      "lesson_id": "hsk3-course-l17",
+      "exercises": [
+        {
+          "exercise_id": "hsk3-course-l17-ex11",
+          "items": [
+            {
+              "item_id": "hsk3-course-l17-ex11-i01",
+              "number": 1,
+              "answer": "A",
+              "word": "常见"
+            },
+            {
+              "item_id": "hsk3-course-l17-ex11-i02",
+              "number": 2,
+              "answer": "B",
+              "word": "方向"
+            },
+            {
+              "item_id": "hsk3-course-l17-ex11-i03",
+              "number": 3,
+              "answer": "E",
+              "word": "同意"
+            },
+            {
+              "item_id": "hsk3-course-l17-ex11-i04",
+              "number": 4,
+              "answer": "C",
+              "word": "回答"
+            },
+            {
+              "item_id": "hsk3-course-l17-ex11-i05",
+              "number": 5,
+              "answer": "D",
+              "word": "难题"
+            }
+          ]
+        },
+        {
+          "exercise_id": "hsk3-course-l17-ex12",
+          "items": [
+            {
+              "item_id": "hsk3-course-l17-ex12-i01",
+              "number": 6,
+              "answer": "C",
+              "word": "继续"
+            },
+            {
+              "item_id": "hsk3-course-l17-ex12-i02",
+              "number": 7,
+              "answer": "A",
+              "word": "到处"
+            },
+            {
+              "item_id": "hsk3-course-l17-ex12-i03",
+              "number": 8,
+              "answer": "E",
+              "word": "认为"
+            },
+            {
+              "item_id": "hsk3-course-l17-ex12-i04",
+              "number": 9,
+              "answer": "D",
+              "word": "有关"
+            },
+            {
+              "item_id": "hsk3-course-l17-ex12-i05",
+              "number": 10,
+              "answer": "B",
+              "word": "比如"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lesson_number": 18,
+      "lesson_id": "hsk3-course-l18",
+      "exercises": [
+        {
+          "exercise_id": "hsk3-course-l18-ex11",
+          "items": [
+            {
+              "item_id": "hsk3-course-l18-ex11-i01",
+              "number": 1,
+              "answer": "A",
+              "word": "刚"
+            },
+            {
+              "item_id": "hsk3-course-l18-ex11-i02",
+              "number": 2,
+              "answer": "D",
+              "word": "收"
+            },
+            {
+              "item_id": "hsk3-course-l18-ex11-i03",
+              "number": 3,
+              "answer": "B",
+              "word": "总"
+            },
+            {
+              "item_id": "hsk3-course-l18-ex11-i04",
+              "number": 4,
+              "answer": "C",
+              "word": "起"
+            },
+            {
+              "item_id": "hsk3-course-l18-ex11-i05",
+              "number": 5,
+              "answer": "E",
+              "word": "见面"
+            }
+          ]
+        },
+        {
+          "exercise_id": "hsk3-course-l18-ex12",
+          "items": [
+            {
+              "item_id": "hsk3-course-l18-ex12-i01",
+              "number": 6,
+              "answer": "D",
+              "word": "怎样"
+            },
+            {
+              "item_id": "hsk3-course-l18-ex12-i02",
+              "number": 7,
+              "answer": "C",
+              "word": "发生"
+            },
+            {
+              "item_id": "hsk3-course-l18-ex12-i03",
+              "number": 8,
+              "answer": "E",
+              "word": "大概"
+            },
+            {
+              "item_id": "hsk3-course-l18-ex12-i04",
+              "number": 9,
+              "answer": "B",
+              "word": "坚持"
+            },
+            {
+              "item_id": "hsk3-course-l18-ex12-i05",
+              "number": 10,
+              "answer": "A",
+              "word": "完成"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -124,6 +124,8 @@ export function validateContent(inputs) {
   const entriesById = new Map(inputs.vocabulary.map((entry) => [entry.id, entry]));
   const entriesByTerm = new Map();
   for (const entry of inputs.vocabulary) {
+    // A textbook on no planet is only read; its later words say nothing about this course.
+    if (!planetOfBook.has(lessonBookId(entry.lesson_id))) continue;
     for (const term of termsOf(entry.hanzi)) {
       if (!entriesByTerm.has(term)) entriesByTerm.set(term, []);
       entriesByTerm.get(term).push(entry);

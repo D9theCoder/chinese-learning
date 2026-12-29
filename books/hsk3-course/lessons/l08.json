@@ -1,0 +1,2705 @@
+{
+  "schema_version": "1.0.0",
+  "id": "hsk3-course-l08",
+  "book_id": "hsk3-course",
+  "lesson_number": 8,
+  "title": {
+    "zh": "今天我出院了",
+    "en": "Today I was discharged from the hospital"
+  },
+  "source": {
+    "source_id": "hsk3-course-pdf",
+    "pdf_page_start": 79,
+    "pdf_page_end": 87,
+    "printed_page_start": 67,
+    "printed_page_end": 75
+  },
+  "extraction": {
+    "status": "completed",
+    "method": "ai_transcription_from_rendered_pages",
+    "extracted_date": "2026-12-29"
+  },
+  "sections": [
+    {
+      "id": "hsk3-course-l08-s01",
+      "type": "other",
+      "order": 1,
+      "title": {
+        "zh": "目标",
+        "en": "Objectives"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 79,
+        "printed_page": 67
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "objectives": [
+          {
+            "number": 1,
+            "zh": "能听懂并描述看病经历及用药方法。",
+            "en": "Be able to understand and describe medical visits and methods of medication."
+          },
+          {
+            "number": 2,
+            "zh": "能听懂并交流身体状况和健康习惯。",
+            "en": "Be able to understand and talk about physical conditions and healthy habits."
+          },
+          {
+            "number": 3,
+            "zh": "掌握时量补语（2）的用法，能表达动作结束后延续到现在的时长。",
+            "en": "Master the use of the complement of duration (2) to express how much time has passed since an action ended."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l08-s02",
+      "type": "exercise",
+      "order": 2,
+      "title": {
+        "zh": "热身",
+        "en": "Warm-Up"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 79,
+        "printed_page": 67
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk3-course-l08-ex01",
+            "number": 1,
+            "prompt_zh": "给下面的词语选择对应的图片。",
+            "prompt_en": "Match the words with the pictures.",
+            "exercise_type": "picture_matching",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 79,
+              "printed_page": 67
+            },
+            "visual": {
+              "available": false,
+              "note": "The printed pictures are not bundled."
+            },
+            "word_bank": [
+              {
+                "label": "A",
+                "hanzi": "耳朵",
+                "pinyin": "ěrduo"
+              },
+              {
+                "label": "B",
+                "hanzi": "腿",
+                "pinyin": "tuǐ"
+              },
+              {
+                "label": "C",
+                "hanzi": "发烧",
+                "pinyin": "fāshāo"
+              },
+              {
+                "label": "D",
+                "hanzi": "病人",
+                "pinyin": "bìngrén"
+              },
+              {
+                "label": "E",
+                "hanzi": "感冒",
+                "pinyin": "gǎnmào"
+              },
+              {
+                "label": "F",
+                "hanzi": "胖",
+                "pinyin": "pàng"
+              }
+            ]
+          },
+          {
+            "id": "hsk3-course-l08-ex02",
+            "number": 2,
+            "prompt_zh": "两人一组，根据实际情况对话。",
+            "prompt_en": "Work in pairs and have a dialogue based on real-life situations.",
+            "exercise_type": "speaking",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk3-course-l08-ex02-i01",
+                "number": 1,
+                "prompt_zh": "你有哪些健康的生活习惯？",
+                "prompt_en": "What healthy living habits do you have?"
+              },
+              {
+                "id": "hsk3-course-l08-ex02-i02",
+                "number": 2,
+                "prompt_zh": "身体不舒服的时候，你会怎么办？你会去看医生吗？",
+                "prompt_en": "What will you do when you don’t feel well? Will you go to see a doctor?"
+              }
+            ],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 79,
+              "printed_page": 67
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l08-s03",
+      "type": "exercise",
+      "order": 3,
+      "title": {
+        "zh": "课文1",
+        "en": "Text 1"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 80,
+        "printed_page": 68
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk3-course-l08-ex03",
+            "number": 1,
+            "prompt_zh": "听两遍对话，选择正确答案。",
+            "prompt_en": "Listen to the dialogue twice and choose the correct answer.",
+            "exercise_type": "multiple_choice",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk3-course-l08-ex03-i01",
+                "number": 1,
+                "prompt_zh": "陈天中为什么每天运动？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "他喜欢跑步"
+                  },
+                  {
+                    "label": "B",
+                    "text": "他要学打羽毛球"
+                  },
+                  {
+                    "label": "C",
+                    "text": "他不想再胖下去了"
+                  }
+                ]
+              },
+              {
+                "id": "hsk3-course-l08-ex03-i02",
+                "number": 2,
+                "prompt_zh": "李文要教陈天中做什么？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "跑步"
+                  },
+                  {
+                    "label": "B",
+                    "text": "打篮球"
+                  },
+                  {
+                    "label": "C",
+                    "text": "打羽毛球"
+                  }
+                ]
+              }
+            ],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 80,
+              "printed_page": 68
+            },
+            "audio": {
+              "track_indicator": "8-1",
+              "available": true,
+              "asset_uri": "assets/audio/hsk3-course/lesson-08/8-1.mp3"
+            }
+          }
+        ],
+        "context": {
+          "zh": "在学校的体育馆，李文遇到了陈天中。",
+          "en": "In the school gymnasium, Li Wen met Chen Tianzhong."
+        }
+      }
+    },
+    {
+      "id": "hsk3-course-l08-s04",
+      "type": "text",
+      "order": 4,
+      "title": {
+        "zh": "课文1",
+        "en": "Text 1"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 80,
+        "printed_page": 68
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": [
+          "The English translations of this text are printed in the appendix 课文英文翻译 (PDF page 200), not next to the text."
+        ]
+      },
+      "content": {
+        "subtype": "dialogue",
+        "context": {
+          "zh": "在学校的体育馆，李文遇到了陈天中。",
+          "en": "In the school gymnasium, Li Wen met Chen Tianzhong."
+        },
+        "track_indicator": "8-1",
+        "audio": {
+          "track_indicator": "8-1",
+          "available": true,
+          "asset_uri": "assets/audio/hsk3-course/lesson-08/8-1.mp3"
+        },
+        "lines": [
+          {
+            "id": "hsk3-course-l08-t001",
+            "speaker": "李文",
+            "hanzi": "天中，最近常看见你来体育馆。",
+            "pinyin": null,
+            "translation": "Tianzhong, I’ve seen you at the gym quite often lately.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 80,
+              "printed_page": 68
+            }
+          },
+          {
+            "id": "hsk3-course-l08-t002",
+            "speaker": "陈天中",
+            "hanzi": "我每天下午都来跑一个小时步。",
+            "pinyin": null,
+            "translation": "I come here to run for an hour every afternoon.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 80,
+              "printed_page": 68
+            }
+          },
+          {
+            "id": "hsk3-course-l08-t003",
+            "speaker": "李文",
+            "hanzi": "你的运动习惯真不错。",
+            "pinyin": null,
+            "translation": "That’s a great exercise habit.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 80,
+              "printed_page": 68
+            }
+          },
+          {
+            "id": "hsk3-course-l08-t004",
+            "speaker": "陈天中",
+            "hanzi": "因为我今年胖了十多斤，不能再胖下去了，有点儿不健康。",
+            "pinyin": null,
+            "translation": "I’ve gained more than ten jin this year. I really can’t afford to get any fatter—it’s not very healthy.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 80,
+              "printed_page": 68
+            }
+          },
+          {
+            "id": "hsk3-course-l08-t005",
+            "speaker": "李文",
+            "hanzi": "我下课以后常去打羽毛球，你也来玩吧。",
+            "pinyin": null,
+            "translation": "I often play badminton after class. Why don’t you join us sometime?",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 80,
+              "printed_page": 68
+            }
+          },
+          {
+            "id": "hsk3-course-l08-t006",
+            "speaker": "陈天中",
+            "hanzi": "我知道，但是你们的水平太高了，我打得不怎么样。",
+            "pinyin": null,
+            "translation": "I know, but you guys are way too good. I’m not very good at it.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 80,
+              "printed_page": 68
+            }
+          },
+          {
+            "id": "hsk3-course-l08-t007",
+            "speaker": "李文",
+            "hanzi": "没关系，我可以教你。",
+            "pinyin": null,
+            "translation": "That’s okay. I can teach you.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 80,
+              "printed_page": 68
+            }
+          }
+        ],
+        "comprehension_questions": [
+          {
+            "id": "hsk3-course-l08-q01",
+            "number": 1,
+            "question_zh": "陈天中每天下午去体育馆做什么？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 81,
+              "printed_page": 69
+            }
+          },
+          {
+            "id": "hsk3-course-l08-q02",
+            "number": 2,
+            "question_zh": "李文下课以后经常做什么？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 81,
+              "printed_page": 69
+            }
+          },
+          {
+            "id": "hsk3-course-l08-q03",
+            "number": 3,
+            "question_zh": "陈天中羽毛球打得怎么样？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 81,
+              "printed_page": 69
+            }
+          }
+        ],
+        "notes": [
+          {
+            "zh": "“不怎么样”是一个口语表达，意思是不太好、很一般，带有谦虚或评价不高的语气。",
+            "en": "“不怎么样” is a colloquial expression meaning “not very good” or “just average”. It carries a tone of modesty or low evaluation."
+          }
+        ],
+        "comprehension_prompt": {
+          "zh": "分角色朗读对话，读后回答问题。",
+          "en": "Role-play the dialogue and then answer the questions."
+        }
+      }
+    },
+    {
+      "id": "hsk3-course-l08-s05",
+      "type": "vocabulary",
+      "order": 5,
+      "title": {
+        "zh": "生词",
+        "en": "New Words"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 80,
+        "printed_page": 68
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "8-2",
+        "audio": {
+          "track_indicator": "8-2",
+          "available": true,
+          "asset_uri": "assets/audio/hsk3-course/lesson-08/8-2.mp3"
+        },
+        "entries": [
+          {
+            "id": "hsk3-course-l08-v001",
+            "item_number": 1,
+            "hanzi": "最近",
+            "pinyin": "zuìjìn",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "lately; recently"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 80,
+              "printed_page": 68
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l08-v002",
+            "item_number": 2,
+            "hanzi": "常",
+            "pinyin": "cháng",
+            "part_of_speech": [
+              "adv."
+            ],
+            "definitions": {
+              "en": "often"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 80,
+              "printed_page": 68
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l08-v003",
+            "item_number": 3,
+            "hanzi": "体育馆",
+            "pinyin": "tǐyùguǎn",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "gymnasium"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 80,
+              "printed_page": 68
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l08-v004",
+            "item_number": 4,
+            "hanzi": "习惯",
+            "pinyin": "xíguàn",
+            "part_of_speech": [
+              "n.",
+              "v."
+            ],
+            "definitions": {
+              "en": "habit; be used to"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 80,
+              "printed_page": 68
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l08-v005",
+            "item_number": 5,
+            "hanzi": "胖",
+            "pinyin": "pàng",
+            "part_of_speech": [
+              "adj."
+            ],
+            "definitions": {
+              "en": "fat"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 80,
+              "printed_page": 68
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l08-v006",
+            "item_number": 6,
+            "hanzi": "健康",
+            "pinyin": "jiànkāng",
+            "part_of_speech": [
+              "adj."
+            ],
+            "definitions": {
+              "en": "healthy"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 80,
+              "printed_page": 68
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l08-v007",
+            "item_number": 7,
+            "hanzi": "以后",
+            "pinyin": "yǐhòu",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "after; afterward"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 80,
+              "printed_page": 68
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l08-v008",
+            "item_number": 8,
+            "hanzi": "羽毛球",
+            "pinyin": "yǔmáoqiú",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "badminton"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 80,
+              "printed_page": 68
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l08-s06",
+      "type": "grammar",
+      "order": 6,
+      "title": {
+        "zh": "小语讲堂",
+        "en": "Xiaoyu’s Classroom"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 81,
+        "printed_page": 69
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "points": [
+          {
+            "id": "hsk3-course-l08-g01",
+            "number": 1,
+            "topic_zh": "趋向补语的引申用法（1）",
+            "topic_en": "Extended Use of the Complement of Direction (1)",
+            "explanation_zh": "趋向补语“下去”用在动词或形容词后面，表示已经开始的动作或者状态还要继续。例如：",
+            "explanation_en": "When the complement of direction “下去” is used after a verb or an adjective, it indicates that an action or a state that has already started is to continue. For example:",
+            "examples": [
+              {
+                "id": "hsk3-course-l08-ge01",
+                "number": 1,
+                "hanzi": "我今年胖了十多斤，不能再胖下去了。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk3-course-pdf",
+                  "pdf_page": 81,
+                  "printed_page": 69
+                }
+              },
+              {
+                "id": "hsk3-course-l08-ge02",
+                "number": 2,
+                "hanzi": "她读完了第一个问题，后面的你读下去。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk3-course-pdf",
+                  "pdf_page": 81,
+                  "printed_page": 69
+                }
+              },
+              {
+                "id": "hsk3-course-l08-ge03",
+                "number": 3,
+                "hanzi": "这几天太热了，如果再热下去就不能出门了。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk3-course-pdf",
+                  "pdf_page": 81,
+                  "printed_page": 69
+                }
+              }
+            ],
+            "table": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 81,
+              "printed_page": 69
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l08-s07",
+      "type": "exercise",
+      "order": 7,
+      "title": {
+        "zh": "完成句子",
+        "en": "Complete the sentences"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 81,
+        "printed_page": 69
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk3-course-l08-ex04",
+            "number": 1,
+            "prompt_zh": "完成句子。",
+            "prompt_en": "Complete the sentences.",
+            "exercise_type": "sentence_completion",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk3-course-l08-ex04-i01",
+                "number": 1,
+                "prompt_zh": "现在她很喜欢汉语，还打算____。"
+              },
+              {
+                "id": "hsk3-course-l08-ex04-i02",
+                "number": 2,
+                "prompt_zh": "这本书太有意思了，我想一直____。"
+              },
+              {
+                "id": "hsk3-course-l08-ex04-i03",
+                "number": 3,
+                "prompt_zh": "我不想在这里____，下个星期就去找新房子。"
+              }
+            ],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 81,
+              "printed_page": 69
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l08-s08",
+      "type": "exercise",
+      "order": 8,
+      "title": {
+        "zh": "课文2",
+        "en": "Text 2"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 81,
+        "printed_page": 69
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk3-course-l08-ex05",
+            "number": 1,
+            "prompt_zh": "听两遍对话，选择正确答案。",
+            "prompt_en": "Listen to the dialogue twice and choose the correct answer.",
+            "exercise_type": "multiple_choice",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk3-course-l08-ex05-i01",
+                "number": 1,
+                "prompt_zh": "陈天中怎么了？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "头疼"
+                  },
+                  {
+                    "label": "B",
+                    "text": "发高烧"
+                  },
+                  {
+                    "label": "C",
+                    "text": "耳朵不舒服"
+                  }
+                ]
+              },
+              {
+                "id": "hsk3-course-l08-ex05-i02",
+                "number": 2,
+                "prompt_zh": "如果下午还发烧，应该怎么办？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "去看医生"
+                  },
+                  {
+                    "label": "B",
+                    "text": "吃点儿药"
+                  },
+                  {
+                    "label": "C",
+                    "text": "回家休息"
+                  }
+                ]
+              }
+            ],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 81,
+              "printed_page": 69
+            },
+            "audio": {
+              "track_indicator": "8-3",
+              "available": true,
+              "asset_uri": "assets/audio/hsk3-course/lesson-08/8-3.mp3"
+            }
+          }
+        ],
+        "context": {
+          "zh": "在教室，安妮问候陈天中。",
+          "en": "In the classroom, Annie expressed concern for Chen Tianzhong."
+        }
+      }
+    },
+    {
+      "id": "hsk3-course-l08-s09",
+      "type": "text",
+      "order": 9,
+      "title": {
+        "zh": "课文2",
+        "en": "Text 2"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 82,
+        "printed_page": 70
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": [
+          "The English translations of this text are printed in the appendix 课文英文翻译 (PDF page 200), not next to the text."
+        ]
+      },
+      "content": {
+        "subtype": "dialogue",
+        "context": {
+          "zh": "在教室，安妮问候陈天中。",
+          "en": "In the classroom, Annie expressed concern for Chen Tianzhong."
+        },
+        "track_indicator": "8-3",
+        "audio": {
+          "track_indicator": "8-3",
+          "available": true,
+          "asset_uri": "assets/audio/hsk3-course/lesson-08/8-3.mp3"
+        },
+        "lines": [
+          {
+            "id": "hsk3-course-l08-t008",
+            "speaker": "安妮",
+            "hanzi": "你怎么了？看上去有点儿不舒服。",
+            "pinyin": null,
+            "translation": "What’s wrong? You don’t look very well.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 82,
+              "printed_page": 70
+            }
+          },
+          {
+            "id": "hsk3-course-l08-t009",
+            "speaker": "陈天中",
+            "hanzi": "昨天游完泳以后，耳朵一直有点儿疼。",
+            "pinyin": null,
+            "translation": "My ear has been hurting since I went swimming yesterday.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 82,
+              "printed_page": 70
+            }
+          },
+          {
+            "id": "hsk3-course-l08-t010",
+            "speaker": "安妮",
+            "hanzi": "是不是感冒了？发烧吗？",
+            "pinyin": null,
+            "translation": "Maybe you’ve caught a cold. Do you have a fever?",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 82,
+              "printed_page": 70
+            }
+          },
+          {
+            "id": "hsk3-course-l08-t011",
+            "speaker": "陈天中",
+            "hanzi": "好像发低烧了。",
+            "pinyin": null,
+            "translation": "I think I have a mild fever.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 82,
+              "printed_page": 70
+            }
+          },
+          {
+            "id": "hsk3-course-l08-t012",
+            "speaker": "安妮",
+            "hanzi": "我送你去医院，让医生检查一下吧。",
+            "pinyin": null,
+            "translation": "Let me take you to the hospital so the doctor can check it.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 82,
+              "printed_page": 70
+            }
+          },
+          {
+            "id": "hsk3-course-l08-t013",
+            "speaker": "陈天中",
+            "hanzi": "我先回去睡一觉，可能休息休息就好了。",
+            "pinyin": null,
+            "translation": "I’ll go home and take a nap first. Maybe I’ll feel better after some rest.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 82,
+              "printed_page": 70
+            }
+          },
+          {
+            "id": "hsk3-course-l08-t014",
+            "speaker": "安妮",
+            "hanzi": "好吧，如果下午还发烧，就一定要去看医生。",
+            "pinyin": null,
+            "translation": "Alright, but if you still have a fever this afternoon, you must see a doctor.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 82,
+              "printed_page": 70
+            }
+          },
+          {
+            "id": "hsk3-course-l08-t015",
+            "speaker": "陈天中",
+            "hanzi": "谢谢关心，我会注意的。",
+            "pinyin": null,
+            "translation": "Thanks for your concern. I’ll take care of myself.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 82,
+              "printed_page": 70
+            }
+          }
+        ],
+        "comprehension_questions": [
+          {
+            "id": "hsk3-course-l08-q04",
+            "number": 1,
+            "question_zh": "陈天中是什么时候开始不舒服的？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 82,
+              "printed_page": 70
+            }
+          },
+          {
+            "id": "hsk3-course-l08-q05",
+            "number": 2,
+            "question_zh": "安妮想怎么帮助他？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 82,
+              "printed_page": 70
+            }
+          },
+          {
+            "id": "hsk3-course-l08-q06",
+            "number": 3,
+            "question_zh": "陈天中想不想去医院？他想做什么？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 82,
+              "printed_page": 70
+            }
+          }
+        ],
+        "comprehension_prompt": {
+          "zh": "分角色朗读对话，读后回答问题。",
+          "en": "Role-play the dialogue and then answer the questions."
+        }
+      }
+    },
+    {
+      "id": "hsk3-course-l08-s10",
+      "type": "vocabulary",
+      "order": 10,
+      "title": {
+        "zh": "生词",
+        "en": "New Words"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 82,
+        "printed_page": 70
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "8-4",
+        "audio": {
+          "track_indicator": "8-4",
+          "available": true,
+          "asset_uri": "assets/audio/hsk3-course/lesson-08/8-4.mp3"
+        },
+        "entries": [
+          {
+            "id": "hsk3-course-l08-v009",
+            "item_number": 9,
+            "hanzi": "耳朵",
+            "pinyin": "ěrduo",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "ear"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 82,
+              "printed_page": 70
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l08-v010",
+            "item_number": 10,
+            "hanzi": "感冒",
+            "pinyin": "gǎnmào",
+            "part_of_speech": [
+              "v.",
+              "n."
+            ],
+            "definitions": {
+              "en": "catch a cold; cold"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 82,
+              "printed_page": 70
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l08-v011",
+            "item_number": 11,
+            "hanzi": "发烧",
+            "pinyin": "fāshāo",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "have a fever"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 82,
+              "printed_page": 70
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l08-v012",
+            "item_number": 12,
+            "hanzi": "低",
+            "pinyin": "dī",
+            "part_of_speech": [
+              "adj."
+            ],
+            "definitions": {
+              "en": "low"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 82,
+              "printed_page": 70
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l08-v013",
+            "item_number": 13,
+            "hanzi": "关心",
+            "pinyin": "guānxīn",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "be concerned about"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 82,
+              "printed_page": 70
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l08-v014",
+            "item_number": 14,
+            "hanzi": "注意",
+            "pinyin": "zhùyì",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "pay attention to"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 82,
+              "printed_page": 70
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l08-s11",
+      "type": "grammar",
+      "order": 11,
+      "title": {
+        "zh": "小语讲堂",
+        "en": "Xiaoyu’s Classroom"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 82,
+        "printed_page": 70
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "points": [
+          {
+            "id": "hsk3-course-l08-g02",
+            "number": 2,
+            "topic_zh": "离合词（2）",
+            "topic_en": "Separable Words (2)",
+            "explanation_zh": "离合词一般不能直接加宾语。使用离合词的句子中如果有补语，一般都放在离合词的中间。例如：",
+            "explanation_en": "Separable words generally cannot directly take an object. If there is a complement in a sentence with a separable word, it is generally placed between the two parts of the separable word. For example:",
+            "examples": [
+              {
+                "id": "hsk3-course-l08-ge04",
+                "number": 1,
+                "hanzi": "昨天游完泳以后，我的耳朵一直有点儿疼。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk3-course-pdf",
+                  "pdf_page": 82,
+                  "printed_page": 70
+                }
+              },
+              {
+                "id": "hsk3-course-l08-ge05",
+                "number": 2,
+                "hanzi": "今年夏天只下了两次雨。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk3-course-pdf",
+                  "pdf_page": 82,
+                  "printed_page": 70
+                }
+              },
+              {
+                "id": "hsk3-course-l08-ge06",
+                "number": 3,
+                "hanzi": "小张下个月跟他女朋友结婚。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk3-course-pdf",
+                  "pdf_page": 82,
+                  "printed_page": 70
+                }
+              }
+            ],
+            "table": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 82,
+              "printed_page": 70
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l08-s12",
+      "type": "exercise",
+      "order": 12,
+      "title": {
+        "zh": "完成句子",
+        "en": "Complete the sentences"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 83,
+        "printed_page": 71
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk3-course-l08-ex06",
+            "number": 1,
+            "prompt_zh": "完成句子。",
+            "prompt_en": "Complete the sentences.",
+            "exercise_type": "sentence_completion",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk3-course-l08-ex06-i01",
+                "number": 1,
+                "prompt_zh": "____，我要和朋友去旅游。（考试）"
+              },
+              {
+                "id": "hsk3-course-l08-ex06-i02",
+                "number": 2,
+                "prompt_zh": "学校____，大家都很高兴。（放假）"
+              },
+              {
+                "id": "hsk3-course-l08-ex06-i03",
+                "number": 3,
+                "prompt_zh": "天气太热了，我想____，再去吃饭。（洗澡 xǐzǎo, take a shower）"
+              }
+            ],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 83,
+              "printed_page": 71
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l08-s13",
+      "type": "exercise",
+      "order": 13,
+      "title": {
+        "zh": "课文3",
+        "en": "Text 3"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 83,
+        "printed_page": 71
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk3-course-l08-ex07",
+            "number": 1,
+            "prompt_zh": "听两遍对话，选择正确答案。",
+            "prompt_en": "Listen to the dialogue twice and choose the correct answer.",
+            "exercise_type": "multiple_choice",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk3-course-l08-ex07-i01",
+                "number": 1,
+                "prompt_zh": "陈天中上次来医院是什么时候？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "几个星期前"
+                  },
+                  {
+                    "label": "B",
+                    "text": "一个月前"
+                  },
+                  {
+                    "label": "C",
+                    "text": "两年前"
+                  }
+                ]
+              },
+              {
+                "id": "hsk3-course-l08-ex07-i02",
+                "number": 2,
+                "prompt_zh": "陈天中为什么觉得开心多了？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "有人来看他"
+                  },
+                  {
+                    "label": "B",
+                    "text": "他的腿不疼了"
+                  },
+                  {
+                    "label": "C",
+                    "text": "马上就能回家了"
+                  }
+                ]
+              }
+            ],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 83,
+              "printed_page": 71
+            },
+            "audio": {
+              "track_indicator": "8-5",
+              "available": true,
+              "asset_uri": "assets/audio/hsk3-course/lesson-08/8-5.mp3"
+            }
+          }
+        ],
+        "context": {
+          "zh": "在医院病房，安妮探望陈天中。",
+          "en": "In the hospital ward, Annie visited Chen Tianzhong."
+        }
+      }
+    },
+    {
+      "id": "hsk3-course-l08-s14",
+      "type": "text",
+      "order": 14,
+      "title": {
+        "zh": "课文3",
+        "en": "Text 3"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 83,
+        "printed_page": 71
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": [
+          "The English translations of this text are printed in the appendix 课文英文翻译 (PDF page 201), not next to the text."
+        ]
+      },
+      "content": {
+        "subtype": "dialogue",
+        "context": {
+          "zh": "在医院病房，安妮探望陈天中。",
+          "en": "In the hospital ward, Annie visited Chen Tianzhong."
+        },
+        "track_indicator": "8-5",
+        "audio": {
+          "track_indicator": "8-5",
+          "available": true,
+          "asset_uri": "assets/audio/hsk3-course/lesson-08/8-5.mp3"
+        },
+        "lines": [
+          {
+            "id": "hsk3-course-l08-t016",
+            "speaker": "安妮",
+            "hanzi": "你怎么突然住院了？大家都很担心你。",
+            "pinyin": null,
+            "translation": "Why were you suddenly hospitalized? Everyone’s really worried about you.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 83,
+              "printed_page": 71
+            }
+          },
+          {
+            "id": "hsk3-course-l08-t017",
+            "speaker": "陈天中",
+            "hanzi": "我的腿疼了几个星期了，医生说需要住院做检查。",
+            "pinyin": null,
+            "translation": "My leg has been hurting for weeks. The doctor said I need to stay in the hospital for some tests.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 83,
+              "printed_page": 71
+            }
+          },
+          {
+            "id": "hsk3-course-l08-t018",
+            "speaker": "安妮",
+            "hanzi": "你看起来一点儿也不像病人。",
+            "pinyin": null,
+            "translation": "You don’t look like a patient at all.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 83,
+              "printed_page": 71
+            }
+          },
+          {
+            "id": "hsk3-course-l08-t019",
+            "speaker": "陈天中",
+            "hanzi": "是啊，我很少生病。我上次来医院已经过去差不多两年了。",
+            "pinyin": null,
+            "translation": "I know, I rarely get sick—the last time I came to the hospital was nearly two years ago.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 83,
+              "printed_page": 71
+            }
+          },
+          {
+            "id": "hsk3-course-l08-t020",
+            "speaker": "安妮",
+            "hanzi": "你每天跑步，有时候还去游泳，是不是运动太多了？",
+            "pinyin": null,
+            "translation": "You run every day and sometimes go swimming. Could it be that you’ve been exercising too much?",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 83,
+              "printed_page": 71
+            }
+          },
+          {
+            "id": "hsk3-course-l08-t021",
+            "speaker": "陈天中",
+            "hanzi": "医生也这么说，但是还得做完检查才能知道。",
+            "pinyin": null,
+            "translation": "The doctor thinks that might be the case, but we will have to wait for the test results to be sure.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 83,
+              "printed_page": 71
+            }
+          },
+          {
+            "id": "hsk3-course-l08-t022",
+            "speaker": "安妮",
+            "hanzi": "别担心！听医生的话，好好休息，你的腿一定能好。",
+            "pinyin": null,
+            "translation": "Don’t worry! Just follow the doctor’s advice and get plenty of rest—your leg will soon recover.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 83,
+              "printed_page": 71
+            }
+          },
+          {
+            "id": "hsk3-course-l08-t023",
+            "speaker": "陈天中",
+            "hanzi": "谢谢。有人来看我，我就开心多了。",
+            "pinyin": null,
+            "translation": "Thanks. I always feel much happier when someone comes to visit me.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 83,
+              "printed_page": 71
+            }
+          }
+        ],
+        "comprehension_questions": [
+          {
+            "id": "hsk3-course-l08-q07",
+            "number": 1,
+            "question_zh": "陈天中为什么住院了？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 84,
+              "printed_page": 72
+            }
+          },
+          {
+            "id": "hsk3-course-l08-q08",
+            "number": 2,
+            "question_zh": "安妮觉得陈天中为什么腿疼？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 84,
+              "printed_page": 72
+            }
+          },
+          {
+            "id": "hsk3-course-l08-q09",
+            "number": 3,
+            "question_zh": "医生是怎么说陈天中的腿的？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 84,
+              "printed_page": 72
+            }
+          }
+        ],
+        "comprehension_prompt": {
+          "zh": "分角色朗读对话，读后回答问题。",
+          "en": "Role-play the dialogue and then answer the questions."
+        }
+      }
+    },
+    {
+      "id": "hsk3-course-l08-s15",
+      "type": "vocabulary",
+      "order": 15,
+      "title": {
+        "zh": "生词",
+        "en": "New Words"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 83,
+        "printed_page": 71
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "8-6",
+        "audio": {
+          "track_indicator": "8-6",
+          "available": true,
+          "asset_uri": "assets/audio/hsk3-course/lesson-08/8-6.mp3"
+        },
+        "entries": [
+          {
+            "id": "hsk3-course-l08-v015",
+            "item_number": 15,
+            "hanzi": "突然",
+            "pinyin": "tūrán",
+            "part_of_speech": [
+              "adj."
+            ],
+            "definitions": {
+              "en": "sudden"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 83,
+              "printed_page": 71
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l08-v016",
+            "item_number": 16,
+            "hanzi": "住院",
+            "pinyin": "zhùyuàn",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "be in hospital"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 83,
+              "printed_page": 71
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l08-v017",
+            "item_number": 17,
+            "hanzi": "担心",
+            "pinyin": "dānxīn",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "worry"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 83,
+              "printed_page": 71
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l08-v018",
+            "item_number": 18,
+            "hanzi": "腿",
+            "pinyin": "tuǐ",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "leg"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 83,
+              "printed_page": 71
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l08-v019",
+            "item_number": 19,
+            "hanzi": "病人",
+            "pinyin": "bìngrén",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "patient"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 83,
+              "printed_page": 71
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l08-v020",
+            "item_number": 20,
+            "hanzi": "差不多",
+            "pinyin": "chàbuduō",
+            "part_of_speech": [
+              "adv.",
+              "adj."
+            ],
+            "definitions": {
+              "en": "almost; similar"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 83,
+              "printed_page": 71
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l08-v021",
+            "item_number": 21,
+            "hanzi": "得",
+            "pinyin": "děi",
+            "part_of_speech": [
+              "mod."
+            ],
+            "definitions": {
+              "en": "need; have to"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 83,
+              "printed_page": 71
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l08-v022",
+            "item_number": 22,
+            "hanzi": "开心",
+            "pinyin": "kāixīn",
+            "part_of_speech": [
+              "adj."
+            ],
+            "definitions": {
+              "en": "happy"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 83,
+              "printed_page": 71
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l08-s16",
+      "type": "grammar",
+      "order": 16,
+      "title": {
+        "zh": "小语讲堂",
+        "en": "Xiaoyu’s Classroom"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 84,
+        "printed_page": 72
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "points": [
+          {
+            "id": "hsk3-course-l08-g03",
+            "number": 3,
+            "topic_zh": "时量补语（2）",
+            "topic_en": "Complement of Duration (2)",
+            "explanation_zh": "时量补语用在动词的后面，表示动作或者状态持续时间的长短。有些动词不能持续，这时动词后的时量补语表示动作从完成到说话时过了多长时间。例如：",
+            "explanation_en": "The complement of duration is used after a verb to indicate the duration of actions or states. For non-durative verbs, the complement of duration following the verb indicates how long it has been from the completion of the action up to the moment of speaking. For example:",
+            "examples": [
+              {
+                "id": "hsk3-course-l08-ge07",
+                "number": 1,
+                "hanzi": "我上次来医院已经过去差不多两年了。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk3-course-pdf",
+                  "pdf_page": 84,
+                  "printed_page": 72
+                }
+              },
+              {
+                "id": "hsk3-course-l08-ge08",
+                "number": 2,
+                "hanzi": "她回家两个月了。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk3-course-pdf",
+                  "pdf_page": 84,
+                  "printed_page": 72
+                }
+              },
+              {
+                "id": "hsk3-course-l08-ge09",
+                "number": 3,
+                "hanzi": "开学已经三个多星期了。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk3-course-pdf",
+                  "pdf_page": 84,
+                  "printed_page": 72
+                }
+              }
+            ],
+            "table": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 84,
+              "printed_page": 72
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l08-s17",
+      "type": "exercise",
+      "order": 17,
+      "title": {
+        "zh": "完成对话",
+        "en": "Complete the dialogues"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 84,
+        "printed_page": 72
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk3-course-l08-ex08",
+            "number": 1,
+            "prompt_zh": "完成对话。",
+            "prompt_en": "Complete the dialogues.",
+            "exercise_type": "dialogue_completion",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk3-course-l08-ex08-i01",
+                "number": 1,
+                "prompt_zh": "A：你来中国多长时间了？\nB：我____。"
+              },
+              {
+                "id": "hsk3-course-l08-ex08-i02",
+                "number": 2,
+                "prompt_zh": "A：听说你们已经结婚了？\nB：我们是前年（qiánnián, the year before last）结的，已经____。"
+              },
+              {
+                "id": "hsk3-course-l08-ex08-i03",
+                "number": 3,
+                "prompt_zh": "A：那次去上海玩得开心极了。\nB：是啊！虽然____，但是我也常想起那次旅游。"
+              }
+            ],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 84,
+              "printed_page": 72
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l08-s18",
+      "type": "exercise",
+      "order": 18,
+      "title": {
+        "zh": "课文4",
+        "en": "Text 4"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 84,
+        "printed_page": 72
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk3-course-l08-ex09",
+            "number": 1,
+            "prompt_zh": "听两遍课文，选择正确答案。",
+            "prompt_en": "Listen to the text twice and choose the correct answer.",
+            "exercise_type": "multiple_choice",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk3-course-l08-ex09-i01",
+                "number": 1,
+                "prompt_zh": "陈天中现在怎么样了？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "出院了"
+                  },
+                  {
+                    "label": "B",
+                    "text": "病都好了"
+                  },
+                  {
+                    "label": "C",
+                    "text": "还不能回家"
+                  }
+                ]
+              },
+              {
+                "id": "hsk3-course-l08-ex09-i02",
+                "number": 2,
+                "prompt_zh": "医生说什么最重要？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "多走路"
+                  },
+                  {
+                    "label": "B",
+                    "text": "多休息"
+                  },
+                  {
+                    "label": "C",
+                    "text": "吃药的方法"
+                  }
+                ]
+              }
+            ],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 84,
+              "printed_page": 72
+            },
+            "audio": {
+              "track_indicator": "8-7",
+              "available": true,
+              "asset_uri": "assets/audio/hsk3-course/lesson-08/8-7.mp3"
+            }
+          }
+        ],
+        "context": {
+          "zh": "在家里，陈天中吃药、休息。",
+          "en": "At home, Chen Tianzhong took medicine and rested."
+        }
+      }
+    },
+    {
+      "id": "hsk3-course-l08-s19",
+      "type": "text",
+      "order": 19,
+      "title": {
+        "zh": "课文4",
+        "en": "Text 4"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 85,
+        "printed_page": 73
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": [
+          "The English translations of this text are printed in the appendix 课文英文翻译 (PDF page 201), not next to the text."
+        ]
+      },
+      "content": {
+        "subtype": "passage",
+        "context": {
+          "zh": "在家里，陈天中吃药、休息。",
+          "en": "At home, Chen Tianzhong took medicine and rested."
+        },
+        "track_indicator": "8-7",
+        "audio": {
+          "track_indicator": "8-7",
+          "available": true,
+          "asset_uri": "assets/audio/hsk3-course/lesson-08/8-7.mp3"
+        },
+        "lines": [
+          {
+            "id": "hsk3-course-l08-t024",
+            "speaker": null,
+            "hanzi": "今天我出院了。",
+            "pinyin": null,
+            "translation": "Today I was discharged from the hospital.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 85,
+              "printed_page": 73
+            }
+          },
+          {
+            "id": "hsk3-course-l08-t025",
+            "speaker": null,
+            "hanzi": "出院前，医生给我开了几种药，而且告诉了我吃药的方法。",
+            "pinyin": null,
+            "translation": "Before leaving, the doctor prescribed several kinds of medicine and explained how to take them.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 85,
+              "printed_page": 73
+            }
+          },
+          {
+            "id": "hsk3-course-l08-t026",
+            "speaker": null,
+            "hanzi": "有一种药需要每天睡前吃一次，其他几种每天吃三次，饭后吃。",
+            "pinyin": null,
+            "translation": "One needs to be taken once every night before going to bed, while the others should be taken three times a day after meals.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 85,
+              "printed_page": 73
+            }
+          },
+          {
+            "id": "hsk3-course-l08-t027",
+            "speaker": null,
+            "hanzi": "除了吃药，医生还说最重要的是多休息。",
+            "pinyin": null,
+            "translation": "In addition to taking medicine, the doctor told me that getting plenty of rest is the most important.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 85,
+              "printed_page": 73
+            }
+          },
+          {
+            "id": "hsk3-course-l08-t028",
+            "speaker": null,
+            "hanzi": "我都记在心里了，回家以后一定会多注意。",
+            "pinyin": null,
+            "translation": "I’ve kept that in mind and will take good care of myself after returning home.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 85,
+              "printed_page": 73
+            }
+          },
+          {
+            "id": "hsk3-course-l08-t029",
+            "speaker": null,
+            "hanzi": "希望我的腿能快一点儿好。",
+            "pinyin": null,
+            "translation": "I hope my leg gets better soon.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 85,
+              "printed_page": 73
+            }
+          }
+        ],
+        "comprehension_questions": [
+          {
+            "id": "hsk3-course-l08-q10",
+            "number": 1,
+            "question_zh": "陈天中出院前，医生做什么了？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 85,
+              "printed_page": 73
+            }
+          },
+          {
+            "id": "hsk3-course-l08-q11",
+            "number": 2,
+            "question_zh": "医生给陈天中开的药应该怎么吃？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 85,
+              "printed_page": 73
+            }
+          },
+          {
+            "id": "hsk3-course-l08-q12",
+            "number": 3,
+            "question_zh": "陈天中回家以后应该注意什么？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 85,
+              "printed_page": 73
+            }
+          }
+        ],
+        "comprehension_prompt": {
+          "zh": "朗读课文，读后回答问题。",
+          "en": "Read the text and then answer the questions."
+        }
+      }
+    },
+    {
+      "id": "hsk3-course-l08-s20",
+      "type": "vocabulary",
+      "order": 20,
+      "title": {
+        "zh": "生词",
+        "en": "New Words"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 85,
+        "printed_page": 73
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "8-8",
+        "audio": {
+          "track_indicator": "8-8",
+          "available": true,
+          "asset_uri": "assets/audio/hsk3-course/lesson-08/8-8.mp3"
+        },
+        "entries": [
+          {
+            "id": "hsk3-course-l08-v023",
+            "item_number": 23,
+            "hanzi": "出院",
+            "pinyin": "chūyuàn",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "(of a patient) leave hospital"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 85,
+              "printed_page": 73
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l08-v024",
+            "item_number": 24,
+            "hanzi": "开",
+            "pinyin": "kāi",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "prescribe"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 85,
+              "printed_page": 73
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l08-v025",
+            "item_number": 25,
+            "hanzi": "种",
+            "pinyin": "zhǒng",
+            "part_of_speech": [
+              "m."
+            ],
+            "definitions": {
+              "en": "kind; type"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 85,
+              "printed_page": 73
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l08-v026",
+            "item_number": 26,
+            "hanzi": "方法",
+            "pinyin": "fāngfǎ",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "method"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 85,
+              "printed_page": 73
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l08-v027",
+            "item_number": 27,
+            "hanzi": "其他",
+            "pinyin": "qítā",
+            "part_of_speech": [
+              "pron."
+            ],
+            "definitions": {
+              "en": "other"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 85,
+              "printed_page": 73
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l08-v028",
+            "item_number": 28,
+            "hanzi": "心里",
+            "pinyin": "xīnlǐ",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "mind; heart"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 85,
+              "printed_page": 73
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l08-s21",
+      "type": "grammar",
+      "order": 21,
+      "title": {
+        "zh": "小语讲堂",
+        "en": "Xiaoyu’s Classroom"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 85,
+        "printed_page": 73
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "points": [
+          {
+            "id": "hsk3-course-l08-g04",
+            "number": 4,
+            "topic_zh": "固定格式“……以前/以后/前/后”",
+            "topic_en": "Fixed Pattern “……以前/以后/前/后”",
+            "explanation_zh": "“时间/事件+以前/前”表示某个时间或事件之前；“时间/事件+以后/后”表示某个时间或事件之后。例如：",
+            "explanation_en": "“Time/Event+以前/前” indicates the time before a certain time or event. “Time/Event+以后/后” indicates the time after a certain time or event. For example:",
+            "examples": [
+              {
+                "id": "hsk3-course-l08-ge10",
+                "number": 1,
+                "hanzi": "这种药需要每天睡前吃一次。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk3-course-pdf",
+                  "pdf_page": 85,
+                  "printed_page": 73
+                }
+              },
+              {
+                "id": "hsk3-course-l08-ge11",
+                "number": 2,
+                "hanzi": "我们决定下班后一起去看个电影。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk3-course-pdf",
+                  "pdf_page": 85,
+                  "printed_page": 73
+                }
+              },
+              {
+                "id": "hsk3-course-l08-ge12",
+                "number": 3,
+                "hanzi": "考完试以后，咱们一起去旅游吧。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk3-course-pdf",
+                  "pdf_page": 85,
+                  "printed_page": 73
+                }
+              }
+            ],
+            "table": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 85,
+              "printed_page": 73
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l08-s22",
+      "type": "exercise",
+      "order": 22,
+      "title": {
+        "zh": "完成句子",
+        "en": "Complete the sentences"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 85,
+        "printed_page": 73
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk3-course-l08-ex10",
+            "number": 1,
+            "prompt_zh": "完成句子。",
+            "prompt_en": "Complete the sentences.",
+            "exercise_type": "sentence_completion",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk3-course-l08-ex10-i01",
+                "number": 1,
+                "prompt_zh": "____，别忘了换一下衣服。"
+              },
+              {
+                "id": "hsk3-course-l08-ex10-i02",
+                "number": 2,
+                "prompt_zh": "____，请大家检查自己的行李。"
+              },
+              {
+                "id": "hsk3-course-l08-ex10-i03",
+                "number": 3,
+                "prompt_zh": "____，好好问一下医生这些药怎么吃。"
+              }
+            ],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 85,
+              "printed_page": 73
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l08-s23",
+      "type": "exercise",
+      "order": 23,
+      "title": {
+        "zh": "综合练习",
+        "en": "Comprehensive Exercises"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 86,
+        "printed_page": 74
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk3-course-l08-ex11",
+            "number": 1,
+            "prompt_zh": "选词填空。",
+            "prompt_en": "Choose the proper words to fill in the blanks.",
+            "exercise_type": "fill_in_the_blank",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk3-course-l08-ex11-i01",
+                "number": 1,
+                "prompt_zh": "李医生特别____病人。"
+              },
+              {
+                "id": "hsk3-course-l08-ex11-i02",
+                "number": 2,
+                "prompt_zh": "医生说你下个星期____回来检查一下。"
+              },
+              {
+                "id": "hsk3-course-l08-ex11-i03",
+                "number": 3,
+                "prompt_zh": "您一直很健康，有什么好的锻炼____吗？"
+              },
+              {
+                "id": "hsk3-course-l08-ex11-i04",
+                "number": 4,
+                "prompt_zh": "如果你的病好了，医生就不会给你____药了。"
+              },
+              {
+                "id": "hsk3-course-l08-ex11-i05",
+                "number": 5,
+                "prompt_zh": "感冒的时候能吃这____药吗？你再问一下医生。"
+              }
+            ],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 86,
+              "printed_page": 74
+            },
+            "word_bank": [
+              {
+                "label": "A",
+                "hanzi": "开"
+              },
+              {
+                "label": "B",
+                "hanzi": "得"
+              },
+              {
+                "label": "C",
+                "hanzi": "种"
+              },
+              {
+                "label": "D",
+                "hanzi": "关心"
+              },
+              {
+                "label": "E",
+                "hanzi": "方法"
+              }
+            ]
+          },
+          {
+            "id": "hsk3-course-l08-ex12",
+            "number": 2,
+            "prompt_zh": "选词填空。",
+            "prompt_en": "Choose the proper words to fill in the blanks.",
+            "exercise_type": "fill_in_the_blank",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk3-course-l08-ex12-i01",
+                "number": 6,
+                "prompt_zh": "A：你什么时候能出院？\nB：可能两天____，我还需要做几个检查。"
+              },
+              {
+                "id": "hsk3-course-l08-ex12-i02",
+                "number": 7,
+                "prompt_zh": "A：你是不是生病了？\nB：是，我昨天晚上____头疼、发烧，吃完药好多了。"
+              },
+              {
+                "id": "hsk3-course-l08-ex12-i03",
+                "number": 8,
+                "prompt_zh": "A：你的腿可以走路，但是还不能运动。\nB：我知道了，我会____的。"
+              },
+              {
+                "id": "hsk3-course-l08-ex12-i04",
+                "number": 9,
+                "prompt_zh": "A：刘医生，您下个星期来医院吗？\nB：我下个星期一不来，____时间都在。"
+              },
+              {
+                "id": "hsk3-course-l08-ex12-i05",
+                "number": 10,
+                "prompt_zh": "A：你疼了多长时间了？\nB：有时候疼，有时候不疼，____一个月吧。"
+              }
+            ],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 86,
+              "printed_page": 74
+            },
+            "word_bank": [
+              {
+                "label": "A",
+                "hanzi": "注意"
+              },
+              {
+                "label": "B",
+                "hanzi": "突然"
+              },
+              {
+                "label": "C",
+                "hanzi": "差不多"
+              },
+              {
+                "label": "D",
+                "hanzi": "其他"
+              },
+              {
+                "label": "E",
+                "hanzi": "以后"
+              }
+            ]
+          },
+          {
+            "id": "hsk3-course-l08-ex13",
+            "number": 3,
+            "prompt_zh": "用本课新学的词语和语言点描述图片。",
+            "prompt_en": "Describe the pictures using the newly-learned words and language points in this lesson.",
+            "exercise_type": "picture_description",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk3-course-l08-ex13-i01",
+                "number": 1,
+                "prompt_zh": "A：爷爷最近身体不太舒服，昨天晚上发低烧了，如果再____。\nB：别____，你爷爷身体很健康，不会有问题。\nA：他上次去医院已经____，我早就想让他再去检查一下。\nB：那这次让医生给你爷爷好好检查检查。"
+              },
+              {
+                "id": "hsk3-course-l08-ex13-i02",
+                "number": 2,
+                "prompt_zh": "A：您看起来真年轻，有什么____？\nB：我每天____都要锻炼一个小时。\nA：这个习惯太好了，我以后吃完早饭也出来运动。\nB：只锻炼几天没用，你要一直____。"
+              },
+              {
+                "id": "hsk3-course-l08-ex13-i03",
+                "number": 3,
+                "prompt_zh": "A：医生说你____？我去医院接你。\nB：医生说明天。很多病人等着住院呢，不能再____。\nA：你要记住医生的话，____要多休息。\nB：放心吧，我会记住的。"
+              }
+            ],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 86,
+              "printed_page": 74
+            },
+            "visual": {
+              "available": false,
+              "note": "The printed pictures are not bundled."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l08-s24",
+      "type": "classroom_activity",
+      "order": 24,
+      "title": {
+        "zh": "课堂活动",
+        "en": "Classroom Activity"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 87,
+        "printed_page": 75
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "activity_title_zh": "双人活动",
+        "activity_title_en": "Pair Work",
+        "instructions_zh": "两人一组，谈论生病的经历和健康的生活习惯。问答时，注意正确使用离合词、时量补语等语言点。讨论时，可以围绕下面这些问题展开。",
+        "instructions_en": "Work in pairs to talk about the experience of being ill and healthy living habits. When asking and answering, make sure to use language points such as separable words and the complement of duration correctly. You may base your discussion on the following questions.",
+        "items": [
+          {
+            "number": 1,
+            "zh": "你怎么锻炼身体？每周锻炼几次？每次锻炼多长时间？"
+          },
+          {
+            "number": 2,
+            "zh": "你最近生过病吗？去了几次医院？"
+          },
+          {
+            "number": 3,
+            "zh": "如果发高烧，你会怎么做？"
+          },
+          {
+            "number": 4,
+            "zh": "你住过院吗？住了几天？为什么？"
+          },
+          {
+            "number": 5,
+            "zh": "你出院的时候，医生说什么了？"
+          },
+          {
+            "number": 6,
+            "zh": "有人说胖一点儿健康，有人说瘦一点儿好看，你怎么看？"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l08-s25",
+      "type": "other",
+      "order": 25,
+      "title": {
+        "zh": "小语的彩蛋",
+        "en": "Xiaoyu’s Bonus Content"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 87,
+        "printed_page": 75
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "topic_zh": "在中国看病",
+        "topic_en": "Medical Care in China",
+        "video": {
+          "track_indicator": "8-1",
+          "available": false,
+          "asset_uri": null,
+          "note": "The printed page links to a video that is not bundled."
+        }
+      }
+    }
+  ]
+}

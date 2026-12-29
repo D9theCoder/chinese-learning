@@ -15,9 +15,12 @@ import {
   SoundButton,
   usePronunciation,
 } from "@/components/pronunciation/Pronunciation";
+import { StudyAlert } from "@/components/ui/study-alert";
 import { PinyinText } from "@/components/ui/pinyin-text";
 import { LearningTranslation } from "@/components/source/LearningTranslation";
 import { T } from "@/components/ui/T";
+import { sectionAudioOf } from "@/lib/corpus/section-audio";
+import { corpusUrl } from "@/lib/corpus/urls";
 import { useT } from "@/lib/i18n/LanguageProvider";
 import { ExerciseHeading } from "./ExerciseHeading";
 import { exerciseBody, LessonExercise, printedExerciseContent } from "./LessonExercise";
@@ -58,8 +61,8 @@ function collectPrintedHanzi(value: unknown, seen = new Set<string>(), out: stri
 }
 
 /**
- * One speaker button for a listening section: plays the section's printed
- * Hanzi with the device voice. No track number and no explanation box; the
+ * One speaker button for a listening section: plays the textbook recording when
+ * it is mounted, otherwise the section's printed Hanzi with the device voice. No track number and no explanation box; the
  * device-voice attribution lives in the accessible name, the tooltip and
  * Settings. Hidden when no Mandarin voice is available or nothing is printed.
  */
@@ -67,11 +70,30 @@ export function SectionVoiceButton({ section, sectionAudio }: { section: Section
   const t = useT();
   const speech = usePronunciation();
   const controlId = useId();
-  const ownAudio =
-    section.content.audio && typeof section.content.audio === "object" && !Array.isArray(section.content.audio)
-      ? (section.content.audio as SourceObject)
-      : undefined;
-  if (!(ownAudio ?? sectionAudio) || !speech?.state.available) return null;
+  const audio = sectionAudioOf(section.content) ?? sectionAudio;
+  if (!audio || !speech) return null;
+  if (audio.available === true && text(audio.asset_uri)) {
+    const recordingId = recordingIdOf(section);
+    const playing = speech.recording.active === recordingId;
+    const recordingLabel = t(playing ? "Stop the textbook recording" : "Play the textbook recording");
+    return (
+      <Button
+        type="button"
+        variant={playing ? "default" : "ghost"}
+        size="icon"
+        className="flex-none"
+        aria-pressed={playing}
+        aria-label={recordingLabel}
+        title={recordingLabel}
+        data-section-recording=""
+        onClick={() => speech.playRecording(recordingId, corpusUrl.audio(section.id))}
+      >
+        {playing ? <StopIcon aria-hidden="true" /> : <SpeakerIcon aria-hidden="true" />}
+      </Button>
+    );
+  }
+  // Reading an exercise aloud would give its prompts away, so only its recording plays.
+  if (!speech.state.available || section.type === "exercise") return null;
   const combinedHanzi = collectPrintedHanzi(section.content).join(" ");
   if (!combinedHanzi) return null;
   const listenId = `listening:${section.id}:${controlId}`;
@@ -94,10 +116,22 @@ export function SectionVoiceButton({ section, sectionAudio }: { section: Section
   );
 }
 
+const recordingIdOf = (section: Section) => `recording:${section.id}`;
+
+/** Says when this section's own recording could not play. */
+export function SectionRecordingNotice({ section }: { section: Section }) {
+  const t = useT();
+  const recording = usePronunciation()?.recording;
+  return recording?.error && recording.failed === recordingIdOf(section) ? (
+    <StudyAlert variant="error" className="mt-3">
+      {t(recording.error)}
+    </StudyAlert>
+  ) : null;
+}
+
 type Props = {
   section: Section;
   revision: string;
-  lessonNumber?: number;
   sectionAudio?: SourceObject;
   translations?: LearningTranslations;
   learning?: boolean;
@@ -234,6 +268,7 @@ function TextSection({ section, translations, learning }: Props) {
             pronunciation
             presentation={learning ? "learning" : "source"}
             value={section.content.comprehension_questions}
+            field="comprehension_questions"
             translations={translations}
           />
         </>

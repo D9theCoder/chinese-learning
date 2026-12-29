@@ -1,0 +1,2088 @@
+{
+  "schema_version": "1.0.0",
+  "id": "hsk2-course-l04",
+  "book_id": "hsk2-course",
+  "lesson_number": 4,
+  "title": {
+    "zh": "你穿红色的很好看",
+    "en": "You look pretty good in red",
+    "pinyin": "Nǐ chuān hóngsè de hěn hǎokàn"
+  },
+  "source": {
+    "source_id": "hsk2-course-pdf",
+    "pdf_page_start": 45,
+    "pdf_page_end": 52,
+    "printed_page_start": 29,
+    "printed_page_end": 36
+  },
+  "extraction": {
+    "status": "completed",
+    "method": "ai_transcription_from_rendered_pages",
+    "extracted_date": "2026-12-29"
+  },
+  "sections": [
+    {
+      "id": "hsk2-course-l04-s01",
+      "type": "other",
+      "order": 1,
+      "title": {
+        "zh": "目标",
+        "en": "Objectives"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 45,
+        "printed_page": 29
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "objectives": [
+          {
+            "number": 1,
+            "zh": "能听懂并询问过去的经历。",
+            "en": "Be able to understand and ask about past experiences."
+          },
+          {
+            "number": 2,
+            "zh": "能听懂并使用描述的方式指称事物。",
+            "en": "Be able to understand and refer to things through description."
+          },
+          {
+            "number": 3,
+            "zh": "掌握因果复句“因为……，所以……”的用法，能表达事情的原因和结果。",
+            "en": "Master the use of the causal complex sentence “因为……，所以……” to express causes and results of events."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l04-s02",
+      "type": "exercise",
+      "order": 2,
+      "title": {
+        "zh": "热身",
+        "en": "Warm-Up"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 45,
+        "printed_page": 29
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk2-course-l04-ex01",
+            "number": 1,
+            "prompt_zh": "给下面的词语选择对应的图片。",
+            "prompt_en": "Match the words with the pictures.",
+            "exercise_type": "picture_matching",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 45,
+              "printed_page": 29
+            },
+            "visual": {
+              "available": false,
+              "note": "The printed pictures are not bundled."
+            },
+            "word_bank": [
+              {
+                "label": "A",
+                "hanzi": "裤子",
+                "pinyin": "kùzi"
+              },
+              {
+                "label": "B",
+                "hanzi": "书包",
+                "pinyin": "shūbāo"
+              },
+              {
+                "label": "C",
+                "hanzi": "过去",
+                "pinyin": "guòqù"
+              },
+              {
+                "label": "D",
+                "hanzi": "颜色",
+                "pinyin": "yánsè"
+              }
+            ]
+          },
+          {
+            "id": "hsk2-course-l04-ex02",
+            "number": 2,
+            "prompt_zh": "读一读下列词语，圈出自己曾经有过的经历。",
+            "prompt_en": "Read the following words and circle the experiences you have had before.",
+            "exercise_type": "other",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 45,
+              "printed_page": 29
+            },
+            "table": {
+              "columns": [
+                "动词 Verb",
+                "情况1 Option 1",
+                "情况2 Option 2",
+                "情况3 Option 3"
+              ],
+              "rows": [
+                [
+                  "吃",
+                  "包子",
+                  "饺子",
+                  "面条儿"
+                ],
+                [
+                  "喝",
+                  "绿茶（lǜchá, green tea）",
+                  "红茶（hóngchá, black tea）",
+                  "花茶（huāchá, scented tea）"
+                ],
+                [
+                  "去",
+                  "中国",
+                  "法国",
+                  "泰国"
+                ]
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l04-s03",
+      "type": "exercise",
+      "order": 3,
+      "title": {
+        "zh": "课文1",
+        "en": "Text 1"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 46,
+        "printed_page": 30
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk2-course-l04-ex03",
+            "number": 1,
+            "prompt_zh": "听两遍对话，选择正确答案。",
+            "prompt_en": "Listen to the dialogue twice and choose the correct answer.",
+            "exercise_type": "multiple_choice",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk2-course-l04-ex03-i01",
+                "number": 1,
+                "prompt_zh": "王一雪和刘小雪要去哪儿看看？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "商场"
+                  },
+                  {
+                    "label": "B",
+                    "text": "超市"
+                  },
+                  {
+                    "label": "C",
+                    "text": "学校"
+                  }
+                ]
+              },
+              {
+                "id": "hsk2-course-l04-ex03-i02",
+                "number": 2,
+                "prompt_zh": "刘小雪为什么要进去看看？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "想买条裤子"
+                  },
+                  {
+                    "label": "B",
+                    "text": "妈妈让她进去"
+                  },
+                  {
+                    "label": "C",
+                    "text": "想给妈妈买衣服"
+                  }
+                ]
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 46,
+              "printed_page": 30
+            },
+            "audio": {
+              "track_indicator": "4-1",
+              "available": true,
+              "asset_uri": "assets/audio/hsk2-course/lesson-04/4-1.mp3"
+            }
+          }
+        ],
+        "context": {
+          "zh": "在商场门口，王一雪和刘小雪在聊天儿。",
+          "en": "At the entrance of the shopping mall, Wang Yixue and Liu Xiaoxue were chatting."
+        }
+      }
+    },
+    {
+      "id": "hsk2-course-l04-s04",
+      "type": "text",
+      "order": 4,
+      "title": {
+        "zh": "课文1",
+        "en": "Text 1"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 46,
+        "printed_page": 30
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "subtype": "dialogue",
+        "context": {
+          "zh": "在商场门口，王一雪和刘小雪在聊天儿。",
+          "en": "At the entrance of the shopping mall, Wang Yixue and Liu Xiaoxue were chatting."
+        },
+        "track_indicator": "4-1",
+        "audio": {
+          "track_indicator": "4-1",
+          "available": true,
+          "asset_uri": "assets/audio/hsk2-course/lesson-04/4-1.mp3"
+        },
+        "lines": [
+          {
+            "id": "hsk2-course-l04-t001",
+            "speaker": "刘小雪",
+            "hanzi": "妈妈，我们来过这家商场吗？",
+            "pinyin": "Māma, wǒmen láiguo zhè jiā shāngchǎng ma?",
+            "translation": "Mom, have we been to this shopping mall before?",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 46,
+              "printed_page": 30
+            }
+          },
+          {
+            "id": "hsk2-course-l04-t002",
+            "speaker": "王一雪",
+            "hanzi": "没来过，这是新开的。",
+            "pinyin": "Méi láiguo, zhè shì xīn kāi de.",
+            "translation": "No, it just opened recently.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 46,
+              "printed_page": 30
+            }
+          },
+          {
+            "id": "hsk2-course-l04-t003",
+            "speaker": "刘小雪",
+            "hanzi": "我们进去看看吧。",
+            "pinyin": "Wǒmen jìnqù kànkan ba.",
+            "translation": "Let’s go inside and have a look.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 46,
+              "printed_page": 30
+            }
+          },
+          {
+            "id": "hsk2-course-l04-t004",
+            "speaker": "王一雪",
+            "hanzi": "好啊！你想买点儿什么？",
+            "pinyin": "Hǎo a! Nǐ xiǎng mǎi diǎnr shénme?",
+            "translation": "Sure! What do you want to buy?",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 46,
+              "printed_page": 30
+            }
+          },
+          {
+            "id": "hsk2-course-l04-t005",
+            "speaker": "刘小雪",
+            "hanzi": "我想买条裤子。",
+            "pinyin": "Wǒ xiǎng mǎi tiáo kùzi.",
+            "translation": "I want to buy a pair of pants.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 46,
+              "printed_page": 30
+            }
+          },
+          {
+            "id": "hsk2-course-l04-t006",
+            "speaker": "王一雪",
+            "hanzi": "没问题。",
+            "pinyin": "Méi wèntí.",
+            "translation": "No problem.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 46,
+              "printed_page": 30
+            }
+          }
+        ],
+        "comprehension_questions": [
+          {
+            "id": "hsk2-course-l04-q01",
+            "number": 1,
+            "question_zh": "这家商场是新开的吗？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 46,
+              "printed_page": 30
+            }
+          },
+          {
+            "id": "hsk2-course-l04-q02",
+            "number": 2,
+            "question_zh": "王一雪和刘小雪来过这家商场吗？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 46,
+              "printed_page": 30
+            }
+          }
+        ],
+        "comprehension_prompt": {
+          "zh": "分角色朗读对话，读后回答问题。",
+          "en": "Role-play the dialogue and then answer the questions."
+        }
+      }
+    },
+    {
+      "id": "hsk2-course-l04-s05",
+      "type": "vocabulary",
+      "order": 5,
+      "title": {
+        "zh": "生词",
+        "en": "New Words"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 46,
+        "printed_page": 30
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "4-2",
+        "audio": {
+          "track_indicator": "4-2",
+          "available": true,
+          "asset_uri": "assets/audio/hsk2-course/lesson-04/4-2.mp3"
+        },
+        "entries": [
+          {
+            "id": "hsk2-course-l04-v001",
+            "item_number": 1,
+            "hanzi": "过",
+            "pinyin": "guo",
+            "part_of_speech": [
+              "part."
+            ],
+            "definitions": {
+              "en": "used after a verb to indicate a past action or state"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 46,
+              "printed_page": 30
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l04-v002",
+            "item_number": 2,
+            "hanzi": "商场",
+            "pinyin": "shāngchǎng",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "department store"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 46,
+              "printed_page": 30
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l04-v003",
+            "item_number": 3,
+            "hanzi": "进去",
+            "pinyin": "jìnqù",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "go/get in"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 46,
+              "printed_page": 30
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l04-v004",
+            "item_number": 4,
+            "hanzi": "条",
+            "pinyin": "tiáo",
+            "part_of_speech": [
+              "m."
+            ],
+            "definitions": {
+              "en": "measure word for long, narrow, or thin things"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 46,
+              "printed_page": 30
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l04-v005",
+            "item_number": 5,
+            "hanzi": "裤子",
+            "pinyin": "kùzi",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "trousers; pants"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 46,
+              "printed_page": 30
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l04-s06",
+      "type": "grammar",
+      "order": 6,
+      "title": {
+        "zh": "小语讲堂",
+        "en": "Xiaoyu’s Classroom"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 47,
+        "printed_page": 31
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "points": [
+          {
+            "id": "hsk2-course-l04-g01",
+            "number": 1,
+            "topic_zh": "动态助词“过”",
+            "topic_en": "Aspect Particle “过”",
+            "explanation_zh": "动态助词“过”用在动词后面，表示动作曾在过去发生，但未持续到现在。基本结构：主语+动词+过+宾语。否定形式是在动词前面加“没（有）”。例如：\n疑问形式有三种：（1）在句尾加“吗”；（2）在句尾加“没有”；（3）动词+没+动词+过。例如：",
+            "explanation_en": "The aspect particle “过” is used after a verb to indicate that an action occurred in the past but has not continued to the present. Basic structure: Subject+Verb+过+Object. The negative form is constructed by adding “没（有）” before the verb.\nThere are three types of interrogative forms: (1) add “吗” at the end of the sentence; (2) add “没有” at the end of the sentence; and (3) Verb+没+Verb+过. For example:",
+            "examples": [
+              {
+                "id": "hsk2-course-l04-ge01",
+                "number": 1,
+                "hanzi": "她去过中国。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 47,
+                  "printed_page": 31
+                }
+              },
+              {
+                "id": "hsk2-course-l04-ge02",
+                "number": 2,
+                "hanzi": "我吃过饺子，很好吃。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 47,
+                  "printed_page": 31
+                }
+              },
+              {
+                "id": "hsk2-course-l04-ge03",
+                "number": 3,
+                "hanzi": "她没去过中国。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 47,
+                  "printed_page": 31
+                }
+              },
+              {
+                "id": "hsk2-course-l04-ge04",
+                "number": 1,
+                "hanzi": "我们来过这家商场吗？",
+                "pinyin": null,
+                "translation": null,
+                "group": 2,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 47,
+                  "printed_page": 31
+                }
+              },
+              {
+                "id": "hsk2-course-l04-ge05",
+                "number": 2,
+                "hanzi": "陈天中吃过饺子没有？",
+                "pinyin": null,
+                "translation": null,
+                "group": 2,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 47,
+                  "printed_page": 31
+                }
+              },
+              {
+                "id": "hsk2-course-l04-ge06",
+                "number": 3,
+                "hanzi": "你看没看过那个电影？",
+                "pinyin": null,
+                "translation": null,
+                "group": 2,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 47,
+                  "printed_page": 31
+                }
+              }
+            ],
+            "table": null,
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 47,
+              "printed_page": 31
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l04-s07",
+      "type": "exercise",
+      "order": 7,
+      "title": {
+        "zh": "完成对话",
+        "en": "Complete the dialogues"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 47,
+        "printed_page": 31
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk2-course-l04-ex04",
+            "number": 1,
+            "prompt_zh": "完成对话。",
+            "prompt_en": "Complete the dialogues.",
+            "exercise_type": "dialogue_completion",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk2-course-l04-ex04-i01",
+                "number": 1,
+                "prompt_zh": "A：今天晚上我想看个电影。\nB：这个电影不错，____，你也看看吧。"
+              },
+              {
+                "id": "hsk2-course-l04-ex04-i02",
+                "number": 2,
+                "prompt_zh": "A：这家超市的苹果好吃吗？\nB：____，我也不知道。"
+              },
+              {
+                "id": "hsk2-course-l04-ex04-i03",
+                "number": 3,
+                "prompt_zh": "A：____北京没有？\nB：____。"
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 47,
+              "printed_page": 31
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l04-s08",
+      "type": "exercise",
+      "order": 8,
+      "title": {
+        "zh": "课文2",
+        "en": "Text 2"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 47,
+        "printed_page": 31
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk2-course-l04-ex05",
+            "number": 1,
+            "prompt_zh": "听两遍对话，选择正确答案。",
+            "prompt_en": "Listen to the dialogue twice and choose the correct answer.",
+            "exercise_type": "multiple_choice",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk2-course-l04-ex05-i01",
+                "number": 1,
+                "prompt_zh": "刘小雪想买什么？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "白色的衣服"
+                  },
+                  {
+                    "label": "B",
+                    "text": "红色的衣服"
+                  },
+                  {
+                    "label": "C",
+                    "text": "白色的裤子"
+                  }
+                ]
+              },
+              {
+                "id": "hsk2-course-l04-ex05-i02",
+                "number": 2,
+                "prompt_zh": "王一雪让刘小雪试试什么？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "白色的衣服"
+                  },
+                  {
+                    "label": "B",
+                    "text": "红色的衣服"
+                  },
+                  {
+                    "label": "C",
+                    "text": "红色的裤子"
+                  }
+                ]
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 47,
+              "printed_page": 31
+            },
+            "audio": {
+              "track_indicator": "4-3",
+              "available": true,
+              "asset_uri": "assets/audio/hsk2-course/lesson-04/4-3.mp3"
+            }
+          }
+        ],
+        "context": {
+          "zh": "在商场，王一雪和刘小雪在看衣服。",
+          "en": "In the shopping mall, Wang Yixue and Liu Xiaoxue were shopping for clothes."
+        }
+      }
+    },
+    {
+      "id": "hsk2-course-l04-s09",
+      "type": "text",
+      "order": 9,
+      "title": {
+        "zh": "课文2",
+        "en": "Text 2"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 48,
+        "printed_page": 32
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "subtype": "dialogue",
+        "context": {
+          "zh": "在商场，王一雪和刘小雪在看衣服。",
+          "en": "In the shopping mall, Wang Yixue and Liu Xiaoxue were shopping for clothes."
+        },
+        "track_indicator": "4-3",
+        "audio": {
+          "track_indicator": "4-3",
+          "available": true,
+          "asset_uri": "assets/audio/hsk2-course/lesson-04/4-3.mp3"
+        },
+        "lines": [
+          {
+            "id": "hsk2-course-l04-t007",
+            "speaker": "刘小雪",
+            "hanzi": "妈妈，我想买这条白色的裤子。",
+            "pinyin": "Māma, wǒ xiǎng mǎi zhè tiáo báisè de kùzi.",
+            "translation": "Mom, I want to buy this pair of white pants.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 48,
+              "printed_page": 32
+            }
+          },
+          {
+            "id": "hsk2-course-l04-t008",
+            "speaker": "王一雪",
+            "hanzi": "你有很多白色的衣服，为什么还买白色的？",
+            "pinyin": "Nǐ yǒu hěn duō báisè de yīfu, wèi shénme hái mǎi báisè de?",
+            "translation": "You already have lots of white clothes. Why do you want to buy something white again?",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 48,
+              "printed_page": 32
+            }
+          },
+          {
+            "id": "hsk2-course-l04-t009",
+            "speaker": "刘小雪",
+            "hanzi": "因为我喜欢白色啊！",
+            "pinyin": "Yīnwèi wǒ xǐhuan báisè a!",
+            "translation": "Because I like white!",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 48,
+              "printed_page": 32
+            }
+          },
+          {
+            "id": "hsk2-course-l04-t010",
+            "speaker": "王一雪",
+            "hanzi": "我觉得这条白色的不太好看，你试试那条红色的吧。",
+            "pinyin": "Wǒ juéde zhè tiáo báisè de bú tài hǎokàn, nǐ shìshi nà tiáo hóngsè de ba.",
+            "translation": "I don’t think this white one looks very good. Why don’t you try that red one instead?",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 48,
+              "printed_page": 32
+            }
+          },
+          {
+            "id": "hsk2-course-l04-t011",
+            "speaker": "刘小雪",
+            "hanzi": "我没穿过红色的，红色的好看吗？",
+            "pinyin": "Wǒ méi chuānguo hóngsè de, hóngsè de hǎokàn ma?",
+            "translation": "I’ve never worn red before. Do you think red looks good on me?",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 48,
+              "printed_page": 32
+            }
+          },
+          {
+            "id": "hsk2-course-l04-t012",
+            "speaker": "王一雪",
+            "hanzi": "就是因为没穿过，所以要试试啊！",
+            "pinyin": "Jiù shì yīnwèi méi chuānguo, suǒyǐ yào shìshi a!",
+            "translation": "That’s exactly why you should give it a try!",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 48,
+              "printed_page": 32
+            }
+          }
+        ],
+        "comprehension_questions": [
+          {
+            "id": "hsk2-course-l04-q03",
+            "number": 1,
+            "question_zh": "王一雪觉得白色的裤子好看吗？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 48,
+              "printed_page": 32
+            }
+          },
+          {
+            "id": "hsk2-course-l04-q04",
+            "number": 2,
+            "question_zh": "刘小雪穿过红色的裤子吗？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 48,
+              "printed_page": 32
+            }
+          }
+        ],
+        "comprehension_prompt": {
+          "zh": "分角色朗读对话，读后回答问题。",
+          "en": "Role-play the dialogue and then answer the questions."
+        }
+      }
+    },
+    {
+      "id": "hsk2-course-l04-s10",
+      "type": "vocabulary",
+      "order": 10,
+      "title": {
+        "zh": "生词",
+        "en": "New Words"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 48,
+        "printed_page": 32
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "4-4",
+        "audio": {
+          "track_indicator": "4-4",
+          "available": true,
+          "asset_uri": "assets/audio/hsk2-course/lesson-04/4-4.mp3"
+        },
+        "entries": [
+          {
+            "id": "hsk2-course-l04-v006",
+            "item_number": 6,
+            "hanzi": "白色",
+            "pinyin": "báisè",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "white"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 48,
+              "printed_page": 32
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l04-v007",
+            "item_number": 7,
+            "hanzi": "因为",
+            "pinyin": "yīnwèi",
+            "part_of_speech": [
+              "conj."
+            ],
+            "definitions": {
+              "en": "because"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 48,
+              "printed_page": 32
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l04-v008",
+            "item_number": 8,
+            "hanzi": "试",
+            "pinyin": "shì",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "try"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 48,
+              "printed_page": 32
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l04-v009",
+            "item_number": 9,
+            "hanzi": "红色",
+            "pinyin": "hóngsè",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "red"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 48,
+              "printed_page": 32
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l04-v010",
+            "item_number": 10,
+            "hanzi": "所以",
+            "pinyin": "suǒyǐ",
+            "part_of_speech": [
+              "conj."
+            ],
+            "definitions": {
+              "en": "so; therefore"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 48,
+              "printed_page": 32
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l04-s11",
+      "type": "grammar",
+      "order": 11,
+      "title": {
+        "zh": "小语讲堂",
+        "en": "Xiaoyu’s Classroom"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 48,
+        "printed_page": 32
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "points": [
+          {
+            "id": "hsk2-course-l04-g02",
+            "number": 2,
+            "topic_zh": "因果复句“因为……，所以……”",
+            "topic_en": "Causal Complex Sentence “因为……，所以……”",
+            "explanation_zh": "“因为……所以……”构成因果关系复句。“因为”和“所以”可以成对使用，也可以只用其中的一个。例如：",
+            "explanation_en": "The structure “因为……所以……” forms a complex sentence expressing cause and effect. “因为” and “所以” can be used either together as a pair or individually. For example:",
+            "examples": [
+              {
+                "id": "hsk2-course-l04-ge07",
+                "number": 1,
+                "hanzi": "就是因为没穿过，所以要试试啊！",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 49,
+                  "printed_page": 33
+                }
+              },
+              {
+                "id": "hsk2-course-l04-ge08",
+                "number": 2,
+                "hanzi": "因为我生病了，今天没去上班。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 49,
+                  "printed_page": 33
+                }
+              },
+              {
+                "id": "hsk2-course-l04-ge09",
+                "number": 3,
+                "hanzi": "我没去过他家，所以让他来车站接我。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 49,
+                  "printed_page": 33
+                }
+              }
+            ],
+            "table": null,
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 48,
+              "printed_page": 32
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l04-s12",
+      "type": "exercise",
+      "order": 12,
+      "title": {
+        "zh": "完成对话",
+        "en": "Complete the dialogues"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 49,
+        "printed_page": 33
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk2-course-l04-ex06",
+            "number": 1,
+            "prompt_zh": "完成对话。",
+            "prompt_en": "Complete the dialogues.",
+            "exercise_type": "dialogue_completion",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk2-course-l04-ex06-i01",
+                "number": 1,
+                "prompt_zh": "A：你今天回来这么早啊！\nB：____。"
+              },
+              {
+                "id": "hsk2-course-l04-ex06-i02",
+                "number": 2,
+                "prompt_zh": "A：你为什么想去西安旅游？\nB：____。"
+              },
+              {
+                "id": "hsk2-course-l04-ex06-i03",
+                "number": 3,
+                "prompt_zh": "A：天气这么好，你为什么不去外边玩玩？\nB：____。"
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 49,
+              "printed_page": 33
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l04-s13",
+      "type": "exercise",
+      "order": 13,
+      "title": {
+        "zh": "课文3",
+        "en": "Text 3"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 49,
+        "printed_page": 33
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk2-course-l04-ex07",
+            "number": 1,
+            "prompt_zh": "听两遍对话，选择正确答案。",
+            "prompt_en": "Listen to the dialogue twice and choose the correct answer.",
+            "exercise_type": "multiple_choice",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk2-course-l04-ex07-i01",
+                "number": 1,
+                "prompt_zh": "刘小雪想买什么？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "新书"
+                  },
+                  {
+                    "label": "B",
+                    "text": "书包"
+                  },
+                  {
+                    "label": "C",
+                    "text": "衣服"
+                  }
+                ]
+              },
+              {
+                "id": "hsk2-course-l04-ex07-i02",
+                "number": 2,
+                "prompt_zh": "王一雪和刘小雪觉得哪个好看？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "红色的"
+                  },
+                  {
+                    "label": "B",
+                    "text": "绿色的"
+                  },
+                  {
+                    "label": "C",
+                    "text": "黑色的"
+                  }
+                ]
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 49,
+              "printed_page": 33
+            },
+            "audio": {
+              "track_indicator": "4-5",
+              "available": true,
+              "asset_uri": "assets/audio/hsk2-course/lesson-04/4-5.mp3"
+            }
+          }
+        ],
+        "context": {
+          "zh": "在商场，王一雪和刘小雪在看书包。",
+          "en": "In the shopping mall, Wang Yixue and Liu Xiaoxue were shopping for schoolbags."
+        }
+      }
+    },
+    {
+      "id": "hsk2-course-l04-s14",
+      "type": "text",
+      "order": 14,
+      "title": {
+        "zh": "课文3",
+        "en": "Text 3"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 49,
+        "printed_page": 33
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "subtype": "dialogue",
+        "context": {
+          "zh": "在商场，王一雪和刘小雪在看书包。",
+          "en": "In the shopping mall, Wang Yixue and Liu Xiaoxue were shopping for schoolbags."
+        },
+        "track_indicator": "4-5",
+        "audio": {
+          "track_indicator": "4-5",
+          "available": true,
+          "asset_uri": "assets/audio/hsk2-course/lesson-04/4-5.mp3"
+        },
+        "lines": [
+          {
+            "id": "hsk2-course-l04-t013",
+            "speaker": "刘小雪",
+            "hanzi": "妈妈，我想买个新书包。",
+            "pinyin": "Māma, wǒ xiǎng mǎi gè xīn shūbāo.",
+            "translation": "Mom, I want to buy a new schoolbag.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 49,
+              "printed_page": 33
+            }
+          },
+          {
+            "id": "hsk2-course-l04-t014",
+            "speaker": "王一雪",
+            "hanzi": "好，那边卖书包，我们过去看看吧。",
+            "pinyin": "Hǎo, nàbiān mài shūbāo, wǒmen guòqù kànkan ba.",
+            "translation": "Okay. They’re selling schoolbags over there. Let’s go and take a look.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 49,
+              "printed_page": 33
+            }
+          },
+          {
+            "id": "hsk2-course-l04-t015",
+            "speaker": "刘小雪",
+            "hanzi": "这么多漂亮的书包！",
+            "pinyin": "Zhème duō piàoliang de shūbāo!",
+            "translation": "There are so many beautiful ones!",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 49,
+              "printed_page": 33
+            }
+          },
+          {
+            "id": "hsk2-course-l04-t016",
+            "speaker": "王一雪",
+            "hanzi": "红色的、绿色的、黑色的，你想买哪个？",
+            "pinyin": "Hóngsè de, lǜsè de, hēisè de, nǐ xiǎng mǎi nǎge?",
+            "translation": "Red ones, green ones, black ones—which one do you like?",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 49,
+              "printed_page": 33
+            }
+          },
+          {
+            "id": "hsk2-course-l04-t017",
+            "speaker": "刘小雪",
+            "hanzi": "绿色的吧。",
+            "pinyin": "Lǜsè de ba.",
+            "translation": "The green one.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 49,
+              "printed_page": 33
+            }
+          },
+          {
+            "id": "hsk2-course-l04-t018",
+            "speaker": "王一雪",
+            "hanzi": "不错，我也觉得绿色的更好看。",
+            "pinyin": "Búcuò, wǒ yě juéde lǜsè de gèng hǎokàn.",
+            "translation": "Not bad. I think the green one looks better too.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 49,
+              "printed_page": 33
+            }
+          }
+        ],
+        "comprehension_questions": [
+          {
+            "id": "hsk2-course-l04-q05",
+            "number": 1,
+            "question_zh": "商场里的书包怎么样？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 50,
+              "printed_page": 34
+            }
+          },
+          {
+            "id": "hsk2-course-l04-q06",
+            "number": 2,
+            "question_zh": "刘小雪想买哪个书包？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 50,
+              "printed_page": 34
+            }
+          }
+        ],
+        "comprehension_prompt": {
+          "zh": "分角色朗读对话，读后回答问题。",
+          "en": "Role-play the dialogue and then answer the questions."
+        }
+      }
+    },
+    {
+      "id": "hsk2-course-l04-s15",
+      "type": "vocabulary",
+      "order": 15,
+      "title": {
+        "zh": "生词",
+        "en": "New Words"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 50,
+        "printed_page": 34
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "4-6",
+        "audio": {
+          "track_indicator": "4-6",
+          "available": true,
+          "asset_uri": "assets/audio/hsk2-course/lesson-04/4-6.mp3"
+        },
+        "entries": [
+          {
+            "id": "hsk2-course-l04-v011",
+            "item_number": 11,
+            "hanzi": "书包",
+            "pinyin": "shūbāo",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "schoolbag"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 50,
+              "printed_page": 34
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l04-v012",
+            "item_number": 12,
+            "hanzi": "过去",
+            "pinyin": "guòqù",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "pass (by); go over"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 50,
+              "printed_page": 34
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l04-v013",
+            "item_number": 13,
+            "hanzi": "绿色",
+            "pinyin": "lǜsè",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "green"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 50,
+              "printed_page": 34
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l04-v014",
+            "item_number": 14,
+            "hanzi": "黑色",
+            "pinyin": "hēisè",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "black"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 50,
+              "printed_page": 34
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l04-v015",
+            "item_number": 15,
+            "hanzi": "更",
+            "pinyin": "gèng",
+            "part_of_speech": [
+              "adv."
+            ],
+            "definitions": {
+              "en": "more; still/even more"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 50,
+              "printed_page": 34
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l04-s16",
+      "type": "grammar",
+      "order": 16,
+      "title": {
+        "zh": "小语讲堂",
+        "en": "Xiaoyu’s Classroom"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 50,
+        "printed_page": 34
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "points": [
+          {
+            "id": "hsk2-course-l04-g03",
+            "number": 3,
+            "topic_zh": "“的”字短语",
+            "topic_en": "“的” Phrase",
+            "explanation_zh": "结构助词“的”用在名词、代词、动词、形容词等后面，组成“的”字短语，相当于名词性短语。例如：",
+            "explanation_en": "The structural particle “的” is used after nouns, pronouns, verbs, adjectives, etc., to form a “的” phrase, which functions as a noun phrase. For example:",
+            "examples": [
+              {
+                "id": "hsk2-course-l04-ge10",
+                "number": 1,
+                "hanzi": "红色的、绿色的、黑色的，你想买哪个？（=红色的书包、绿色的书包、黑色的书包）",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 50,
+                  "printed_page": 34
+                }
+              },
+              {
+                "id": "hsk2-course-l04-ge11",
+                "number": 2,
+                "hanzi": "这个面包是爸爸买的，妈妈买的在那儿。（=买的面包）",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 50,
+                  "printed_page": 34
+                }
+              },
+              {
+                "id": "hsk2-course-l04-ge12",
+                "number": 3,
+                "hanzi": "这件衣服太贵了，还是买那件便宜的吧。（=便宜的衣服）",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 50,
+                  "printed_page": 34
+                }
+              }
+            ],
+            "table": null,
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 50,
+              "printed_page": 34
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l04-s17",
+      "type": "exercise",
+      "order": 17,
+      "title": {
+        "zh": "完成对话",
+        "en": "Complete the dialogues"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 50,
+        "printed_page": 34
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk2-course-l04-ex08",
+            "number": 1,
+            "prompt_zh": "完成对话。",
+            "prompt_en": "Complete the dialogues.",
+            "exercise_type": "dialogue_completion",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk2-course-l04-ex08-i01",
+                "number": 1,
+                "prompt_zh": "A：你看见我的书了吗？\nB：桌子上那本是____吗？"
+              },
+              {
+                "id": "hsk2-course-l04-ex08-i02",
+                "number": 2,
+                "prompt_zh": "A：小明，来吃个苹果吧。你吃哪个？\nB：我要这个____。"
+              },
+              {
+                "id": "hsk2-course-l04-ex08-i03",
+                "number": 3,
+                "prompt_zh": "A：今天的饭菜是爸爸做的，好吃吗？\nB：好吃，但我更喜欢吃妈妈____。"
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 50,
+              "printed_page": 34
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l04-s18",
+      "type": "exercise",
+      "order": 18,
+      "title": {
+        "zh": "课文4",
+        "en": "Text 4"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 51,
+        "printed_page": 35
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk2-course-l04-ex09",
+            "number": 1,
+            "prompt_zh": "听两遍课文，判断正误。",
+            "prompt_en": "Listen to the text twice and decide if the statements are true or false.",
+            "exercise_type": "true_false",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk2-course-l04-ex09-i01",
+                "number": 1,
+                "prompt_zh": "商场里的东西不便宜。（ ）"
+              },
+              {
+                "id": "hsk2-course-l04-ex09-i02",
+                "number": 2,
+                "prompt_zh": "刘小雪穿红色的裤子很好看。（ ）"
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 51,
+              "printed_page": 35
+            },
+            "audio": {
+              "track_indicator": "4-7",
+              "available": true,
+              "asset_uri": "assets/audio/hsk2-course/lesson-04/4-7.mp3"
+            }
+          }
+        ],
+        "context": {
+          "zh": "在房间，刘小雪在写日记。",
+          "en": "In the room, Liu Xiaoxue was writing in her diary."
+        }
+      }
+    },
+    {
+      "id": "hsk2-course-l04-s19",
+      "type": "text",
+      "order": 19,
+      "title": {
+        "zh": "课文4",
+        "en": "Text 4"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 51,
+        "printed_page": 35
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "subtype": "passage",
+        "context": {
+          "zh": "在房间，刘小雪在写日记。",
+          "en": "In the room, Liu Xiaoxue was writing in her diary."
+        },
+        "track_indicator": "4-7",
+        "audio": {
+          "track_indicator": "4-7",
+          "available": true,
+          "asset_uri": "assets/audio/hsk2-course/lesson-04/4-7.mp3"
+        },
+        "lines": [
+          {
+            "id": "hsk2-course-l04-t019",
+            "speaker": null,
+            "hanzi": "我和妈妈去了一家商场。",
+            "pinyin": "Wǒ hé māma qùle yì jiā shāngchǎng.",
+            "translation": "I went to a shopping mall with my mom.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 51,
+              "printed_page": 35
+            }
+          },
+          {
+            "id": "hsk2-course-l04-t020",
+            "speaker": null,
+            "hanzi": "因为是新开的，所以这几天东西很便宜。",
+            "pinyin": "Yīnwèi shì xīn kāi de, suǒyǐ zhè jǐ tiān dōngxi hěn piányi.",
+            "translation": "Since the mall had just opened, the prices were quite affordable these days.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 51,
+              "printed_page": 35
+            }
+          },
+          {
+            "id": "hsk2-course-l04-t021",
+            "speaker": null,
+            "hanzi": "商场里的衣服颜色很多。",
+            "pinyin": "Shāngchǎng li de yīfu yánsè hěn duō.",
+            "translation": "The clothes there came in many different colors.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 51,
+              "printed_page": 35
+            }
+          },
+          {
+            "id": "hsk2-course-l04-t022",
+            "speaker": null,
+            "hanzi": "我没穿过红色的裤子，妈妈让我试了试，我觉得我穿红色的也很好看。",
+            "pinyin": "Wǒ méi chuānguo hóngsè de kùzi, māma ràng wǒ shìle shì, wǒ juéde wǒ chuān hóngsè de yě hěn hǎokàn.",
+            "translation": "I had never worn red pants before, and my mom encouraged me to give them a try. I thought I looked pretty good in red too.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 51,
+              "printed_page": 35
+            }
+          }
+        ],
+        "comprehension_questions": [
+          {
+            "id": "hsk2-course-l04-q07",
+            "number": 1,
+            "question_zh": "刘小雪和妈妈去了哪里？（ ）",
+            "question_pinyin": null,
+            "options": [
+              {
+                "label": "A",
+                "text": "商场"
+              },
+              {
+                "label": "B",
+                "text": "超市"
+              },
+              {
+                "label": "C",
+                "text": "饭店"
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 51,
+              "printed_page": 35
+            }
+          },
+          {
+            "id": "hsk2-course-l04-q08",
+            "number": 2,
+            "question_zh": "商场里衣服的颜色怎么样？（ ）",
+            "question_pinyin": null,
+            "options": [
+              {
+                "label": "A",
+                "text": "很少"
+              },
+              {
+                "label": "B",
+                "text": "很多"
+              },
+              {
+                "label": "C",
+                "text": "不漂亮"
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 51,
+              "printed_page": 35
+            }
+          }
+        ],
+        "comprehension_prompt": {
+          "zh": "朗读课文，读后选择正确答案。",
+          "en": "Read the text and then choose the correct answer."
+        }
+      }
+    },
+    {
+      "id": "hsk2-course-l04-s20",
+      "type": "vocabulary",
+      "order": 20,
+      "title": {
+        "zh": "生词",
+        "en": "New Words"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 51,
+        "printed_page": 35
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "4-8",
+        "audio": {
+          "track_indicator": "4-8",
+          "available": true,
+          "asset_uri": "assets/audio/hsk2-course/lesson-04/4-8.mp3"
+        },
+        "entries": [
+          {
+            "id": "hsk2-course-l04-v016",
+            "item_number": 16,
+            "hanzi": "颜色",
+            "pinyin": "yánsè",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "color"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 51,
+              "printed_page": 35
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l04-s21",
+      "type": "exercise",
+      "order": 21,
+      "title": {
+        "zh": "综合练习",
+        "en": "Comprehensive Exercises"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 51,
+        "printed_page": 35
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk2-course-l04-ex10",
+            "number": 1,
+            "prompt_zh": "选词填空。",
+            "prompt_en": "Choose the proper words to fill in the blanks.",
+            "exercise_type": "fill_in_the_blank",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk2-course-l04-ex10-i01",
+                "number": 1,
+                "prompt_zh": "我看见老师在教室里，你____找她吧。"
+              },
+              {
+                "id": "hsk2-course-l04-ex10-i02",
+                "number": 2,
+                "prompt_zh": "你已经有一____黑色的裤子了，别买了。"
+              },
+              {
+                "id": "hsk2-course-l04-ex10-i03",
+                "number": 3,
+                "prompt_zh": "我来过这家____，它是今年一月新开的。"
+              },
+              {
+                "id": "hsk2-course-l04-ex10-i04",
+                "number": 4,
+                "prompt_zh": "A：妈妈，你看见我的____了吗？\nB：没看见，你再找找吧。"
+              },
+              {
+                "id": "hsk2-course-l04-ex10-i05",
+                "number": 5,
+                "prompt_zh": "A：你想买件什么____的衣服？\nB：我喜欢绿色，买绿色的吧。"
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 51,
+              "printed_page": 35
+            },
+            "word_bank": [
+              {
+                "label": "A",
+                "hanzi": "进去"
+              },
+              {
+                "label": "B",
+                "hanzi": "书包"
+              },
+              {
+                "label": "C",
+                "hanzi": "颜色"
+              },
+              {
+                "label": "D",
+                "hanzi": "条"
+              },
+              {
+                "label": "E",
+                "hanzi": "商场"
+              }
+            ]
+          },
+          {
+            "id": "hsk2-course-l04-ex11",
+            "number": 2,
+            "prompt_zh": "用本课新学的词语和语言点描述图片。",
+            "prompt_en": "Describe the pictures using the newly-learned words and language points in this lesson.",
+            "exercise_type": "picture_description",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk2-course-l04-ex11-i01",
+                "number": 1,
+                "prompt_zh": "她们____北京。"
+              },
+              {
+                "id": "hsk2-course-l04-ex11-i02",
+                "number": 2,
+                "prompt_zh": "这两个书包，我喜欢____，你呢？"
+              },
+              {
+                "id": "hsk2-course-l04-ex11-i03",
+                "number": 3,
+                "prompt_zh": "____，所以她没去上班。"
+              },
+              {
+                "id": "hsk2-course-l04-ex11-i04",
+                "number": 4,
+                "prompt_zh": "你看，学校就在那儿，____吧。"
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 52,
+              "printed_page": 36
+            },
+            "visual": {
+              "available": false,
+              "note": "The printed pictures are not bundled."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l04-s22",
+      "type": "classroom_activity",
+      "order": 22,
+      "title": {
+        "zh": "课堂活动",
+        "en": "Classroom Activity"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 52,
+        "printed_page": 36
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "activity_title_zh": "角色扮演",
+        "activity_title_en": "Role-Play",
+        "instructions_zh": "两人一组，一人扮演售货员，一人扮演顾客。顾客想买裤子，询问裤子的颜色、大小和价钱，等等。尽可能使用本课所学生词和语法。",
+        "instructions_en": "Work in pairs. One student plays the salesperson and the other plays the customer. The customer wants to buy a pair of pants and asks about the colors, sizes, prices, and other details. Try to use the vocabulary and grammar learned in this lesson as much as possible.",
+        "example": "A：请问，你们有白色的裤子吗？\nB：有，您看看。\n……"
+      }
+    }
+  ]
+}
