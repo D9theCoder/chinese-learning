@@ -31,9 +31,9 @@ test("search submissions avoid server navigation and never refetch the previous 
   const requests: string[] = [];
   page.on("request", (request) => {
     const url = new URL(request.url());
-    // Link prefetches of navigation destinations are not search navigations.
-    const prefetch = request.headers()["next-router-prefetch"] !== undefined;
-    if (url.pathname === "/api/corpus/search" || (url.searchParams.has("_rsc") && !prefetch)) requests.push(url.pathname + url.search);
+    // The tabs load ahead too; a server navigation for a search would carry its term.
+    const navigation = url.searchParams.has("_rsc") && url.searchParams.has("q");
+    if (url.pathname === "/api/corpus/search" || navigation) requests.push(url.pathname + url.search);
   });
   for (const term of ["study", "hello"]) {
     const response = page.waitForResponse((response) => new URL(response.url()).pathname === "/api/corpus/search" && new URL(response.url()).searchParams.get("q") === term);
