@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { db, type SelfRating } from "@/lib/storage/db.client";
+import type { SelfRating } from "@/lib/storage/db.client";
 import { Button } from "@/components/ui/button";
 import { StudyAlert as Alert } from "@/components/ui/study-alert";
 import { LabeledField as Field } from "@/components/ui/labeled-field";
@@ -34,7 +34,7 @@ function SelfRatedForm({
   session: ExerciseAttemptSession;
 }) {
   const t = useT();
-  const { identity, startDraft, markSubmitted } = session;
+  const { identity, startDraft, submit } = session;
   const [answer, setAnswer] = useState(session.latest?.answer ?? "");
   const [rating, setRating] = useState<SelfRating | "">(session.latest?.selfRating ?? "");
   const [notice, setNotice] = useState<Notice>(null);
@@ -68,10 +68,7 @@ function SelfRatedForm({
     // completed attempt and overwrite it with an ungraded record.
     draft.cancel();
     try {
-      await db.exerciseAttempts.put(
-        selfRatedAttempt(definition.id, identity.current, answer.trim() ? { [itemId]: answer } : {}, rating),
-      );
-      markSubmitted();
+      await submit((open) => selfRatedAttempt(definition.id, open, answer.trim() ? { [itemId]: answer } : {}, rating));
       setNotice({ text: t("Saved as self-rated practice. No automatic correctness score was applied."), failed: false });
     } catch {
       setNotice({ text: t("Your practice could not be saved. Keep a copy and check browser storage."), failed: true });

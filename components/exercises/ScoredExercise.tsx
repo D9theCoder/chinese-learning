@@ -2,7 +2,6 @@
 
 import { useMemo, useRef, useState } from "react";
 import { ChecklistIcon, ChevronLeftIcon, ChevronRightIcon, KeyboardIcon, RestartIcon } from "@/components/icons";
-import { db } from "@/lib/storage/db.client";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { ChoiceTile } from "@/components/ui/choice-tile";
@@ -189,7 +188,7 @@ function ScoredForm({
   session: ExerciseAttemptSession;
 }) {
   const t = useT();
-  const { identity, startDraft, markSubmitted } = session;
+  const { identity, startDraft, submit: storeAttempt } = session;
   const initialResponses = useMemo(() => savedResponses(session.latest), [session.latest]);
   const savedScore = useMemo(() => readSavedScore(session.latest, revision), [session.latest, revision]);
   const prompts = useMemo(() => buildPrompts(definition), [definition]);
@@ -282,11 +281,8 @@ function ScoredForm({
     if (!targetScore) return;
     draft.cancel();
     try {
-      await db.exerciseAttempts.put(
-        scoredAttempt(definition.id, identity.current, responsesRef.current, targetScore, revision),
-      );
+      await storeAttempt((open) => scoredAttempt(definition.id, open, responsesRef.current, targetScore, revision));
       recordExerciseMisses(definition.id, missedAnswerTexts(definition, targetScore));
-      markSubmitted();
       setNotice({
         text: `Attempt saved: ${targetScore.earnedPoints} of ${targetScore.maxPoints} points.`,
         failed: false,
