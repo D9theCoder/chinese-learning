@@ -17,6 +17,7 @@
     "ui:ownership:check": "node scripts/check-css-ownership.mjs",
     "ui:check": "npm run ui:registry:check && npm run ui:foundation:check && npm run ui:ownership:check",
     "test": "vitest run",
+    "prove": "python3 scripts/prove-invariants.py",
     "test:e2e": "playwright test",
     "corpus:check": "node scripts/check-corpus.mjs && node scripts/validate-express-content.mjs",
     "express:content": "node scripts/validate-express-content.mjs",

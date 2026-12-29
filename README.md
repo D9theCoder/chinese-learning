@@ -172,6 +172,12 @@ npx playwright install chromium
 npm run test:e2e -- --project=api --project=mobile-chromium
 ```
 
+`npm run test` includes the property tests in `tests/properties/`. The optional
+`npm run prove` proves a few invariants for every input with the Z3 solver;
+`scripts/prove-invariants.py` says how to install it. See
+[docs/invariants.md](docs/invariants.md) for what is proved, what is only tested,
+and which test covers each past bug.
+
 Both `lint` and `build` run `npm run ui:check`: upstream shadcn registry-integrity
 checks plus the AST-based feature-component policy. Feature code must use the
 owned `Button`, `Input`, Radix-backed `Select`, `Textarea`, and dialog/tab/checkbox

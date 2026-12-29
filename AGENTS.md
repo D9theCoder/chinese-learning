@@ -17,7 +17,7 @@ The owner's decisions win. A decision the owner makes in the current conversatio
 - Express world art is painted raster, not hand-drawn SVG (owner decision 2026-11-29): every chapter of every world has its own backdrop, ground, landmark, props and boss in `public/world/painted/<planet>/<rNN>/`, with a shared set per world in `shared/`. PixiJS draws the trails and chapter maps, three.js the lesson backdrops and boss boards, all in the stage canvas (`components/express/world/stage/painted/`). PixiJS shares three.js's WebGL context, so every PixiJS call that touches the GPU (render, resize, unload, destroy) goes through `painted/pixi-host.ts` (`run`, `paint`, `draw`). Prompts, matting and packing live in `scripts/art/h3_colab/`. The star chart's planets stay 3D globes; Ge-chan is a 2D layered anime-chibi puppet (owner decision 2026-11-27) whose structure is written once in `lib/express/world/ge-chan-structure.ts` for both renderers. There is no 3D fallback (the earlier 3D Lantern Haven and `?art=3d` were removed on 2026-11-30): a screen that cannot be painted draws itself flat. Every shipped raster keeps its provenance (generation prompt or source) in a sidecar or the art log.
 - The Express cast is anime cel art (owner decision 2026-11-30). `scripts/art/pack_cel_cast.py` packs it all: Ge-chan's puppet, face atlas and stills, and the A-zhu and Xiao Deng stills, recording each picture's prompt and real model.
 - `.agents/skills/scan-materials/`: project skill that guides an AI through reading a textbook PDF and transcribing it into the corpus JSON (Codex, Antigravity and OpenCode read it here; `.claude/skills/scan-materials` is a symlink for Claude Code). Use it when importing a new book; its `check_book.py` validates one book.
-- `tests/`: unit, component, browser, and Python retrieval checks. `docs/` records implementation and acceptance evidence. Read `PRODUCT.md` and `DESIGN.md` before changing learning flows or visuals.
+- `tests/`: unit, component, property, browser, and Python retrieval checks. `docs/invariants.md` lists what must always hold and which test covers each past bug; the rest of `docs/` records implementation and acceptance evidence. Read `PRODUCT.md` and `DESIGN.md` before changing learning flows or visuals.
 
 ## Build, Test, and Development Commands
 
@@ -27,7 +27,8 @@ Requires Node.js 22.22.2+, Python 3, and Python `jsonschema`.
 - `npm run dev`: serve development on `127.0.0.1:3000`.
 - `npm run build && npm run start`: validate corpus, build with webpack, and serve production. The service worker is enabled in production only; development serves the app without it.
 - `npm run lint` / `npm run typecheck`: run ESLint and strict TypeScript checks.
-- `npm test`: run Vitest unit and component tests.
+- `npm test`: run Vitest unit, component and property tests.
+- `npm run prove`: prove arithmetic and routing invariants with Z3 (install instructions in `scripts/prove-invariants.py`). It stops when the source it models changes: check the model, then update the quoted code.
 - `python3 tests/test_lookup.py`: run Python unittest retrieval checks.
 - `npm run corpus:check`: validate source and reconcile indexes on a temporary copy, then validate the authored Express content (`npm run express:content` runs only that part).
 - `npm run corpus:types` / `npm run hanzi:prepare`: regenerate application types/validators and local stroke assets.
@@ -39,7 +40,7 @@ Match existing two-space indentation, double quotes, and semicolons in TypeScrip
 
 ## Testing Guidelines
 
-Use `*.test.ts` under `tests/unit/`, `*.test.tsx` under `tests/components/` with React Testing Library, and `*.spec.ts` under `tests/e2e/`. No numeric coverage threshold is configured. Cover changed behavior, especially source fidelity, persistence, and learner-record migration. After building, run `npm run test:e2e`; install Playwright Chromium/WebKit and host libraries. Mobile emulation does not establish physical-device acceptance.
+Use `*.test.ts` under `tests/unit/`, `fast-check` properties under `tests/properties/`, `*.test.tsx` under `tests/components/` with React Testing Library, and `*.spec.ts` under `tests/e2e/`. No numeric coverage threshold is configured. Cover changed behavior, especially source fidelity, persistence, and learner-record migration. For every bug fix, add a property that states what the bug broke, see it fail first, and add a line to the ledger in `docs/invariants.md`; `await` every `fc.assert`. After building, run `npm run test:e2e`; install Playwright Chromium/WebKit and host libraries. Mobile emulation does not establish physical-device acceptance.
 
 ## Commit & Pull Request Guidelines
 
