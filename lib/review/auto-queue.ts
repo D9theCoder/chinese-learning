@@ -1,3 +1,4 @@
+import { lessonRank } from "@/lib/corpus/ids";
 import type { ReviewCard } from "@/lib/storage/db.client";
 
 export type QueueCandidateKind = "vocab" | "grammar";
@@ -8,7 +9,8 @@ export type QueueWord = {
   hanzi: string;
   pinyin?: string;
   meaning?: string;
-  lessonNumber: number;
+  /** Canonical lesson ID; lesson numbers repeat between books. */
+  lessonId: string;
   kind?: QueueCandidateKind;
   sectionId?: string;
 };
@@ -23,7 +25,7 @@ export type QueueSignals = {
   /** Characters whose handwriting attempts finished with mistakes. */
   mistakeCharacters: ReadonlySet<string>;
   /** Lessons with at least one studied section. */
-  studiedLessons: ReadonlySet<number>;
+  studiedLessons: ReadonlySet<string>;
   /** Section ids the learner has marked completed (queues grammar points in those sections). */
   studiedSections?: ReadonlySet<string>;
 };
@@ -67,18 +69,18 @@ export type ExerciseMiss = { exerciseId: string; texts: readonly string[] };
 
 /** Maps missed exercise answers onto the same lesson's own vocabulary: a word
  * counts when its Hanzi appears in a missed answer. `lessonOf` resolves an
- * exercise id to its lesson number, or null when the lesson is not loaded. */
+ * exercise id to its lesson id, or null when the lesson is not loaded. */
 export function exerciseMissWordIds(
   misses: readonly ExerciseMiss[],
   words: readonly QueueWord[],
-  lessonOf: (exerciseId: string) => number | null,
+  lessonOf: (exerciseId: string) => string | null,
 ): string[] {
   const ids: string[] = [];
   for (const miss of misses) {
-    const lessonNumber = lessonOf(miss.exerciseId);
-    if (lessonNumber === null) continue;
+    const lessonId = lessonOf(miss.exerciseId);
+    if (lessonId === null) continue;
     for (const word of words) {
-      if ((word.kind ?? "vocab") !== "vocab" || word.lessonNumber !== lessonNumber || !word.hanzi) continue;
+      if ((word.kind ?? "vocab") !== "vocab" || word.lessonId !== lessonId || !word.hanzi) continue;
       if (miss.texts.some((text) => text.includes(word.hanzi))) ids.push(word.id);
     }
   }
@@ -102,7 +104,7 @@ export function rankQueue(words: readonly QueueWord[], signals: QueueSignals, en
     const studiedHit =
       kind === "grammar"
         ? Boolean(word.sectionId && signals.studiedSections?.has(word.sectionId))
-        : signals.studiedLessons.has(word.lessonNumber);
+        : signals.studiedLessons.has(word.lessonId);
     const parts: Record<QueueReason, number> = {
       missed: Math.min(signals.missed[word.id] ?? 0, 3) * weights.missed,
       exerciseMissed: Math.min(exerciseMissCounts[word.id] ?? 0, 3) * weights.exerciseMissed,
@@ -120,7 +122,7 @@ export function rankQueue(words: readonly QueueWord[], signals: QueueSignals, en
     picks.push({ word, score, reason, order });
   });
   return picks
-    .sort((a, b) => b.score - a.score || a.word.lessonNumber - b.word.lessonNumber || a.order - b.order)
+    .sort((a, b) => b.score - a.score || lessonRank(a.word.lessonId) - lessonRank(b.word.lessonId) || a.order - b.order)
     .map(({ word, score, reason }) => ({ word, score, reason }));
 }
 

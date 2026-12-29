@@ -1,3 +1,5 @@
+import { lessonBookIds } from "@/lib/corpus/ids";
+
 /** Top-level app routes. Navigation, resume and return-link rules build on these. */
 export const routes = {
   home: "/",
@@ -15,7 +17,7 @@ export const routes = {
 
 /** Study screens a learner can resume, as one path-matching pattern. */
 export const resumablePathPattern = new RegExp(
-  `^(?:${routes.lessons}/(?:[1-9]|1[0-5])|${routes.express}(?:/[a-zA-Z0-9_-]+)*|${routes.writing}|${routes.review})$`,
+  `^(?:${routes.lessons}/(?:[1-9]|1[0-5]|(?:${lessonBookIds.slice(1).join("|")})-l\\d{2})|${routes.express}(?:/[a-zA-Z0-9_-]+)*|${routes.writing}|${routes.review})$`,
   "u",
 );
 

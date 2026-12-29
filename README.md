@@ -135,8 +135,10 @@ search latency; the first development request may also compile its Next.js route
 
 See [corpus reconciliation](docs/kanban/reference/corpus-reconciliation.md) for source counts,
 missing exercise IDs, and defects preserved for separate review. Structural
-validation does not establish transcription accuracy. No textbook audio, invented
-translations, answer keys, or absent lessons are supplied.
+validation does not establish transcription accuracy. No invented translations or
+absent lessons are supplied. The HSK 2 and HSK 3 recordings are private files in
+`assets/audio/`, outside Git; their word-bank exercises use answers marked as
+AI-suggested, because the books print no key.
 
 ## Generated application assets
 
@@ -284,18 +286,20 @@ chinese-corpus/
 ├── README.md
 ├── manifest.json
 ├── books/
-│   └── dc2-ec1/
-│       ├── book.json
-│       ├── lessons/
-│       │   ├── l01.json
-│       │   ├── l02.json
-│       │   ├── ...
-│       │   └── l15.json
-│       ├── appendices/
-│       │   └── language-points-01-partial.json
-│       └── assets/
-│           ├── illustrations/
-│           └── character-writing/
+│   ├── dc2-ec1/
+│   │   ├── book.json
+│   │   ├── lessons/
+│   │   │   ├── l01.json
+│   │   │   ├── l02.json
+│   │   │   ├── ...
+│   │   │   └── l15.json
+│   │   ├── appendices/
+│   │   │   └── language-points-01-partial.json
+│   │   └── assets/
+│   │       ├── illustrations/
+│   │       └── character-writing/
+│   ├── hsk2-course/                 # 15 lessons, appendices, audio map
+│   └── hsk3-course/                 # 18 lessons, appendices, audio map
 ├── schemas/
 │   ├── manifest.schema.json
 │   ├── book.schema.json

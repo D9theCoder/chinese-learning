@@ -7,7 +7,7 @@ import { clearSourceCache } from "@/lib/storage/source-cache";
 
 const body = JSON.stringify({
   corpus_revision: "a".repeat(64),
-  data: [{ id: "s1", hanzi: "我是学生。", lesson_number: 3 }],
+  data: [{ id: "s1", hanzi: "我是学生。", lesson_id: "dc2-ec1-l03" }],
 });
 const online = () => vi.stubGlobal("fetch", vi.fn(async () => new Response(body)));
 
@@ -18,7 +18,7 @@ afterEach(async () => {
 });
 
 describe("vocabulary examples", () => {
-  const examples = () => <VocabularyExamples hanzi="学生" lessonNumber={3} pronunciation={false} />;
+  const examples = () => <VocabularyExamples hanzi="学生" lessonId="dc2-ec1-l03" pronunciation={false} />;
 
   it("draws a word it already looked up in its first render", async () => {
     online();
@@ -31,10 +31,10 @@ describe("vocabulary examples", () => {
 
   it("looks a word up as it is pressed and reports its count on arrival", async () => {
     online();
-    prefetchExamples("学生", 3);
+    prefetchExamples("学生", "dc2-ec1-l03");
     await vi.waitFor(() => expect(fetch).toHaveBeenCalledTimes(1));
     const onCount = vi.fn();
-    render(<VocabularyExamples hanzi="学生" lessonNumber={3} pronunciation={false} onCount={onCount} />);
+    render(<VocabularyExamples hanzi="学生" lessonId="dc2-ec1-l03" pronunciation={false} onCount={onCount} />);
     await screen.findByText("我是学生。");
     expect(onCount).toHaveBeenLastCalledWith(1);
   });

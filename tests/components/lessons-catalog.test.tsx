@@ -68,6 +68,17 @@ describe("buildLessonLevels", () => {
     ]);
   });
 
+  it("lists the lessons of a textbook whose planet is not published yet", () => {
+    const levels = buildLessonLevels([
+      { id: "dc2-ec1", title: { en: "Book 1" }, lessons: bookLessons },
+      { id: "hsk2-course", title: { en: "Book 2" }, lessons: [makeLesson("hsk2-course-l01", 1, "谢谢", "Thanks")] },
+    ]);
+    expect(levels.slice(0, 3).map((level) => level.status)).toEqual(["published", "published", "locked"]);
+    render(<LessonCatalog levels={levels} />);
+    const second = screen.getByRole("region", { name: "HSK 2" });
+    expect(within(second).getByRole("link", { name: /Lesson 1.*Thanks/ }).getAttribute("href")).toBe("/lessons/hsk2-course-l01");
+  });
+
   it("publishes a fixture HSK 2 book when configured without code changes", () => {
     const configs: PlanetConfig[] = [
       { id: "hsk-2", hskLevel: 2, title: "Two", status: "published", bookIds: ["fx-2"], artId: "p2" },
@@ -125,13 +136,13 @@ describe("LessonsHero and LessonCatalog with HSK grouping", () => {
     );
 
     expect(screen.getByText(/HSK 1 · Developing Chinese \(2nd Edition\) Elementary Comprehensive Course 1/)).toBeTruthy();
-    const resumeLink = await screen.findByRole("link", { name: "Continue Lesson 1" });
+    const resumeLink = await screen.findByRole("link", { name: "Continue HSK 1 · Lesson 1" });
     expect(resumeLink.getAttribute("href")).toBe("/lessons/1?resume=1");
 
     const hsk1Section = screen.getByRole("region", { name: "HSK 1" });
     expect(within(hsk1Section).getByRole("link", { name: /Lesson 1.*Hello/ }).getAttribute("href")).toBe("/lessons/1");
     expect(await within(hsk1Section).findByText("1 section studied")).toBeTruthy();
-    expect(within(hsk1Section).getByRole("heading", { name: "Language points" })).toBeTruthy();
+    expect(within(hsk1Section).getByRole("heading", { name: "Appendices" })).toBeTruthy();
 
     expect(screen.queryByRole("link", { name: /HSK 2/ })).toBeNull();
     expect(screen.queryByRole("button", { name: /HSK 2/ })).toBeNull();

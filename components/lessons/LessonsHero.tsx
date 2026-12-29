@@ -10,6 +10,8 @@ import { NightPanel } from "@/components/ui/night-panel";
 import { Button } from "@/components/ui/button";
 import { useT } from "@/lib/i18n/LanguageProvider";
 import { T } from "@/components/ui/T";
+import { lessonPath } from "@/lib/corpus/ids";
+import { lessonLabel } from "@/lib/lessons/books";
 
 const statClass = "text-(length:--type-title-compact) text-gold tabular-nums";
 
@@ -86,8 +88,8 @@ export function LessonsHero({ lessons, levels }: LessonsHeroProps) {
           size="lg"
           className="flex-none max-[520px]:w-full max-[520px]:justify-between!"
         >
-          <Link href={`/lessons/${target.lesson_number}${resume ? "?resume=1" : ""}`}>
-            {t(resume ? "Continue Lesson {number}" : "Start Lesson {number}", { number: target.lesson_number })}
+          <Link href={`${lessonPath(target.id)}${resume ? "?resume=1" : ""}`}>
+            {t(resume ? "Continue {lesson}" : "Start {lesson}", { lesson: lessonLabel(t, target.id) })}
             <Icon name="arrow" />
           </Link>
         </Button>

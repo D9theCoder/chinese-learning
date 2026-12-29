@@ -1,0 +1,2020 @@
+{
+  "schema_version": "1.0.0",
+  "id": "hsk2-course-l13",
+  "book_id": "hsk2-course",
+  "lesson_number": 13,
+  "title": {
+    "zh": "我们爱上中文课",
+    "en": "We love attending Chinese class",
+    "pinyin": "Wǒmen ài shàng Zhōngwén kè"
+  },
+  "source": {
+    "source_id": "hsk2-course-pdf",
+    "pdf_page_start": 128,
+    "pdf_page_end": 136,
+    "printed_page_start": 112,
+    "printed_page_end": 120
+  },
+  "extraction": {
+    "status": "completed",
+    "method": "ai_transcription_from_rendered_pages",
+    "extracted_date": "2026-12-29"
+  },
+  "sections": [
+    {
+      "id": "hsk2-course-l13-s01",
+      "type": "other",
+      "order": 1,
+      "title": {
+        "zh": "目标",
+        "en": "Objectives"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 128,
+        "printed_page": 112
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "objectives": [
+          {
+            "number": 1,
+            "zh": "能听懂并使用比较句说明事物之间的具体差别。",
+            "en": "Be able to understand and use comparative sentences to explain specific differences between things."
+          },
+          {
+            "number": 2,
+            "zh": "能听懂并使用比较句说明事物之间的差别很小。",
+            "en": "Be able to understand and use comparative sentences to explain the slight differences between things."
+          },
+          {
+            "number": 3,
+            "zh": "掌握双宾语句的用法，能表达给予的意思。",
+            "en": "Master the use of double-object sentences to express meanings such as giving."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l13-s02",
+      "type": "exercise",
+      "order": 2,
+      "title": {
+        "zh": "热身",
+        "en": "Warm-Up"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 128,
+        "printed_page": 112
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk2-course-l13-ex01",
+            "number": 1,
+            "prompt_zh": "给下面的词语选择对应的图片。",
+            "prompt_en": "Match the words with the pictures.",
+            "exercise_type": "picture_matching",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 128,
+              "printed_page": 112
+            },
+            "visual": {
+              "available": false,
+              "note": "The printed pictures are not bundled."
+            },
+            "word_bank": [
+              {
+                "label": "A",
+                "hanzi": "教",
+                "pinyin": "jiāo"
+              },
+              {
+                "label": "B",
+                "hanzi": "花",
+                "pinyin": "huā"
+              },
+              {
+                "label": "C",
+                "hanzi": "新年",
+                "pinyin": "xīnnián"
+              },
+              {
+                "label": "D",
+                "hanzi": "希望",
+                "pinyin": "xīwàng"
+              },
+              {
+                "label": "E",
+                "hanzi": "告诉",
+                "pinyin": "gàosu"
+              },
+              {
+                "label": "F",
+                "hanzi": "洗手间",
+                "pinyin": "xǐshǒujiān"
+              }
+            ]
+          },
+          {
+            "id": "hsk2-course-l13-ex02",
+            "number": 2,
+            "prompt_zh": "说一说下面每组词语的差别。",
+            "prompt_en": "Talk about the differences between each group of words below.",
+            "exercise_type": "speaking",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk2-course-l13-ex02-i01",
+                "number": 1,
+                "prompt_zh": "上楼/楼上"
+              },
+              {
+                "id": "hsk2-course-l13-ex02-i02",
+                "number": 2,
+                "prompt_zh": "下楼/楼下"
+              },
+              {
+                "id": "hsk2-course-l13-ex02-i03",
+                "number": 3,
+                "prompt_zh": "上网/网上"
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 128,
+              "printed_page": 112
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l13-s03",
+      "type": "exercise",
+      "order": 3,
+      "title": {
+        "zh": "课文1",
+        "en": "Text 1"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 129,
+        "printed_page": 113
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk2-course-l13-ex03",
+            "number": 1,
+            "prompt_zh": "听两遍对话，选择正确答案。",
+            "prompt_en": "Listen to the dialogue twice and choose the correct answer.",
+            "exercise_type": "multiple_choice",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk2-course-l13-ex03-i01",
+                "number": 1,
+                "prompt_zh": "同学们想送给王老师什么？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "花"
+                  },
+                  {
+                    "label": "B",
+                    "text": "衣服"
+                  },
+                  {
+                    "label": "C",
+                    "text": "中文书"
+                  }
+                ]
+              },
+              {
+                "id": "hsk2-course-l13-ex03-i02",
+                "number": 2,
+                "prompt_zh": "同学们今天要去哪儿看看？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "教室"
+                  },
+                  {
+                    "label": "B",
+                    "text": "花店"
+                  },
+                  {
+                    "label": "C",
+                    "text": "商店"
+                  }
+                ]
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 129,
+              "printed_page": 113
+            },
+            "audio": {
+              "track_indicator": "13-1",
+              "available": true,
+              "asset_uri": "assets/audio/hsk2-course/lesson-13/13-1.mp3"
+            }
+          }
+        ],
+        "context": {
+          "zh": "在教室，白家月和陈天中在聊天儿。",
+          "en": "In the classroom, Bai Jiayue and Chen Tianzhong were chatting."
+        }
+      }
+    },
+    {
+      "id": "hsk2-course-l13-s04",
+      "type": "text",
+      "order": 4,
+      "title": {
+        "zh": "课文1",
+        "en": "Text 1"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 129,
+        "printed_page": 113
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "subtype": "dialogue",
+        "context": {
+          "zh": "在教室，白家月和陈天中在聊天儿。",
+          "en": "In the classroom, Bai Jiayue and Chen Tianzhong were chatting."
+        },
+        "track_indicator": "13-1",
+        "audio": {
+          "track_indicator": "13-1",
+          "available": true,
+          "asset_uri": "assets/audio/hsk2-course/lesson-13/13-1.mp3"
+        },
+        "lines": [
+          {
+            "id": "hsk2-course-l13-t001",
+            "speaker": "白家月",
+            "hanzi": "时间过得真快啊！新年就要到了。",
+            "pinyin": "Shíjiān guò de zhēn kuài a! Xīnnián jiù yào dào le.",
+            "translation": "Time flies! The New Year is almost here.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 129,
+              "printed_page": 113
+            }
+          },
+          {
+            "id": "hsk2-course-l13-t002",
+            "speaker": "陈天中",
+            "hanzi": "这一年王老师教我们中文，每天工作都很累。",
+            "pinyin": "Zhè yì nián Wáng lǎoshī jiāo wǒmen Zhōngwén, měi tiān gōngzuò dōu hěn lèi.",
+            "translation": "This year, Ms. Wang has been teaching us Chinese, and she works so hard every day.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 129,
+              "printed_page": 113
+            }
+          },
+          {
+            "id": "hsk2-course-l13-t003",
+            "speaker": "白家月",
+            "hanzi": "是啊，她教得很好。因为她，我们都非常爱上中文课。",
+            "pinyin": "Shì a, tā jiāo de hěn hǎo. Yīnwèi tā, wǒmen dōu fēicháng ài shàng Zhōngwén kè.",
+            "translation": "Yes, she teaches very well. Because of her, we all love attending Chinese class.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 129,
+              "printed_page": 113
+            }
+          },
+          {
+            "id": "hsk2-course-l13-t004",
+            "speaker": "陈天中",
+            "hanzi": "我们给她准备个新年礼物吧。你觉得送给她什么好呢？",
+            "pinyin": "Wǒmen gěi tā zhǔnbèi gè xīnnián lǐwù ba. Nǐ juéde sòng gěi tā shénme hǎo ne?",
+            "translation": "Let’s prepare a New Year’s gift for her. What do you think we can present to her?",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 129,
+              "printed_page": 113
+            }
+          },
+          {
+            "id": "hsk2-course-l13-t005",
+            "speaker": "白家月",
+            "hanzi": "王老师喜欢花，就送给她花吧。",
+            "pinyin": "Wáng lǎoshī xǐhuan huā, jiù sòng gěi tā huā ba.",
+            "translation": "Ms. Wang likes flowers. I think we can give her flowers.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 129,
+              "printed_page": 113
+            }
+          },
+          {
+            "id": "hsk2-course-l13-t006",
+            "speaker": "陈天中",
+            "hanzi": "那我们去花店看看，现在买花的人多，希望花店还有漂亮的花。",
+            "pinyin": "Nà wǒmen qù huādiàn kànkan, xiànzài mǎi huā de rén duō, xīwàng huādiàn hái yǒu piàoliang de huā.",
+            "translation": "Then let’s go to the flower shop; there are many people buying flowers now. I hope there are still some beautiful flowers in the shop.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 129,
+              "printed_page": 113
+            }
+          }
+        ],
+        "comprehension_questions": [
+          {
+            "id": "hsk2-course-l13-q01",
+            "number": 1,
+            "question_zh": "同学们为什么爱上中文课？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 130,
+              "printed_page": 114
+            }
+          },
+          {
+            "id": "hsk2-course-l13-q02",
+            "number": 2,
+            "question_zh": "陈天中希望花店现在还有什么？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 130,
+              "printed_page": 114
+            }
+          }
+        ],
+        "comprehension_prompt": {
+          "zh": "分角色朗读对话，读后回答问题。",
+          "en": "Role-play the dialogue and then answer the questions."
+        }
+      }
+    },
+    {
+      "id": "hsk2-course-l13-s05",
+      "type": "vocabulary",
+      "order": 5,
+      "title": {
+        "zh": "生词",
+        "en": "New Words"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 129,
+        "printed_page": 113
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "13-2",
+        "audio": {
+          "track_indicator": "13-2",
+          "available": true,
+          "asset_uri": "assets/audio/hsk2-course/lesson-13/13-2.mp3"
+        },
+        "entries": [
+          {
+            "id": "hsk2-course-l13-v001",
+            "item_number": 1,
+            "hanzi": "新年",
+            "pinyin": "xīnnián",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "New Year"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 129,
+              "printed_page": 113
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l13-v002",
+            "item_number": 2,
+            "hanzi": "教",
+            "pinyin": "jiāo",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "teach"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 129,
+              "printed_page": 113
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l13-v003",
+            "item_number": 3,
+            "hanzi": "花",
+            "pinyin": "huā",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "flower"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 129,
+              "printed_page": 113
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l13-v004",
+            "item_number": 4,
+            "hanzi": "希望",
+            "pinyin": "xīwàng",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "hope; wish"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 129,
+              "printed_page": 113
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l13-s06",
+      "type": "grammar",
+      "order": 6,
+      "title": {
+        "zh": "小语讲堂",
+        "en": "Xiaoyu’s Classroom"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 130,
+        "printed_page": 114
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "points": [
+          {
+            "id": "hsk2-course-l13-g01",
+            "number": 1,
+            "topic_zh": "双宾语句（2）",
+            "topic_en": "Double-Object Sentences (2)",
+            "explanation_zh": "双宾语句是一个动词带两个宾语的句子，一般前一个宾语指人，后一个宾语指事物。本课学习动词“拿、送、卖”加“给”构成的双宾语句。例如：",
+            "explanation_en": "A double-object sentence is a sentence in which a verb takes two objects. Generally, the first object refers to a person, while the second object refers to a thing. In this lesson, we will learn double-object sentences formed with the verbs “拿”, “送”, and “卖” combined with “给”. For example:",
+            "examples": [
+              {
+                "id": "hsk2-course-l13-ge01",
+                "number": 1,
+                "hanzi": "王老师喜欢花，就送给她花吧。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 130,
+                  "printed_page": 114
+                }
+              },
+              {
+                "id": "hsk2-course-l13-ge02",
+                "number": 2,
+                "hanzi": "她拿给我一杯水。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 130,
+                  "printed_page": 114
+                }
+              },
+              {
+                "id": "hsk2-course-l13-ge03",
+                "number": 3,
+                "hanzi": "他卖给我一本中文书。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 130,
+                  "printed_page": 114
+                }
+              }
+            ],
+            "table": null,
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 130,
+              "printed_page": 114
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l13-s07",
+      "type": "exercise",
+      "order": 7,
+      "title": {
+        "zh": "完成对话",
+        "en": "Complete the dialogues"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 130,
+        "printed_page": 114
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk2-course-l13-ex04",
+            "number": 1,
+            "prompt_zh": "完成对话。",
+            "prompt_en": "Complete the dialogues.",
+            "exercise_type": "dialogue_completion",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk2-course-l13-ex04-i01",
+                "number": 1,
+                "prompt_zh": "A：我想送给____，她会喜欢吗？\nB：没问题，她的爱好就是读书。"
+              },
+              {
+                "id": "hsk2-course-l13-ex04-i02",
+                "number": 2,
+                "prompt_zh": "A：昨天过生日，爸爸送____。\nB：我看看。这个手机很好啊！"
+              },
+              {
+                "id": "hsk2-course-l13-ex04-i03",
+                "number": 3,
+                "prompt_zh": "A：小雪，你爸爸回来了吗？\nB：回来了，他还拿____。"
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 130,
+              "printed_page": 114
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l13-s08",
+      "type": "exercise",
+      "order": 8,
+      "title": {
+        "zh": "课文2",
+        "en": "Text 2"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 130,
+        "printed_page": 114
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk2-course-l13-ex05",
+            "number": 1,
+            "prompt_zh": "听两遍对话，选择正确答案。",
+            "prompt_en": "Listen to the dialogue twice and choose the correct answer.",
+            "exercise_type": "multiple_choice",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk2-course-l13-ex05-i01",
+                "number": 1,
+                "prompt_zh": "今天的词比昨天多多少？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "四个"
+                  },
+                  {
+                    "label": "B",
+                    "text": "七个"
+                  },
+                  {
+                    "label": "C",
+                    "text": "十个"
+                  }
+                ]
+              },
+              {
+                "id": "hsk2-course-l13-ex05-i02",
+                "number": 2,
+                "prompt_zh": "同学们写错了哪个字？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "口"
+                  },
+                  {
+                    "label": "B",
+                    "text": "日"
+                  },
+                  {
+                    "label": "C",
+                    "text": "间"
+                  }
+                ]
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 130,
+              "printed_page": 114
+            },
+            "audio": {
+              "track_indicator": "13-3",
+              "available": true,
+              "asset_uri": "assets/audio/hsk2-course/lesson-13/13-3.mp3"
+            }
+          }
+        ],
+        "context": {
+          "zh": "在教室，王一飞在上课。",
+          "en": "In the classroom, Wang Yifei was teaching."
+        }
+      }
+    },
+    {
+      "id": "hsk2-course-l13-s09",
+      "type": "text",
+      "order": 9,
+      "title": {
+        "zh": "课文2",
+        "en": "Text 2"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 131,
+        "printed_page": 115
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "subtype": "dialogue",
+        "context": {
+          "zh": "在教室，王一飞在上课。",
+          "en": "In the classroom, Wang Yifei was teaching."
+        },
+        "track_indicator": "13-3",
+        "audio": {
+          "track_indicator": "13-3",
+          "available": true,
+          "asset_uri": "assets/audio/hsk2-course/lesson-13/13-3.mp3"
+        },
+        "lines": [
+          {
+            "id": "hsk2-course-l13-t007",
+            "speaker": "白家月",
+            "hanzi": "王老师，今天的词比昨天多了十个。",
+            "pinyin": "Wáng lǎoshī, jīntiān de cí bǐ zuótiān duōle shí gè.",
+            "translation": "Ms. Wang, today’s vocabulary has ten more words than yesterday’s.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 131,
+              "printed_page": 115
+            }
+          },
+          {
+            "id": "hsk2-course-l13-t008",
+            "speaker": "王一飞",
+            "hanzi": "是啊！你们都学会了吗？",
+            "pinyin": "Shì a! Nǐmen dōu xuéhuìle ma?",
+            "translation": "Yes! Have you all learned them?",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 131,
+              "printed_page": 115
+            }
+          },
+          {
+            "id": "hsk2-course-l13-t009",
+            "speaker": "安妮",
+            "hanzi": "学会了，没有问题。",
+            "pinyin": "Xuéhuì le, méiyǒu wèntí.",
+            "translation": "We’ve learned them. No problem.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 131,
+              "printed_page": 115
+            }
+          },
+          {
+            "id": "hsk2-course-l13-t010",
+            "speaker": "王一飞",
+            "hanzi": "好。现在我来说，你们在本子上面写。",
+            "pinyin": "Hǎo. Xiànzài wǒ lái shuō, nǐmen zài běnzi shàngmiàn xiě.",
+            "translation": "Good. Now I’ll say them, and you write them down in your notebooks.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 131,
+              "printed_page": 115
+            }
+          },
+          {
+            "id": "hsk2-course-l13-t011",
+            "speaker": null,
+            "hanzi": "……",
+            "pinyin": null,
+            "translation": "…",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 131,
+              "printed_page": 115
+            }
+          },
+          {
+            "id": "hsk2-course-l13-t012",
+            "speaker": "王一飞",
+            "hanzi": "同学们，“洗手间”的“间”字写错了，它的里面是“日”，不是“口”。",
+            "pinyin": "Tóngxuémen, “xǐshǒujiān” de “jiān” zì xiěcuò le, tā de lǐmiàn shì “rì”, bú shì “kǒu”.",
+            "translation": "Class, the character “间” in “洗手间” is wrong. The part inside is “日”, not “口”.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 131,
+              "printed_page": 115
+            }
+          },
+          {
+            "id": "hsk2-course-l13-t013",
+            "speaker": "白家月",
+            "hanzi": "“日”比“口”多一笔，写“口”就是“问题”的“问”了。",
+            "pinyin": "“Rì” bǐ “kǒu” duō yì bǐ, xiě “kǒu” jiù shì “wèntí” de “wèn” le.",
+            "translation": "“日” has one more stroke than “口”. Writing “口” turns it into the “问” in “问题”.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 131,
+              "printed_page": 115
+            }
+          },
+          {
+            "id": "hsk2-course-l13-t014",
+            "speaker": "王一飞",
+            "hanzi": "没错，你说得很对。",
+            "pinyin": "Méi cuò, nǐ shuō de hěn duì.",
+            "translation": "Yes, you are right.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 131,
+              "printed_page": 115
+            }
+          }
+        ],
+        "comprehension_questions": [
+          {
+            "id": "hsk2-course-l13-q03",
+            "number": 1,
+            "question_zh": "王老师让同学们在哪儿写字？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 131,
+              "printed_page": 115
+            }
+          },
+          {
+            "id": "hsk2-course-l13-q04",
+            "number": 2,
+            "question_zh": "“间”比“问”多几笔？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 131,
+              "printed_page": 115
+            }
+          }
+        ],
+        "comprehension_prompt": {
+          "zh": "分角色朗读对话，读后回答问题。",
+          "en": "Role-play the dialogue and then answer the questions."
+        }
+      }
+    },
+    {
+      "id": "hsk2-course-l13-s10",
+      "type": "vocabulary",
+      "order": 10,
+      "title": {
+        "zh": "生词",
+        "en": "New Words"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 131,
+        "printed_page": 115
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "13-4",
+        "audio": {
+          "track_indicator": "13-4",
+          "available": true,
+          "asset_uri": "assets/audio/hsk2-course/lesson-13/13-4.mp3"
+        },
+        "entries": [
+          {
+            "id": "hsk2-course-l13-v005",
+            "item_number": 5,
+            "hanzi": "上面",
+            "pinyin": "shàngmiàn",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "surface of an object"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 131,
+              "printed_page": 115
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l13-v006",
+            "item_number": 6,
+            "hanzi": "洗手间",
+            "pinyin": "xǐshǒujiān",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "washroom; restroom"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 131,
+              "printed_page": 115
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l13-v007",
+            "item_number": 7,
+            "hanzi": "里面",
+            "pinyin": "lǐmiàn",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "inside"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 131,
+              "printed_page": 115
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l13-v008",
+            "item_number": 8,
+            "hanzi": "笔",
+            "pinyin": "bǐ",
+            "part_of_speech": [
+              "m."
+            ],
+            "definitions": {
+              "en": "stroke"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 131,
+              "printed_page": 115
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l13-s11",
+      "type": "grammar",
+      "order": 11,
+      "title": {
+        "zh": "小语讲堂",
+        "en": "Xiaoyu’s Classroom"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 132,
+        "printed_page": 116
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "points": [
+          {
+            "id": "hsk2-course-l13-g02",
+            "number": 2,
+            "topic_zh": "比较句（7）",
+            "topic_en": "Comparative Sentences (7)",
+            "explanation_zh": "用“比”表示的比较句中，数量短语放在形容词后面，表示具体差别。基本结构：A比B+形容词+数量短语。例如：",
+            "explanation_en": "In comparative sentences using “比”, numeral-measure word phrases are placed after the adjective to indicate the specific difference. Basic structure: A比B+Adjective+Numeral-Measure Word Phrase. For example:",
+            "examples": [
+              {
+                "id": "hsk2-course-l13-ge04",
+                "number": 1,
+                "hanzi": "今天的词比昨天多了十个。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 132,
+                  "printed_page": 116
+                }
+              },
+              {
+                "id": "hsk2-course-l13-ge05",
+                "number": 2,
+                "hanzi": "姐姐比我大三岁。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 132,
+                  "printed_page": 116
+                }
+              },
+              {
+                "id": "hsk2-course-l13-ge06",
+                "number": 3,
+                "hanzi": "坐飞机比坐火车快五个多小时。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 132,
+                  "printed_page": 116
+                }
+              }
+            ],
+            "table": null,
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 132,
+              "printed_page": 116
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l13-s12",
+      "type": "exercise",
+      "order": 12,
+      "title": {
+        "zh": "完成对话",
+        "en": "Complete the dialogues"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 132,
+        "printed_page": 116
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk2-course-l13-ex06",
+            "number": 1,
+            "prompt_zh": "完成对话。",
+            "prompt_en": "Complete the dialogues.",
+            "exercise_type": "dialogue_completion",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk2-course-l13-ex06-i01",
+                "number": 1,
+                "prompt_zh": "A：今天你是几点起床的？\nB：七点半，比昨天早____。"
+              },
+              {
+                "id": "hsk2-course-l13-ex06-i02",
+                "number": 2,
+                "prompt_zh": "A：这一课的汉字真多啊！\nB：是啊，比第十课多____。"
+              },
+              {
+                "id": "hsk2-course-l13-ex06-i03",
+                "number": 3,
+                "prompt_zh": "A：你比弟弟大几岁？\nB：____。"
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 132,
+              "printed_page": 116
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l13-s13",
+      "type": "exercise",
+      "order": 13,
+      "title": {
+        "zh": "课文3",
+        "en": "Text 3"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 132,
+        "printed_page": 116
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk2-course-l13-ex07",
+            "number": 1,
+            "prompt_zh": "听两遍对话，选择正确答案。",
+            "prompt_en": "Listen to the dialogue twice and choose the correct answer.",
+            "exercise_type": "multiple_choice",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk2-course-l13-ex07-i01",
+                "number": 1,
+                "prompt_zh": "这个本子是在哪儿买的？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "商店"
+                  },
+                  {
+                    "label": "B",
+                    "text": "超市"
+                  },
+                  {
+                    "label": "C",
+                    "text": "网上"
+                  }
+                ]
+              },
+              {
+                "id": "hsk2-course-l13-ex07-i02",
+                "number": 2,
+                "prompt_zh": "安妮让白家月送给她什么礼物？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "本子"
+                  },
+                  {
+                    "label": "B",
+                    "text": "咖啡"
+                  },
+                  {
+                    "label": "C",
+                    "text": "咖啡杯"
+                  }
+                ]
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 132,
+              "printed_page": 116
+            },
+            "audio": {
+              "track_indicator": "13-5",
+              "available": true,
+              "asset_uri": "assets/audio/hsk2-course/lesson-13/13-5.mp3"
+            },
+            "notes": [
+              {
+                "zh": "我们学过“咖啡”和“杯子”，猜一猜“咖啡杯”是什么意思。",
+                "en": "We have learned words “咖啡” and “杯子”, guess what “咖啡杯” means."
+              }
+            ]
+          }
+        ],
+        "context": {
+          "zh": "在教室，安妮和白家月在聊天儿。",
+          "en": "In the classroom, Annie and Bai Jiayue were chatting."
+        }
+      }
+    },
+    {
+      "id": "hsk2-course-l13-s14",
+      "type": "text",
+      "order": 14,
+      "title": {
+        "zh": "课文3",
+        "en": "Text 3"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 133,
+        "printed_page": 117
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "subtype": "dialogue",
+        "context": {
+          "zh": "在教室，安妮和白家月在聊天儿。",
+          "en": "In the classroom, Annie and Bai Jiayue were chatting."
+        },
+        "track_indicator": "13-5",
+        "audio": {
+          "track_indicator": "13-5",
+          "available": true,
+          "asset_uri": "assets/audio/hsk2-course/lesson-13/13-5.mp3"
+        },
+        "lines": [
+          {
+            "id": "hsk2-course-l13-t015",
+            "speaker": "安妮",
+            "hanzi": "家月，你觉得这个本子怎么样？",
+            "pinyin": "Jiāyuè, nǐ juéde zhège běnzi zěnmeyàng?",
+            "translation": "Jiayue, what do you think of this notebook?",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 133,
+              "printed_page": 117
+            }
+          },
+          {
+            "id": "hsk2-course-l13-t016",
+            "speaker": "白家月",
+            "hanzi": "很漂亮，多少钱一个？",
+            "pinyin": "Hěn piàoliang, duōshao qián yí gè?",
+            "translation": "It’s very pretty. How much is it?",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 133,
+              "printed_page": 117
+            }
+          },
+          {
+            "id": "hsk2-course-l13-t017",
+            "speaker": "安妮",
+            "hanzi": "比我们一起买的那个本子贵一点儿。",
+            "pinyin": "Bǐ wǒmen yìqǐ mǎi de nàge běnzi guì yìdiǎnr.",
+            "translation": "It’s a bit more expensive than the notebook we bought together.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 133,
+              "printed_page": 117
+            }
+          },
+          {
+            "id": "hsk2-course-l13-t018",
+            "speaker": "白家月",
+            "hanzi": "这么漂亮的本子，不可能贵一点儿吧？",
+            "pinyin": "Zhème piàoliang de běnzi, bù kěnéng guì yìdiǎnr ba?",
+            "translation": "For such a beautiful notebook, it couldn’t be just a little more expensive, right?",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 133,
+              "printed_page": 117
+            }
+          },
+          {
+            "id": "hsk2-course-l13-t019",
+            "speaker": "安妮",
+            "hanzi": "我是上网买的，真没那么贵。我买了两个，送你一个。",
+            "pinyin": "Wǒ shì shàngwǎng mǎi de, zhēn méi nàme guì. Wǒ mǎile liǎng gè, sòng nǐ yí gè.",
+            "translation": "I bought it online, and it’s really not that expensive. I bought two and will give you one.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 133,
+              "printed_page": 117
+            }
+          },
+          {
+            "id": "hsk2-course-l13-t020",
+            "speaker": "白家月",
+            "hanzi": "谢谢！那我送给你什么呢？",
+            "pinyin": "Xièxie! Nà wǒ sòng gěi nǐ shénme ne?",
+            "translation": "Thank you! Then what should I give you in return?",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 133,
+              "printed_page": 117
+            }
+          },
+          {
+            "id": "hsk2-course-l13-t021",
+            "speaker": "安妮",
+            "hanzi": "咖啡杯吧，我最喜欢喝咖啡了。",
+            "pinyin": "Kāfēibēi ba, wǒ zuì xǐhuan hē kāfēi le.",
+            "translation": "A coffee cup would be great. I like drinking coffee the most.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 133,
+              "printed_page": 117
+            }
+          },
+          {
+            "id": "hsk2-course-l13-t022",
+            "speaker": "白家月",
+            "hanzi": "好，那样我们就都有新年礼物了！",
+            "pinyin": "Hǎo, nàyàng wǒmen jiù dōu yǒu xīnnián lǐwù le!",
+            "translation": "Alright! Then we’ll both have New Year’s gifts!",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 133,
+              "printed_page": 117
+            }
+          }
+        ],
+        "comprehension_questions": [
+          {
+            "id": "hsk2-course-l13-q05",
+            "number": 1,
+            "question_zh": "白家月觉得这个本子怎么样？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 133,
+              "printed_page": 117
+            }
+          },
+          {
+            "id": "hsk2-course-l13-q06",
+            "number": 2,
+            "question_zh": "白家月和安妮都有新年礼物了吗？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 133,
+              "printed_page": 117
+            }
+          }
+        ],
+        "comprehension_prompt": {
+          "zh": "分角色朗读对话，读后回答问题。",
+          "en": "Role-play the dialogue and then answer the questions."
+        }
+      }
+    },
+    {
+      "id": "hsk2-course-l13-s15",
+      "type": "vocabulary",
+      "order": 15,
+      "title": {
+        "zh": "生词",
+        "en": "New Words"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 133,
+        "printed_page": 117
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "13-6",
+        "audio": {
+          "track_indicator": "13-6",
+          "available": true,
+          "asset_uri": "assets/audio/hsk2-course/lesson-13/13-6.mp3"
+        },
+        "entries": [
+          {
+            "id": "hsk2-course-l13-v009",
+            "item_number": 9,
+            "hanzi": "可能",
+            "pinyin": "kěnéng",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "probably can"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 133,
+              "printed_page": 117
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l13-v010",
+            "item_number": 10,
+            "hanzi": "上网",
+            "pinyin": "shàngwǎng",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "go online"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 133,
+              "printed_page": 117
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l13-v011",
+            "item_number": 11,
+            "hanzi": "那样",
+            "pinyin": "nàyàng",
+            "part_of_speech": [
+              "pron."
+            ],
+            "definitions": {
+              "en": "so that"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 133,
+              "printed_page": 117
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l13-s16",
+      "type": "grammar",
+      "order": 16,
+      "title": {
+        "zh": "小语讲堂",
+        "en": "Xiaoyu’s Classroom"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 134,
+        "printed_page": 118
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "points": [
+          {
+            "id": "hsk2-course-l13-g03",
+            "number": 3,
+            "topic_zh": "比较句（8）",
+            "topic_en": "Comparative Sentences (8)",
+            "explanation_zh": "用“比”表示的比较句中，“一点儿”或“一些”用在形容词后面，表示差别不大。基本结构：A比B+形容词+一点儿/一些。例如：",
+            "explanation_en": "In comparative sentences using “比”, “一点儿” or “一些” are placed after the adjective to indicate a small difference. Basic structure: A比B+Adjective+一点儿/一些. For example:",
+            "examples": [
+              {
+                "id": "hsk2-course-l13-ge07",
+                "number": 1,
+                "hanzi": "比我们一起买的那个本子贵一点儿。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 134,
+                  "printed_page": 118
+                }
+              },
+              {
+                "id": "hsk2-course-l13-ge08",
+                "number": 2,
+                "hanzi": "姐姐比我高一点儿。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 134,
+                  "printed_page": 118
+                }
+              },
+              {
+                "id": "hsk2-course-l13-ge09",
+                "number": 3,
+                "hanzi": "那间教室比这间大一些。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk2-course-pdf",
+                  "pdf_page": 134,
+                  "printed_page": 118
+                }
+              }
+            ],
+            "table": null,
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 134,
+              "printed_page": 118
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l13-s17",
+      "type": "exercise",
+      "order": 17,
+      "title": {
+        "zh": "完成对话",
+        "en": "Complete the dialogues"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 134,
+        "printed_page": 118
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk2-course-l13-ex08",
+            "number": 1,
+            "prompt_zh": "完成对话。",
+            "prompt_en": "Complete the dialogues.",
+            "exercise_type": "dialogue_completion",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk2-course-l13-ex08-i01",
+                "number": 1,
+                "prompt_zh": "A：你觉得这条白色的裤子长不长？\nB：____那条黑色的____，还是买那条吧。"
+              },
+              {
+                "id": "hsk2-course-l13-ex08-i02",
+                "number": 2,
+                "prompt_zh": "A：今天的苹果____昨天的____。\nB：便宜的也很好吃。"
+              },
+              {
+                "id": "hsk2-course-l13-ex08-i03",
+                "number": 3,
+                "prompt_zh": "A：姐姐的书和本子比我多，所以她的书包____。\nB：也比你的书包贵一点儿。"
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 134,
+              "printed_page": 118
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l13-s18",
+      "type": "exercise",
+      "order": 18,
+      "title": {
+        "zh": "课文4",
+        "en": "Text 4"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 134,
+        "printed_page": 118
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk2-course-l13-ex09",
+            "number": 1,
+            "prompt_zh": "听两遍课文，判断正误。",
+            "prompt_en": "Listen to the text twice and decide if the statements are true or false.",
+            "exercise_type": "true_false",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk2-course-l13-ex09-i01",
+                "number": 1,
+                "prompt_zh": "安妮送了白家月一个新年礼物。（ ）"
+              },
+              {
+                "id": "hsk2-course-l13-ex09-i02",
+                "number": 2,
+                "prompt_zh": "白家月送了王老师漂亮的花。（ ）"
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 134,
+              "printed_page": 118
+            },
+            "audio": {
+              "track_indicator": "13-7",
+              "available": true,
+              "asset_uri": "assets/audio/hsk2-course/lesson-13/13-7.mp3"
+            }
+          }
+        ],
+        "context": {
+          "zh": "在房间，白家月在写日记。",
+          "en": "In the room, Bai Jiayue was writing in her diary."
+        }
+      }
+    },
+    {
+      "id": "hsk2-course-l13-s19",
+      "type": "text",
+      "order": 19,
+      "title": {
+        "zh": "课文4",
+        "en": "Text 4"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 135,
+        "printed_page": 119
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "subtype": "passage",
+        "context": {
+          "zh": "在房间，白家月在写日记。",
+          "en": "In the room, Bai Jiayue was writing in her diary."
+        },
+        "track_indicator": "13-7",
+        "audio": {
+          "track_indicator": "13-7",
+          "available": true,
+          "asset_uri": "assets/audio/hsk2-course/lesson-13/13-7.mp3"
+        },
+        "lines": [
+          {
+            "id": "hsk2-course-l13-t023",
+            "speaker": null,
+            "hanzi": "新年就要到了，安妮送给我一个新本子。",
+            "pinyin": "Xīnnián jiù yào dào le, Ānnī sòng gěi wǒ yí gè xīn běnzi.",
+            "translation": "The New Year is almost here. Annie gave me a new notebook.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 135,
+              "printed_page": 119
+            }
+          },
+          {
+            "id": "hsk2-course-l13-t024",
+            "speaker": null,
+            "hanzi": "她告诉我是在网上买的，比我的本子贵一点儿。",
+            "pinyin": "Tā gàosu wǒ shì zài wǎngshang mǎi de, bǐ wǒ de běnzi guì yìdiǎnr.",
+            "translation": "She told me she bought it online, and it’s a bit more expensive than mine.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 135,
+              "printed_page": 119
+            }
+          },
+          {
+            "id": "hsk2-course-l13-t025",
+            "speaker": null,
+            "hanzi": "我们班同学也送了王老师漂亮的花，希望她高高兴兴地过个新年。",
+            "pinyin": "Wǒmen bān tóngxué yě sòngle Wáng lǎoshī piàoliang de huā, xīwàng tā gāogāoxìngxìng de guò gè xīnnián.",
+            "translation": "Our classmates also gave Ms. Wang beautiful flowers, hoping she will have a happy New Year.",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 135,
+              "printed_page": 119
+            }
+          }
+        ],
+        "comprehension_questions": [
+          {
+            "id": "hsk2-course-l13-q07",
+            "number": 1,
+            "question_zh": "这个新本子贵不贵？（ ）",
+            "question_pinyin": null,
+            "options": [
+              {
+                "label": "A",
+                "text": "没有白家月的本子贵"
+              },
+              {
+                "label": "B",
+                "text": "比白家月的本子贵多了"
+              },
+              {
+                "label": "C",
+                "text": "比白家月的本子贵一点儿"
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 135,
+              "printed_page": 119
+            }
+          },
+          {
+            "id": "hsk2-course-l13-q08",
+            "number": 2,
+            "question_zh": "同学们为什么送王老师花？（ ）",
+            "question_pinyin": null,
+            "options": [
+              {
+                "label": "A",
+                "text": "她很漂亮"
+              },
+              {
+                "label": "B",
+                "text": "她要回国了"
+              },
+              {
+                "label": "C",
+                "text": "新年就要到了"
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 135,
+              "printed_page": 119
+            }
+          }
+        ],
+        "comprehension_prompt": {
+          "zh": "朗读课文，读后选择正确答案。",
+          "en": "Read the text and then choose the correct answer."
+        }
+      }
+    },
+    {
+      "id": "hsk2-course-l13-s20",
+      "type": "vocabulary",
+      "order": 20,
+      "title": {
+        "zh": "生词",
+        "en": "New Words"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 135,
+        "printed_page": 119
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "13-8",
+        "audio": {
+          "track_indicator": "13-8",
+          "available": true,
+          "asset_uri": "assets/audio/hsk2-course/lesson-13/13-8.mp3"
+        },
+        "entries": [
+          {
+            "id": "hsk2-course-l13-v012",
+            "item_number": 12,
+            "hanzi": "告诉",
+            "pinyin": "gàosu",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "tell"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 135,
+              "printed_page": 119
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk2-course-l13-v013",
+            "item_number": 13,
+            "hanzi": "班",
+            "pinyin": "bān",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "class"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 135,
+              "printed_page": 119
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l13-s21",
+      "type": "exercise",
+      "order": 21,
+      "title": {
+        "zh": "综合练习",
+        "en": "Comprehensive Exercises"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 135,
+        "printed_page": 119
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk2-course-l13-ex10",
+            "number": 1,
+            "prompt_zh": "选词填空。",
+            "prompt_en": "Choose the proper words to fill in the blanks.",
+            "exercise_type": "fill_in_the_blank",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk2-course-l13-ex10-i01",
+                "number": 1,
+                "prompt_zh": "你们____有多少学生？"
+              },
+              {
+                "id": "hsk2-course-l13-ex10-i02",
+                "number": 2,
+                "prompt_zh": "我经常____听歌、看电影。"
+              },
+              {
+                "id": "hsk2-course-l13-ex10-i03",
+                "number": 3,
+                "prompt_zh": "教室的门开着，但是____没有人。"
+              },
+              {
+                "id": "hsk2-course-l13-ex10-i04",
+                "number": 4,
+                "prompt_zh": "A：小李呢？我找她有点儿事。\nB：____去洗手间了。她回来后，我让她去找你。"
+              },
+              {
+                "id": "hsk2-course-l13-ex10-i05",
+                "number": 5,
+                "prompt_zh": "A：姐姐，家月____我你已经接到她们了。谢谢你！\nB：不客气，你的朋友就是我的朋友。"
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 135,
+              "printed_page": 119
+            },
+            "word_bank": [
+              {
+                "label": "A",
+                "hanzi": "上网"
+              },
+              {
+                "label": "B",
+                "hanzi": "可能"
+              },
+              {
+                "label": "C",
+                "hanzi": "班"
+              },
+              {
+                "label": "D",
+                "hanzi": "告诉"
+              },
+              {
+                "label": "E",
+                "hanzi": "里面"
+              }
+            ]
+          },
+          {
+            "id": "hsk2-course-l13-ex11",
+            "number": 2,
+            "prompt_zh": "用本课新学的词语和语言点描述图片。",
+            "prompt_en": "Describe the pictures using the newly-learned words and language points in this lesson.",
+            "exercise_type": "picture_description",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk2-course-l13-ex11-i01",
+                "number": 1,
+                "prompt_zh": "老师____我们新的汉字。"
+              },
+              {
+                "id": "hsk2-course-l13-ex11-i02",
+                "number": 2,
+                "prompt_zh": "哥哥比我大____，我喜欢跟他玩。"
+              },
+              {
+                "id": "hsk2-course-l13-ex11-i03",
+                "number": 3,
+                "prompt_zh": "妻子游得____丈夫快____。"
+              },
+              {
+                "id": "hsk2-course-l13-ex11-i04",
+                "number": 4,
+                "prompt_zh": "我们一起高高兴兴地过____。"
+              }
+            ],
+            "source": {
+              "source_id": "hsk2-course-pdf",
+              "pdf_page": 136,
+              "printed_page": 120
+            },
+            "visual": {
+              "available": false,
+              "note": "The printed pictures are not bundled."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk2-course-l13-s22",
+      "type": "classroom_activity",
+      "order": 22,
+      "title": {
+        "zh": "课堂活动",
+        "en": "Classroom Activity"
+      },
+      "source": {
+        "source_id": "hsk2-course-pdf",
+        "pdf_page": 136,
+        "printed_page": 120
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "activity_title_zh": "双人活动",
+        "activity_title_en": "Pair Work",
+        "instructions_zh": "新年就要到了，两人一组，互相赠送礼物，并邀请对方来家里聚会，等等。尽可能使用本课所学生词和语法。",
+        "instructions_en": "The New Year is approaching. Work in pairs and exchange gifts, invite your partner to a party at your home, and so on. Try to use the vocabulary and grammar learned in this lesson as much as possible.",
+        "example": "A：就要过新年了，我送你一个小礼物。\nB：这么好啊，你还给我准备了礼物。\n……"
+      }
+    }
+  ]
+}

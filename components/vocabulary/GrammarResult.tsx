@@ -10,6 +10,8 @@ import { LearningTranslation } from "@/components/source/LearningTranslation";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/layout/Icon";
 import { T } from "@/components/ui/T";
+import { useT } from "@/lib/i18n/LanguageProvider";
+import { lessonLabel } from "@/lib/lessons/books";
 
 /** Marks each case-insensitive occurrence of the search term in accent. */
 export function Highlight({ children, term }: { children: string; term: string }) {
@@ -39,14 +41,14 @@ export function Highlight({ children, term }: { children: string; term: string }
   );
 }
 
-/** "Lesson 8 · 今天几号" with a quiet link into the lesson. */
+/** "HSK 1 · Lesson 8 · 今天几号" with a quiet link into the lesson. */
 function ResultMeta({ entry }: { entry: SourceObject }) {
-  const lesson = Number(entry.lesson_number);
+  const t = useT();
   const title = text(entry.lesson_title);
   return (
     <div className="search-result-meta">
       <span>
-        <T params={{ number: lesson }}>{"Lesson {number}"}</T>
+        {lessonLabel(t, String(entry.id))}
         {title ? (
           <>
             {" · "}
@@ -55,7 +57,7 @@ function ResultMeta({ entry }: { entry: SourceObject }) {
         ) : null}
       </span>
       <Button asChild variant="secondary">
-        <Link prefetch={false} href={lessonSourceHref(lesson, String(entry.id))} data-icon-host="">
+        <Link prefetch={false} href={lessonSourceHref(String(entry.id))} data-icon-host="">
           <Icon name="book" size={18} />
           <T>See in lesson</T>
         </Link>
@@ -75,7 +77,7 @@ export function GrammarResult({ entry, term }: { entry: SourceObject; term: stri
   const explanation = text(entry.explanation_en);
   const example = records(entry.examples)[0];
   const exampleHanzi = text(example?.hanzi) ?? text(example?.zh);
-  const href = grammarDetailHref(String(entry.id)) ?? lessonSourceHref(Number(entry.lesson_number), String(entry.id));
+  const href = grammarDetailHref(String(entry.id)) ?? lessonSourceHref(String(entry.id));
   return (
     <article className="search-result" data-result="grammar">
       <Link prefetch={false} href={href} className="search-result-main">

@@ -30,9 +30,11 @@ describe("writing character search", () => {
     expect(filterCharacterChoices(choices, "", null)).toEqual(choices);
   });
   it("finds a character in every lesson where it occurs, not only its first lesson", () => {
-    expect(filterCharacterChoices(choices, "", 4)).toMatchObject([{ character: "学", sourceItemId: "dc2-ec1-l04-v003" }]);
-    expect(filterCharacterChoices(choices, "student", 4)).toEqual([]);
-    expect(filterCharacterChoices(choices, "", 15)).toEqual([]);
+    expect(filterCharacterChoices(choices, "", "dc2-ec1-l04")).toMatchObject([{ character: "学", sourceItemId: "dc2-ec1-l04-v003" }]);
+    expect(filterCharacterChoices(choices, "student", "dc2-ec1-l04")).toEqual([]);
+    expect(filterCharacterChoices(choices, "", "dc2-ec1-l15")).toEqual([]);
+    // Lesson 4 of another book is a different lesson.
+    expect(filterCharacterChoices(choices, "", "hsk2-course-l04")).toEqual([]);
     expect(choices[0].sourceItemId).toBe("dc2-ec1-l01-v001");
   });
   it("supports printed umlauts and v without equating ü with u", () => {
@@ -43,6 +45,6 @@ describe("writing character search", () => {
   it("keeps a contextual writing-section character searchable without inventing vocabulary metadata", () => {
     const contextual: CharacterChoice = { character: "𠮷", sourceItemId: "dc2-ec1-l04-s14", sources: [] };
     expect(filterCharacterChoices([contextual], "𠮷", null)).toEqual([contextual]);
-    expect(filterCharacterChoices([contextual], "𠮷", 4)).toEqual([]);
+    expect(filterCharacterChoices([contextual], "𠮷", "dc2-ec1-l04")).toEqual([]);
   });
 });

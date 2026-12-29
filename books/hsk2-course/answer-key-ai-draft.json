@@ -1,0 +1,625 @@
+{
+  "book_id": "hsk2-course",
+  "status": "ai_suggested",
+  "source_origin": "generated",
+  "verification_status": "needs_review",
+  "disclaimer": "AI-suggested answers for the word-bank exercises (选词填空). The book prints no answer key, so these are not official answers and the lesson files keep answer: null. Check them against the official workbook before use.",
+  "total_items": 75,
+  "lessons": [
+    {
+      "lesson_number": 1,
+      "lesson_id": "hsk2-course-l01",
+      "exercises": [
+        {
+          "exercise_id": "hsk2-course-l01-ex10",
+          "items": [
+            {
+              "item_id": "hsk2-course-l01-ex10-i01",
+              "number": 1,
+              "answer": "E",
+              "word": "有时"
+            },
+            {
+              "item_id": "hsk2-course-l01-ex10-i02",
+              "number": 2,
+              "answer": "C",
+              "word": "意思"
+            },
+            {
+              "item_id": "hsk2-course-l01-ex10-i03",
+              "number": 3,
+              "answer": "B",
+              "word": "已经"
+            },
+            {
+              "item_id": "hsk2-course-l01-ex10-i04",
+              "number": 4,
+              "answer": "D",
+              "word": "介绍"
+            },
+            {
+              "item_id": "hsk2-course-l01-ex10-i05",
+              "number": 5,
+              "answer": "A",
+              "word": "帮忙"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lesson_number": 2,
+      "lesson_id": "hsk2-course-l02",
+      "exercises": [
+        {
+          "exercise_id": "hsk2-course-l02-ex10",
+          "items": [
+            {
+              "item_id": "hsk2-course-l02-ex10-i01",
+              "number": 1,
+              "answer": "D",
+              "word": "打车"
+            },
+            {
+              "item_id": "hsk2-course-l02-ex10-i02",
+              "number": 2,
+              "answer": "B",
+              "word": "间"
+            },
+            {
+              "item_id": "hsk2-course-l02-ex10-i03",
+              "number": 3,
+              "answer": "A",
+              "word": "但"
+            },
+            {
+              "item_id": "hsk2-course-l02-ex10-i04",
+              "number": 4,
+              "answer": "C",
+              "word": "车站"
+            },
+            {
+              "item_id": "hsk2-course-l02-ex10-i05",
+              "number": 5,
+              "answer": "E",
+              "word": "过来"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lesson_number": 3,
+      "lesson_id": "hsk2-course-l03",
+      "exercises": [
+        {
+          "exercise_id": "hsk2-course-l03-ex10",
+          "items": [
+            {
+              "item_id": "hsk2-course-l03-ex10-i01",
+              "number": 1,
+              "answer": "C",
+              "word": "回去"
+            },
+            {
+              "item_id": "hsk2-course-l03-ex10-i02",
+              "number": 2,
+              "answer": "B",
+              "word": "送"
+            },
+            {
+              "item_id": "hsk2-course-l03-ex10-i03",
+              "number": 3,
+              "answer": "D",
+              "word": "拿"
+            },
+            {
+              "item_id": "hsk2-course-l03-ex10-i04",
+              "number": 4,
+              "answer": "E",
+              "word": "累"
+            },
+            {
+              "item_id": "hsk2-course-l03-ex10-i05",
+              "number": 5,
+              "answer": "A",
+              "word": "一起"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lesson_number": 4,
+      "lesson_id": "hsk2-course-l04",
+      "exercises": [
+        {
+          "exercise_id": "hsk2-course-l04-ex10",
+          "items": [
+            {
+              "item_id": "hsk2-course-l04-ex10-i01",
+              "number": 1,
+              "answer": "A",
+              "word": "进去"
+            },
+            {
+              "item_id": "hsk2-course-l04-ex10-i02",
+              "number": 2,
+              "answer": "D",
+              "word": "条"
+            },
+            {
+              "item_id": "hsk2-course-l04-ex10-i03",
+              "number": 3,
+              "answer": "E",
+              "word": "商场"
+            },
+            {
+              "item_id": "hsk2-course-l04-ex10-i04",
+              "number": 4,
+              "answer": "B",
+              "word": "书包"
+            },
+            {
+              "item_id": "hsk2-course-l04-ex10-i05",
+              "number": 5,
+              "answer": "C",
+              "word": "颜色"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lesson_number": 5,
+      "lesson_id": "hsk2-course-l05",
+      "exercises": [
+        {
+          "exercise_id": "hsk2-course-l05-ex10",
+          "items": [
+            {
+              "item_id": "hsk2-course-l05-ex10-i01",
+              "number": 1,
+              "answer": "A",
+              "word": "奶茶"
+            },
+            {
+              "item_id": "hsk2-course-l05-ex10-i02",
+              "number": 2,
+              "answer": "B",
+              "word": "下面"
+            },
+            {
+              "item_id": "hsk2-course-l05-ex10-i03",
+              "number": 3,
+              "answer": "E",
+              "word": "跟"
+            },
+            {
+              "item_id": "hsk2-course-l05-ex10-i04",
+              "number": 4,
+              "answer": "D",
+              "word": "走"
+            },
+            {
+              "item_id": "hsk2-course-l05-ex10-i05",
+              "number": 5,
+              "answer": "C",
+              "word": "等"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lesson_number": 6,
+      "lesson_id": "hsk2-course-l06",
+      "exercises": [
+        {
+          "exercise_id": "hsk2-course-l06-ex10",
+          "items": [
+            {
+              "item_id": "hsk2-course-l06-ex10-i01",
+              "number": 1,
+              "answer": "A",
+              "word": "忘"
+            },
+            {
+              "item_id": "hsk2-course-l06-ex10-i02",
+              "number": 2,
+              "answer": "E",
+              "word": "床"
+            },
+            {
+              "item_id": "hsk2-course-l06-ex10-i03",
+              "number": 3,
+              "answer": "D",
+              "word": "画"
+            },
+            {
+              "item_id": "hsk2-course-l06-ex10-i04",
+              "number": 4,
+              "answer": "C",
+              "word": "打开"
+            },
+            {
+              "item_id": "hsk2-course-l06-ex10-i05",
+              "number": 5,
+              "answer": "B",
+              "word": "快乐"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lesson_number": 7,
+      "lesson_id": "hsk2-course-l07",
+      "exercises": [
+        {
+          "exercise_id": "hsk2-course-l07-ex10",
+          "items": [
+            {
+              "item_id": "hsk2-course-l07-ex10-i01",
+              "number": 1,
+              "answer": "E",
+              "word": "游泳"
+            },
+            {
+              "item_id": "hsk2-course-l07-ex10-i02",
+              "number": 2,
+              "answer": "D",
+              "word": "开始"
+            },
+            {
+              "item_id": "hsk2-course-l07-ex10-i03",
+              "number": 3,
+              "answer": "A",
+              "word": "跑步"
+            },
+            {
+              "item_id": "hsk2-course-l07-ex10-i04",
+              "number": 4,
+              "answer": "B",
+              "word": "运动"
+            },
+            {
+              "item_id": "hsk2-course-l07-ex10-i05",
+              "number": 5,
+              "answer": "C",
+              "word": "从"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lesson_number": 8,
+      "lesson_id": "hsk2-course-l08",
+      "exercises": [
+        {
+          "exercise_id": "hsk2-course-l08-ex10",
+          "items": [
+            {
+              "item_id": "hsk2-course-l08-ex10-i01",
+              "number": 1,
+              "answer": "C",
+              "word": "手表"
+            },
+            {
+              "item_id": "hsk2-course-l08-ex10-i02",
+              "number": 2,
+              "answer": "B",
+              "word": "记得"
+            },
+            {
+              "item_id": "hsk2-course-l08-ex10-i03",
+              "number": 3,
+              "answer": "E",
+              "word": "花"
+            },
+            {
+              "item_id": "hsk2-course-l08-ex10-i04",
+              "number": 4,
+              "answer": "D",
+              "word": "有意思"
+            },
+            {
+              "item_id": "hsk2-course-l08-ex10-i05",
+              "number": 5,
+              "answer": "A",
+              "word": "左边"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lesson_number": 9,
+      "lesson_id": "hsk2-course-l09",
+      "exercises": [
+        {
+          "exercise_id": "hsk2-course-l09-ex10",
+          "items": [
+            {
+              "item_id": "hsk2-course-l09-ex10-i01",
+              "number": 1,
+              "answer": "D",
+              "word": "个子"
+            },
+            {
+              "item_id": "hsk2-course-l09-ex10-i02",
+              "number": 2,
+              "answer": "B",
+              "word": "走路"
+            },
+            {
+              "item_id": "hsk2-course-l09-ex10-i03",
+              "number": 3,
+              "answer": "A",
+              "word": "旁边"
+            },
+            {
+              "item_id": "hsk2-course-l09-ex10-i04",
+              "number": 4,
+              "answer": "E",
+              "word": "这样"
+            },
+            {
+              "item_id": "hsk2-course-l09-ex10-i05",
+              "number": 5,
+              "answer": "C",
+              "word": "那么"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lesson_number": 10,
+      "lesson_id": "hsk2-course-l10",
+      "exercises": [
+        {
+          "exercise_id": "hsk2-course-l10-ex10",
+          "items": [
+            {
+              "item_id": "hsk2-course-l10-ex10-i01",
+              "number": 1,
+              "answer": "E",
+              "word": "笑"
+            },
+            {
+              "item_id": "hsk2-course-l10-ex10-i02",
+              "number": 2,
+              "answer": "D",
+              "word": "考试"
+            },
+            {
+              "item_id": "hsk2-course-l10-ex10-i03",
+              "number": 3,
+              "answer": "A",
+              "word": "后面"
+            },
+            {
+              "item_id": "hsk2-course-l10-ex10-i04",
+              "number": 4,
+              "answer": "C",
+              "word": "帮"
+            },
+            {
+              "item_id": "hsk2-course-l10-ex10-i05",
+              "number": 5,
+              "answer": "B",
+              "word": "错"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lesson_number": 11,
+      "lesson_id": "hsk2-course-l11",
+      "exercises": [
+        {
+          "exercise_id": "hsk2-course-l11-ex10",
+          "items": [
+            {
+              "item_id": "hsk2-course-l11-ex10-i01",
+              "number": 1,
+              "answer": "E",
+              "word": "路上"
+            },
+            {
+              "item_id": "hsk2-course-l11-ex10-i02",
+              "number": 2,
+              "answer": "D",
+              "word": "身体"
+            },
+            {
+              "item_id": "hsk2-course-l11-ex10-i03",
+              "number": 3,
+              "answer": "B",
+              "word": "慢"
+            },
+            {
+              "item_id": "hsk2-course-l11-ex10-i04",
+              "number": 4,
+              "answer": "A",
+              "word": "经常"
+            },
+            {
+              "item_id": "hsk2-course-l11-ex10-i05",
+              "number": 5,
+              "answer": "C",
+              "word": "时"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lesson_number": 12,
+      "lesson_id": "hsk2-course-l12",
+      "exercises": [
+        {
+          "exercise_id": "hsk2-course-l12-ex10",
+          "items": [
+            {
+              "item_id": "hsk2-course-l12-ex10-i01",
+              "number": 1,
+              "answer": "E",
+              "word": "好"
+            },
+            {
+              "item_id": "hsk2-course-l12-ex10-i02",
+              "number": 2,
+              "answer": "D",
+              "word": "外面"
+            },
+            {
+              "item_id": "hsk2-course-l12-ex10-i03",
+              "number": 3,
+              "answer": "A",
+              "word": "事情"
+            },
+            {
+              "item_id": "hsk2-course-l12-ex10-i04",
+              "number": 4,
+              "answer": "C",
+              "word": "从小"
+            },
+            {
+              "item_id": "hsk2-course-l12-ex10-i05",
+              "number": 5,
+              "answer": "B",
+              "word": "正"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lesson_number": 13,
+      "lesson_id": "hsk2-course-l13",
+      "exercises": [
+        {
+          "exercise_id": "hsk2-course-l13-ex10",
+          "items": [
+            {
+              "item_id": "hsk2-course-l13-ex10-i01",
+              "number": 1,
+              "answer": "C",
+              "word": "班"
+            },
+            {
+              "item_id": "hsk2-course-l13-ex10-i02",
+              "number": 2,
+              "answer": "A",
+              "word": "上网"
+            },
+            {
+              "item_id": "hsk2-course-l13-ex10-i03",
+              "number": 3,
+              "answer": "E",
+              "word": "里面"
+            },
+            {
+              "item_id": "hsk2-course-l13-ex10-i04",
+              "number": 4,
+              "answer": "B",
+              "word": "可能"
+            },
+            {
+              "item_id": "hsk2-course-l13-ex10-i05",
+              "number": 5,
+              "answer": "D",
+              "word": "告诉"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lesson_number": 14,
+      "lesson_id": "hsk2-course-l14",
+      "exercises": [
+        {
+          "exercise_id": "hsk2-course-l14-ex10",
+          "items": [
+            {
+              "item_id": "hsk2-course-l14-ex10-i01",
+              "number": 1,
+              "answer": "E",
+              "word": "眼睛"
+            },
+            {
+              "item_id": "hsk2-course-l14-ex10-i02",
+              "number": 2,
+              "answer": "B",
+              "word": "过年"
+            },
+            {
+              "item_id": "hsk2-course-l14-ex10-i03",
+              "number": 3,
+              "answer": "C",
+              "word": "跳舞"
+            },
+            {
+              "item_id": "hsk2-course-l14-ex10-i04",
+              "number": 4,
+              "answer": "D",
+              "word": "姓"
+            },
+            {
+              "item_id": "hsk2-course-l14-ex10-i05",
+              "number": 5,
+              "answer": "A",
+              "word": "位"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lesson_number": 15,
+      "lesson_id": "hsk2-course-l15",
+      "exercises": [
+        {
+          "exercise_id": "hsk2-course-l15-ex10",
+          "items": [
+            {
+              "item_id": "hsk2-course-l15-ex10-i01",
+              "number": 1,
+              "answer": "D",
+              "word": "鸟"
+            },
+            {
+              "item_id": "hsk2-course-l15-ex10-i02",
+              "number": 2,
+              "answer": "C",
+              "word": "门票"
+            },
+            {
+              "item_id": "hsk2-course-l15-ex10-i03",
+              "number": 3,
+              "answer": "A",
+              "word": "出国"
+            },
+            {
+              "item_id": "hsk2-course-l15-ex10-i04",
+              "number": 4,
+              "answer": "E",
+              "word": "机票"
+            },
+            {
+              "item_id": "hsk2-course-l15-ex10-i05",
+              "number": 5,
+              "answer": "B",
+              "word": "姓名"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,12 +1,12 @@
 import { requestLanguage } from "@/lib/i18n/server";
 import { notFound } from "next/navigation";
 import { cache } from "react";
-import { getRepository } from "@/lib/corpus/repository.server";
+import { getLibrary } from "@/lib/corpus/repository.server";
 import { AppendixReader } from "./AppendixReader";
 export const dynamic = "force-dynamic";
 const readAppendix = cache(async (appendixId: string) => {
-  const repository = await getRepository();
-  const appendix = await repository.getAppendix(appendixId, await requestLanguage());
+  const library = await getLibrary();
+  const appendix = await library.getAppendix(appendixId, await requestLanguage());
   if (!appendix) notFound();
   return appendix;
 });

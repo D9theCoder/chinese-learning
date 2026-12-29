@@ -99,7 +99,6 @@ describe("source section coverage", () => {
     render(
       <SectionRenderer
         section={exerciseSection}
-        lessonNumber={15}
         revision={"a".repeat(64)}
       />,
     );

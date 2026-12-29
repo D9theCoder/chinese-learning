@@ -41,8 +41,8 @@ describe("Express canonical browsing", () => {
 
   it("discovers chapters, preserves every source word/group in order, and classifies all grammar", async () => {
     const overview = await service.overview();
-    expect(overview.coverage).toEqual({ words: 501, grammar: 54, unclassified: 0 });
-    expect(overview.categories.map((category) => category.count)).toEqual([22, 17, 15]);
+    expect(overview.coverage).toEqual({ words: 1206, grammar: 162, unclassified: 0 });
+    expect(overview.categories.map((category) => category.count)).toEqual([47, 51, 64]);
     const repository = await createRepository(process.cwd());
     let total = 0;
     for (const chapter of overview.books[0].chapters) {

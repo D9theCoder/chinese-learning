@@ -91,7 +91,7 @@ const schemas = {
   lessonProgress: z
     .object({
       lessonId: canonicalId,
-      lessonNumber: z.number().int().min(1).max(15),
+      lessonNumber: z.number().int().min(1).max(99),
       lastSectionId: canonicalId,
       completedSectionIds: z.array(canonicalId),
       updatedAt: timestamp,

@@ -1,5 +1,5 @@
 import { requestLanguage } from "@/lib/i18n/server";
-import { getRepository } from "@/lib/corpus/repository.server";
+import { getLibrary } from "@/lib/corpus/repository.server";
 import { corpusJson, corpusRoute } from "@/lib/corpus/api.server";
 import { isStudyMarkId } from "@/lib/progress/ids";
 import { resolveFlags } from "@/lib/progress/flagged.server";
@@ -15,8 +15,8 @@ export async function POST(request: Request) {
     if (!Array.isArray(ids) || ids.length > 5000 || !ids.every((id) => typeof id === "string" && isStudyMarkId(id))) {
       return corpusJson({ error: "Supply valid source or character flag IDs." }, 400);
     }
-    const repository = await getRepository();
-    const data = await resolveFlags(repository, [...new Set<string>(ids)], await requestLanguage(request));
-    return corpusJson(await repository.envelope(data, {}));
+    const library = await getLibrary();
+    const data = await resolveFlags(library, [...new Set<string>(ids)], await requestLanguage(request));
+    return corpusJson(await library.envelope(data, {}));
   });
 }

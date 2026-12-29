@@ -1,0 +1,2982 @@
+{
+  "schema_version": "1.0.0",
+  "id": "hsk3-course-app-en-translations",
+  "book_id": "hsk3-course",
+  "appendix_type": "english_translations_of_texts",
+  "title": {
+    "zh": "课文英文翻译",
+    "en": "English Translations of the Texts"
+  },
+  "source": {
+    "source_id": "hsk3-course-pdf",
+    "pdf_page_start": 195,
+    "pdf_page_end": 209,
+    "printed_page_start": 183,
+    "printed_page_end": 197
+  },
+  "completeness": "complete",
+  "verification": {
+    "status": "machine_checked",
+    "source_origin": "textbook",
+    "issues": [
+      "Speaker names are given in Chinese, as in the lesson texts; the printed appendix gives them in English."
+    ]
+  },
+  "content": {
+    "lessons": [
+      {
+        "lesson_number": 1,
+        "lesson_id": "hsk3-course-l01",
+        "title_zh": "我们去机场接你们",
+        "texts": [
+          {
+            "text_number": 1,
+            "section_id": "hsk3-course-l01-s04",
+            "lines": [
+              {
+                "line_id": "hsk3-course-l01-t001",
+                "speaker": "刘明",
+                "translation": "Is that Yang Tongle? Why is he with Bai Jiayue?"
+              },
+              {
+                "line_id": "hsk3-course-l01-t002",
+                "speaker": "王一雪",
+                "translation": "That’s not Yang Tongle. That’s Li Wen. He’s a good friend of Bai Jiayue."
+              },
+              {
+                "line_id": "hsk3-course-l01-t003",
+                "speaker": "刘明",
+                "translation": "Oh, I thought it was Tongle. They do look a bit alike."
+              },
+              {
+                "line_id": "hsk3-course-l01-t004",
+                "speaker": "王一雪",
+                "translation": "Yes, they look somewhat alike, but he’s taller than Tongle—about 1.8 meters."
+              },
+              {
+                "line_id": "hsk3-course-l01-t005",
+                "speaker": "刘明",
+                "translation": "And he looks a bit thinner, too."
+              },
+              {
+                "line_id": "hsk3-course-l01-t006",
+                "speaker": "王一雪",
+                "translation": "Jiayue and Li Wen are coming to Beijing next week. I’m going to pick them up at the airport."
+              },
+              {
+                "line_id": "hsk3-course-l01-t007",
+                "speaker": "刘明",
+                "translation": "What day will they get here? I’ll come with you to pick them up."
+              }
+            ]
+          },
+          {
+            "text_number": 2,
+            "section_id": "hsk3-course-l01-s09",
+            "lines": [
+              {
+                "line_id": "hsk3-course-l01-t008",
+                "speaker": "白家月",
+                "translation": "Why hasn’t my luggage shown up yet? Could it be lost?"
+              },
+              {
+                "line_id": "hsk3-course-l01-t009",
+                "speaker": "李文",
+                "translation": "What does your suitcase look like?"
+              },
+              {
+                "line_id": "hsk3-course-l01-t010",
+                "speaker": "白家月",
+                "translation": "It’s a black one with my name and phone number on it."
+              },
+              {
+                "line_id": "hsk3-course-l01-t011",
+                "speaker": "李文",
+                "translation": "It seems I’ve seen one like that somewhere. Could someone have taken it by mistake?"
+              },
+              {
+                "line_id": "hsk3-course-l01-t012",
+                "speaker": "白家月",
+                "translation": "Let’s quickly find someone to ask. There are quite a few important things in it."
+              },
+              {
+                "line_id": "hsk3-course-l01-t013",
+                "speaker": "李文",
+                "translation": "Don’t worry. Let’s take our passports and plane tickets to the service desk and ask there."
+              }
+            ]
+          },
+          {
+            "text_number": 3,
+            "section_id": "hsk3-course-l01-s14",
+            "lines": [
+              {
+                "line_id": "hsk3-course-l01-t014",
+                "speaker": "刘明",
+                "translation": "The plane arrived a while ago. Have you seen Bai Jiayue and Li Wen?"
+              },
+              {
+                "line_id": "hsk3-course-l01-t015",
+                "speaker": "王一雪",
+                "translation": "No, they should be coming out any minute now."
+              },
+              {
+                "line_id": "hsk3-course-l01-t016",
+                "speaker": "刘明",
+                "translation": "Let’s stand in the middle so it’ll be easier for them to spot us."
+              },
+              {
+                "line_id": "hsk3-course-l01-t017",
+                "speaker": "王一雪",
+                "translation": "Look, is that tall guy Li Wen?"
+              },
+              {
+                "line_id": "hsk3-course-l01-t018",
+                "speaker": "刘明",
+                "translation": "Which one do you mean? The young man with short hair, wearing black?"
+              },
+              {
+                "line_id": "hsk3-course-l01-t019",
+                "speaker": "王一雪",
+                "translation": "Yes, that’s Li Wen! And look, Jiayue is right behind him."
+              }
+            ]
+          },
+          {
+            "text_number": 4,
+            "section_id": "hsk3-course-l01-s19",
+            "lines": [
+              {
+                "line_id": "hsk3-course-l01-t020",
+                "speaker": null,
+                "translation": "Yesterday I arrived in Beijing."
+              },
+              {
+                "line_id": "hsk3-course-l01-t021",
+                "speaker": null,
+                "translation": "Though the journey took more than ten hours, sitting next to Jiayue made the time pass quickly."
+              },
+              {
+                "line_id": "hsk3-course-l01-t022",
+                "speaker": null,
+                "translation": "When we arrived at the airport, Jiayue found her suitcase missing. So I took her to the service desk and helped her retrieve it."
+              },
+              {
+                "line_id": "hsk3-course-l01-t023",
+                "speaker": null,
+                "translation": "By the time we left the airport, it was already past 8 p.m. As soon as we stepped outside, we saw Ms. Wang’s cousin, who looked younger than in her photos."
+              },
+              {
+                "line_id": "hsk3-course-l01-t024",
+                "speaker": null,
+                "translation": "In the evening, Yixue took us to a Chinese restaurant with amazing food."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "lesson_number": 2,
+        "lesson_id": "hsk3-course-l02",
+        "title_zh": "你们想吃什么就点什么",
+        "texts": [
+          {
+            "text_number": 1,
+            "section_id": "hsk3-course-l02-s04",
+            "lines": [
+              {
+                "line_id": "hsk3-course-l02-t001",
+                "speaker": "王一雪",
+                "translation": "Jiayue, Li Wen, take a look at the menu. What do you feel like eating?"
+              },
+              {
+                "line_id": "hsk3-course-l02-t002",
+                "speaker": "李文",
+                "translation": "Thank you, Yixue. I’m good with anything—why don’t you go ahead and order?"
+              },
+              {
+                "line_id": "hsk3-course-l02-t003",
+                "speaker": "白家月",
+                "translation": "After such a long flight, I’m really hungry and thirsty."
+              },
+              {
+                "line_id": "hsk3-course-l02-t004",
+                "speaker": "王一雪",
+                "translation": "Then let’s order plenty—don’t be shy. What would you like to drink?"
+              },
+              {
+                "line_id": "hsk3-course-l02-t005",
+                "speaker": "白家月",
+                "translation": "It’s been ages since I’ve had Chinese tea or jiaozi. I’d like some green tea and jiaozi, if that’s okay."
+              },
+              {
+                "line_id": "hsk3-course-l02-t006",
+                "speaker": "王一雪",
+                "translation": "No problem. Have another look and see if there’s anything else you’d like."
+              }
+            ]
+          },
+          {
+            "text_number": 2,
+            "section_id": "hsk3-course-l02-s09",
+            "lines": [
+              {
+                "line_id": "hsk3-course-l02-t007",
+                "speaker": "王一雪",
+                "translation": "Waitress, could you please bring another pair of chopsticks, a spoon, and a bowl?"
+              },
+              {
+                "line_id": "hsk3-course-l02-t008",
+                "speaker": "服务员",
+                "translation": "Certainly. Please wait a moment—I’ll bring them right away."
+              },
+              {
+                "line_id": "hsk3-course-l02-t009",
+                "speaker": "王一雪",
+                "translation": "The service here is always warm and welcoming, and all the dishes are delicious. Give it a try and let me know what you think!"
+              },
+              {
+                "line_id": "hsk3-course-l02-t010",
+                "speaker": "白家月",
+                "translation": "Every dish is delicious. The dishes you ordered are really great."
+              },
+              {
+                "line_id": "hsk3-course-l02-t011",
+                "speaker": "王一雪",
+                "translation": "The food here is both affordable and tasty. We come here so often that the staff already know our favorite dishes."
+              },
+              {
+                "line_id": "hsk3-course-l02-t012",
+                "speaker": "服务员",
+                "translation": "Ms. Wang, since you’re such a regular customer, we’d like to offer you some complimentary fruit today. Please enjoy!"
+              }
+            ]
+          },
+          {
+            "text_number": 3,
+            "section_id": "hsk3-course-l02-s14",
+            "lines": [
+              {
+                "line_id": "hsk3-course-l02-t013",
+                "speaker": "白家月",
+                "translation": "This chicken rice is so delicious! I’ll definitely come back for it again."
+              },
+              {
+                "line_id": "hsk3-course-l02-t014",
+                "speaker": "李文",
+                "translation": "You can take this menu with you and check what else you might want to order next time."
+              },
+              {
+                "line_id": "hsk3-course-l02-t015",
+                "speaker": "王一雪",
+                "translation": "No need to take the menu. You can check it on your phone and even place an order for delivery."
+              },
+              {
+                "line_id": "hsk3-course-l02-t016",
+                "speaker": "白家月",
+                "translation": "They do delivery here?"
+              },
+              {
+                "line_id": "hsk3-course-l02-t017",
+                "speaker": "王一雪",
+                "translation": "Yes! Many restaurants offer delivery these days. You can order whatever you feel like."
+              },
+              {
+                "line_id": "hsk3-course-l02-t018",
+                "speaker": "白家月",
+                "translation": "That’s really convenient!"
+              }
+            ]
+          },
+          {
+            "text_number": 4,
+            "section_id": "hsk3-course-l02-s19",
+            "lines": [
+              {
+                "line_id": "hsk3-course-l02-t019",
+                "speaker": null,
+                "translation": "Over the years I spent abroad, I rarely cooked for myself."
+              },
+              {
+                "line_id": "hsk3-course-l02-t020",
+                "speaker": null,
+                "translation": "For breakfast, I would usually have a piece of bread, sometimes a slice of cake, and a cup of coffee."
+              },
+              {
+                "line_id": "hsk3-course-l02-t021",
+                "speaker": null,
+                "translation": "I ate both lunch and dinner out."
+              },
+              {
+                "line_id": "hsk3-course-l02-t022",
+                "speaker": null,
+                "translation": "During exam periods, when I was busy and exhausted, with no time to eat out and nothing at home, I could go for days surviving only on instant noodles."
+              },
+              {
+                "line_id": "hsk3-course-l02-t023",
+                "speaker": null,
+                "translation": "Now that I’m back in China, being able to enjoy my mom’s cooking every day makes me incredibly happy!"
+              },
+              {
+                "line_id": "hsk3-course-l02-t024",
+                "speaker": null,
+                "translation": "Even when she prepares just a few simple dishes, I love them all the same, because nothing in the world tastes better than a meal made by Mom."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "lesson_number": 3,
+        "lesson_id": "hsk3-course-l03",
+        "title_zh": "这个小区挺好的",
+        "texts": [
+          {
+            "text_number": 1,
+            "section_id": "hsk3-course-l03-s04",
+            "lines": [
+              {
+                "line_id": "hsk3-course-l03-t001",
+                "speaker": "王一雪",
+                "translation": "Since Xiaoxue’s middle school is quite far from home, let’s find a place to live that’s closer."
+              },
+              {
+                "line_id": "hsk3-course-l03-t002",
+                "speaker": "刘明",
+                "translation": "Sounds good. I’ll check online. What do you think about this neighborhood?"
+              },
+              {
+                "line_id": "hsk3-course-l03-t003",
+                "speaker": "王一雪",
+                "translation": "The surroundings look quite nice, and it’s not far from the subway station."
+              },
+              {
+                "line_id": "hsk3-course-l03-t004",
+                "speaker": "刘明",
+                "translation": "The inside of the apartment looks good, too. The air conditioner and washing machine are both new."
+              },
+              {
+                "line_id": "hsk3-course-l03-t005",
+                "speaker": "王一雪",
+                "translation": "It is nice, but I’m not a fan of living on the first floor."
+              },
+              {
+                "line_id": "hsk3-course-l03-t006",
+                "speaker": "刘明",
+                "translation": "This first-floor unit has a small garden. I think we should go and take a look anyway."
+              }
+            ]
+          },
+          {
+            "text_number": 2,
+            "section_id": "hsk3-course-l03-s09",
+            "lines": [
+              {
+                "line_id": "hsk3-course-l03-t007",
+                "speaker": "王一雪",
+                "translation": "When I came in this morning, the lights were still on."
+              },
+              {
+                "line_id": "hsk3-course-l03-t008",
+                "speaker": "刘明",
+                "translation": "I’ve been swamped these days. I probably forgot to turn them off when I left."
+              },
+              {
+                "line_id": "hsk3-course-l03-t009",
+                "speaker": "王一雪",
+                "translation": "The fridge isn’t working. Where should I put all this food?"
+              },
+              {
+                "line_id": "hsk3-course-l03-t010",
+                "speaker": "刘明",
+                "translation": "That’s impossible! It’s brand new. Let me take a look."
+              },
+              {
+                "line_id": "hsk3-course-l03-t011",
+                "speaker": "王一雪",
+                "translation": "Is the washing machine broken, too?"
+              },
+              {
+                "line_id": "hsk3-course-l03-t012",
+                "speaker": "刘明",
+                "translation": "No, it’s fine. But the bathroom hasn’t been cleaned yet, so we can’t do the laundry."
+              },
+              {
+                "line_id": "hsk3-course-l03-t013",
+                "speaker": "王一雪",
+                "translation": "Will we be able to move in this Sunday?"
+              }
+            ]
+          },
+          {
+            "text_number": 3,
+            "section_id": "hsk3-course-l03-s14",
+            "lines": [
+              {
+                "line_id": "hsk3-course-l03-t014",
+                "speaker": "王一雪",
+                "translation": "We’ve spent quite a lot of money this month."
+              },
+              {
+                "line_id": "hsk3-course-l03-t015",
+                "speaker": "刘明",
+                "translation": "Yes, we bought a lot of things for the move."
+              },
+              {
+                "line_id": "hsk3-course-l03-t016",
+                "speaker": "王一雪",
+                "translation": "Let’s get a credit card. That way, we can pay it off over time. I heard Bank of China offers good service, and we can even get discounts when shopping with their credit card."
+              },
+              {
+                "line_id": "hsk3-course-l03-t017",
+                "speaker": "刘明",
+                "translation": "Great! There’s a Bank of China branch nearby—just a few minutes’ walk from here. When should we go?"
+              },
+              {
+                "line_id": "hsk3-course-l03-t018",
+                "speaker": "王一雪",
+                "translation": "How about this afternoon?"
+              },
+              {
+                "line_id": "hsk3-course-l03-t019",
+                "speaker": "刘明",
+                "translation": "I have to go to the hospital this afternoon. I probably won’t be back until late."
+              },
+              {
+                "line_id": "hsk3-course-l03-t020",
+                "speaker": "王一雪",
+                "translation": "Then I’ll go by myself this afternoon."
+              }
+            ]
+          },
+          {
+            "text_number": 4,
+            "section_id": "hsk3-course-l03-s19",
+            "lines": [
+              {
+                "line_id": "hsk3-course-l03-t021",
+                "speaker": "刘明",
+                "translation": "I think we can move this week. I’ll buy some cardboard boxes tomorrow, and we’ll be ready in no time. On moving day, I’d like to ask a few friends to help. We can probably finish everything within a day."
+              },
+              {
+                "line_id": "hsk3-course-l03-t022",
+                "speaker": "王一雪",
+                "translation": "I don’t think we can move until next month. We can start preparing this week and clean the new place next week. With so much to do, we’ll need at least two weeks to get everything done. On moving day, we should hire a moving company."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "lesson_number": 4,
+        "lesson_id": "hsk3-course-l04",
+        "title_zh": "这家宾馆跟别的都不一样",
+        "texts": [
+          {
+            "text_number": 1,
+            "section_id": "hsk3-course-l04-s04",
+            "lines": [
+              {
+                "line_id": "hsk3-course-l04-t001",
+                "speaker": "杨同乐",
+                "translation": "How about going somewhere for a vacation?"
+              },
+              {
+                "line_id": "hsk3-course-l04-t002",
+                "speaker": "王一飞",
+                "translation": "Sure, we can go wherever you’d like."
+              },
+              {
+                "line_id": "hsk3-course-l04-t003",
+                "speaker": "杨同乐",
+                "translation": "You like the sea—how about staying by the coast for a few days?"
+              },
+              {
+                "line_id": "hsk3-course-l04-t004",
+                "speaker": "王一飞",
+                "translation": "It’s a bit too cold to go to the seaside now."
+              },
+              {
+                "line_id": "hsk3-course-l04-t005",
+                "speaker": "杨同乐",
+                "translation": "Then let’s go to the grasslands. It’s not cold there at all."
+              },
+              {
+                "line_id": "hsk3-course-l04-t006",
+                "speaker": "王一飞",
+                "translation": "Great idea! I haven’t ridden a horse in ages."
+              },
+              {
+                "line_id": "hsk3-course-l04-t007",
+                "speaker": "杨同乐",
+                "translation": "Exactly! Riding horses, eating mutton, and watching the moon on the grasslands must be wonderful."
+              }
+            ]
+          },
+          {
+            "text_number": 2,
+            "section_id": "hsk3-course-l04-s09",
+            "lines": [
+              {
+                "line_id": "hsk3-course-l04-t008",
+                "speaker": "杨同乐",
+                "translation": "Have you booked the plane tickets for our trip?"
+              },
+              {
+                "line_id": "hsk3-course-l04-t009",
+                "speaker": "王一飞",
+                "translation": "Yes, I have. The flight departs at a quarter past ten on Saturday morning."
+              },
+              {
+                "line_id": "hsk3-course-l04-t010",
+                "speaker": "杨同乐",
+                "translation": "Have you chosen the hotel as well?"
+              },
+              {
+                "line_id": "hsk3-course-l04-t011",
+                "speaker": "王一飞",
+                "translation": "Yes. This hotel is really special—it’s unlike any other. The moment you step outside, you can see cows and sheep!"
+              },
+              {
+                "line_id": "hsk3-course-l04-t012",
+                "speaker": "杨同乐",
+                "translation": "Perfect! Let’s check what we need to take."
+              },
+              {
+                "line_id": "hsk3-course-l04-t013",
+                "speaker": "王一飞",
+                "translation": "We don’t need to bring too much. Just don’t forget the new camera we bought."
+              },
+              {
+                "line_id": "hsk3-course-l04-t014",
+                "speaker": "杨同乐",
+                "translation": "I definitely won’t. I’ll go pack right now."
+              }
+            ]
+          },
+          {
+            "text_number": 3,
+            "section_id": "hsk3-course-l04-s14",
+            "lines": [
+              {
+                "line_id": "hsk3-course-l04-t015",
+                "speaker": "小李",
+                "translation": "Welcome! I’m your driver. My last name is Li—just call me Xiao Li."
+              },
+              {
+                "line_id": "hsk3-course-l04-t016",
+                "speaker": "杨同乐",
+                "translation": "Hello! I’m sorry our flight was delayed, and you’ve been waiting for a long time."
+              },
+              {
+                "line_id": "hsk3-course-l04-t017",
+                "speaker": "小李",
+                "translation": "That’s all right. Besides this suitcase, do you have anything else?"
+              },
+              {
+                "line_id": "hsk3-course-l04-t018",
+                "speaker": "杨同乐",
+                "translation": "Just one more bag—I can carry it myself."
+              },
+              {
+                "line_id": "hsk3-course-l04-t019",
+                "speaker": "小李",
+                "translation": "The car is on the first floor. Please follow me."
+              },
+              {
+                "line_id": "hsk3-course-l04-t020",
+                "speaker": "杨同乐",
+                "translation": "Is our hotel far from the airport?"
+              },
+              {
+                "line_id": "hsk3-course-l04-t021",
+                "speaker": "小李",
+                "translation": "Not far—we’ll get there in about thirty minutes. Once you arrive, you can take a short rest first. I’ll call you when it’s time for dinner."
+              }
+            ]
+          },
+          {
+            "text_number": 4,
+            "section_id": "hsk3-course-l04-s19",
+            "lines": [
+              {
+                "line_id": "hsk3-course-l04-t022",
+                "speaker": null,
+                "translation": "Today is the first day of our trip."
+              },
+              {
+                "line_id": "hsk3-course-l04-t023",
+                "speaker": null,
+                "translation": "We got up very early to go to the airport, but to our surprise, the flight was delayed."
+              },
+              {
+                "line_id": "hsk3-course-l04-t024",
+                "speaker": null,
+                "translation": "By the time we arrived, it was already dark. Fortunately, our driver, Xiao Li, had been waiting for us at the airport all along and wasn’t the least bit impatient."
+              },
+              {
+                "line_id": "hsk3-course-l04-t025",
+                "speaker": null,
+                "translation": "He was extremely warm and friendly, telling us a lot about the local area along the way and even preparing some fruit for us."
+              },
+              {
+                "line_id": "hsk3-course-l04-t026",
+                "speaker": null,
+                "translation": "The hotel room is just as beautiful as I imagined—spacious and clean. I’m very satisfied with it."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "lesson_number": 5,
+        "lesson_id": "hsk3-course-l05",
+        "title_zh": "这样的照片才好看",
+        "texts": [
+          {
+            "text_number": 1,
+            "section_id": "hsk3-course-l05-s04",
+            "lines": [
+              {
+                "line_id": "hsk3-course-l05-t001",
+                "speaker": "白家月",
+                "translation": "It’s been cloudy all week, but it’s sunny today."
+              },
+              {
+                "line_id": "hsk3-course-l05-t002",
+                "speaker": "李文",
+                "translation": "The weather is perfect now! How about going hiking?"
+              },
+              {
+                "line_id": "hsk3-course-l05-t003",
+                "speaker": "白家月",
+                "translation": "Great idea! We can get some exercise and take some nice photos."
+              },
+              {
+                "line_id": "hsk3-course-l05-t004",
+                "speaker": "李文",
+                "translation": "I’ll bring some water and snacks. Shall we go now?"
+              },
+              {
+                "line_id": "hsk3-course-l05-t005",
+                "speaker": "白家月",
+                "translation": "I’ll go back to change into my sneakers and grab my overcoat. Should we invite Yixue to join us?"
+              },
+              {
+                "line_id": "hsk3-course-l05-t006",
+                "speaker": "李文",
+                "translation": "Good idea. Let’s give her a call."
+              }
+            ]
+          },
+          {
+            "text_number": 2,
+            "section_id": "hsk3-course-l05-s09",
+            "lines": [
+              {
+                "line_id": "hsk3-course-l05-t007",
+                "speaker": "白家月",
+                "translation": "Who took these photos for you? Every one of them looks great."
+              },
+              {
+                "line_id": "hsk3-course-l05-t008",
+                "speaker": "王一雪",
+                "translation": "Yifei. She’s always been interested in photography and often takes pictures of me."
+              },
+              {
+                "line_id": "hsk3-course-l05-t009",
+                "speaker": "白家月",
+                "translation": "I really like this one where you’re laughing—you look so pretty."
+              },
+              {
+                "line_id": "hsk3-course-l05-t010",
+                "speaker": "王一雪",
+                "translation": "I think this one is a bit unflattering. I didn’t realize she was taking a picture of me at the time."
+              },
+              {
+                "line_id": "hsk3-course-l05-t011",
+                "speaker": "白家月",
+                "translation": "That’s exactly what makes it so great! I like taking photos too. How about I take some pictures of you when we go hiking?"
+              },
+              {
+                "line_id": "hsk3-course-l05-t012",
+                "speaker": "王一雪",
+                "translation": "Great! Then I can compare which of you two has the better photography skills."
+              }
+            ]
+          },
+          {
+            "text_number": 3,
+            "section_id": "hsk3-course-l05-s14",
+            "lines": [
+              {
+                "line_id": "hsk3-course-l05-t013",
+                "speaker": "王一雪",
+                "translation": "Jiayue, it’s really beautiful here. Let’s take some pictures at this spot."
+              },
+              {
+                "line_id": "hsk3-course-l05-t014",
+                "speaker": "白家月",
+                "translation": "There’s no sunlight here. Let’s go over there instead."
+              },
+              {
+                "line_id": "hsk3-course-l05-t015",
+                "speaker": "王一雪",
+                "translation": "Alright. What do you think of me standing among these trees?"
+              },
+              {
+                "line_id": "hsk3-course-l05-t016",
+                "speaker": "白家月",
+                "translation": "That looks good. Wait a moment—two people are walking behind you."
+              },
+              {
+                "line_id": "hsk3-course-l05-t017",
+                "speaker": "王一雪",
+                "translation": "I’m ready. Tell me when you’re going to take the photo."
+              },
+              {
+                "line_id": "hsk3-course-l05-t018",
+                "speaker": "白家月",
+                "translation": "You don’t have to look at me. Just do whatever feels natural."
+              },
+              {
+                "line_id": "hsk3-course-l05-t019",
+                "speaker": "王一雪",
+                "translation": "Some birds just flew onto the tree. I’ll watch them then."
+              },
+              {
+                "line_id": "hsk3-course-l05-t020",
+                "speaker": "白家月",
+                "translation": "Oh no, the phone’s out of battery."
+              }
+            ]
+          },
+          {
+            "text_number": 4,
+            "section_id": "hsk3-course-l05-s19",
+            "lines": [
+              {
+                "line_id": "hsk3-course-l05-t021",
+                "speaker": null,
+                "translation": "Jiayue, I received your email and saw the photos you took of me—every single one is beautiful."
+              },
+              {
+                "line_id": "hsk3-course-l05-t022",
+                "speaker": null,
+                "translation": "I’ve already told Yifei that your photography skills are better than hers, and she’s quite upset about it. Haha."
+              },
+              {
+                "line_id": "hsk3-course-l05-t023",
+                "speaker": null,
+                "translation": "I’m wondering if you’re interested in Chinese music."
+              },
+              {
+                "line_id": "hsk3-course-l05-t024",
+                "speaker": null,
+                "translation": "I have a ticket for tomorrow afternoon’s concert for you."
+              },
+              {
+                "line_id": "hsk3-course-l05-t025",
+                "speaker": null,
+                "translation": "The concert will finish a little after 7 p.m. Once it’s over, come to my place for dinner and try some of my homemade Chinese dishes."
+              },
+              {
+                "line_id": "hsk3-course-l05-t026",
+                "speaker": null,
+                "translation": "What do you think?"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "lesson_number": 6,
+        "lesson_id": "hsk3-course-l06",
+        "title_zh": "高铁上还可以点外卖",
+        "texts": [
+          {
+            "text_number": 1,
+            "section_id": "hsk3-course-l06-s04",
+            "lines": [
+              {
+                "line_id": "hsk3-course-l06-t001",
+                "speaker": "李文",
+                "translation": "Jiayue, it’s time to buy our tickets to Shanghai. How do you want to get there?"
+              },
+              {
+                "line_id": "hsk3-course-l06-t002",
+                "speaker": "白家月",
+                "translation": "I’ve never taken a high-speed train before. How about we go by high-speed train?"
+              },
+              {
+                "line_id": "hsk3-course-l06-t003",
+                "speaker": "李文",
+                "translation": "No problem. There are many high-speed trains from Beijing to Shanghai—it’s very convenient."
+              },
+              {
+                "line_id": "hsk3-course-l06-t004",
+                "speaker": "白家月",
+                "translation": "Great! How do we buy the tickets?"
+              },
+              {
+                "line_id": "hsk3-course-l06-t005",
+                "speaker": "李文",
+                "translation": "We can buy them on a mobile App. Give me your passport, and I’ll get them for you."
+              },
+              {
+                "line_id": "hsk3-course-l06-t006",
+                "speaker": "白家月",
+                "translation": "I’ve heard about the high-speed train for a long time. I’m glad I can finally take it."
+              },
+              {
+                "line_id": "hsk3-course-l06-t007",
+                "speaker": "李文",
+                "translation": "It’s fast and comfortable—you’re going to love it."
+              }
+            ]
+          },
+          {
+            "text_number": 2,
+            "section_id": "hsk3-course-l06-s09",
+            "lines": [
+              {
+                "line_id": "hsk3-course-l06-t008",
+                "speaker": "刘明",
+                "translation": "Once we pass the intersection up ahead, we’ll reach the high-speed train station."
+              },
+              {
+                "line_id": "hsk3-course-l06-t009",
+                "speaker": "白家月",
+                "translation": "I see it. We’ll be there soon. There are a lot of cars on this road. Please drive carefully."
+              },
+              {
+                "line_id": "hsk3-course-l06-t010",
+                "speaker": "刘明",
+                "translation": "Okay. You still have an hour, so you probably won’t be late."
+              },
+              {
+                "line_id": "hsk3-course-l06-t011",
+                "speaker": "白家月",
+                "translation": "I’ve noticed that this road not only has heavy traffic but also many traffic lights."
+              },
+              {
+                "line_id": "hsk3-course-l06-t012",
+                "speaker": "刘明",
+                "translation": "Yeah, I took this road once before and never used it again afterward."
+              },
+              {
+                "line_id": "hsk3-course-l06-t013",
+                "speaker": "白家月",
+                "translation": "Then why did you take it today?"
+              },
+              {
+                "line_id": "hsk3-course-l06-t014",
+                "speaker": "刘明",
+                "translation": "I got anxious and took a wrong turn. If I hadn’t, we would’ve arrived twenty minutes earlier."
+              }
+            ]
+          },
+          {
+            "text_number": 3,
+            "section_id": "hsk3-course-l06-s14",
+            "lines": [
+              {
+                "line_id": "hsk3-course-l06-t015",
+                "speaker": "白家月",
+                "translation": "Li Wen, my earphones have run out of battery. Do you have a power bank?"
+              },
+              {
+                "line_id": "hsk3-course-l06-t016",
+                "speaker": "李文",
+                "translation": "Yes, I keep all these daily essentials in my bag. Let me get it for you."
+              },
+              {
+                "line_id": "hsk3-course-l06-t017",
+                "speaker": "白家月",
+                "translation": "There are more and more people ahead of us."
+              },
+              {
+                "line_id": "hsk3-course-l06-t018",
+                "speaker": "李文",
+                "translation": "Right, we’re about to enter the high-speed train station. Let’s stay together and don’t get separated."
+              },
+              {
+                "line_id": "hsk3-course-l06-t019",
+                "speaker": "白家月",
+                "translation": "Okay, could you check if we’ve got all the high-speed train tickets?"
+              },
+              {
+                "line_id": "hsk3-course-l06-t020",
+                "speaker": "李文",
+                "translation": "No need for a paper ticket. You can just scan your passport to enter."
+              },
+              {
+                "line_id": "hsk3-course-l06-t021",
+                "speaker": "白家月",
+                "translation": "Where do we do the ticket check?"
+              },
+              {
+                "line_id": "hsk3-course-l06-t022",
+                "speaker": "李文",
+                "translation": "The ticket gates are on the second floor. We’ll take the elevator up in a moment."
+              }
+            ]
+          },
+          {
+            "text_number": 4,
+            "section_id": "hsk3-course-l06-s19",
+            "lines": [
+              {
+                "line_id": "hsk3-course-l06-t023",
+                "speaker": null,
+                "translation": "During the vacation, I went to Beijing and also visited Shanghai."
+              },
+              {
+                "line_id": "hsk3-course-l06-t024",
+                "speaker": null,
+                "translation": "I took the high-speed train from Beijing South Railway Station to Shanghai."
+              },
+              {
+                "line_id": "hsk3-course-l06-t025",
+                "speaker": null,
+                "translation": "Sitting on the train felt just like sitting on my sofa at home. It’s quiet and comfortable."
+              },
+              {
+                "line_id": "hsk3-course-l06-t026",
+                "speaker": null,
+                "translation": "When I got tired of sitting, I stood up for a while; when I got hungry, I ordered takeout."
+              },
+              {
+                "line_id": "hsk3-course-l06-t027",
+                "speaker": null,
+                "translation": "Yes, you heard that right—you can order takeout on a high-speed train! Just select your station and the food you want, and you don’t need to get off the train when it arrives—the staff will bring it to you."
+              },
+              {
+                "line_id": "hsk3-course-l06-t028",
+                "speaker": null,
+                "translation": "Now, more and more people prefer traveling by high-speed train."
+              },
+              {
+                "line_id": "hsk3-course-l06-t029",
+                "speaker": null,
+                "translation": "When my parents come to China for a visit, I’ll definitely take them on a high-speed train ride."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "lesson_number": 7,
+        "lesson_id": "hsk3-course-l07",
+        "title_zh": "那条裙子比短裤更好看",
+        "texts": [
+          {
+            "text_number": 1,
+            "section_id": "hsk3-course-l07-s04",
+            "lines": [
+              {
+                "line_id": "hsk3-course-l07-t001",
+                "speaker": "王一雪",
+                "translation": "We bought this bicycle when Xiaoxue was eight years old. It’s starting to look a bit old now."
+              },
+              {
+                "line_id": "hsk3-course-l07-t002",
+                "speaker": "刘明",
+                "translation": "Yeah, she’s grown taller, and the bike is too small for her now."
+              },
+              {
+                "line_id": "hsk3-course-l07-t003",
+                "speaker": "王一雪",
+                "translation": "A new bicycle shop just opened in the mall. Let’s get her a new one."
+              },
+              {
+                "line_id": "hsk3-course-l07-t004",
+                "speaker": "刘明",
+                "translation": "Sure. Let’s take Xiaoxue with us so she can try it out."
+              },
+              {
+                "line_id": "hsk3-course-l07-t005",
+                "speaker": "王一雪",
+                "translation": "Let’s go today, then! I also want to check out some clothes. How should we get there?"
+              },
+              {
+                "line_id": "hsk3-course-l07-t006",
+                "speaker": "刘明",
+                "translation": "The mall isn’t far—we can walk there."
+              }
+            ]
+          },
+          {
+            "text_number": 2,
+            "section_id": "hsk3-course-l07-s09",
+            "lines": [
+              {
+                "line_id": "hsk3-course-l07-t007",
+                "speaker": "王一雪",
+                "translation": "Do you think these yellow shorts look good on me?"
+              },
+              {
+                "line_id": "hsk3-course-l07-t008",
+                "speaker": "刘明",
+                "translation": "The size fits well, but I think that skirt looks better than the shorts."
+              },
+              {
+                "line_id": "hsk3-course-l07-t009",
+                "speaker": "王一雪",
+                "translation": "The skirt is a bit more expensive than the shorts."
+              },
+              {
+                "line_id": "hsk3-course-l07-t010",
+                "speaker": "刘明",
+                "translation": "How much more expensive?"
+              },
+              {
+                "line_id": "hsk3-course-l07-t011",
+                "speaker": "王一雪",
+                "translation": "The skirt is 480 yuan, and the shorts are 400 yuan."
+              },
+              {
+                "line_id": "hsk3-course-l07-t012",
+                "speaker": "刘明",
+                "translation": "The skirt isn’t much more expensive than the shorts. Let’s get the skirt—you look better in skirts."
+              },
+              {
+                "line_id": "hsk3-course-l07-t013",
+                "speaker": "王一雪",
+                "translation": "I’ll look around a bit more before deciding. Look, there’s a “Buy Two, Get One Free” offer over there!"
+              }
+            ]
+          },
+          {
+            "text_number": 3,
+            "section_id": "hsk3-course-l07-s14",
+            "lines": [
+              {
+                "line_id": "hsk3-course-l07-t014",
+                "speaker": "店员",
+                "translation": "These watermelons are big and fresh. Free if they aren’t sweet!"
+              },
+              {
+                "line_id": "hsk3-course-l07-t015",
+                "speaker": "王一雪",
+                "translation": "The watermelons look great. How much are they?"
+              },
+              {
+                "line_id": "hsk3-course-l07-t016",
+                "speaker": "店员",
+                "translation": "Five yuan per kilo. Here, try this piece of chilled watermelon—it’s super sweet!"
+              },
+              {
+                "line_id": "hsk3-course-l07-t017",
+                "speaker": "王一雪",
+                "translation": "It really is sweet! Please help me pick a bigger one, and I’ll take two jin of bananas as well."
+              },
+              {
+                "line_id": "hsk3-course-l07-t018",
+                "speaker": "店员",
+                "translation": "That’s 58.5 yuan in total."
+              },
+              {
+                "line_id": "hsk3-course-l07-t019",
+                "speaker": "王一雪",
+                "translation": "I’m buying so much. Can you give me a discount?"
+              },
+              {
+                "line_id": "hsk3-course-l07-t020",
+                "speaker": "店员",
+                "translation": "Make it 55 yuan. That’s the best I can do."
+              }
+            ]
+          },
+          {
+            "text_number": 4,
+            "section_id": "hsk3-course-l07-s19",
+            "lines": [
+              {
+                "line_id": "hsk3-course-l07-t021",
+                "speaker": null,
+                "translation": "These past few days, while watching TV in our new home, we discovered another problem."
+              },
+              {
+                "line_id": "hsk3-course-l07-t022",
+                "speaker": null,
+                "translation": "Now that the house is bigger, the TV looks a bit too small."
+              },
+              {
+                "line_id": "hsk3-course-l07-t023",
+                "speaker": null,
+                "translation": "We bought it when we got married, so I think it’s time for an upgrade."
+              },
+              {
+                "line_id": "hsk3-course-l07-t024",
+                "speaker": null,
+                "translation": "I’ve been shopping for TVs online all day, and to my surprise, they’re not only more affordable but also much smarter—some even turn on when you talk to them."
+              },
+              {
+                "line_id": "hsk3-course-l07-t025",
+                "speaker": null,
+                "translation": "I found several I really like, but I’ll let Yixue make the final call tonight."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "lesson_number": 8,
+        "lesson_id": "hsk3-course-l08",
+        "title_zh": "今天我出院了",
+        "texts": [
+          {
+            "text_number": 1,
+            "section_id": "hsk3-course-l08-s04",
+            "lines": [
+              {
+                "line_id": "hsk3-course-l08-t001",
+                "speaker": "李文",
+                "translation": "Tianzhong, I’ve seen you at the gym quite often lately."
+              },
+              {
+                "line_id": "hsk3-course-l08-t002",
+                "speaker": "陈天中",
+                "translation": "I come here to run for an hour every afternoon."
+              },
+              {
+                "line_id": "hsk3-course-l08-t003",
+                "speaker": "李文",
+                "translation": "That’s a great exercise habit."
+              },
+              {
+                "line_id": "hsk3-course-l08-t004",
+                "speaker": "陈天中",
+                "translation": "I’ve gained more than ten jin this year. I really can’t afford to get any fatter—it’s not very healthy."
+              },
+              {
+                "line_id": "hsk3-course-l08-t005",
+                "speaker": "李文",
+                "translation": "I often play badminton after class. Why don’t you join us sometime?"
+              },
+              {
+                "line_id": "hsk3-course-l08-t006",
+                "speaker": "陈天中",
+                "translation": "I know, but you guys are way too good. I’m not very good at it."
+              },
+              {
+                "line_id": "hsk3-course-l08-t007",
+                "speaker": "李文",
+                "translation": "That’s okay. I can teach you."
+              }
+            ]
+          },
+          {
+            "text_number": 2,
+            "section_id": "hsk3-course-l08-s09",
+            "lines": [
+              {
+                "line_id": "hsk3-course-l08-t008",
+                "speaker": "安妮",
+                "translation": "What’s wrong? You don’t look very well."
+              },
+              {
+                "line_id": "hsk3-course-l08-t009",
+                "speaker": "陈天中",
+                "translation": "My ear has been hurting since I went swimming yesterday."
+              },
+              {
+                "line_id": "hsk3-course-l08-t010",
+                "speaker": "安妮",
+                "translation": "Maybe you’ve caught a cold. Do you have a fever?"
+              },
+              {
+                "line_id": "hsk3-course-l08-t011",
+                "speaker": "陈天中",
+                "translation": "I think I have a mild fever."
+              },
+              {
+                "line_id": "hsk3-course-l08-t012",
+                "speaker": "安妮",
+                "translation": "Let me take you to the hospital so the doctor can check it."
+              },
+              {
+                "line_id": "hsk3-course-l08-t013",
+                "speaker": "陈天中",
+                "translation": "I’ll go home and take a nap first. Maybe I’ll feel better after some rest."
+              },
+              {
+                "line_id": "hsk3-course-l08-t014",
+                "speaker": "安妮",
+                "translation": "Alright, but if you still have a fever this afternoon, you must see a doctor."
+              },
+              {
+                "line_id": "hsk3-course-l08-t015",
+                "speaker": "陈天中",
+                "translation": "Thanks for your concern. I’ll take care of myself."
+              }
+            ]
+          },
+          {
+            "text_number": 3,
+            "section_id": "hsk3-course-l08-s14",
+            "lines": [
+              {
+                "line_id": "hsk3-course-l08-t016",
+                "speaker": "安妮",
+                "translation": "Why were you suddenly hospitalized? Everyone’s really worried about you."
+              },
+              {
+                "line_id": "hsk3-course-l08-t017",
+                "speaker": "陈天中",
+                "translation": "My leg has been hurting for weeks. The doctor said I need to stay in the hospital for some tests."
+              },
+              {
+                "line_id": "hsk3-course-l08-t018",
+                "speaker": "安妮",
+                "translation": "You don’t look like a patient at all."
+              },
+              {
+                "line_id": "hsk3-course-l08-t019",
+                "speaker": "陈天中",
+                "translation": "I know, I rarely get sick—the last time I came to the hospital was nearly two years ago."
+              },
+              {
+                "line_id": "hsk3-course-l08-t020",
+                "speaker": "安妮",
+                "translation": "You run every day and sometimes go swimming. Could it be that you’ve been exercising too much?"
+              },
+              {
+                "line_id": "hsk3-course-l08-t021",
+                "speaker": "陈天中",
+                "translation": "The doctor thinks that might be the case, but we will have to wait for the test results to be sure."
+              },
+              {
+                "line_id": "hsk3-course-l08-t022",
+                "speaker": "安妮",
+                "translation": "Don’t worry! Just follow the doctor’s advice and get plenty of rest—your leg will soon recover."
+              },
+              {
+                "line_id": "hsk3-course-l08-t023",
+                "speaker": "陈天中",
+                "translation": "Thanks. I always feel much happier when someone comes to visit me."
+              }
+            ]
+          },
+          {
+            "text_number": 4,
+            "section_id": "hsk3-course-l08-s19",
+            "lines": [
+              {
+                "line_id": "hsk3-course-l08-t024",
+                "speaker": null,
+                "translation": "Today I was discharged from the hospital."
+              },
+              {
+                "line_id": "hsk3-course-l08-t025",
+                "speaker": null,
+                "translation": "Before leaving, the doctor prescribed several kinds of medicine and explained how to take them."
+              },
+              {
+                "line_id": "hsk3-course-l08-t026",
+                "speaker": null,
+                "translation": "One needs to be taken once every night before going to bed, while the others should be taken three times a day after meals."
+              },
+              {
+                "line_id": "hsk3-course-l08-t027",
+                "speaker": null,
+                "translation": "In addition to taking medicine, the doctor told me that getting plenty of rest is the most important."
+              },
+              {
+                "line_id": "hsk3-course-l08-t028",
+                "speaker": null,
+                "translation": "I’ve kept that in mind and will take good care of myself after returning home."
+              },
+              {
+                "line_id": "hsk3-course-l08-t029",
+                "speaker": null,
+                "translation": "I hope my leg gets better soon."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "lesson_number": 9,
+        "lesson_id": "hsk3-course-l09",
+        "title_zh": "打不好没关系",
+        "texts": [
+          {
+            "text_number": 1,
+            "section_id": "hsk3-course-l09-s04",
+            "lines": [
+              {
+                "line_id": "hsk3-course-l09-t001",
+                "speaker": "李文",
+                "translation": "Jiayue, I’m sorry I forgot to return your campus card yesterday."
+              },
+              {
+                "line_id": "hsk3-course-l09-t002",
+                "speaker": "白家月",
+                "translation": "That’s OK. How did you get here so quickly?"
+              },
+              {
+                "line_id": "hsk3-course-l09-t003",
+                "speaker": "李文",
+                "translation": "I was playing basketball on the court. As soon as you called, I ran right over."
+              },
+              {
+                "line_id": "hsk3-course-l09-t004",
+                "speaker": "白家月",
+                "translation": "I heard that you guys have been practicing every day for the sports meet."
+              },
+              {
+                "line_id": "hsk3-course-l09-t005",
+                "speaker": "李文",
+                "translation": "Yes, we have! Are you planning to take part in it?"
+              },
+              {
+                "line_id": "hsk3-course-l09-t006",
+                "speaker": "白家月",
+                "translation": "I’m thinking about joining the tennis competition. I’ve been practicing a lot lately."
+              },
+              {
+                "line_id": "hsk3-course-l09-t007",
+                "speaker": "李文",
+                "translation": "Great! I’ll come and watch your match then."
+              }
+            ]
+          },
+          {
+            "text_number": 2,
+            "section_id": "hsk3-course-l09-s09",
+            "lines": [
+              {
+                "line_id": "hsk3-course-l09-t008",
+                "speaker": "李文",
+                "translation": "Jiayue, why don’t you come and play badminton with us?"
+              },
+              {
+                "line_id": "hsk3-course-l09-t009",
+                "speaker": "白家月",
+                "translation": "I haven’t played in years. I’ve almost forgotten how."
+              },
+              {
+                "line_id": "hsk3-course-l09-t010",
+                "speaker": "李文",
+                "translation": "It’s not a competition. Don’t worry if you’re not good at it."
+              },
+              {
+                "line_id": "hsk3-course-l09-t011",
+                "speaker": "白家月",
+                "translation": "But there are so many classmates playing, I’d feel embarrassed if I kept missing the shuttlecock."
+              },
+              {
+                "line_id": "hsk3-course-l09-t012",
+                "speaker": "李文",
+                "translation": "You’re overthinking it! We’re just playing for exercise."
+              },
+              {
+                "line_id": "hsk3-course-l09-t013",
+                "speaker": "白家月",
+                "translation": "I’d better practice on my own first. I’ll join you guys next week."
+              },
+              {
+                "line_id": "hsk3-course-l09-t014",
+                "speaker": "李文",
+                "translation": "I’ll be playing badminton with Tianzhong. You can come and practice with us."
+              }
+            ]
+          },
+          {
+            "text_number": 3,
+            "section_id": "hsk3-course-l09-s14",
+            "lines": [
+              {
+                "line_id": "hsk3-course-l09-t015",
+                "speaker": "陈天中",
+                "translation": "The soccer game has started! Hurry up and come watch!"
+              },
+              {
+                "line_id": "hsk3-course-l09-t016",
+                "speaker": "李文",
+                "translation": "You guys go ahead and watch. There’s some beer and drinks in the fridge—I’ll grab them."
+              },
+              {
+                "line_id": "hsk3-course-l09-t017",
+                "speaker": "白家月",
+                "translation": "What’s wrong with them today? They just can’t seem to score!"
+              },
+              {
+                "line_id": "hsk3-course-l09-t018",
+                "speaker": "陈天中",
+                "translation": "Several veteran players are sick. The new players are too nervous—it’s their first big game."
+              },
+              {
+                "line_id": "hsk3-course-l09-t019",
+                "speaker": "李文",
+                "translation": "Yeah, since the main players aren’t playing, everyone else seems affected."
+              },
+              {
+                "line_id": "hsk3-course-l09-t020",
+                "speaker": "白家月",
+                "translation": "The more I watch, the more anxious I feel. I’m done watching. Just tell me the score later."
+              }
+            ]
+          },
+          {
+            "text_number": 4,
+            "section_id": "hsk3-course-l09-s19",
+            "lines": [
+              {
+                "line_id": "hsk3-course-l09-t021",
+                "speaker": null,
+                "translation": "I love watching sporting events, and my favorite is the Olympic Games."
+              },
+              {
+                "line_id": "hsk3-course-l09-t022",
+                "speaker": null,
+                "translation": "The Olympics are the most influential sporting event in the world."
+              },
+              {
+                "line_id": "hsk3-course-l09-t023",
+                "speaker": null,
+                "translation": "From 1896 to 2024, each edition of the Games has attracted a huge number of athletes from around the globe."
+              },
+              {
+                "line_id": "hsk3-course-l09-t024",
+                "speaker": null,
+                "translation": "The first Chinese athlete to take part in the Olympics was Liu Changchun, who competed in the 100 m and 200 m sprint races in 1932."
+              },
+              {
+                "line_id": "hsk3-course-l09-t025",
+                "speaker": null,
+                "translation": "Although he didn’t achieve great results, he helped introduce China to the world."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "lesson_number": 10,
+        "lesson_id": "hsk3-course-l10",
+        "title_zh": "你明天再把书还给我",
+        "texts": [
+          {
+            "text_number": 1,
+            "section_id": "hsk3-course-l10-s04",
+            "lines": [
+              {
+                "line_id": "hsk3-course-l10-t001",
+                "speaker": "同学",
+                "translation": "Your math is getting better and better. Could you share your study methods?"
+              },
+              {
+                "line_id": "hsk3-course-l10-t002",
+                "speaker": "刘小雪",
+                "translation": "Nothing special—I just pay close attention in class and take detailed notes."
+              },
+              {
+                "line_id": "hsk3-course-l10-t003",
+                "speaker": "同学",
+                "translation": "I’ve seen your notes—they’re really clear and well-organized."
+              },
+              {
+                "line_id": "hsk3-course-l10-t004",
+                "speaker": "刘小雪",
+                "translation": "The questions the teacher writes on the blackboard are all important, so I make sure to write them all down in my notebook."
+              },
+              {
+                "line_id": "hsk3-course-l10-t005",
+                "speaker": "同学",
+                "translation": "You’re absolutely right. I don’t really have the habit of taking notes."
+              },
+              {
+                "line_id": "hsk3-course-l10-t006",
+                "speaker": "刘小雪",
+                "translation": "Notes are really important. I review them once before doing my homework every day."
+              },
+              {
+                "line_id": "hsk3-course-l10-t007",
+                "speaker": "同学",
+                "translation": "That’s such a great method! I’ll try it too—hopefully it’ll help improve my grades."
+              }
+            ]
+          },
+          {
+            "text_number": 2,
+            "section_id": "hsk3-course-l10-s09",
+            "lines": [
+              {
+                "line_id": "hsk3-course-l10-t008",
+                "speaker": "同学",
+                "translation": "Xiaoxue, how did you do on yesterday’s exam?"
+              },
+              {
+                "line_id": "hsk3-course-l10-t009",
+                "speaker": "刘小雪",
+                "translation": "I thought the history exam was a bit difficult. What about you?"
+              },
+              {
+                "line_id": "hsk3-course-l10-t010",
+                "speaker": "同学",
+                "translation": "On the math test, I didn’t read the instructions carefully and got several questions wrong. I didn’t do very well."
+              },
+              {
+                "line_id": "hsk3-course-l10-t011",
+                "speaker": "刘小雪",
+                "translation": "There’s another exam tomorrow—don’t dwell on it too much. Let’s focus on reviewing the foreign language for now."
+              },
+              {
+                "line_id": "hsk3-course-l10-t012",
+                "speaker": "同学",
+                "translation": "I have a few questions about the foreign language homework. Can I ask you for help?"
+              },
+              {
+                "line_id": "hsk3-course-l10-t013",
+                "speaker": "刘小雪",
+                "translation": "Of course! Feel free to ask me anything related to studying."
+              },
+              {
+                "line_id": "hsk3-course-l10-t014",
+                "speaker": null,
+                "translation": "..."
+              },
+              {
+                "line_id": "hsk3-course-l10-t015",
+                "speaker": "刘小雪",
+                "translation": "Sorry, I don’t know how to solve these questions either. Let’s go to Ms. Li’s office together and ask her for help."
+              }
+            ]
+          },
+          {
+            "text_number": 3,
+            "section_id": "hsk3-course-l10-s14",
+            "lines": [
+              {
+                "line_id": "hsk3-course-l10-t016",
+                "speaker": "同学",
+                "translation": "Ms. Li, we have a few questions from the textbook that we’d like to ask you."
+              },
+              {
+                "line_id": "hsk3-course-l10-t017",
+                "speaker": "李老师",
+                "translation": "Sure, have a seat. Which questions are you struggling with?"
+              },
+              {
+                "line_id": "hsk3-course-l10-t018",
+                "speaker": "同学",
+                "translation": "I don’t understand this dialogue on page 5, and Xiaoxue doesn’t get it either."
+              },
+              {
+                "line_id": "hsk3-course-l10-t019",
+                "speaker": "李老师",
+                "translation": "I went over these sentences in class—let me explain them again."
+              },
+              {
+                "line_id": "hsk3-course-l10-t020",
+                "speaker": null,
+                "translation": "(Ms. Li explains the questions to the students.)"
+              },
+              {
+                "line_id": "hsk3-course-l10-t021",
+                "speaker": "同学",
+                "translation": "I finally get it now. These questions aren’t difficult at all!"
+              },
+              {
+                "line_id": "hsk3-course-l10-t022",
+                "speaker": "刘小雪",
+                "translation": "I understand too. Thank you, Ms. Li."
+              },
+              {
+                "line_id": "hsk3-course-l10-t023",
+                "speaker": "李老师",
+                "translation": "There are a few more exercises in this book of mine. Try working on them at home, and return the book to me tomorrow."
+              }
+            ]
+          },
+          {
+            "text_number": 4,
+            "section_id": "hsk3-course-l10-s19",
+            "lines": [
+              {
+                "line_id": "hsk3-course-l10-t024",
+                "speaker": null,
+                "translation": "Dear Sister Jiayue,"
+              },
+              {
+                "line_id": "hsk3-course-l10-t025",
+                "speaker": null,
+                "translation": "How have you been lately? Are you busy these days?"
+              },
+              {
+                "line_id": "hsk3-course-l10-t026",
+                "speaker": null,
+                "translation": "I’m now in my second year of middle school, and my studies are becoming more and more demanding. The year after next, I’ll be taking the high school entrance exams."
+              },
+              {
+                "line_id": "hsk3-course-l10-t027",
+                "speaker": null,
+                "translation": "In China, schools generally consist of six years of elementary school, three years of middle school, and three years of high school."
+              },
+              {
+                "line_id": "hsk3-course-l10-t028",
+                "speaker": null,
+                "translation": "My mom says that to get into a good university, you first need to attend a good high school—and to enter a good high school, you need to have strong grades in middle school. That’s why I’m working very hard now."
+              },
+              {
+                "line_id": "hsk3-course-l10-t029",
+                "speaker": null,
+                "translation": "Did you know that, Sister Jiayue? Thanks to your influence, I’ve started to enjoy photography."
+              },
+              {
+                "line_id": "hsk3-course-l10-t030",
+                "speaker": null,
+                "translation": "Next time you visit Beijing, I’ll show you some of the photos I’ve taken."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "lesson_number": 11,
+        "lesson_id": "hsk3-course-l11",
+        "title_zh": "看来我没办法解决这个问题",
+        "texts": [
+          {
+            "text_number": 1,
+            "section_id": "hsk3-course-l11-s04",
+            "lines": [
+              {
+                "line_id": "hsk3-course-l11-t001",
+                "speaker": "王一雪",
+                "translation": "What time does the meeting start this afternoon?"
+              },
+              {
+                "line_id": "hsk3-course-l11-t002",
+                "speaker": "杨同乐",
+                "translation": "The manager isn’t available this afternoon, so the meeting has been canceled."
+              },
+              {
+                "line_id": "hsk3-course-l11-t003",
+                "speaker": "王一雪",
+                "translation": "Then when will it be held?"
+              },
+              {
+                "line_id": "hsk3-course-l11-t004",
+                "speaker": "杨同乐",
+                "translation": "At 10 a.m. the day after tomorrow. The location has been changed to Meeting Room 1. I’m about to send everyone an email."
+              },
+              {
+                "line_id": "hsk3-course-l11-t005",
+                "speaker": "王一雪",
+                "translation": "For the meeting, should we use the room’s computer or bring our own?"
+              },
+              {
+                "line_id": "hsk3-course-l11-t006",
+                "speaker": "杨同乐",
+                "translation": "Either works."
+              },
+              {
+                "line_id": "hsk3-course-l11-t007",
+                "speaker": "王一雪",
+                "translation": "Let’s go a bit earlier then—can you help me set up the computer?"
+              }
+            ]
+          },
+          {
+            "text_number": 2,
+            "section_id": "hsk3-course-l11-s09",
+            "lines": [
+              {
+                "line_id": "hsk3-course-l11-t008",
+                "speaker": "王一雪",
+                "translation": "Is the computer set up?"
+              },
+              {
+                "line_id": "hsk3-course-l11-t009",
+                "speaker": "杨同乐",
+                "translation": "It’s already set up. Go ahead and turn it on to see if there’s any issue."
+              },
+              {
+                "line_id": "hsk3-course-l11-t010",
+                "speaker": "王一雪",
+                "translation": "I can’t see anything at the moment."
+              },
+              {
+                "line_id": "hsk3-course-l11-t011",
+                "speaker": "杨同乐",
+                "translation": "Let me check what’s wrong... Try again."
+              },
+              {
+                "line_id": "hsk3-course-l11-t012",
+                "speaker": "王一雪",
+                "translation": "Now I can see, but there’s no sound."
+              },
+              {
+                "line_id": "hsk3-course-l11-t013",
+                "speaker": "杨同乐",
+                "translation": "How about now?"
+              },
+              {
+                "line_id": "hsk3-course-l11-t014",
+                "speaker": "王一雪",
+                "translation": "I can hear it now, but it’s still too quiet to hear clearly."
+              },
+              {
+                "line_id": "hsk3-course-l11-t015",
+                "speaker": "杨同乐",
+                "translation": "Looks like I can’t fix this problem. We’ll have to ask someone else for help."
+              }
+            ]
+          },
+          {
+            "text_number": 3,
+            "section_id": "hsk3-course-l11-s14",
+            "lines": [
+              {
+                "line_id": "hsk3-course-l11-t016",
+                "speaker": "王一雪",
+                "translation": "Tongle, have you seen Lao Zhang?"
+              },
+              {
+                "line_id": "hsk3-course-l11-t017",
+                "speaker": "杨同乐",
+                "translation": "He didn’t come in today. He said he had some family matters to take care of, so he took the day off."
+              },
+              {
+                "line_id": "hsk3-course-l11-t018",
+                "speaker": "王一雪",
+                "translation": "Quite a few colleagues are on leave—I’m worried I won’t be able to finish all this work before the meeting."
+              },
+              {
+                "line_id": "hsk3-course-l11-t019",
+                "speaker": "杨同乐",
+                "translation": "It’s already past twelve. Let’s grab some lunch first. After we eat, I’ll help you finish these tasks."
+              },
+              {
+                "line_id": "hsk3-course-l11-t020",
+                "speaker": "王一雪",
+                "translation": "You go ahead—I’ll keep working for a bit longer. I need to send this to the company’s email address before tomorrow’s meeting."
+              },
+              {
+                "line_id": "hsk3-course-l11-t021",
+                "speaker": "杨同乐",
+                "translation": "Didn’t you see the email? The manager isn’t back yet, so the meeting’s been postponed to next week."
+              },
+              {
+                "line_id": "hsk3-course-l11-t022",
+                "speaker": "王一雪",
+                "translation": "That’s a relief! Let’s go eat."
+              }
+            ]
+          },
+          {
+            "text_number": 4,
+            "section_id": "hsk3-course-l11-s19",
+            "lines": [
+              {
+                "line_id": "hsk3-course-l11-t023",
+                "speaker": null,
+                "translation": "A few days ago, some colleagues from Shanghai visited Beijing."
+              },
+              {
+                "line_id": "hsk3-course-l11-t024",
+                "speaker": null,
+                "translation": "During dinner, they told me that many coworkers had recently moved to Shanghai for work and asked if I’d be willing to go there too."
+              },
+              {
+                "line_id": "hsk3-course-l11-t025",
+                "speaker": null,
+                "translation": "Here’s how I feel about it: Right now, my husband and children are in Beijing. Liu Ming’s job is very demanding, and Xiaoxue and Xiaoming are still young. If I were to work in another city, I’d have to leave them behind."
+              },
+              {
+                "line_id": "hsk3-course-l11-t026",
+                "speaker": null,
+                "translation": "While Shanghai might offer better career opportunities, life itself is just as important to me. I’m not willing to leave my family behind for work or study."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "lesson_number": 12,
+        "lesson_id": "hsk3-course-l12",
+        "title_zh": "这个季节天气变化很快",
+        "texts": [
+          {
+            "text_number": 1,
+            "section_id": "hsk3-course-l12-s04",
+            "lines": [
+              {
+                "line_id": "hsk3-course-l12-t001",
+                "speaker": "白家月",
+                "translation": "Ms. Wang, look! The trees along this street are in bloom."
+              },
+              {
+                "line_id": "hsk3-course-l12-t002",
+                "speaker": "王一飞",
+                "translation": "Last week, I went boating in the park—the flowers there were blooming, too."
+              },
+              {
+                "line_id": "hsk3-course-l12-t003",
+                "speaker": "白家月",
+                "translation": "The weather is so nice. I’d like to go boating in the park this afternoon."
+              },
+              {
+                "line_id": "hsk3-course-l12-t004",
+                "speaker": "王一飞",
+                "translation": "Go ahead! It’s a weekday, so there probably won’t be many people."
+              },
+              {
+                "line_id": "hsk3-course-l12-t005",
+                "speaker": "白家月",
+                "translation": "Do you have time? I’d like to go with you."
+              },
+              {
+                "line_id": "hsk3-course-l12-t006",
+                "speaker": "王一飞",
+                "translation": "I have classes this afternoon, so I can’t go too far."
+              },
+              {
+                "line_id": "hsk3-course-l12-t007",
+                "speaker": "白家月",
+                "translation": "Then shall we go another day?"
+              },
+              {
+                "line_id": "hsk3-course-l12-t008",
+                "speaker": "王一飞",
+                "translation": "Sure—either tomorrow or the day after. I’ll give you a call."
+              }
+            ]
+          },
+          {
+            "text_number": 2,
+            "section_id": "hsk3-course-l12-s09",
+            "lines": [
+              {
+                "line_id": "hsk3-course-l12-t009",
+                "speaker": "白家月",
+                "translation": "It was sunny just a moment ago. How did it suddenly get so windy?"
+              },
+              {
+                "line_id": "hsk3-course-l12-t010",
+                "speaker": "王一飞",
+                "translation": "I think the news said it’s going to rain today."
+              },
+              {
+                "line_id": "hsk3-course-l12-t011",
+                "speaker": "白家月",
+                "translation": "Really? I usually keep an umbrella in my bag, but I didn’t bring it today."
+              },
+              {
+                "line_id": "hsk3-course-l12-t012",
+                "speaker": "王一飞",
+                "translation": "I can lend you one—I have both an umbrella and a raincoat in my car."
+              },
+              {
+                "line_id": "hsk3-course-l12-t013",
+                "speaker": "白家月",
+                "translation": "Thanks! I hope the weather clears up this afternoon."
+              },
+              {
+                "line_id": "hsk3-course-l12-t014",
+                "speaker": "王一飞",
+                "translation": "The weather changes quickly at this time of year."
+              },
+              {
+                "line_id": "hsk3-course-l12-t015",
+                "speaker": "白家月",
+                "translation": "It’s already starting to rain—let’s hurry and go."
+              }
+            ]
+          },
+          {
+            "text_number": 3,
+            "section_id": "hsk3-course-l12-s14",
+            "lines": [
+              {
+                "line_id": "hsk3-course-l12-t016",
+                "speaker": "白家月",
+                "translation": "You’ve been here for over a year now—have you gotten used to it?"
+              },
+              {
+                "line_id": "hsk3-course-l12-t017",
+                "speaker": "王一飞",
+                "translation": "I’ve gotten used to most things, but I’m still not quite used to the weather."
+              },
+              {
+                "line_id": "hsk3-course-l12-t018",
+                "speaker": "白家月",
+                "translation": "Why? Don’t you like the weather here?"
+              },
+              {
+                "line_id": "hsk3-course-l12-t019",
+                "speaker": "王一飞",
+                "translation": "I think the winters are too cold."
+              },
+              {
+                "line_id": "hsk3-course-l12-t020",
+                "speaker": "白家月",
+                "translation": "Winter may be cold, but it’s especially beautiful when it snows."
+              },
+              {
+                "line_id": "hsk3-course-l12-t021",
+                "speaker": "王一飞",
+                "translation": "I like snow too. It used to snow often in Beijing, but I heard it only snowed once this year."
+              },
+              {
+                "line_id": "hsk3-course-l12-t022",
+                "speaker": "白家月",
+                "translation": "I haven’t kept up with Beijing’s weather, but the news said that many places have had less snow this winter."
+              }
+            ]
+          },
+          {
+            "text_number": 4,
+            "section_id": "hsk3-course-l12-s19",
+            "lines": [
+              {
+                "line_id": "hsk3-course-l12-t023",
+                "speaker": null,
+                "translation": "It’s been over a year since I left Beijing to work here."
+              },
+              {
+                "line_id": "hsk3-course-l12-t024",
+                "speaker": null,
+                "translation": "After living here for so long, I still prefer Beijing’s four distinct seasons."
+              },
+              {
+                "line_id": "hsk3-course-l12-t025",
+                "speaker": null,
+                "translation": "Spring in Beijing is the most pleasant—it’s neither too cold nor too hot."
+              },
+              {
+                "line_id": "hsk3-course-l12-t026",
+                "speaker": null,
+                "translation": "Summer days can be scorching, but evenings are pleasantly cool, which is why many people prefer going out after sunset."
+              },
+              {
+                "line_id": "hsk3-course-l12-t027",
+                "speaker": null,
+                "translation": "In autumn, the leaves turn vibrant shades of red and yellow, creating stunning views."
+              },
+              {
+                "line_id": "hsk3-course-l12-t028",
+                "speaker": null,
+                "translation": "Winter, however, is not only bitterly cold but also extremely windy, making it my least favorite season."
+              },
+              {
+                "line_id": "hsk3-course-l12-t029",
+                "speaker": null,
+                "translation": "Everyone has their own favorite season—which one do you like the most?"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "lesson_number": 13,
+        "lesson_id": "hsk3-course-l13",
+        "title_zh": "我的新邻居来自英国",
+        "texts": [
+          {
+            "text_number": 1,
+            "section_id": "hsk3-course-l13-s04",
+            "lines": [
+              {
+                "line_id": "hsk3-course-l13-t001",
+                "speaker": "杨同乐",
+                "translation": "Today’s my treat—feel free to order anything you like!"
+              },
+              {
+                "line_id": "hsk3-course-l13-t002",
+                "speaker": "王一雪",
+                "translation": "Then I won’t hold back. I’ve heard the fish at this restaurant is quite special."
+              },
+              {
+                "line_id": "hsk3-course-l13-t003",
+                "speaker": "杨同乐",
+                "translation": "That’s right. Southern dishes are prepared differently from northern ones. Besides fish, is there anything else you’d like?"
+              },
+              {
+                "line_id": "hsk3-course-l13-t004",
+                "speaker": "同事",
+                "translation": "I don’t often eat southern food—why don’t you decide?"
+              },
+              {
+                "line_id": "hsk3-course-l13-t005",
+                "speaker": "杨同乐",
+                "translation": "Okay, let’s add a chicken dish and a..."
+              },
+              {
+                "line_id": "hsk3-course-l13-t006",
+                "speaker": "王一雪",
+                "translation": "There are only three of us—no need to order so much."
+              },
+              {
+                "line_id": "hsk3-course-l13-t007",
+                "speaker": "杨同乐",
+                "translation": "Got it. Let’s start with these dishes for now."
+              },
+              {
+                "line_id": "hsk3-course-l13-t008",
+                "speaker": "王一雪",
+                "translation": "Oh, by the way, my son’s birthday is next week. If you’re free, come over to my place—I’ll cook some Beijing dishes for you."
+              }
+            ]
+          },
+          {
+            "text_number": 2,
+            "section_id": "hsk3-course-l13-s09",
+            "lines": [
+              {
+                "line_id": "hsk3-course-l13-t009",
+                "speaker": "王一雪",
+                "translation": "It’s our first time having the new neighbors over—I keep worrying that we might have missed something."
+              },
+              {
+                "line_id": "hsk3-course-l13-t010",
+                "speaker": "刘明",
+                "translation": "Don’t worry, I’ve double-checked everything. We’re all set."
+              },
+              {
+                "line_id": "hsk3-course-l13-t011",
+                "speaker": "王一雪",
+                "translation": "I thought I already took out the drinks—where did they go?"
+              },
+              {
+                "line_id": "hsk3-course-l13-t012",
+                "speaker": "刘明",
+                "translation": "I put all the drinks and alcohol in the fridge. We’ll take them out when the guests arrive."
+              },
+              {
+                "line_id": "hsk3-course-l13-t013",
+                "speaker": "王一雪",
+                "translation": "Does the music volume sound okay?"
+              },
+              {
+                "line_id": "hsk3-course-l13-t014",
+                "speaker": "刘明",
+                "translation": "You’ve turned it up too loud. I’ll lower it a bit."
+              },
+              {
+                "line_id": "hsk3-course-l13-t015",
+                "speaker": "王一雪",
+                "translation": "Alright, let’s wait for the guests now."
+              }
+            ]
+          },
+          {
+            "text_number": 3,
+            "section_id": "hsk3-course-l13-s14",
+            "lines": [
+              {
+                "line_id": "hsk3-course-l13-t016",
+                "speaker": "王一雪",
+                "translation": "Thank you all for coming to my son’s birthday party. I hope everyone has a wonderful time tonight."
+              },
+              {
+                "line_id": "hsk3-course-l13-t017",
+                "speaker": "杨同乐",
+                "translation": "Happy birthday, Xiaoming! I brought a small gift for you—I hope you like it!"
+              },
+              {
+                "line_id": "hsk3-course-l13-t018",
+                "speaker": "刘小明",
+                "translation": "Thank you! May I open it now?"
+              },
+              {
+                "line_id": "hsk3-course-l13-t019",
+                "speaker": "杨同乐",
+                "translation": "Of course. Your mom mentioned that you love painting, just like your sister. Is that right?"
+              },
+              {
+                "line_id": "hsk3-course-l13-t020",
+                "speaker": "刘小明",
+                "translation": "Yes, I want to be a painter someday. Wow—a drawing board and paintbrushes. This is exactly what I wanted. I love it so much!"
+              },
+              {
+                "line_id": "hsk3-course-l13-t021",
+                "speaker": "王一雪",
+                "translation": "I’ll go get the plates. How about we have some cake and chat for a while?"
+              }
+            ]
+          },
+          {
+            "text_number": 4,
+            "section_id": "hsk3-course-l13-s19",
+            "lines": [
+              {
+                "line_id": "hsk3-course-l13-t022",
+                "speaker": null,
+                "translation": "My new neighbors are a couple from the United Kingdom."
+              },
+              {
+                "line_id": "hsk3-course-l13-t023",
+                "speaker": null,
+                "translation": "Last week, I visited their home."
+              },
+              {
+                "line_id": "hsk3-course-l13-t024",
+                "speaker": null,
+                "translation": "They prepared a lot of delicious food and even served British tea."
+              },
+              {
+                "line_id": "hsk3-course-l13-t025",
+                "speaker": null,
+                "translation": "That day, we chatted over tea until after midnight."
+              },
+              {
+                "line_id": "hsk3-course-l13-t026",
+                "speaker": null,
+                "translation": "When they were young, both of them loved traveling. There’s a world map in their home, and each red dot on the map represents a place they’ve visited."
+              },
+              {
+                "line_id": "hsk3-course-l13-t027",
+                "speaker": null,
+                "translation": "Later, they became fascinated by Eastern culture and started learning Chinese."
+              },
+              {
+                "line_id": "hsk3-course-l13-t028",
+                "speaker": null,
+                "translation": "Today is Xiaoming’s birthday, and I’ve invited them to my home to experience a Chinese household and try some Chinese cuisine."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "lesson_number": 14,
+        "lesson_id": "hsk3-course-l14",
+        "title_zh": "这本书被别人借走了",
+        "texts": [
+          {
+            "text_number": 1,
+            "section_id": "hsk3-course-l14-s04",
+            "lines": [
+              {
+                "line_id": "hsk3-course-l14-t001",
+                "speaker": "李文",
+                "translation": "The dictionary I borrowed is due today, but I don’t have time to return it."
+              },
+              {
+                "line_id": "hsk3-course-l14-t002",
+                "speaker": "白家月",
+                "translation": "I only have two classes this afternoon, so I can help you return it to the library."
+              },
+              {
+                "line_id": "hsk3-course-l14-t003",
+                "speaker": "李文",
+                "translation": "Thank you so much! Could you also help me borrow another book?"
+              },
+              {
+                "line_id": "hsk3-course-l14-t004",
+                "speaker": "白家月",
+                "translation": "Sure, just tell me the title."
+              },
+              {
+                "line_id": "hsk3-course-l14-t005",
+                "speaker": "李文",
+                "translation": "I’ll write it down for you. I’ve been to the library several times, but this book is always checked out."
+              },
+              {
+                "line_id": "hsk3-course-l14-t006",
+                "speaker": "白家月",
+                "translation": "Stories of Celebrities? I have that book—I’ll lend it to you tomorrow."
+              }
+            ]
+          },
+          {
+            "text_number": 2,
+            "section_id": "hsk3-course-l14-s09",
+            "lines": [
+              {
+                "line_id": "hsk3-course-l14-t007",
+                "speaker": "安妮",
+                "translation": "Classes ended early today. What are your plans for later?"
+              },
+              {
+                "line_id": "hsk3-course-l14-t008",
+                "speaker": "白家月",
+                "translation": "I’m really busy today. First, I need to go to the library to borrow some books, and then I’m going swimming."
+              },
+              {
+                "line_id": "hsk3-course-l14-t009",
+                "speaker": "安妮",
+                "translation": "Let’s go together. I want to check out some Chinese newspapers at the library."
+              },
+              {
+                "line_id": "hsk3-course-l14-t010",
+                "speaker": "白家月",
+                "translation": "Wait a minute—my campus card is missing. I won’t be able to enter the library without it."
+              },
+              {
+                "line_id": "hsk3-course-l14-t011",
+                "speaker": "安妮",
+                "translation": "Do you remember when you last used it?"
+              },
+              {
+                "line_id": "hsk3-course-l14-t012",
+                "speaker": "白家月",
+                "translation": "I don’t remember. Maybe I left it at home."
+              },
+              {
+                "line_id": "hsk3-course-l14-t013",
+                "speaker": "安妮",
+                "translation": "It’s okay if you can’t get into the library. You can look for e-books online instead."
+              },
+              {
+                "line_id": "hsk3-course-l14-t014",
+                "speaker": "白家月",
+                "translation": "No, I have to go—I have to return Li Wen’s book."
+              }
+            ]
+          },
+          {
+            "text_number": 3,
+            "section_id": "hsk3-course-l14-s14",
+            "lines": [
+              {
+                "line_id": "hsk3-course-l14-t015",
+                "speaker": "李文",
+                "translation": "There’s a school party next week. Have you heard about it?"
+              },
+              {
+                "line_id": "hsk3-course-l14-t016",
+                "speaker": "白家月",
+                "translation": "Yes, a few other girls and I are going to perform. Are you joining too?"
+              },
+              {
+                "line_id": "hsk3-course-l14-t017",
+                "speaker": "李文",
+                "translation": "I want to sing a Chinese song, but I haven’t found anyone to perform with yet. I’m not sure what to do."
+              },
+              {
+                "line_id": "hsk3-course-l14-t018",
+                "speaker": "白家月",
+                "translation": "If you can’t find anyone, just perform solo."
+              },
+              {
+                "line_id": "hsk3-course-l14-t019",
+                "speaker": "李文",
+                "translation": "Just thinking about performing in front of the principal, teachers, and so many classmates makes me a bit nervous."
+              },
+              {
+                "line_id": "hsk3-course-l14-t020",
+                "speaker": "白家月",
+                "translation": "What’s there to be nervous about? We all love hearing you sing. You just need to believe in yourself."
+              }
+            ]
+          },
+          {
+            "text_number": 4,
+            "section_id": "hsk3-course-l14-s19",
+            "lines": [
+              {
+                "line_id": "hsk3-course-l14-t021",
+                "speaker": null,
+                "translation": "Yesterday was our school’s New Year’s party, and students from every class put on performances."
+              },
+              {
+                "line_id": "hsk3-course-l14-t022",
+                "speaker": null,
+                "translation": "The party started at 8 p.m. and didn’t end until nearly midnight."
+              },
+              {
+                "line_id": "hsk3-course-l14-t023",
+                "speaker": null,
+                "translation": "I spent the whole evening singing and dancing with everyone—it was so much fun, but I was completely worn out."
+              },
+              {
+                "line_id": "hsk3-course-l14-t024",
+                "speaker": null,
+                "translation": "My favorite act was the dance by the international students. Toward the end, even the teachers and the principal were invited to join the dance floor, which made it especially entertaining."
+              },
+              {
+                "line_id": "hsk3-course-l14-t025",
+                "speaker": null,
+                "translation": "In a few days, the videos will be uploaded to the school’s website, and I’m planning to watch them again."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "lesson_number": 15,
+        "lesson_id": "hsk3-course-l15",
+        "title_zh": "我是半个南京人",
+        "texts": [
+          {
+            "text_number": 1,
+            "section_id": "hsk3-course-l15-s04",
+            "lines": [
+              {
+                "line_id": "hsk3-course-l15-t001",
+                "speaker": "杨同乐",
+                "translation": "You’ve been living in the Lantian Neighborhood for a while now. How do you like it?"
+              },
+              {
+                "line_id": "hsk3-course-l15-t002",
+                "speaker": "王一雪",
+                "translation": "The surroundings are quite nice, and it’s very convenient for shopping. There’s a supermarket right across the street."
+              },
+              {
+                "line_id": "hsk3-course-l15-t003",
+                "speaker": "杨同乐",
+                "translation": "Where do the kids usually play?"
+              },
+              {
+                "line_id": "hsk3-course-l15-t004",
+                "speaker": "王一雪",
+                "translation": "There are plenty of trees in the community, so after school, the kids play games under them. Are you thinking about buying a house?"
+              },
+              {
+                "line_id": "hsk3-course-l15-t005",
+                "speaker": "杨同乐",
+                "translation": "Yes, I want to buy a big house so my parents can come and live with me."
+              },
+              {
+                "line_id": "hsk3-course-l15-t006",
+                "speaker": "王一雪",
+                "translation": "There are quite a few elderly people in Lantian Neighborhood, and in recent years the community has made many changes to suit them."
+              },
+              {
+                "line_id": "hsk3-course-l15-t007",
+                "speaker": "杨同乐",
+                "translation": "That sounds great! I’ll go check out Lantian Neighborhood in a few days."
+              }
+            ]
+          },
+          {
+            "text_number": 2,
+            "section_id": "hsk3-course-l15-s09",
+            "lines": [
+              {
+                "line_id": "hsk3-course-l15-t008",
+                "speaker": "王一雪",
+                "translation": "I’m thinking of going to Nanjing for the vacation, but I don’t know much about it."
+              },
+              {
+                "line_id": "hsk3-course-l15-t009",
+                "speaker": "杨同乐",
+                "translation": "Although I’m not from Nanjing, I went to university there, so I’m basically half a local."
+              },
+              {
+                "line_id": "hsk3-course-l15-t010",
+                "speaker": "王一雪",
+                "translation": "That’s great! Could you tell me more about Nanjing?"
+              },
+              {
+                "line_id": "hsk3-course-l15-t011",
+                "speaker": "杨同乐",
+                "translation": "Nanjing has a history of over 2000 years. It’s got ancient city walls, historic streets, and famous landmarks. It attracts countless tourists every year."
+              },
+              {
+                "line_id": "hsk3-course-l15-t012",
+                "speaker": "王一雪",
+                "translation": "Besides those popular tourist spots, do you have any recommendations for hidden gems?"
+              },
+              {
+                "line_id": "hsk3-course-l15-t013",
+                "speaker": "杨同乐",
+                "translation": "There are so many! It would take a while to list them all."
+              },
+              {
+                "line_id": "hsk3-course-l15-t014",
+                "speaker": "王一雪",
+                "translation": "Sounds good. Let me buy you dinner after work, and we can chat over a meal."
+              }
+            ]
+          },
+          {
+            "text_number": 3,
+            "section_id": "hsk3-course-l15-s14",
+            "lines": [
+              {
+                "line_id": "hsk3-course-l15-t015",
+                "speaker": "王一雪",
+                "translation": "Xiaoming, there is a major river in China named after a color. Do you know which river it is?"
+              },
+              {
+                "line_id": "hsk3-course-l15-t016",
+                "speaker": "刘小明",
+                "translation": "I know! It’s the Yellow River!"
+              },
+              {
+                "line_id": "hsk3-course-l15-t017",
+                "speaker": "王一雪",
+                "translation": "That’s right. Here’s another question—do you know why it’s called the Yellow River?"
+              },
+              {
+                "line_id": "hsk3-course-l15-t018",
+                "speaker": "刘小明",
+                "translation": "It’s because the water looks yellow! By the way, is the Yellow River the longest river in China?"
+              },
+              {
+                "line_id": "hsk3-course-l15-t019",
+                "speaker": "王一雪",
+                "translation": "No, the Yellow River isn’t the longest, but it is historically very important."
+              },
+              {
+                "line_id": "hsk3-course-l15-t020",
+                "speaker": "刘小明",
+                "translation": "I know! A long time ago, many Chinese people lived along the Yellow River."
+              },
+              {
+                "line_id": "hsk3-course-l15-t021",
+                "speaker": "王一雪",
+                "translation": "Exactly. To us Chinese, the Yellow River is like a mother—it has nurtured us for thousands of years."
+              }
+            ]
+          },
+          {
+            "text_number": 4,
+            "section_id": "hsk3-course-l15-s19",
+            "lines": [
+              {
+                "line_id": "hsk3-course-l15-t022",
+                "speaker": null,
+                "translation": "When I was little, I lived in the northwest part of Beijing, where a very famous river flowed by."
+              },
+              {
+                "line_id": "hsk3-course-l15-t023",
+                "speaker": null,
+                "translation": "My home was right by the river."
+              },
+              {
+                "line_id": "hsk3-course-l15-t024",
+                "speaker": null,
+                "translation": "There were tall trees and lush green grass all around."
+              },
+              {
+                "line_id": "hsk3-course-l15-t025",
+                "speaker": null,
+                "translation": "In spring, flowers along the riverbank would bloom, making the scenery especially beautiful."
+              },
+              {
+                "line_id": "hsk3-course-l15-t026",
+                "speaker": null,
+                "translation": "I still remember that every summer, I would go swimming in the river."
+              },
+              {
+                "line_id": "hsk3-course-l15-t027",
+                "speaker": null,
+                "translation": "As I grew older, whenever I felt unhappy, I would sit under the trees by the river, listening to the birds, watching the flowing water, and chatting with friends I met there. My sadness would melt away in no time."
+              },
+              {
+                "line_id": "hsk3-course-l15-t028",
+                "speaker": null,
+                "translation": "That’s my favorite place."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "lesson_number": 16,
+        "lesson_id": "hsk3-course-l16",
+        "title_zh": "我听说有的熊猫出国了",
+        "texts": [
+          {
+            "text_number": 1,
+            "section_id": "hsk3-course-l16-s04",
+            "lines": [
+              {
+                "line_id": "hsk3-course-l16-t001",
+                "speaker": "刘小雪",
+                "translation": "How long have you been taking care of this kitten?"
+              },
+              {
+                "line_id": "hsk3-course-l16-t002",
+                "speaker": "服务员",
+                "translation": "Over a year now. When we first found it, it was dirty and tiny."
+              },
+              {
+                "line_id": "hsk3-course-l16-t003",
+                "speaker": "刘小雪",
+                "translation": "Now it’s so clean and beautiful!"
+              },
+              {
+                "line_id": "hsk3-course-l16-t004",
+                "speaker": "服务员",
+                "translation": "Exactly! It’s also super cute—sometimes it sleeps by your feet, and sometimes it climbs all over you."
+              },
+              {
+                "line_id": "hsk3-course-l16-t005",
+                "speaker": "刘小雪",
+                "translation": "You’ve really taken great care of it."
+              },
+              {
+                "line_id": "hsk3-course-l16-t006",
+                "speaker": "服务员",
+                "translation": "It feels like it’s our own child. We take care of it, and now it knows us."
+              },
+              {
+                "line_id": "hsk3-course-l16-t007",
+                "speaker": "刘小雪",
+                "translation": "Mom, can we get a kitten?"
+              },
+              {
+                "line_id": "hsk3-course-l16-t008",
+                "speaker": "王一雪",
+                "translation": "We don’t have time to take care of one. How about I take you to the Beijing Zoo this weekend to see the animals instead?"
+              }
+            ]
+          },
+          {
+            "text_number": 2,
+            "section_id": "hsk3-course-l16-s09",
+            "lines": [
+              {
+                "line_id": "hsk3-course-l16-t009",
+                "speaker": "刘小明",
+                "translation": "Mom, the Chinese name “giant panda” sounds so strange. What do they have to do with cats?"
+              },
+              {
+                "line_id": "hsk3-course-l16-t010",
+                "speaker": "王一雪",
+                "translation": "That’s a great question. They have nothing to do with cats. Actually, they should be called “Giant Cat-Bears”."
+              },
+              {
+                "line_id": "hsk3-course-l16-t011",
+                "speaker": "刘小明",
+                "translation": "Why do giant pandas only eat bamboo and not meat?"
+              },
+              {
+                "line_id": "hsk3-course-l16-t012",
+                "speaker": "王一雪",
+                "translation": "They can eat meat, just like us, but they’re simply not interested in it."
+              },
+              {
+                "line_id": "hsk3-course-l16-t013",
+                "speaker": "刘小明",
+                "translation": "Why are giant pandas considered China’s national treasure?"
+              },
+              {
+                "line_id": "hsk3-course-l16-t014",
+                "speaker": "王一雪",
+                "translation": "China is the only country with wild giant pandas—it’s their natural home."
+              },
+              {
+                "line_id": "hsk3-course-l16-t015",
+                "speaker": "刘小明",
+                "translation": "I heard some pandas have been sent abroad. Where did they go?"
+              },
+              {
+                "line_id": "hsk3-course-l16-t016",
+                "speaker": "王一雪",
+                "translation": "That’s a long story! I’ll have to tell you about it bit by bit."
+              },
+              {
+                "line_id": "hsk3-course-l16-t017",
+                "speaker": "刘小雪",
+                "translation": "Little brother, you’re like a walking “One Hundred Thousand Whys”."
+              }
+            ]
+          },
+          {
+            "text_number": 3,
+            "section_id": "hsk3-course-l16-s14",
+            "lines": [
+              {
+                "line_id": "hsk3-course-l16-t018",
+                "speaker": "刘小雪",
+                "translation": "This giant panda keeps climbing up and down—it’s so adorable!"
+              },
+              {
+                "line_id": "hsk3-course-l16-t019",
+                "speaker": "王一雪",
+                "translation": "It seems like it’s still hungry. Look, it’s standing up with its mouth open, trying to find something to eat."
+              },
+              {
+                "line_id": "hsk3-course-l16-t020",
+                "speaker": "刘小雪",
+                "translation": "The panda next to it hasn’t moved in a while. Is it sleeping?"
+              },
+              {
+                "line_id": "hsk3-course-l16-t021",
+                "speaker": "王一雪",
+                "translation": "I can’t see its face, so maybe it is. You know, pandas usually nap a lot during the day."
+              },
+              {
+                "line_id": "hsk3-course-l16-t022",
+                "speaker": "刘小雪",
+                "translation": "Right, and when they are not sleeping, they spend most of their time eating."
+              },
+              {
+                "line_id": "hsk3-course-l16-t023",
+                "speaker": "刘小明",
+                "translation": "What a relaxing life!"
+              },
+              {
+                "line_id": "hsk3-course-l16-t024",
+                "speaker": "刘小雪",
+                "translation": "Mom, can you take a picture of me with these two giant pandas?"
+              }
+            ]
+          },
+          {
+            "text_number": 4,
+            "section_id": "hsk3-course-l16-s19",
+            "lines": [
+              {
+                "line_id": "hsk3-course-l16-t025",
+                "speaker": null,
+                "translation": "Today, I took Xiaoxue and Xiaoming to the zoo."
+              },
+              {
+                "line_id": "hsk3-course-l16-t026",
+                "speaker": null,
+                "translation": "The Beijing Zoo is one of the most famous zoos in China and is home to a wide variety of animals. Of course, the giant pandas are favorites among both adults and children."
+              },
+              {
+                "line_id": "hsk3-course-l16-t027",
+                "speaker": null,
+                "translation": "Every day, many visitors flock to the Panda House, bringing their cameras to take photos of these adorable animals."
+              },
+              {
+                "line_id": "hsk3-course-l16-t028",
+                "speaker": null,
+                "translation": "The zoo opens at 7:30 a.m. and closes at 7:00 p.m. In winter, there are fewer visitors than in summer, so it closes an hour earlier."
+              },
+              {
+                "line_id": "hsk3-course-l16-t029",
+                "speaker": null,
+                "translation": "If it’s your first time visiting Beijing, a trip to the Beijing Zoo with your family is definitely a great choice."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "lesson_number": 17,
+        "lesson_id": "hsk3-course-l17",
+        "title_zh": "我要多向认真的人学习",
+        "texts": [
+          {
+            "text_number": 1,
+            "section_id": "hsk3-course-l17-s04",
+            "lines": [
+              {
+                "line_id": "hsk3-course-l17-t001",
+                "speaker": "刘小雪",
+                "translation": "Let’s stop here. We’ve already reached Ms. Li’s office."
+              },
+              {
+                "line_id": "hsk3-course-l17-t002",
+                "speaker": "同学",
+                "translation": "You go in. I’ll wait for you by the stairs. I’m scared to see Ms. Li."
+              },
+              {
+                "line_id": "hsk3-course-l17-t003",
+                "speaker": "刘小雪",
+                "translation": "What’s the matter?"
+              },
+              {
+                "line_id": "hsk3-course-l17-t004",
+                "speaker": "同学",
+                "translation": "I’ve made quite a few mistakes recently, and I’m afraid Ms. Li will be upset."
+              },
+              {
+                "line_id": "hsk3-course-l17-t005",
+                "speaker": "刘小雪",
+                "translation": "You’re overthinking it. Everyone makes mistakes."
+              },
+              {
+                "line_id": "hsk3-course-l17-t006",
+                "speaker": "同学",
+                "translation": "But I got some simple things wrong. Ms. Li must think I’m not careful."
+              },
+              {
+                "line_id": "hsk3-course-l17-t007",
+                "speaker": "刘小雪",
+                "translation": "Some people, even though they’re very smart, still make mistakes on simple tasks because they think the tasks are easy and don’t take them seriously."
+              },
+              {
+                "line_id": "hsk3-course-l17-t008",
+                "speaker": "同学",
+                "translation": "That sounds just like me. From now on, I’ll learn from people who are careful."
+              }
+            ]
+          },
+          {
+            "text_number": 2,
+            "section_id": "hsk3-course-l17-s09",
+            "lines": [
+              {
+                "line_id": "hsk3-course-l17-t009",
+                "speaker": "白家月",
+                "translation": "Has the sun risen in the west? I have been seeing you in the library almost every day lately."
+              },
+              {
+                "line_id": "hsk3-course-l17-t010",
+                "speaker": "陈天中",
+                "translation": "What’s so strange about that? I come here to study."
+              },
+              {
+                "line_id": "hsk3-course-l17-t011",
+                "speaker": "白家月",
+                "translation": "Why are you still studying in the library? Everyone else is busy looking for jobs!"
+              },
+              {
+                "line_id": "hsk3-course-l17-t012",
+                "speaker": "陈天中",
+                "translation": "I’m not ready to start working yet—I want to keep studying, and my parents agree with me. But I haven’t decided what to study, so I’m coming here to see what’s available."
+              },
+              {
+                "line_id": "hsk3-course-l17-t013",
+                "speaker": "白家月",
+                "translation": "Don’t you like computers? You could check out some books about them."
+              },
+              {
+                "line_id": "hsk3-course-l17-t014",
+                "speaker": "陈天中",
+                "translation": "Good idea. I remember seeing some computer books in that room—I’ll go and have a look."
+              }
+            ]
+          },
+          {
+            "text_number": 3,
+            "section_id": "hsk3-course-l17-s14",
+            "lines": [
+              {
+                "line_id": "hsk3-course-l17-t015",
+                "speaker": "李文",
+                "translation": "Tianzhong, why is your phone off?"
+              },
+              {
+                "line_id": "hsk3-course-l17-t016",
+                "speaker": "陈天中",
+                "translation": "My phone ran out of battery. Is something wrong?"
+              },
+              {
+                "line_id": "hsk3-course-l17-t017",
+                "speaker": "李文",
+                "translation": "I saw Jiayue the day before yesterday, and she told me you’re planning to continue your studies abroad."
+              },
+              {
+                "line_id": "hsk3-course-l17-t018",
+                "speaker": "陈天中",
+                "translation": "Yes, but I haven’t decided what to study yet, let alone which country to go to."
+              },
+              {
+                "line_id": "hsk3-course-l17-t019",
+                "speaker": "李文",
+                "translation": "Why not go to China to study Chinese? Big cities like Beijing and Shanghai have many excellent universities and lots of international students."
+              },
+              {
+                "line_id": "hsk3-course-l17-t020",
+                "speaker": "陈天中",
+                "translation": "Sounds good. I’ll check it out online."
+              },
+              {
+                "line_id": "hsk3-course-l17-t021",
+                "speaker": "李文",
+                "translation": "I can recommend a few useful websites to you."
+              }
+            ]
+          },
+          {
+            "text_number": 4,
+            "section_id": "hsk3-course-l17-s19",
+            "lines": [
+              {
+                "line_id": "hsk3-course-l17-t022",
+                "speaker": null,
+                "translation": "My university life is about to end, and I’ve often been asked recently, “What do you want to do after graduation?”—a question that’s truly not easy to answer."
+              },
+              {
+                "line_id": "hsk3-course-l17-t023",
+                "speaker": null,
+                "translation": "I’ve asked several classmates too, and each has chosen a different path."
+              },
+              {
+                "line_id": "hsk3-course-l17-t024",
+                "speaker": null,
+                "translation": "Some want to pursue graduate studies, some plan to study abroad, and others have decided to look for a job first."
+              },
+              {
+                "line_id": "hsk3-course-l17-t025",
+                "speaker": null,
+                "translation": "I believe only by figuring out what you truly enjoy can you make the best decision."
+              },
+              {
+                "line_id": "hsk3-course-l17-t026",
+                "speaker": null,
+                "translation": "For me, however, finding the answer to “what I truly enjoy” remains a tough question."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "lesson_number": 18,
+        "lesson_id": "hsk3-course-l18",
+        "title_zh": "我学会了包饺子",
+        "texts": [
+          {
+            "text_number": 1,
+            "section_id": "hsk3-course-l18-s04",
+            "lines": [
+              {
+                "line_id": "hsk3-course-l18-t001",
+                "speaker": "白家月",
+                "translation": "I’m going to spend Spring Festival in China. I’m so excited!"
+              },
+              {
+                "line_id": "hsk3-course-l18-t002",
+                "speaker": "李文",
+                "translation": "This is the first time I’ve invited a foreign friend to my home for the Spring Festival. I’m really happy too."
+              },
+              {
+                "line_id": "hsk3-course-l18-t003",
+                "speaker": "白家月",
+                "translation": "How do you usually celebrate the festival?"
+              },
+              {
+                "line_id": "hsk3-course-l18-t004",
+                "speaker": "李文",
+                "translation": "Spring Festival is the most important holiday in China. We usually go back home and celebrate it with our families."
+              },
+              {
+                "line_id": "hsk3-course-l18-t005",
+                "speaker": "白家月",
+                "translation": "And what do you do with your family?"
+              },
+              {
+                "line_id": "hsk3-course-l18-t006",
+                "speaker": "李文",
+                "translation": "We make jiaozi while watching the Spring Festival Gala, and we stay up past midnight."
+              },
+              {
+                "line_id": "hsk3-course-l18-t007",
+                "speaker": "白家月",
+                "translation": "That sounds really fun. How many days off do you get for Spring Festival?"
+              },
+              {
+                "line_id": "hsk3-course-l18-t008",
+                "speaker": "李文",
+                "translation": "About seven or eight days."
+              }
+            ]
+          },
+          {
+            "text_number": 2,
+            "section_id": "hsk3-course-l18-s09",
+            "lines": [
+              {
+                "line_id": "hsk3-course-l18-t009",
+                "speaker": "白家月",
+                "translation": "Auntie Zhang, Uncle Li—Happy New Year! I brought a gift for you. I hope you like it."
+              },
+              {
+                "line_id": "hsk3-course-l18-t010",
+                "speaker": "李叔叔",
+                "translation": "Thank you, Jiayue. That’s very kind of you!"
+              },
+              {
+                "line_id": "hsk3-course-l18-t011",
+                "speaker": "张阿姨",
+                "translation": "Xiaowen always talks about you. I’m so glad we finally get to meet."
+              },
+              {
+                "line_id": "hsk3-course-l18-t012",
+                "speaker": "白家月",
+                "translation": "Thank you for having me over."
+              },
+              {
+                "line_id": "hsk3-course-l18-t013",
+                "speaker": "李叔叔",
+                "translation": "There are drinks and bottled water on the table—help yourself to whatever you’d like."
+              },
+              {
+                "line_id": "hsk3-course-l18-t014",
+                "speaker": "张阿姨",
+                "translation": "Have a seat and watch some TV for a bit. The jiaozi will be ready soon."
+              },
+              {
+                "line_id": "hsk3-course-l18-t015",
+                "speaker": "白家月",
+                "translation": "I learned how to make jiaozi from a video. Let me help you make them!"
+              }
+            ]
+          },
+          {
+            "text_number": 3,
+            "section_id": "hsk3-course-l18-s14",
+            "lines": [
+              {
+                "line_id": "hsk3-course-l18-t016",
+                "speaker": "白家月",
+                "translation": "Was this photo taken before Li Wen went abroad?"
+              },
+              {
+                "line_id": "hsk3-course-l18-t017",
+                "speaker": "张阿姨",
+                "translation": "Yes, it was taken at the airport in Beijing when our whole family saw him off."
+              },
+              {
+                "line_id": "hsk3-course-l18-t018",
+                "speaker": "白家月",
+                "translation": "That was about three or four years ago, right?"
+              },
+              {
+                "line_id": "hsk3-course-l18-t019",
+                "speaker": "张阿姨",
+                "translation": "Yes, time really flies—it feels like it happened just yesterday."
+              },
+              {
+                "line_id": "hsk3-course-l18-t020",
+                "speaker": "白家月",
+                "translation": "You must really miss Li Wen, don’t you?"
+              },
+              {
+                "line_id": "hsk3-course-l18-t021",
+                "speaker": "张阿姨",
+                "translation": "When he first left home, it was hard for me to get used to it. If I didn’t video chat with him for a few days, I’d miss him terribly."
+              },
+              {
+                "line_id": "hsk3-course-l18-t022",
+                "speaker": "白家月",
+                "translation": "Well, just one more semester until he graduates. He’ll be back soon."
+              }
+            ]
+          },
+          {
+            "text_number": 4,
+            "section_id": "hsk3-course-l18-s19",
+            "lines": [
+              {
+                "line_id": "hsk3-course-l18-t023",
+                "speaker": null,
+                "translation": "What made me happiest during this trip to China was getting to know Li Wen’s parents."
+              },
+              {
+                "line_id": "hsk3-course-l18-t024",
+                "speaker": null,
+                "translation": "They showed me photos taken when Li Wen was born and told me many stories about his childhood."
+              },
+              {
+                "line_id": "hsk3-course-l18-t025",
+                "speaker": null,
+                "translation": "In high school, he wanted to study medicine and has worked hard ever since."
+              },
+              {
+                "line_id": "hsk3-course-l18-t026",
+                "speaker": null,
+                "translation": "In his senior year, his outstanding grades earned him the opportunity to study abroad."
+              },
+              {
+                "line_id": "hsk3-course-l18-t027",
+                "speaker": null,
+                "translation": "Through his story, I learned that as long as you persevere, you can achieve your goals."
+              },
+              {
+                "line_id": "hsk3-course-l18-t028",
+                "speaker": null,
+                "translation": "I believe he will go on to accomplish even greater things in the future."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -5,7 +5,7 @@ import type { SourceObject } from "@/lib/corpus/content";
 import type { Section } from "@/lib/corpus/lesson.generated";
 import type { LearningTranslations } from "@/lib/learning/translations";
 import type { ReaderLayout } from "@/lib/storage/preferences";
-import { SectionRenderer, SectionVoiceButton } from "./SectionRenderer";
+import { SectionRecordingNotice, SectionRenderer, SectionVoiceButton } from "./SectionRenderer";
 import { SourceDetails } from "@/components/source/SourceDetails";
 import { Button } from "@/components/ui/button";
 import { StatusMark } from "@/components/ui/status-mark";
@@ -15,6 +15,7 @@ import { LessonSectionShell } from "@/components/source/LessonSectionShell";
 import { LearningTranslation } from "@/components/source/LearningTranslation";
 import { useT } from "@/lib/i18n/LanguageProvider";
 import { sectionTypeLabel } from "@/lib/lessons/hidden-sections";
+import { lessonPath } from "@/lib/corpus/ids";
 
 const readerSectionHeadingClass = "mt-0 mb-4 mx-0";
 
@@ -26,7 +27,6 @@ export function LessonSection({
   partIndex = 0,
   partCount = 1,
   sectionAudio,
-  lessonNumber,
   layout = "paged",
   revision,
   translations,
@@ -46,7 +46,6 @@ export function LessonSection({
   partIndex?: number;
   partCount?: number;
   sectionAudio?: SourceObject;
-  lessonNumber: number;
   layout?: ReaderLayout;
   revision: string;
   translations?: LearningTranslations;
@@ -63,7 +62,7 @@ export function LessonSection({
 }) {
   const t = useT();
   const domId = slideId ?? section.id;
-  const returnTo = `/lessons/${lessonNumber}${layout === "full" ? "?view=source" : ""}#${domId}`;
+  const returnTo = `${lessonPath(section.id)}${layout === "full" ? "?view=source" : ""}#${domId}`;
   return (
     <LessonSectionShell
       id={domId}
@@ -107,10 +106,10 @@ export function LessonSection({
           </div>
           <SectionVoiceButton section={section} sectionAudio={sectionAudio} />
         </div>
+        <SectionRecordingNotice section={section} />
       </div>
       <SectionRenderer
         section={section}
-        lessonNumber={lessonNumber}
         sectionAudio={sectionAudio}
         revision={revision}
         translations={translations}

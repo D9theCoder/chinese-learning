@@ -11,7 +11,8 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "cn";
 import { useT } from "@/lib/i18n/LanguageProvider";
 import { T } from "@/components/ui/T";
-import { lessonIdFor, lessonNumberOf } from "@/lib/corpus/ids";
+import { lessonIdOf } from "@/lib/corpus/ids";
+import { hskLevelOf, lessonLabel } from "@/lib/lessons/books";
 
 /** Explicit, undoable enrollment of a whole chapter's vocabulary. */
 export function AddWords({
@@ -27,7 +28,7 @@ export function AddWords({
   const [chosen, setChosen] = useState<string | null>(null);
   const [words, setWords] = useState<{ lessonId: string; list: Word[]; revision: string } | "loading" | "failed" | null>(null);
   const [busy, setBusy] = useState(false);
-  const [result, setResult] = useState<{ ids: string[]; chapter: number } | null>(null);
+  const [result, setResult] = useState<{ ids: string[]; chapter: string } | null>(null);
   const [message, setMessage] = useState<{ text: string; failed?: boolean } | null>(null);
 
   useEffect(() => {
@@ -39,20 +40,17 @@ export function AddWords({
       live = false;
     };
   }, []);
-  const chapters = useMemo(
-    () => (overview && overview !== "failed" ? overview.data.books.flatMap((book) => book.chapters) : []),
-    [overview],
-  );
+  const books = overview && overview !== "failed" ? overview.data.books : [];
   const enrolledByLesson = useMemo(() => {
     const counts = new Map<string, number>();
     for (const card of cards) {
       if (card.kind !== "recognition") continue;
-      const lesson = lessonNumberOf(card.sourceItemId);
-      if (lesson) counts.set(lessonIdFor(lesson), (counts.get(lessonIdFor(lesson)) ?? 0) + 1);
+      const lesson = lessonIdOf(card.sourceItemId);
+      if (lesson) counts.set(lesson, (counts.get(lesson) ?? 0) + 1);
     }
     return counts;
   }, [cards]);
-  const chapter = chapters.find((entry) => entry.lessonId === chosen) ?? null;
+  const chapter = books.flatMap((book) => book.chapters).find((entry) => entry.lessonId === chosen) ?? null;
 
   useEffect(() => {
     if (!chapter) return;
@@ -66,6 +64,7 @@ export function AddWords({
     };
   }, [chapter]);
 
+  const levelTitle = (bookId: string) => t("HSK {level}", { level: hskLevelOf(bookId) ?? "" });
   const enrolled = new Set(cards.map((card) => card.id));
   const loaded = words && typeof words === "object" && words.lessonId === chosen ? words : null;
   const fresh = loaded ? loaded.list.filter((word) => !enrolled.has(`vocab:${word.id}:recognition`)) : [];
@@ -76,10 +75,10 @@ export function AddWords({
     setMessage(null);
     try {
       const ids = await enrollVocabularyBatch(fresh, loaded.revision);
-      setResult({ ids, chapter: chapter.lessonNumber });
+      setResult({ ids, chapter: lessonLabel(t, chapter.lessonId) });
       onChange();
       setMessage({
-        text: `Added ${ids.length} ${ids.length === 1 ? "word" : "words"} from Chapter ${chapter.lessonNumber}. They are ready to review now.`,
+        text: `Added ${ids.length} ${ids.length === 1 ? "word" : "words"} from ${lessonLabel(t, chapter.lessonId)}. They are ready to review now.`,
       });
     } catch {
       setMessage({ text: t("The words could not be added. Check browser storage and retry."), failed: true });
@@ -93,7 +92,7 @@ export function AddWords({
     try {
       const removed = await withdrawUnrated(result.ids);
       onChange();
-      setMessage({ text: `Took back ${removed} ${removed === 1 ? "word" : "words"} from Chapter ${result.chapter}.` });
+      setMessage({ text: `Took back ${removed} ${removed === 1 ? "word" : "words"} from ${result.chapter}.` });
       setResult(null);
     } catch {
       setMessage({ text: t("The words could not be taken back. Check browser storage and retry."), failed: true });
@@ -112,43 +111,48 @@ export function AddWords({
       ) : overview === "failed" ? (
         <StudyAlert variant="error"><T>Chapters could not be loaded. Check your connection and reopen this page.</T></StudyAlert>
       ) : (
-        <div
-          className="grid grid-cols-[repeat(auto-fill,minmax(112px,1fr))] gap-2"
-          role="group"
-          aria-label={t("Chapters")}
-        >
-          {chapters.map((entry) => {
-            const count = enrolledByLesson.get(entry.lessonId) ?? 0;
-            const ratio = entry.wordCount ? Math.min(1, count / entry.wordCount) : 0;
-            return (
-              <Button
-                key={entry.lessonId}
-                variant="secondary"
-                aria-pressed={chosen === entry.lessonId}
-                className={cn(
-                  "relative! h-auto! flex-col! items-start! gap-0.5! overflow-hidden px-3! py-2.5! text-left",
-                  "aria-pressed:border-primary! aria-pressed:bg-accent!",
-                )}
-                onClick={() => setChosen(entry.lessonId)}
-              >
-                <span className="text-(length:--type-label) font-semibold whitespace-nowrap"><T>Chapter</T> {entry.lessonNumber}</span>
-                <span className="text-(length:--type-micro) font-normal whitespace-nowrap tabular-nums text-muted-foreground">
-                  {count ? t("{count} in review", { count }) : t("{count} words", { count: entry.wordCount })}
-                </span>
-                <span
-                  aria-hidden="true"
-                  className="absolute inset-x-0 bottom-0 h-[3px] origin-left bg-success-text"
-                  style={{ transform: `scaleX(${ratio})` }}
-                />
-              </Button>
-            );
-          })}
-        </div>
+        books.map((book) => (
+          <section key={book.id} className="mb-5 last:mb-0">
+            <h3 className="mt-0 mb-2 text-(length:--type-label) font-semibold">{levelTitle(book.id)}</h3>
+            <div
+              className="grid grid-cols-[repeat(auto-fill,minmax(112px,1fr))] gap-2"
+              role="group"
+              aria-label={`${t("Chapters")}, ${levelTitle(book.id)}`}
+            >
+              {book.chapters.map((entry) => {
+                const count = enrolledByLesson.get(entry.lessonId) ?? 0;
+                const ratio = entry.wordCount ? Math.min(1, count / entry.wordCount) : 0;
+                return (
+                  <Button
+                    key={entry.lessonId}
+                    variant="secondary"
+                    aria-pressed={chosen === entry.lessonId}
+                    className={cn(
+                      "relative! h-auto! flex-col! items-start! gap-0.5! overflow-hidden px-3! py-2.5! text-left",
+                      "aria-pressed:border-primary! aria-pressed:bg-accent!",
+                    )}
+                    onClick={() => setChosen(entry.lessonId)}
+                  >
+                    <span className="text-(length:--type-label) font-semibold whitespace-nowrap"><T>Chapter</T> {entry.lessonNumber}</span>
+                    <span className="text-(length:--type-micro) font-normal whitespace-nowrap tabular-nums text-muted-foreground">
+                      {count ? t("{count} in review", { count }) : t("{count} words", { count: entry.wordCount })}
+                    </span>
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-x-0 bottom-0 h-[3px] origin-left bg-success-text"
+                      style={{ transform: `scaleX(${ratio})` }}
+                    />
+                  </Button>
+                );
+              })}
+            </div>
+          </section>
+        ))
       )}
       {chapter ? (
         <div className="mt-5 grid gap-3" aria-live="polite">
           {words === "loading" || (!loaded && words !== "failed") ? (
-            <p className="m-0 text-muted-foreground"><T params={{ number: chapter.lessonNumber }}>{"Reading Chapter {number}…"}</T></p>
+            <p className="m-0 text-muted-foreground"><T params={{ lesson: lessonLabel(t, chapter.lessonId) }}>{"Reading {lesson}…"}</T></p>
           ) : words === "failed" ? (
             <StudyAlert variant="error"><T>This chapter could not be loaded. Check your connection and try again.</T></StudyAlert>
           ) : loaded ? (
@@ -171,8 +175,8 @@ export function AddWords({
                 <Button disabled={busy || !fresh.length} onClick={() => void add()}>
                   <PlusIcon aria-hidden="true" />
                   {fresh.length
-                    ? `Add ${fresh.length} ${fresh.length === 1 ? "word" : "words"} from Chapter ${chapter.lessonNumber}`
-                    : `Chapter ${chapter.lessonNumber} is already in review`}
+                    ? `Add ${fresh.length} ${fresh.length === 1 ? "word" : "words"} from ${lessonLabel(t, chapter.lessonId)}`
+                    : `${lessonLabel(t, chapter.lessonId)} is already in review`}
                 </Button>
                 {result ? (
                   <Button variant="ghost" disabled={busy} onClick={() => void undo()}>

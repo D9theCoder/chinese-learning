@@ -25,6 +25,7 @@ import { readingClasses, useAppPreferences } from "@/lib/storage/preferences";
 import { cn } from "cn";
 import { LevelPlayer } from "./LevelPlayer";
 import { PaperPlayer } from "./PaperPlayer";
+import { lessonPath } from "@/lib/corpus/ids";
 
 export type WorldPlayerTarget = Extract<WorldPath, { kind: "level" | "assessment" | "boss" }>;
 
@@ -312,7 +313,7 @@ export function WorldPlayerRoute({ route }: { route: WorldPlayerTarget }) {
           planetId={route.planetId}
           order={route.order}
           levelIndex={route.index}
-          lessonHref={data.region.lessonNumber ? `/lessons/${data.region.lessonNumber}` : null}
+          lessonHref={data.region.lessonId ? lessonPath(data.region.lessonId) : null}
           soundEnabled={soundEnabled}
           existingNode={settled.existingNode}
           initialStepIndex={settled.initialStepIndex}

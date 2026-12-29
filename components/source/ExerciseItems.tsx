@@ -1,14 +1,16 @@
 "use client";
-import { Fragment, useId, type ReactNode } from "react";
+import { useId } from "react";
 import { object, text, type SourceObject } from "@/lib/corpus/content";
 import type { LearningTranslations } from "@/lib/learning/translations";
 import { SoundButton } from "@/components/pronunciation/Pronunciation";
 import { PinyinText } from "@/components/ui/pinyin-text";
 import { LearningTranslation } from "@/components/source/LearningTranslation";
+import { PrintedChoices, readChoices } from "@/components/source/PrintedBlocks";
+import { withGaps } from "@/components/source/writing-gaps";
 import { useT } from "@/lib/i18n/LanguageProvider";
 
 /** Keys an item may carry for the card layout; anything else keeps the generic renderer. */
-const SHOWN = ["number", "prompt_zh", "prompt_pinyin", "prompt_en", "prompt_a", "blank_b", "prompt_b", "lines", "turns"];
+const SHOWN = ["number", "prompt_zh", "prompt_pinyin", "prompt_en", "prompt_a", "blank_b", "prompt_b", "lines", "turns", "options"];
 const HIDDEN = ["id", "answer", "answers", "answer_status", "blanks", "answer_orders", "scoring", "answer_provenance", "explanation_en"];
 
 type Line = { speaker?: string; zh?: string; pinyin?: string; english?: string };
@@ -23,6 +25,7 @@ export function isExerciseItemList(value: readonly unknown[], field?: string): v
     const item = entry as SourceObject;
     const keys = Object.keys(item).filter((key) => !HIDDEN.includes(key) && item[key] !== null && item[key] !== undefined);
     if (!keys.every((key) => SHOWN.includes(key))) return false;
+    if (item.options !== undefined && !readChoices(item.options, "options")) return false;
     const nested = [item.lines, item.turns].filter(Array.isArray).flat();
     const LINE_KEYS = ["speaker", "prompt_zh", "prompt_pinyin", "text_zh", "text_pinyin"];
     const lineKeysKnown = nested.every(
@@ -72,15 +75,6 @@ export function itemLines(item: SourceObject): Line[] {
   return [{ zh, pinyin, english: text(item.prompt_en) }];
 }
 
-/** Printed blanks (runs of underscores) become a ruled writing gap; the characters stay in the source. */
-function withGaps(value: string, gapLabel: string): ReactNode {
-  const parts = value.split(/(_{2,})/u);
-  if (parts.length === 1) return value;
-  return parts.map((part, index) =>
-    /^_{2,}$/u.test(part) ? <span key={index} className="writing-gap" role="img" aria-label={gapLabel} /> : <Fragment key={index}>{part}</Fragment>,
-  );
-}
-
 const pronounceable = (value: string) => /\p{Script=Han}/u.test(value) && !/[.…_]/u.test(value);
 
 /** Exercise items as practice cards: the number in a cell, then one speech line per speaker. */
@@ -95,6 +89,7 @@ export function ExerciseItemCards({ items, translations, pronunciation }: { item
       {rows.map(({ item, lines }, index) => {
         const key = text(item.id) ?? `${base}:${index}`;
         const number = item.number;
+        const choices = readChoices(item.options, "options");
         return (
           <li key={key} className="exercise-card" id={text(item.id) ? `source-${item.id}` : undefined}>
             {number !== undefined && number !== null ? (
@@ -119,6 +114,7 @@ export function ExerciseItemCards({ items, translations, pronunciation }: { item
                   </div>
                 );
               })}
+              {choices ? <div className="pb-2"><PrintedChoices choices={choices} /></div> : null}
             </div>
           </li>
         );

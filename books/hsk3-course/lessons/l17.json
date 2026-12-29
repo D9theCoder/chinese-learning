@@ -1,0 +1,2597 @@
+{
+  "schema_version": "1.0.0",
+  "id": "hsk3-course-l17",
+  "book_id": "hsk3-course",
+  "lesson_number": 17,
+  "title": {
+    "zh": "我要多向认真的人学习",
+    "en": "I will learn from people who are careful"
+  },
+  "source": {
+    "source_id": "hsk3-course-pdf",
+    "pdf_page_start": 166,
+    "pdf_page_end": 174,
+    "printed_page_start": 154,
+    "printed_page_end": 162
+  },
+  "extraction": {
+    "status": "completed",
+    "method": "ai_transcription_from_rendered_pages",
+    "extracted_date": "2026-12-29"
+  },
+  "sections": [
+    {
+      "id": "hsk3-course-l17-s01",
+      "type": "other",
+      "order": 1,
+      "title": {
+        "zh": "目标",
+        "en": "Objectives"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 166,
+        "printed_page": 154
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "objectives": [
+          {
+            "number": 1,
+            "zh": "能听懂并表达内心难过、困惑、不满等情绪。",
+            "en": "Be able to understand and express emotions such as sadness, confusion, and dissatisfaction."
+          },
+          {
+            "number": 2,
+            "zh": "能听懂并使用反问句“不是……吗？”表达情感和语气。",
+            "en": "Be able to understand and use the rhetorical question “不是……吗？” to convey emotions and tone."
+          },
+          {
+            "number": 3,
+            "zh": "掌握“只有”的用法，能表达唯一条件和结果。",
+            "en": "Master the use of “只有” to express the sole condition and its result."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l17-s02",
+      "type": "exercise",
+      "order": 2,
+      "title": {
+        "zh": "热身",
+        "en": "Warm-Up"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 166,
+        "printed_page": 154
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk3-course-l17-ex01",
+            "number": 1,
+            "prompt_zh": "给下面的词语选择对应的图片。",
+            "prompt_en": "Match the words with the pictures.",
+            "exercise_type": "picture_matching",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 166,
+              "printed_page": 154
+            },
+            "visual": {
+              "available": false,
+              "note": "The printed pictures are not bundled."
+            },
+            "word_bank": [
+              {
+                "label": "A",
+                "hanzi": "生气",
+                "pinyin": "shēngqì"
+              },
+              {
+                "label": "B",
+                "hanzi": "害怕",
+                "pinyin": "hàipà"
+              },
+              {
+                "label": "C",
+                "hanzi": "开心",
+                "pinyin": "kāixīn"
+              },
+              {
+                "label": "D",
+                "hanzi": "紧张",
+                "pinyin": "jǐnzhāng"
+              },
+              {
+                "label": "E",
+                "hanzi": "容易",
+                "pinyin": "róngyì"
+              },
+              {
+                "label": "F",
+                "hanzi": "选择",
+                "pinyin": "xuǎnzé"
+              }
+            ]
+          },
+          {
+            "id": "hsk3-course-l17-ex02",
+            "number": 2,
+            "prompt_zh": "两人一组，根据实际情况对话。",
+            "prompt_en": "Work in pairs and have a dialogue based on real-life situations.",
+            "exercise_type": "speaking",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk3-course-l17-ex02-i01",
+                "number": 1,
+                "prompt_zh": "什么时候你会觉得紧张？为什么？",
+                "prompt_en": "When do you feel nervous? Why?"
+              },
+              {
+                "id": "hsk3-course-l17-ex02-i02",
+                "number": 2,
+                "prompt_zh": "父母不同意你的决定，你会怎么办？",
+                "prompt_en": "What would you do if your parents disagreed with your decision?"
+              }
+            ],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 166,
+              "printed_page": 154
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l17-s03",
+      "type": "exercise",
+      "order": 3,
+      "title": {
+        "zh": "课文1",
+        "en": "Text 1"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 167,
+        "printed_page": 155
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk3-course-l17-ex03",
+            "number": 1,
+            "prompt_zh": "听两遍对话，选择正确答案。",
+            "prompt_en": "Listen to the dialogue twice and choose the correct answer.",
+            "exercise_type": "multiple_choice",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk3-course-l17-ex03-i01",
+                "number": 1,
+                "prompt_zh": "小雪的同学为什么到了李老师办公室后还向前走？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "走错了"
+                  },
+                  {
+                    "label": "B",
+                    "text": "想去楼梯那儿"
+                  },
+                  {
+                    "label": "C",
+                    "text": "害怕见李老师"
+                  }
+                ]
+              },
+              {
+                "id": "hsk3-course-l17-ex03-i02",
+                "number": 2,
+                "prompt_zh": "小雪的同学认为自己是一个什么样的人？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "简单的"
+                  },
+                  {
+                    "label": "B",
+                    "text": "不认真的"
+                  },
+                  {
+                    "label": "C",
+                    "text": "不聪明的"
+                  }
+                ]
+              }
+            ],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 167,
+              "printed_page": 155
+            },
+            "audio": {
+              "track_indicator": "17-1",
+              "available": true,
+              "asset_uri": "assets/audio/hsk3-course/lesson-17/17-1.mp3"
+            }
+          }
+        ],
+        "context": {
+          "zh": "在教学楼里，刘小雪和同学边走边聊。",
+          "en": "In the teaching building, Liu Xiaoxue and her classmate were chatting while walking."
+        }
+      }
+    },
+    {
+      "id": "hsk3-course-l17-s04",
+      "type": "text",
+      "order": 4,
+      "title": {
+        "zh": "课文1",
+        "en": "Text 1"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 167,
+        "printed_page": 155
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": [
+          "The English translations of this text are printed in the appendix 课文英文翻译 (PDF page 208), not next to the text."
+        ]
+      },
+      "content": {
+        "subtype": "dialogue",
+        "context": {
+          "zh": "在教学楼里，刘小雪和同学边走边聊。",
+          "en": "In the teaching building, Liu Xiaoxue and her classmate were chatting while walking."
+        },
+        "track_indicator": "17-1",
+        "audio": {
+          "track_indicator": "17-1",
+          "available": true,
+          "asset_uri": "assets/audio/hsk3-course/lesson-17/17-1.mp3"
+        },
+        "lines": [
+          {
+            "id": "hsk3-course-l17-t001",
+            "speaker": "刘小雪",
+            "hanzi": "别再向前走了，李老师的办公室已经到了。",
+            "pinyin": null,
+            "translation": "Let’s stop here. We’ve already reached Ms. Li’s office.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 167,
+              "printed_page": 155
+            }
+          },
+          {
+            "id": "hsk3-course-l17-t002",
+            "speaker": "同学",
+            "hanzi": "你进去吧，我在楼梯那儿等你。我害怕见李老师。",
+            "pinyin": null,
+            "translation": "You go in. I’ll wait for you by the stairs. I’m scared to see Ms. Li.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 167,
+              "printed_page": 155
+            }
+          },
+          {
+            "id": "hsk3-course-l17-t003",
+            "speaker": "刘小雪",
+            "hanzi": "怎么回事？",
+            "pinyin": null,
+            "translation": "What’s the matter?",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 167,
+              "printed_page": 155
+            }
+          },
+          {
+            "id": "hsk3-course-l17-t004",
+            "speaker": "同学",
+            "hanzi": "最近我做错了好几件事，我怕李老师生气。",
+            "pinyin": null,
+            "translation": "I’ve made quite a few mistakes recently, and I’m afraid Ms. Li will be upset.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 167,
+              "printed_page": 155
+            }
+          },
+          {
+            "id": "hsk3-course-l17-t005",
+            "speaker": "刘小雪",
+            "hanzi": "你想多了，做错事情是很常见的。",
+            "pinyin": null,
+            "translation": "You’re overthinking it. Everyone makes mistakes.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 167,
+              "printed_page": 155
+            }
+          },
+          {
+            "id": "hsk3-course-l17-t006",
+            "speaker": "同学",
+            "hanzi": "我把简单的事情做错了，李老师一定觉得我不认真。",
+            "pinyin": null,
+            "translation": "But I got some simple things wrong. Ms. Li must think I’m not careful.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 167,
+              "printed_page": 155
+            }
+          },
+          {
+            "id": "hsk3-course-l17-t007",
+            "speaker": "刘小雪",
+            "hanzi": "有的人虽然很聪明，但是会在简单的事情中出错，因为他们认为事情简单，就不会认真去做了。",
+            "pinyin": null,
+            "translation": "Some people, even though they’re very smart, still make mistakes on simple tasks because they think the tasks are easy and don’t take them seriously.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 167,
+              "printed_page": 155
+            }
+          },
+          {
+            "id": "hsk3-course-l17-t008",
+            "speaker": "同学",
+            "hanzi": "你说的就是我，以后我要多向认真的人学习。",
+            "pinyin": null,
+            "translation": "That sounds just like me. From now on, I’ll learn from people who are careful.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 167,
+              "printed_page": 155
+            }
+          }
+        ],
+        "comprehension_questions": [
+          {
+            "id": "hsk3-course-l17-q01",
+            "number": 1,
+            "question_zh": "小雪的同学为什么害怕见李老师？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 167,
+              "printed_page": 155
+            }
+          },
+          {
+            "id": "hsk3-course-l17-q02",
+            "number": 2,
+            "question_zh": "小雪认为她的同学为什么做错事？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 167,
+              "printed_page": 155
+            }
+          },
+          {
+            "id": "hsk3-course-l17-q03",
+            "number": 3,
+            "question_zh": "小雪的同学打算以后怎么做？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 167,
+              "printed_page": 155
+            }
+          }
+        ],
+        "comprehension_prompt": {
+          "zh": "分角色朗读对话，读后回答问题。",
+          "en": "Role-play the dialogue and then answer the questions."
+        }
+      }
+    },
+    {
+      "id": "hsk3-course-l17-s05",
+      "type": "vocabulary",
+      "order": 5,
+      "title": {
+        "zh": "生词",
+        "en": "New Words"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 167,
+        "printed_page": 155
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "17-2",
+        "audio": {
+          "track_indicator": "17-2",
+          "available": true,
+          "asset_uri": "assets/audio/hsk3-course/lesson-17/17-2.mp3"
+        },
+        "entries": [
+          {
+            "id": "hsk3-course-l17-v001",
+            "item_number": 1,
+            "hanzi": "向",
+            "pinyin": "xiàng",
+            "part_of_speech": [
+              "prep."
+            ],
+            "definitions": {
+              "en": "to; toward"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 167,
+              "printed_page": 155
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l17-v002",
+            "item_number": 2,
+            "hanzi": "楼梯",
+            "pinyin": "lóutī",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "stairs"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 167,
+              "printed_page": 155
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l17-v003",
+            "item_number": 3,
+            "hanzi": "害怕",
+            "pinyin": "hàipà",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "fear; be afraid"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 167,
+              "printed_page": 155
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l17-v004",
+            "item_number": 4,
+            "hanzi": "生气",
+            "pinyin": "shēngqì",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "get angry"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 167,
+              "printed_page": 155
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l17-v005",
+            "item_number": 5,
+            "hanzi": "常见",
+            "pinyin": "cháng jiàn",
+            "part_of_speech": [],
+            "definitions": {
+              "en": "common"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 167,
+              "printed_page": 155
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l17-v006",
+            "item_number": 6,
+            "hanzi": "聪明",
+            "pinyin": "cōngmíng",
+            "part_of_speech": [
+              "adj."
+            ],
+            "definitions": {
+              "en": "smart; clever"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 167,
+              "printed_page": 155
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l17-v007",
+            "item_number": 7,
+            "hanzi": "错",
+            "pinyin": "cuò",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "mistake"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 167,
+              "printed_page": 155
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l17-v008",
+            "item_number": 8,
+            "hanzi": "认为",
+            "pinyin": "rènwéi",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "think; consider"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 167,
+              "printed_page": 155
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l17-s06",
+      "type": "grammar",
+      "order": 6,
+      "title": {
+        "zh": "小语讲堂",
+        "en": "Xiaoyu’s Classroom"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 168,
+        "printed_page": 156
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "points": [
+          {
+            "id": "hsk3-course-l17-g01",
+            "number": 1,
+            "topic_zh": "介词“向”",
+            "topic_en": "Preposition “向”",
+            "explanation_zh": "介词“向”后加代词、名词或名词性短语，表示动作的方向或对象。例如：",
+            "explanation_en": "The preposition “向” is followed by a pronoun, noun, or nominal phrase to indicate the direction or target of an action. For example:",
+            "examples": [
+              {
+                "id": "hsk3-course-l17-ge01",
+                "number": 1,
+                "hanzi": "别再向前走了。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk3-course-pdf",
+                  "pdf_page": 168,
+                  "printed_page": 156
+                }
+              },
+              {
+                "id": "hsk3-course-l17-ge02",
+                "number": 2,
+                "hanzi": "以后我要多向认真的人学习。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk3-course-pdf",
+                  "pdf_page": 168,
+                  "printed_page": 156
+                }
+              },
+              {
+                "id": "hsk3-course-l17-ge03",
+                "number": 3,
+                "hanzi": "孩子一看见妈妈，就向她跑过去了。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk3-course-pdf",
+                  "pdf_page": 168,
+                  "printed_page": 156
+                }
+              }
+            ],
+            "table": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 168,
+              "printed_page": 156
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l17-s07",
+      "type": "exercise",
+      "order": 7,
+      "title": {
+        "zh": "完成句子",
+        "en": "Complete the sentences"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 168,
+        "printed_page": 156
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk3-course-l17-ex04",
+            "number": 1,
+            "prompt_zh": "完成句子。",
+            "prompt_en": "Complete the sentences.",
+            "exercise_type": "sentence_completion",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk3-course-l17-ex04-i01",
+                "number": 1,
+                "prompt_zh": "如果有事不能上课，你就应该____。"
+              },
+              {
+                "id": "hsk3-course-l17-ex04-i02",
+                "number": 2,
+                "prompt_zh": "突然下雨了，他一下车就____。"
+              },
+              {
+                "id": "hsk3-course-l17-ex04-i03",
+                "number": 3,
+                "prompt_zh": "我是新来的，不懂的东西我会多____。"
+              }
+            ],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 168,
+              "printed_page": 156
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l17-s08",
+      "type": "exercise",
+      "order": 8,
+      "title": {
+        "zh": "课文2",
+        "en": "Text 2"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 168,
+        "printed_page": 156
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk3-course-l17-ex05",
+            "number": 1,
+            "prompt_zh": "听两遍对话，选择正确答案。",
+            "prompt_en": "Listen to the dialogue twice and choose the correct answer.",
+            "exercise_type": "multiple_choice",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk3-course-l17-ex05-i01",
+                "number": 1,
+                "prompt_zh": "同学们最近都在做什么？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "玩电脑"
+                  },
+                  {
+                    "label": "B",
+                    "text": "找工作"
+                  },
+                  {
+                    "label": "C",
+                    "text": "去图书馆学习"
+                  }
+                ]
+              },
+              {
+                "id": "hsk3-course-l17-ex05-i02",
+                "number": 2,
+                "prompt_zh": "陈天中的爸妈希望他做什么？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "工作"
+                  },
+                  {
+                    "label": "B",
+                    "text": "继续学习"
+                  },
+                  {
+                    "label": "C",
+                    "text": "多去图书馆"
+                  }
+                ]
+              }
+            ],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 168,
+              "printed_page": 156
+            },
+            "audio": {
+              "track_indicator": "17-3",
+              "available": true,
+              "asset_uri": "assets/audio/hsk3-course/lesson-17/17-3.mp3"
+            }
+          }
+        ],
+        "context": {
+          "zh": "在阅览室门口，白家月碰到了陈天中。",
+          "en": "At the entrance of the reading room, Bai Jiayue ran into Chen Tianzhong."
+        }
+      }
+    },
+    {
+      "id": "hsk3-course-l17-s09",
+      "type": "text",
+      "order": 9,
+      "title": {
+        "zh": "课文2",
+        "en": "Text 2"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 169,
+        "printed_page": 157
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": [
+          "The English translations of this text are printed in the appendix 课文英文翻译 (PDF page 208), not next to the text."
+        ]
+      },
+      "content": {
+        "subtype": "dialogue",
+        "context": {
+          "zh": "在阅览室门口，白家月碰到了陈天中。",
+          "en": "At the entrance of the reading room, Bai Jiayue ran into Chen Tianzhong."
+        },
+        "track_indicator": "17-3",
+        "audio": {
+          "track_indicator": "17-3",
+          "available": true,
+          "asset_uri": "assets/audio/hsk3-course/lesson-17/17-3.mp3"
+        },
+        "lines": [
+          {
+            "id": "hsk3-course-l17-t009",
+            "speaker": "白家月",
+            "hanzi": "太阳从西边出来了？这几天怎么总是在图书馆看见你？",
+            "pinyin": null,
+            "translation": "Has the sun risen in the west? I have been seeing you in the library almost every day lately.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 169,
+              "printed_page": 157
+            }
+          },
+          {
+            "id": "hsk3-course-l17-t010",
+            "speaker": "陈天中",
+            "hanzi": "这有什么奇怪的？我是来学习的。",
+            "pinyin": null,
+            "translation": "What’s so strange about that? I come here to study.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 169,
+              "printed_page": 157
+            }
+          },
+          {
+            "id": "hsk3-course-l17-t011",
+            "speaker": "白家月",
+            "hanzi": "你怎么还来图书馆学习？同学们都在到处找工作呢。",
+            "pinyin": null,
+            "translation": "Why are you still studying in the library? Everyone else is busy looking for jobs!",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 169,
+              "printed_page": 157
+            }
+          },
+          {
+            "id": "hsk3-course-l17-t012",
+            "speaker": "陈天中",
+            "hanzi": "我不想现在就工作，还想继续学习，我爸妈也同意。可我还没想好学什么，所以来图书馆看看。",
+            "pinyin": null,
+            "translation": "I’m not ready to start working yet—I want to keep studying, and my parents agree with me. But I haven’t decided what to study, so I’m coming here to see what’s available.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 169,
+              "printed_page": 157
+            }
+          },
+          {
+            "id": "hsk3-course-l17-t013",
+            "speaker": "白家月",
+            "hanzi": "你不是喜欢玩电脑吗？你可以去看看跟电脑有关系的书。",
+            "pinyin": null,
+            "translation": "Don’t you like computers? You could check out some books about them.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 169,
+              "printed_page": 157
+            }
+          },
+          {
+            "id": "hsk3-course-l17-t014",
+            "speaker": "陈天中",
+            "hanzi": "你说得对，我记得那个屋子里有些跟电脑有关的书，我去找找。",
+            "pinyin": null,
+            "translation": "Good idea. I remember seeing some computer books in that room—I’ll go and have a look.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 169,
+              "printed_page": 157
+            }
+          }
+        ],
+        "comprehension_questions": [
+          {
+            "id": "hsk3-course-l17-q04",
+            "number": 1,
+            "question_zh": "白家月为什么说“太阳从西边出来了”？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 169,
+              "printed_page": 157
+            }
+          },
+          {
+            "id": "hsk3-course-l17-q05",
+            "number": 2,
+            "question_zh": "陈天中为什么不去找工作？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 169,
+              "printed_page": 157
+            }
+          },
+          {
+            "id": "hsk3-course-l17-q06",
+            "number": 3,
+            "question_zh": "白家月觉得陈天中可以学什么？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 169,
+              "printed_page": 157
+            }
+          }
+        ],
+        "comprehension_prompt": {
+          "zh": "分角色朗读对话，读后回答问题。",
+          "en": "Role-play the dialogue and then answer the questions."
+        }
+      }
+    },
+    {
+      "id": "hsk3-course-l17-s10",
+      "type": "vocabulary",
+      "order": 10,
+      "title": {
+        "zh": "生词",
+        "en": "New Words"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 169,
+        "printed_page": 157
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "17-4",
+        "audio": {
+          "track_indicator": "17-4",
+          "available": true,
+          "asset_uri": "assets/audio/hsk3-course/lesson-17/17-4.mp3"
+        },
+        "entries": [
+          {
+            "id": "hsk3-course-l17-v009",
+            "item_number": 9,
+            "hanzi": "到处",
+            "pinyin": "dàochù",
+            "part_of_speech": [
+              "adv."
+            ],
+            "definitions": {
+              "en": "everywhere"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 169,
+              "printed_page": 157
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l17-v010",
+            "item_number": 10,
+            "hanzi": "继续",
+            "pinyin": "jìxù",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "go on; continue"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 169,
+              "printed_page": 157
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l17-v011",
+            "item_number": 11,
+            "hanzi": "同意",
+            "pinyin": "tóngyì",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "agree (with/to)"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 169,
+              "printed_page": 157
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l17-v012",
+            "item_number": 12,
+            "hanzi": "可",
+            "pinyin": "kě",
+            "part_of_speech": [
+              "conj."
+            ],
+            "definitions": {
+              "en": "but"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 169,
+              "printed_page": 157
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l17-v013",
+            "item_number": 13,
+            "hanzi": "屋子",
+            "pinyin": "wūzi",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "room"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 169,
+              "printed_page": 157
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l17-v014",
+            "item_number": 14,
+            "hanzi": "有关",
+            "pinyin": "yǒuguān",
+            "part_of_speech": [
+              "v.",
+              "prep."
+            ],
+            "definitions": {
+              "en": "have something to do with; about"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 169,
+              "printed_page": 157
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l17-s11",
+      "type": "grammar",
+      "order": 11,
+      "title": {
+        "zh": "小语讲堂",
+        "en": "Xiaoyu’s Classroom"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 169,
+        "printed_page": 157
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "points": [
+          {
+            "id": "hsk3-course-l17-g02",
+            "number": 2,
+            "topic_zh": "反问句“不是……吗？”",
+            "topic_en": "Rhetorical Question “不是……吗？”",
+            "explanation_zh": "反问句“不是……吗？”一般用来表达说话人的不理解或者不满，有时候也表示提醒或确认等。否定形式表达肯定的意思。例如：",
+            "explanation_en": "The rhetorical question “不是……吗？” is generally used to express the speaker’s confusion or dissatisfaction, and sometimes to remind or confirm. It is negative in form but expresses an affirmative meaning. For example:",
+            "examples": [
+              {
+                "id": "hsk3-course-l17-ge04",
+                "number": 1,
+                "hanzi": "你不是喜欢玩电脑吗？你可以去看看跟电脑有关系的书。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk3-course-pdf",
+                  "pdf_page": 169,
+                  "printed_page": 157
+                }
+              },
+              {
+                "id": "hsk3-course-l17-ge05",
+                "number": 2,
+                "hanzi": "你不是说今天有事吗？为什么来了？",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk3-course-pdf",
+                  "pdf_page": 169,
+                  "printed_page": 157
+                }
+              },
+              {
+                "id": "hsk3-course-l17-ge06",
+                "number": 3,
+                "hanzi": "考试不是下个月吗？你怎么今天就开始复习了？",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk3-course-pdf",
+                  "pdf_page": 169,
+                  "printed_page": 157
+                }
+              }
+            ],
+            "table": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 169,
+              "printed_page": 157
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l17-s12",
+      "type": "exercise",
+      "order": 12,
+      "title": {
+        "zh": "完成对话",
+        "en": "Complete the dialogues"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 170,
+        "printed_page": 158
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk3-course-l17-ex06",
+            "number": 1,
+            "prompt_zh": "完成对话。",
+            "prompt_en": "Complete the dialogues.",
+            "exercise_type": "dialogue_completion",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk3-course-l17-ex06-i01",
+                "number": 1,
+                "prompt_zh": "A：今年放假我还想去南京。\nB：____？"
+              },
+              {
+                "id": "hsk3-course-l17-ex06-i02",
+                "number": 2,
+                "prompt_zh": "A：____？\nB：对不起，我没带。我把作业放在家里了。"
+              },
+              {
+                "id": "hsk3-course-l17-ex06-i03",
+                "number": 3,
+                "prompt_zh": "A：我下午上班，这件事明天再说吧。\nB：今天是星期天，____？"
+              }
+            ],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 170,
+              "printed_page": 158
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l17-s13",
+      "type": "exercise",
+      "order": 13,
+      "title": {
+        "zh": "课文3",
+        "en": "Text 3"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 170,
+        "printed_page": 158
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk3-course-l17-ex07",
+            "number": 1,
+            "prompt_zh": "听两遍对话，选择正确答案。",
+            "prompt_en": "Listen to the dialogue twice and choose the correct answer.",
+            "exercise_type": "multiple_choice",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk3-course-l17-ex07-i01",
+                "number": 1,
+                "prompt_zh": "李文找陈天中有什么事？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "给他出一些主意"
+                  },
+                  {
+                    "label": "B",
+                    "text": "告诉他手机没电了"
+                  },
+                  {
+                    "label": "C",
+                    "text": "告诉他家月也要留学"
+                  }
+                ]
+              },
+              {
+                "id": "hsk3-course-l17-ex07-i02",
+                "number": 2,
+                "prompt_zh": "陈天中想好学什么了吗？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "他想学中文"
+                  },
+                  {
+                    "label": "B",
+                    "text": "他想学历史"
+                  },
+                  {
+                    "label": "C",
+                    "text": "他还没想好"
+                  }
+                ]
+              }
+            ],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 170,
+              "printed_page": 158
+            },
+            "audio": {
+              "track_indicator": "17-5",
+              "available": true,
+              "asset_uri": "assets/audio/hsk3-course/lesson-17/17-5.mp3"
+            }
+          }
+        ],
+        "context": {
+          "zh": "在校园里，李文和陈天中在聊天儿。",
+          "en": "On campus, Li Wen and Chen Tianzhong were chatting."
+        }
+      }
+    },
+    {
+      "id": "hsk3-course-l17-s14",
+      "type": "text",
+      "order": 14,
+      "title": {
+        "zh": "课文3",
+        "en": "Text 3"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 170,
+        "printed_page": 158
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": [
+          "The English translations of this text are printed in the appendix 课文英文翻译 (PDF page 208), not next to the text."
+        ]
+      },
+      "content": {
+        "subtype": "dialogue",
+        "context": {
+          "zh": "在校园里，李文和陈天中在聊天儿。",
+          "en": "On campus, Li Wen and Chen Tianzhong were chatting."
+        },
+        "track_indicator": "17-5",
+        "audio": {
+          "track_indicator": "17-5",
+          "available": true,
+          "asset_uri": "assets/audio/hsk3-course/lesson-17/17-5.mp3"
+        },
+        "lines": [
+          {
+            "id": "hsk3-course-l17-t015",
+            "speaker": "李文",
+            "hanzi": "天中，你的手机怎么关机了？",
+            "pinyin": null,
+            "translation": "Tianzhong, why is your phone off?",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 170,
+              "printed_page": 158
+            }
+          },
+          {
+            "id": "hsk3-course-l17-t016",
+            "speaker": "陈天中",
+            "hanzi": "我的手机没电了。你找我有事吗？",
+            "pinyin": null,
+            "translation": "My phone ran out of battery. Is something wrong?",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 170,
+              "printed_page": 158
+            }
+          },
+          {
+            "id": "hsk3-course-l17-t017",
+            "speaker": "李文",
+            "hanzi": "前天我看见家月了，她告诉我你打算继续留学？",
+            "pinyin": null,
+            "translation": "I saw Jiayue the day before yesterday, and she told me you’re planning to continue your studies abroad.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 170,
+              "printed_page": 158
+            }
+          },
+          {
+            "id": "hsk3-course-l17-t018",
+            "speaker": "陈天中",
+            "hanzi": "是，可是我还没想好学什么，更没想好去哪个国家。",
+            "pinyin": null,
+            "translation": "Yes, but I haven’t decided what to study yet, let alone which country to go to.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 170,
+              "printed_page": 158
+            }
+          },
+          {
+            "id": "hsk3-course-l17-t019",
+            "speaker": "李文",
+            "hanzi": "你可以去中国学中文啊。比如可以去北京、上海这样的大城市，那里有很多好大学，也有很多留学生。",
+            "pinyin": null,
+            "translation": "Why not go to China to study Chinese? Big cities like Beijing and Shanghai have many excellent universities and lots of international students.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 170,
+              "printed_page": 158
+            }
+          },
+          {
+            "id": "hsk3-course-l17-t020",
+            "speaker": "陈天中",
+            "hanzi": "好，那我上网查一查。",
+            "pinyin": null,
+            "translation": "Sounds good. I’ll check it out online.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 170,
+              "printed_page": 158
+            }
+          },
+          {
+            "id": "hsk3-course-l17-t021",
+            "speaker": "李文",
+            "hanzi": "我给你介绍几个有用的网站。",
+            "pinyin": null,
+            "translation": "I can recommend a few useful websites to you.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 170,
+              "printed_page": 158
+            }
+          }
+        ],
+        "comprehension_questions": [
+          {
+            "id": "hsk3-course-l17-q07",
+            "number": 1,
+            "question_zh": "陈天中打算做什么？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 171,
+              "printed_page": 159
+            }
+          },
+          {
+            "id": "hsk3-course-l17-q08",
+            "number": 2,
+            "question_zh": "李文给他出了什么主意？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 171,
+              "printed_page": 159
+            }
+          },
+          {
+            "id": "hsk3-course-l17-q09",
+            "number": 3,
+            "question_zh": "李文为什么给陈天中介绍几个网站？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 171,
+              "printed_page": 159
+            }
+          }
+        ],
+        "comprehension_prompt": {
+          "zh": "分角色朗读对话，读后回答问题。",
+          "en": "Role-play the dialogue and then answer the questions."
+        }
+      }
+    },
+    {
+      "id": "hsk3-course-l17-s15",
+      "type": "vocabulary",
+      "order": 15,
+      "title": {
+        "zh": "生词",
+        "en": "New Words"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 171,
+        "printed_page": 159
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "17-6",
+        "audio": {
+          "track_indicator": "17-6",
+          "available": true,
+          "asset_uri": "assets/audio/hsk3-course/lesson-17/17-6.mp3"
+        },
+        "entries": [
+          {
+            "id": "hsk3-course-l17-v015",
+            "item_number": 15,
+            "hanzi": "关机",
+            "pinyin": "guānjī",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "turn off a mobile phone"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 171,
+              "printed_page": 159
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l17-v016",
+            "item_number": 16,
+            "hanzi": "前天",
+            "pinyin": "qiántiān",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "the day before yesterday"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 171,
+              "printed_page": 159
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l17-v017",
+            "item_number": 17,
+            "hanzi": "留学",
+            "pinyin": "liúxué",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "study abroad"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 171,
+              "printed_page": 159
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l17-v018",
+            "item_number": 18,
+            "hanzi": "国家",
+            "pinyin": "guójiā",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "country"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 171,
+              "printed_page": 159
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l17-v019",
+            "item_number": 19,
+            "hanzi": "比如",
+            "pinyin": "bǐrú",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "for example; such as"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 171,
+              "printed_page": 159
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l17-v020",
+            "item_number": 20,
+            "hanzi": "查",
+            "pinyin": "chá",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "look up; consult"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 171,
+              "printed_page": 159
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l17-v021",
+            "item_number": 21,
+            "hanzi": "有用",
+            "pinyin": "yǒuyòng",
+            "part_of_speech": [
+              "adj."
+            ],
+            "definitions": {
+              "en": "useful"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 171,
+              "printed_page": 159
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l17-s16",
+      "type": "grammar",
+      "order": 16,
+      "title": {
+        "zh": "小语讲堂",
+        "en": "Xiaoyu’s Classroom"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 171,
+        "printed_page": 159
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "points": [
+          {
+            "id": "hsk3-course-l17-g03",
+            "number": 3,
+            "topic_zh": "递进复句“……，更……”",
+            "topic_en": "Progressive Complex Sentence “……，更……”",
+            "explanation_zh": "递进复句“……，更……”中，第二个分句表示程度上更深一层。例如：",
+            "explanation_en": "In a progressive complex sentence “……，更……”, the second clause expresses a deeper degree of meaning. For example:",
+            "examples": [
+              {
+                "id": "hsk3-course-l17-ge07",
+                "number": 1,
+                "hanzi": "我还没想好学什么，更没想好去哪个国家。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk3-course-pdf",
+                  "pdf_page": 171,
+                  "printed_page": 159
+                }
+              },
+              {
+                "id": "hsk3-course-l17-ge08",
+                "number": 2,
+                "hanzi": "想提高中文水平要多听多看，更要多说多练。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk3-course-pdf",
+                  "pdf_page": 171,
+                  "printed_page": 159
+                }
+              },
+              {
+                "id": "hsk3-course-l17-ge09",
+                "number": 3,
+                "hanzi": "来中国学习，我学会了中文，更了解了中国文化。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk3-course-pdf",
+                  "pdf_page": 171,
+                  "printed_page": 159
+                }
+              }
+            ],
+            "table": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 171,
+              "printed_page": 159
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l17-s17",
+      "type": "exercise",
+      "order": 17,
+      "title": {
+        "zh": "完成句子",
+        "en": "Complete the sentences"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 171,
+        "printed_page": 159
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk3-course-l17-ex08",
+            "number": 1,
+            "prompt_zh": "完成句子。",
+            "prompt_en": "Complete the sentences.",
+            "exercise_type": "sentence_completion",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk3-course-l17-ex08-i01",
+                "number": 1,
+                "prompt_zh": "找工作的时候需要别人的帮助，更需要____。"
+              },
+              {
+                "id": "hsk3-course-l17-ex08-i02",
+                "number": 2,
+                "prompt_zh": "要想身体健康，应该____。"
+              },
+              {
+                "id": "hsk3-course-l17-ex08-i03",
+                "number": 3,
+                "prompt_zh": "明天参加重要的比赛，今天要____。"
+              }
+            ],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 171,
+              "printed_page": 159
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l17-s18",
+      "type": "exercise",
+      "order": 18,
+      "title": {
+        "zh": "课文4",
+        "en": "Text 4"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 171,
+        "printed_page": 159
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk3-course-l17-ex09",
+            "number": 1,
+            "prompt_zh": "听两遍课文，选择正确答案。",
+            "prompt_en": "Listen to the text twice and choose the correct answer.",
+            "exercise_type": "multiple_choice",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk3-course-l17-ex09-i01",
+                "number": 1,
+                "prompt_zh": "陈天中最近在想什么？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "怎么找工作"
+                  },
+                  {
+                    "label": "B",
+                    "text": "真正喜欢的同学"
+                  },
+                  {
+                    "label": "C",
+                    "text": "大学结束后做什么"
+                  }
+                ]
+              },
+              {
+                "id": "hsk3-course-l17-ex09-i02",
+                "number": 2,
+                "prompt_zh": "陈天中觉得怎么才能做出最合适的选择？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "听老师的话"
+                  },
+                  {
+                    "label": "B",
+                    "text": "看别人怎么做"
+                  },
+                  {
+                    "label": "C",
+                    "text": "想清楚自己真正喜欢什么"
+                  }
+                ]
+              }
+            ],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 171,
+              "printed_page": 159
+            },
+            "audio": {
+              "track_indicator": "17-7",
+              "available": true,
+              "asset_uri": "assets/audio/hsk3-course/lesson-17/17-7.mp3"
+            }
+          }
+        ],
+        "context": {
+          "zh": "在家里，陈天中在写日记。",
+          "en": "At home, Chen Tianzhong was writing in his diary."
+        }
+      }
+    },
+    {
+      "id": "hsk3-course-l17-s19",
+      "type": "text",
+      "order": 19,
+      "title": {
+        "zh": "课文4",
+        "en": "Text 4"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 172,
+        "printed_page": 160
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": [
+          "The English translations of this text are printed in the appendix 课文英文翻译 (PDF page 208-209), not next to the text."
+        ]
+      },
+      "content": {
+        "subtype": "passage",
+        "context": {
+          "zh": "在家里，陈天中在写日记。",
+          "en": "At home, Chen Tianzhong was writing in his diary."
+        },
+        "track_indicator": "17-7",
+        "audio": {
+          "track_indicator": "17-7",
+          "available": true,
+          "asset_uri": "assets/audio/hsk3-course/lesson-17/17-7.mp3"
+        },
+        "lines": [
+          {
+            "id": "hsk3-course-l17-t022",
+            "speaker": null,
+            "hanzi": "大学生活马上就要结束了，我最近经常被问到一个问题——“你以后想做什么”，这个问题真不容易回答。",
+            "pinyin": null,
+            "translation": "My university life is about to end, and I’ve often been asked recently, “What do you want to do after graduation?”—a question that’s truly not easy to answer.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 172,
+              "printed_page": 160
+            }
+          },
+          {
+            "id": "hsk3-course-l17-t023",
+            "speaker": null,
+            "hanzi": "我也问了几个同学，大家选择的方向都不同。",
+            "pinyin": null,
+            "translation": "I’ve asked several classmates too, and each has chosen a different path.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 172,
+              "printed_page": 160
+            }
+          },
+          {
+            "id": "hsk3-course-l17-t024",
+            "speaker": null,
+            "hanzi": "有的想继续在学校学习，有的打算出国留学，还有的决定先找工作。",
+            "pinyin": null,
+            "translation": "Some want to pursue graduate studies, some plan to study abroad, and others have decided to look for a job first.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 172,
+              "printed_page": 160
+            }
+          },
+          {
+            "id": "hsk3-course-l17-t025",
+            "speaker": null,
+            "hanzi": "我认为只有想清楚自己真正喜欢什么，才能做出最合适的选择。",
+            "pinyin": null,
+            "translation": "I believe only by figuring out what you truly enjoy can you make the best decision.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 172,
+              "printed_page": 160
+            }
+          },
+          {
+            "id": "hsk3-course-l17-t026",
+            "speaker": null,
+            "hanzi": "对我来说，想清楚“真正喜欢什么”是个难题。",
+            "pinyin": null,
+            "translation": "For me, however, finding the answer to “what I truly enjoy” remains a tough question.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 172,
+              "printed_page": 160
+            }
+          }
+        ],
+        "comprehension_questions": [
+          {
+            "id": "hsk3-course-l17-q10",
+            "number": 1,
+            "question_zh": "陈天中最近经常被问到什么问题？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 172,
+              "printed_page": 160
+            }
+          },
+          {
+            "id": "hsk3-course-l17-q11",
+            "number": 2,
+            "question_zh": "同学们有哪些不同的选择？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 172,
+              "printed_page": 160
+            }
+          },
+          {
+            "id": "hsk3-course-l17-q12",
+            "number": 3,
+            "question_zh": "陈天中知道自己真正喜欢什么吗？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 172,
+              "printed_page": 160
+            }
+          }
+        ],
+        "comprehension_prompt": {
+          "zh": "朗读课文，读后回答问题。",
+          "en": "Read the text and then answer the questions."
+        }
+      }
+    },
+    {
+      "id": "hsk3-course-l17-s20",
+      "type": "vocabulary",
+      "order": 20,
+      "title": {
+        "zh": "生词",
+        "en": "New Words"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 172,
+        "printed_page": 160
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "17-8",
+        "audio": {
+          "track_indicator": "17-8",
+          "available": true,
+          "asset_uri": "assets/audio/hsk3-course/lesson-17/17-8.mp3"
+        },
+        "entries": [
+          {
+            "id": "hsk3-course-l17-v022",
+            "item_number": 22,
+            "hanzi": "容易",
+            "pinyin": "róngyì",
+            "part_of_speech": [
+              "adj."
+            ],
+            "definitions": {
+              "en": "easy"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 172,
+              "printed_page": 160
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l17-v023",
+            "item_number": 23,
+            "hanzi": "回答",
+            "pinyin": "huídá",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "answer"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 172,
+              "printed_page": 160
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l17-v024",
+            "item_number": 24,
+            "hanzi": "方向",
+            "pinyin": "fāngxiàng",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "direction"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 172,
+              "printed_page": 160
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l17-v025",
+            "item_number": 25,
+            "hanzi": "只有",
+            "pinyin": "zhǐyǒu",
+            "part_of_speech": [
+              "conj."
+            ],
+            "definitions": {
+              "en": "only"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 172,
+              "printed_page": 160
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l17-v026",
+            "item_number": 26,
+            "hanzi": "真正",
+            "pinyin": "zhēnzhèng",
+            "part_of_speech": [
+              "adv."
+            ],
+            "definitions": {
+              "en": "really; indeed"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 172,
+              "printed_page": 160
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l17-v027",
+            "item_number": 27,
+            "hanzi": "难题",
+            "pinyin": "nántí",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "difficult problem"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 172,
+              "printed_page": 160
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l17-s21",
+      "type": "grammar",
+      "order": 21,
+      "title": {
+        "zh": "小语讲堂",
+        "en": "Xiaoyu’s Classroom"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 172,
+        "printed_page": 160
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "points": [
+          {
+            "id": "hsk3-course-l17-g04",
+            "number": 4,
+            "topic_zh": "条件复句“只有……，才……”",
+            "topic_en": "Conditional Complex Sentence “只有……，才……”",
+            "explanation_zh": "条件复句“只有……，才……”中，“只有”后面是实现结果的唯一条件，没有这个条件就不会产生“才”后面的结果。例如：",
+            "explanation_en": "In a conditional complex sentence “只有……，才……”, the clause following “只有” presents the sole condition for the result. Without this condition, the result after “才” cannot occur. For example:",
+            "examples": [
+              {
+                "id": "hsk3-course-l17-ge10",
+                "number": 1,
+                "hanzi": "只有想清楚自己真正喜欢什么，才能做出最合适的选择。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk3-course-pdf",
+                  "pdf_page": 173,
+                  "printed_page": 161
+                }
+              },
+              {
+                "id": "hsk3-course-l17-ge11",
+                "number": 2,
+                "hanzi": "只有每天锻炼身体，才会越来越健康。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk3-course-pdf",
+                  "pdf_page": 173,
+                  "printed_page": 161
+                }
+              },
+              {
+                "id": "hsk3-course-l17-ge12",
+                "number": 3,
+                "hanzi": "只有多听、多说、多看，你的中文水平才能提高。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk3-course-pdf",
+                  "pdf_page": 173,
+                  "printed_page": 161
+                }
+              }
+            ],
+            "table": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 172,
+              "printed_page": 160
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l17-s22",
+      "type": "exercise",
+      "order": 22,
+      "title": {
+        "zh": "完成对话",
+        "en": "Complete the dialogues"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 173,
+        "printed_page": 161
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk3-course-l17-ex10",
+            "number": 1,
+            "prompt_zh": "完成对话。",
+            "prompt_en": "Complete the dialogues.",
+            "exercise_type": "dialogue_completion",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk3-course-l17-ex10-i01",
+                "number": 1,
+                "prompt_zh": "A：你每天都去球场练习吗？\nB：对，只有每天练习，____。"
+              },
+              {
+                "id": "hsk3-course-l17-ex10-i02",
+                "number": 2,
+                "prompt_zh": "A：你觉得怎么才能找到满意的工作？\nB：____。"
+              },
+              {
+                "id": "hsk3-course-l17-ex10-i03",
+                "number": 3,
+                "prompt_zh": "A：听说你妈妈最近不让你玩手机了？\nB：____。"
+              }
+            ],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 173,
+              "printed_page": 161
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l17-s23",
+      "type": "exercise",
+      "order": 23,
+      "title": {
+        "zh": "综合练习",
+        "en": "Comprehensive Exercises"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 173,
+        "printed_page": 161
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk3-course-l17-ex11",
+            "number": 1,
+            "prompt_zh": "选词填空。",
+            "prompt_en": "Choose the proper words/phrases to fill in the blanks.",
+            "exercise_type": "fill_in_the_blank",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk3-course-l17-ex11-i01",
+                "number": 1,
+                "prompt_zh": "在生活中，因为不认真做错事情是很____的。"
+              },
+              {
+                "id": "hsk3-course-l17-ex11-i02",
+                "number": 2,
+                "prompt_zh": "我认为大学的时候就应该选好以后工作的____。"
+              },
+              {
+                "id": "hsk3-course-l17-ex11-i03",
+                "number": 3,
+                "prompt_zh": "他说的话我一句也不____，你也不要受他的影响。"
+              },
+              {
+                "id": "hsk3-course-l17-ex11-i04",
+                "number": 4,
+                "prompt_zh": "这个问题我还没想清楚怎么____他。"
+              },
+              {
+                "id": "hsk3-course-l17-ex11-i05",
+                "number": 5,
+                "prompt_zh": "对我来说，怎么让父母同意我的选择是一个____。"
+              }
+            ],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 173,
+              "printed_page": 161
+            },
+            "word_bank": [
+              {
+                "label": "A",
+                "hanzi": "常见"
+              },
+              {
+                "label": "B",
+                "hanzi": "方向"
+              },
+              {
+                "label": "C",
+                "hanzi": "回答"
+              },
+              {
+                "label": "D",
+                "hanzi": "难题"
+              },
+              {
+                "label": "E",
+                "hanzi": "同意"
+              }
+            ]
+          },
+          {
+            "id": "hsk3-course-l17-ex12",
+            "number": 2,
+            "prompt_zh": "选词填空。",
+            "prompt_en": "Choose the proper words/phrases to fill in the blanks.",
+            "exercise_type": "fill_in_the_blank",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk3-course-l17-ex12-i01",
+                "number": 6,
+                "prompt_zh": "A：已经下课了，同学们都走了吗？\nB：没有，还有几个人在____问李老师问题。"
+              },
+              {
+                "id": "hsk3-course-l17-ex12-i02",
+                "number": 7,
+                "prompt_zh": "A：你为什么____找我？有什么急事？\nB：我要告诉你一件很重要的事。"
+              },
+              {
+                "id": "hsk3-course-l17-ex12-i03",
+                "number": 8,
+                "prompt_zh": "A：你觉得中文难学吗？\nB：我____汉字有点儿难，但是也非常有意思。"
+              },
+              {
+                "id": "hsk3-course-l17-ex12-i04",
+                "number": 9,
+                "prompt_zh": "A：今天下午的会议跟留学生____吗？\nB：没有，留学生都不用参加。"
+              },
+              {
+                "id": "hsk3-course-l17-ex12-i05",
+                "number": 10,
+                "prompt_zh": "A：中国的很多城市历史都很长，____北京、南京、西安。\nB：谢谢，我打算夏天先去西安看一看。"
+              }
+            ],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 173,
+              "printed_page": 161
+            },
+            "word_bank": [
+              {
+                "label": "A",
+                "hanzi": "到处"
+              },
+              {
+                "label": "B",
+                "hanzi": "比如"
+              },
+              {
+                "label": "C",
+                "hanzi": "继续"
+              },
+              {
+                "label": "D",
+                "hanzi": "有关"
+              },
+              {
+                "label": "E",
+                "hanzi": "认为"
+              }
+            ]
+          },
+          {
+            "id": "hsk3-course-l17-ex13",
+            "number": 3,
+            "prompt_zh": "用本课新学的词语和语言点描述图片。",
+            "prompt_en": "Describe the pictures using the newly-learned words and language points in this lesson.",
+            "exercise_type": "picture_description",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk3-course-l17-ex13-i01",
+                "number": 1,
+                "prompt_zh": "A：学校的网站上说昨天有一个关于留学的会议。你参加了吗？\nB：我参加了，昨天没开完，所以今天下午____。\nA：你觉得他们的____吗？\nB：有些____，有些没用。可是只有____，才____。"
+              },
+              {
+                "id": "hsk3-course-l17-ex13-i02",
+                "number": 2,
+                "prompt_zh": "A：你知道她要去留学吗？\nB：她不是____吗？我们大家都知道。\nA：我刚听说。你跟我说说她为什么要去中国。\nB：在她看来，____，更____。"
+              },
+              {
+                "id": "hsk3-course-l17-ex13-i03",
+                "number": 3,
+                "prompt_zh": "A：我下午给小王打了几次电话，她的手机____。\nB：我中午看见她一个人向____。\nA：你知道她去哪儿了吗？\nB：不知道，____，才能____。"
+              }
+            ],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 174,
+              "printed_page": 162
+            },
+            "visual": {
+              "available": false,
+              "note": "The printed pictures are not bundled."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l17-s24",
+      "type": "classroom_activity",
+      "order": 24,
+      "title": {
+        "zh": "课堂活动",
+        "en": "Classroom Activity"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 174,
+        "printed_page": 162
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": [
+          "The classroom activity refers to a printed row of seven face photos that show emotions; the photos are not bundled."
+        ]
+      },
+      "content": {
+        "activity_title_zh": "双人活动",
+        "activity_title_en": "Pair Work",
+        "instructions_zh": "上面是一组展示不同情绪的表情图片，选择其中一种情绪，围绕以下内容，和同学分享一次真实的经历。回答时，使用本课所学的词语和语言点。",
+        "instructions_en": "The images above show various emotions. Choose one and share a real-life experience with your classmates based on the following aspects. When responding, use the words and language points covered in this lesson.",
+        "items": [
+          {
+            "number": 1,
+            "zh": "你上一次有这样的感受（gǎnshòu, feeling）是什么时候？"
+          },
+          {
+            "number": 2,
+            "zh": "那时候发生（fāshēng, happen）了什么事情？"
+          },
+          {
+            "number": 3,
+            "zh": "最后你是怎么解决的？"
+          }
+        ]
+      }
+    }
+  ]
+}

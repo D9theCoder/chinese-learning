@@ -7,7 +7,7 @@ test("Express private API preserves scope, paging, availability and source prove
   expect(response.status()).toBe(200);
   expect(response.headers()["cache-control"]).toBe("private, no-store");
   const overview = await response.json();
-  expect(overview.data.coverage).toEqual({ words: 501, grammar: 54, unclassified: 0 });
+  expect(overview.data.coverage).toEqual({ words: 1206, grammar: 162, unclassified: 0 });
   expect(overview.data.books[0].chapters).toHaveLength(15);
   expect(overview.express_revision).toMatch(/^[a-f0-9]{64}$/);
   const first = await (await request.get("/api/corpus/express/words?book=dc2-ec1&lesson=4&limit=2")).json();

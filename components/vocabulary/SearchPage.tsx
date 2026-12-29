@@ -33,6 +33,8 @@ import { PronunciationProvider } from "@/components/pronunciation/Pronunciation"
 import { GrammarResult, SentenceResult } from "@/components/vocabulary/GrammarResult";
 import { useLanguage, useT, useStableT } from "@/lib/i18n/LanguageProvider";
 import { T } from "@/components/ui/T";
+import { lessonPath, parseLessonSlug } from "@/lib/corpus/ids";
+import { lessonLabel } from "@/lib/lessons/books";
 
 const groupLabels: Record<IndexKind, string> = { vocabulary: "Vocabulary", grammar: "Grammar", sentences: "Sentences" };
 const languageLabels: Record<SearchLanguage | "auto", string> = {
@@ -102,13 +104,12 @@ function SearchFilters({
   );
 }
 
-/** Lesson number of the lesson being read, from the saved study place. */
-function useCurrentLessonNumber() {
+/** The lesson being read, from the saved study place. */
+function useCurrentLesson() {
   return useLiveQuery(async () => {
     try {
       const place = await db.studyDestinations.get("lesson");
-      const number = place ? /^\/lessons\/(\d+)/u.exec(place.href)?.[1] : undefined;
-      return number ? Number(number) : null;
+      return parseLessonSlug(place ? /^\/lessons\/([^/?#]+)/u.exec(place.href)?.[1] : undefined);
     } catch {
       return null;
     }
@@ -124,12 +125,12 @@ function SearchStart({ onPick }: { onPick: (term: string) => void }) {
     const timer = setTimeout(() => setRecent(readRecentSearches()), 0);
     return () => clearTimeout(timer);
   }, []);
-  const lesson = useCurrentLessonNumber();
-  const [suggestions, setSuggestions] = useState<{ lesson: number; words: string[] } | null>(null);
+  const lesson = useCurrentLesson();
+  const [suggestions, setSuggestions] = useState<{ lesson: string; words: string[] } | null>(null);
   useEffect(() => {
     if (!lesson) return;
     const controller = new AbortController();
-    const query = new URLSearchParams({ kind: "vocabulary", language: "all", match: "contains", q: "", lesson: String(lesson), limit: "6" });
+    const query = new URLSearchParams({ kind: "vocabulary", language: "all", match: "contains", q: "", lesson: lessonPath(lesson).slice("/lessons/".length), limit: "6" });
     cachedSource(corpusUrl.search(query))
       .then(async (response) => {
         if (!response.ok) return;
@@ -181,7 +182,7 @@ function SearchStart({ onPick }: { onPick: (term: string) => void }) {
       {words.length && lesson ? (
         <section aria-labelledby="suggested-searches-heading">
           <h2 id="suggested-searches-heading" className="m-0 mb-2 text-(length:--type-label) font-semibold">
-            {t("From Lesson {number}", { number: lesson })}
+            {t("From {lesson}", { lesson: lessonLabel(t, lesson) })}
           </h2>
           <ul className="search-chips">
             {words.map((word) => (

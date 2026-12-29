@@ -25,6 +25,8 @@ import { StudyEmpty } from "@/components/ui/StudyEmpty";
 import { studyState } from "@/components/ui/study-state";
 import { useT } from "@/lib/i18n/LanguageProvider";
 import { T } from "@/components/ui/T";
+import { lessonIdOf, lessonRank } from "@/lib/corpus/ids";
+import { lessonLabel } from "@/lib/lessons/books";
 
 const characterPickerClass =
   "flex flex-col z-[50] w-[min(400px,_calc(100vw_-_24px))] max-h-(--radix-popover-content-available-height) overflow-y-auto [overscroll-behavior:contain] pt-3 pb-3.5 px-4 border border-border rounded-(--radius) bg-card text-foreground [box-shadow:none] [&[data-slot='popover-content'][data-state]]:[animation:none]";
@@ -255,7 +257,7 @@ export function CharacterPicker({
   const t = useT();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
-  const [lesson, setLesson] = useState<number | null>(null);
+  const [lesson, setLesson] = useState<string | null>(null);
   const [flaggedOnly, setFlaggedOnly] = useState(false);
   const search = useRef<HTMLInputElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
@@ -267,6 +269,14 @@ export function CharacterPicker({
         (choice) => !flaggedOnly || marks[`character:${choice.character}`]?.flagged,
       ),
     [choices, query, lesson, flaggedOnly, marks],
+  );
+
+  const lessons = useMemo(
+    () =>
+      [...new Set(choices.flatMap((choice) => choice.sources.flatMap((source) => lessonIdOf(source.id) ?? [])))].sort(
+        (a, b) => lessonRank(a) - lessonRank(b),
+      ),
+    [choices],
   );
 
   return (
@@ -368,33 +378,27 @@ export function CharacterPicker({
               aria-pressed={lesson !== null}
               aria-label={t("Filter by lesson")}
               title={t("Filter by lesson")}
-              onClick={() => setLesson((value) => (value === null ? 1 : null))}
+              onClick={() => setLesson((value) => (value === null ? (lessons[0] ?? null) : null))}
             >
               <BookIcon size={18} aria-hidden="true" />
             </Button>
           </div>
           {lesson !== null ? (
             <Select
-              value={String(lesson)}
+              value={lesson}
               onValueChange={(value) => {
-                setLesson(Number(value));
+                setLesson(value);
               }}
             >
               <SelectTrigger id={`${id}-lesson`} className="character-picker-lesson" aria-label={t("Lesson")}>
                 <SelectValue />
               </SelectTrigger>
               <SelectContent position="popper" align="start">
-                {[
-                  ...new Set(
-                    choices.flatMap((choice) => choice.sources.map((source) => source.lesson_number)),
-                  ),
-                ]
-                  .sort((a, b) => a - b)
-                  .map((number) => (
-                    <SelectItem key={number} value={String(number)}>
-                      <T>Lesson</T> {number}
-                    </SelectItem>
-                  ))}
+                {lessons.map((lessonId) => (
+                  <SelectItem key={lessonId} value={lessonId}>
+                    {lessonLabel(t, lessonId)}
+                  </SelectItem>
+                ))}
               </SelectContent>
             </Select>
           ) : null}

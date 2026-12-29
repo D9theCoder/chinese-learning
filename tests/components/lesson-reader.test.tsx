@@ -263,7 +263,7 @@ describe("lesson reader canonical book & layout", () => {
   });
 
   it("resolves lessonSourceHref fragments onto the right slide in Paged mode", async () => {
-    window.history.replaceState(null, "", lessonSourceHref(1, "dc2-ec1-l01-v007"));
+    window.history.replaceState(null, "", lessonSourceHref("dc2-ec1-l01-v007"));
     renderReader();
     await waitFor(() => {
       const target = document.getElementById("source-dc2-ec1-l01-v007");

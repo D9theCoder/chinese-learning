@@ -1,4 +1,5 @@
 "use client";
+import { bookIdOf } from "@/lib/corpus/ids";
 import { db } from "@/lib/storage/db.client";
 import { expressUrl } from "@/lib/express/routes";
 import type { ExpressEnvelope, GrammarIndexResponse } from "@/lib/express/types";
@@ -81,7 +82,7 @@ export async function fillReviewQueue(options: QueueFillOptions = {}): Promise<Q
   const flagged = new Set(marks.filter((mark) => mark.flagged).map((mark) => mark.id));
   const troubled = attempts.filter((attempt) => attempt.completed && attempt.totalMistakes > 0);
   const mistakeCharacters = new Set(troubled.map((attempt) => attempt.character));
-  const studiedLessons = new Set(progress.filter((entry) => entry.completedSectionIds.length > 0).map((entry) => entry.lessonNumber));
+  const studiedLessons = new Set(progress.filter((entry) => entry.completedSectionIds.length > 0).map((entry) => entry.lessonId));
   const studiedSections = new Set(progress.flatMap((entry) => entry.completedSectionIds));
   const evidenceIds = [...Object.keys(missed), ...missedExercises, ...exerciseMisses.map((miss) => miss.exerciseId), ...flagged];
   if (!studiedLessons.size && !studiedSections.size && !evidenceIds.length && !mistakeCharacters.size) return empty;
@@ -89,24 +90,33 @@ export async function fillReviewQueue(options: QueueFillOptions = {}): Promise<Q
   const overview = await json<Overview>(expressUrl({ kind: "overview" }));
   const chapters = overview.data.books
     .flatMap((book) => book.chapters)
-    .filter((chapter) => studiedLessons.has(chapter.lessonNumber) || evidenceIds.some((id) => id.startsWith(`${chapter.lessonId}-`)));
+    .filter((chapter) => studiedLessons.has(chapter.lessonId) || evidenceIds.some((id) => id.startsWith(`${chapter.lessonId}-`)));
   const candidates: QueueWord[] = [];
   let revision = overview.corpus_revision;
   for (const chapter of chapters) {
     const loaded = await chapterWords(chapter);
     revision = loaded.revision || revision;
-    candidates.push(...loaded.words.map((word) => ({ ...word, lessonNumber: chapter.lessonNumber, kind: "vocab" as const })));
+    candidates.push(...loaded.words.map((word) => ({ ...word, lessonId: chapter.lessonId, kind: "vocab" as const })));
   }
   missedExercises.push(
     ...exerciseMissWordIds(exerciseMisses, candidates, (exerciseId) => {
       const chapter = chapters.find((entry) => exerciseId.startsWith(`${entry.lessonId}-`));
-      return chapter ? chapter.lessonNumber : null;
+      return chapter ? chapter.lessonId : null;
     }),
   );
   try {
-    const grammarIndex = await json<ExpressEnvelope<GrammarIndexResponse>>(expressUrl({ kind: "grammarIndex" }));
-    revision = grammarIndex.corpus_revision || revision;
-    for (const group of grammarIndex.data.groups) {
+    const books = overview.data.books.filter((book) =>
+      [...studiedSections, ...evidenceIds].some((id) => id.startsWith(`${book.id}-`)),
+    );
+    const indexes = await Promise.all(
+      books.map((book) =>
+        json<ExpressEnvelope<GrammarIndexResponse>>(
+          expressUrl({ kind: "grammarIndex" }, new URLSearchParams({ book: book.id })),
+        ),
+      ),
+    );
+    revision = indexes[0]?.corpus_revision || revision;
+    for (const group of indexes.flatMap((index) => index.data.groups)) {
       for (const point of group.points) {
         const gloss = point.gloss
           ? point.glossProvenance === "learning_aid"
@@ -117,7 +127,7 @@ export async function fillReviewQueue(options: QueueFillOptions = {}): Promise<Q
           id: point.pointId,
           hanzi: point.pattern,
           meaning: gloss,
-          lessonNumber: point.lessonNumber,
+          lessonId: point.lessonId,
           kind: "grammar",
           sectionId: point.sectionId,
         });
@@ -130,8 +140,15 @@ export async function fillReviewQueue(options: QueueFillOptions = {}): Promise<Q
   const enrolled = new Set(cards.map((card) => card.sourceItemId));
   // Hold slots for writing recall so a large chapter cannot crowd it out.
   const reserve = writingReserve(troubled, new Set(cards.map((card) => card.id)), allowance, maxWritingCards);
+  // Two textbooks can teach the same word: a word already in review from one
+  // book is not introduced again from another.
+  const reviewedIn = new Map(cards.filter((card) => card.kind === "recognition").map((card) => [card.front, bookIdOf(card.sourceItemId)]));
+  const fresh = candidates.filter((word) => {
+    const book = word.kind === "vocab" ? reviewedIn.get(word.hanzi) : undefined;
+    return !book || book === bookIdOf(word.id);
+  });
   const picks = rankQueue(
-    candidates,
+    fresh,
     { missed, missedExercises, flagged, mistakeCharacters, studiedLessons, studiedSections },
     enrolled,
   ).slice(0, allowance - reserve);

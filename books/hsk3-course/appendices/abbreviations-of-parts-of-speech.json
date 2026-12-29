@@ -1,0 +1,107 @@
+{
+  "schema_version": "1.0.0",
+  "id": "hsk3-course-app-pos",
+  "book_id": "hsk3-course",
+  "appendix_type": "abbreviations_of_parts_of_speech",
+  "title": {
+    "zh": "词性对照表",
+    "en": "Abbreviations of Parts of Speech"
+  },
+  "source": {
+    "source_id": "hsk3-course-pdf",
+    "pdf_page_start": 186,
+    "pdf_page_end": 186,
+    "printed_page_start": 174,
+    "printed_page_end": 174
+  },
+  "completeness": "complete",
+  "verification": {
+    "status": "machine_checked",
+    "source_origin": "textbook",
+    "issues": []
+  },
+  "content": {
+    "entries": [
+      {
+        "zh": "名词",
+        "en": "noun",
+        "abbreviation": "n."
+      },
+      {
+        "zh": "动词",
+        "en": "verb",
+        "abbreviation": "v."
+      },
+      {
+        "zh": "形容词",
+        "en": "adjective",
+        "abbreviation": "adj."
+      },
+      {
+        "zh": "代词",
+        "en": "pronoun",
+        "abbreviation": "pron."
+      },
+      {
+        "zh": "副词",
+        "en": "adverb",
+        "abbreviation": "adv."
+      },
+      {
+        "zh": "介词",
+        "en": "preposition",
+        "abbreviation": "prep."
+      },
+      {
+        "zh": "连词",
+        "en": "conjunction",
+        "abbreviation": "conj."
+      },
+      {
+        "zh": "助词",
+        "en": "particle",
+        "abbreviation": "part."
+      },
+      {
+        "zh": "数词",
+        "en": "numeral",
+        "abbreviation": "num."
+      },
+      {
+        "zh": "量词",
+        "en": "measure word",
+        "abbreviation": "m."
+      },
+      {
+        "zh": "数量词",
+        "en": "numeral-measure word",
+        "abbreviation": "num.-m."
+      },
+      {
+        "zh": "叹词",
+        "en": "interjection",
+        "abbreviation": "int."
+      },
+      {
+        "zh": "拟声词",
+        "en": "onomatopoeia",
+        "abbreviation": "onom."
+      },
+      {
+        "zh": "能愿动词",
+        "en": "modal verb",
+        "abbreviation": "mod."
+      },
+      {
+        "zh": "前缀",
+        "en": "prefix",
+        "abbreviation": "pref."
+      },
+      {
+        "zh": "后缀",
+        "en": "suffix",
+        "abbreviation": "suf."
+      }
+    ]
+  }
+}

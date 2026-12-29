@@ -21,7 +21,7 @@ async function inspectGrid(page: Page) {
   expect(popup!.y + popup!.height).toBeLessThanOrEqual(page.viewportSize()!.height);
 }
 
-test("four-column picker searches source words and filters all 15 lessons on phone and desktop", async ({ page, browser, baseURL }) => {
+test("four-column picker searches source words and filters by lesson on phone and desktop", async ({ page, browser, baseURL }) => {
   // Fifteen lesson filters on two viewports outlast the default timeout in WebKit.
   test.slow();
   await mkdir(".impeccable/review/character-picker", { recursive: true });
@@ -69,11 +69,16 @@ test("four-column picker searches source words and filters all 15 lessons on pho
   await filter.click();
   const lesson = page.getByRole("combobox", { name: "Lesson", exact: true });
   const inventory = (await (await page.request.get("/api/corpus/characters")).json()).data;
-  for (let number = 1; number <= 15; number++) {
+  const filters = [
+    ...Array.from({ length: 15 }, (_, index) => ({ name: `HSK 1 · Lesson ${index + 1}`, id: `dc2-ec1-l${String(index + 1).padStart(2, "0")}` })),
+    { name: "HSK 2 · Lesson 1", id: "hsk2-course-l01" },
+    { name: "HSK 3 · Lesson 18", id: "hsk3-course-l18" },
+  ];
+  for (const { name, id } of filters) {
     await lesson.click();
-    await page.getByRole("option", { name: `Lesson ${number}`, exact: true }).click();
+    await page.getByRole("option", { name, exact: true }).click();
     await expect(lesson).toBeFocused();
-    const expected = inventory.filter((entry: { sources: { lesson_number: number }[] }) => entry.sources.some((source) => source.lesson_number === number));
+    const expected = inventory.filter((entry: { sources: { id: string }[] }) => entry.sources.some((source) => source.id.startsWith(`${id}-`)));
     // The redundant "N characters · Lesson N" status is hidden while lesson-filtered.
     await expect(page.locator(".character-picker-count")).toHaveCount(0);
     await expect(page.getByRole("option").first()).toHaveAttribute("aria-setsize", String(expected.length));
@@ -84,7 +89,7 @@ test("four-column picker searches source words and filters all 15 lessons on pho
     await expect(page.getByRole("option").last()).toBeFocused();
   }
   await lesson.click();
-  await page.getByRole("option", { name: "Lesson 4", exact: true }).click();
+  await page.getByRole("option", { name: "HSK 1 · Lesson 4", exact: true }).click();
   await search.fill("xuexi");
   await page.getByRole("option", { name: "学", exact: true }).click();
   await expect(trigger).toHaveText("学");

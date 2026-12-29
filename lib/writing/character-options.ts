@@ -1,5 +1,6 @@
 import { normalizePinyin } from "@/lib/corpus/content";
 import type { CharacterSource } from "@/lib/corpus/repository";
+import { lessonIdOf } from "@/lib/corpus/ids";
 
 export type CharacterChoice = {
   character: string;
@@ -14,16 +15,16 @@ export type CharacterChoice = {
 export function filterCharacterChoices(
   choices: readonly CharacterChoice[],
   query: string,
-  lessonNumber: number | null,
+  lessonId: string | null,
 ): CharacterChoice[] {
   const term = query.normalize("NFC").trim().toLocaleLowerCase();
   const pinyinTerm = normalizePinyin(term).replace(/\s+/gu, "");
   return choices.flatMap((choice) => {
-    if (!term && lessonNumber === null) return [choice];
+    if (!term && lessonId === null) return [choice];
     // A contextual writing-section character may have no vocabulary occurrence.
-    if (!choice.sources.length && lessonNumber === null && choice.character.includes(term)) return [choice];
+    if (!choice.sources.length && lessonId === null && choice.character.includes(term)) return [choice];
     const matches = choice.sources.filter((source) =>
-      (lessonNumber === null || source.lesson_number === lessonNumber) &&
+      (lessonId === null || lessonIdOf(source.id) === lessonId) &&
       (!term || choice.character.includes(term) ||
         source.hanzi.includes(term) ||
         source.english?.toLocaleLowerCase().includes(term) ||

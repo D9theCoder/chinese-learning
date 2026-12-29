@@ -1,0 +1,2783 @@
+{
+  "schema_version": "1.0.0",
+  "id": "hsk3-course-l18",
+  "book_id": "hsk3-course",
+  "lesson_number": 18,
+  "title": {
+    "zh": "我学会了包饺子",
+    "en": "I've learned how to make jiaozi"
+  },
+  "source": {
+    "source_id": "hsk3-course-pdf",
+    "pdf_page_start": 175,
+    "pdf_page_end": 185,
+    "printed_page_start": 163,
+    "printed_page_end": 173
+  },
+  "extraction": {
+    "status": "completed",
+    "method": "ai_transcription_from_rendered_pages",
+    "extracted_date": "2026-12-29"
+  },
+  "sections": [
+    {
+      "id": "hsk3-course-l18-s01",
+      "type": "other",
+      "order": 1,
+      "title": {
+        "zh": "目标",
+        "en": "Objectives"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 175,
+        "printed_page": 163
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "objectives": [
+          {
+            "number": 1,
+            "zh": "能听懂并描述生活中的变化和成长经历。",
+            "en": "Be able to understand and describe life changes and personal growth."
+          },
+          {
+            "number": 2,
+            "zh": "能听懂并使用概数表达不确定的数量。",
+            "en": "Be able to understand and use approximate numbers to express approximate quantities."
+          },
+          {
+            "number": 3,
+            "zh": "掌握“只要”的用法，能表达充分条件和结果。",
+            "en": "Master the use of “只要” to express a sufficient condition and its result."
+          },
+          {
+            "number": 4,
+            "zh": "了解中国传统节日“春节”的习俗。",
+            "en": "Gain an understanding of the customs of the traditional Chinese festival, Spring Festival."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l18-s02",
+      "type": "exercise",
+      "order": 2,
+      "title": {
+        "zh": "热身",
+        "en": "Warm-Up"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 175,
+        "printed_page": 163
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk3-course-l18-ex01",
+            "number": 1,
+            "prompt_zh": "给下面的词语选择对应的图片。",
+            "prompt_en": "Match the phrases with the pictures.",
+            "exercise_type": "picture_matching",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 175,
+              "printed_page": 163
+            },
+            "visual": {
+              "available": false,
+              "note": "The printed pictures are not bundled."
+            },
+            "word_bank": [
+              {
+                "label": "A",
+                "hanzi": "包饺子",
+                "pinyin": "bāo jiǎozi"
+              },
+              {
+                "label": "B",
+                "hanzi": "给红包（give red envelopes）",
+                "pinyin": "gěi hóngbāo"
+              },
+              {
+                "label": "C",
+                "hanzi": "说“过年好”",
+                "pinyin": "shuō “guònián hǎo”"
+              },
+              {
+                "label": "D",
+                "hanzi": "吃年夜饭（have reunion dinner）",
+                "pinyin": "chī niányèfàn"
+              },
+              {
+                "label": "E",
+                "hanzi": "打扫房子",
+                "pinyin": "dǎsǎo fángzi"
+              },
+              {
+                "label": "F",
+                "hanzi": "看春节联欢晚会",
+                "pinyin": "kàn chūnjié liánhuān wǎnhuì"
+              }
+            ]
+          },
+          {
+            "id": "hsk3-course-l18-ex02",
+            "number": 2,
+            "prompt_zh": "两人一组，根据实际情况对话。",
+            "prompt_en": "Work in pairs and have a dialogue based on real-life situations.",
+            "exercise_type": "speaking",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk3-course-l18-ex02-i01",
+                "number": 1,
+                "prompt_zh": "你在中国过过哪些节日？",
+                "prompt_en": "Which festivals have you celebrated in China?"
+              },
+              {
+                "id": "hsk3-course-l18-ex02-i02",
+                "number": 2,
+                "prompt_zh": "你知道中国人怎么过春节吗？",
+                "prompt_en": "Do you know how Chinese people celebrate the Spring Festival?"
+              }
+            ],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 175,
+              "printed_page": 163
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l18-s03",
+      "type": "exercise",
+      "order": 3,
+      "title": {
+        "zh": "课文1",
+        "en": "Text 1"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 176,
+        "printed_page": 164
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk3-course-l18-ex03",
+            "number": 1,
+            "prompt_zh": "听两遍对话，选择正确答案。",
+            "prompt_en": "Listen to the dialogue twice and choose the correct answer.",
+            "exercise_type": "multiple_choice",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk3-course-l18-ex03-i01",
+                "number": 1,
+                "prompt_zh": "白家月为什么很开心？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "可以去北京"
+                  },
+                  {
+                    "label": "B",
+                    "text": "可以去李文家"
+                  },
+                  {
+                    "label": "C",
+                    "text": "可以在中国过春节"
+                  }
+                ]
+              },
+              {
+                "id": "hsk3-course-l18-ex03-i02",
+                "number": 2,
+                "prompt_zh": "中国人一般怎么过春节？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "去朋友家过节"
+                  },
+                  {
+                    "label": "B",
+                    "text": "出去旅游过节"
+                  },
+                  {
+                    "label": "C",
+                    "text": "跟家人一起过节"
+                  }
+                ]
+              }
+            ],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 176,
+              "printed_page": 164
+            },
+            "audio": {
+              "track_indicator": "18-1",
+              "available": true,
+              "asset_uri": "assets/audio/hsk3-course/lesson-18/18-1.mp3"
+            }
+          }
+        ],
+        "context": {
+          "zh": "在飞机上，白家月和李文在聊天儿。",
+          "en": "On the plane, Bai Jiayue and Li Wen were chatting."
+        }
+      }
+    },
+    {
+      "id": "hsk3-course-l18-s04",
+      "type": "text",
+      "order": 4,
+      "title": {
+        "zh": "课文1",
+        "en": "Text 1"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 176,
+        "printed_page": 164
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": [
+          "The English translations of this text are printed in the appendix 课文英文翻译 (PDF page 209), not next to the text."
+        ]
+      },
+      "content": {
+        "subtype": "dialogue",
+        "context": {
+          "zh": "在飞机上，白家月和李文在聊天儿。",
+          "en": "On the plane, Bai Jiayue and Li Wen were chatting."
+        },
+        "track_indicator": "18-1",
+        "audio": {
+          "track_indicator": "18-1",
+          "available": true,
+          "asset_uri": "assets/audio/hsk3-course/lesson-18/18-1.mp3"
+        },
+        "lines": [
+          {
+            "id": "hsk3-course-l18-t001",
+            "speaker": "白家月",
+            "hanzi": "我要在中国过年，真开心。",
+            "pinyin": null,
+            "translation": "I’m going to spend Spring Festival in China. I’m so excited!",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 176,
+              "printed_page": 164
+            }
+          },
+          {
+            "id": "hsk3-course-l18-t002",
+            "speaker": "李文",
+            "hanzi": "第一次请外国朋友来家里过春节，我也很高兴。",
+            "pinyin": null,
+            "translation": "This is the first time I’ve invited a foreign friend to my home for the Spring Festival. I’m really happy too.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 176,
+              "printed_page": 164
+            }
+          },
+          {
+            "id": "hsk3-course-l18-t003",
+            "speaker": "白家月",
+            "hanzi": "你们怎样过节？",
+            "pinyin": null,
+            "translation": "How do you usually celebrate the festival?",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 176,
+              "printed_page": 164
+            }
+          },
+          {
+            "id": "hsk3-course-l18-t004",
+            "speaker": "李文",
+            "hanzi": "春节是中国最重要的节日，我们一般会回家，跟家人一起过。",
+            "pinyin": null,
+            "translation": "Spring Festival is the most important holiday in China. We usually go back home and celebrate it with our families.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 176,
+              "printed_page": 164
+            }
+          },
+          {
+            "id": "hsk3-course-l18-t005",
+            "speaker": "白家月",
+            "hanzi": "那你跟家人会一起做什么？",
+            "pinyin": null,
+            "translation": "And what do you do with your family?",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 176,
+              "printed_page": 164
+            }
+          },
+          {
+            "id": "hsk3-course-l18-t006",
+            "speaker": "李文",
+            "hanzi": "我们家会一边包饺子，一边看春节联欢晚会，一直到十二点以后才睡觉。",
+            "pinyin": null,
+            "translation": "We make jiaozi while watching the Spring Festival Gala, and we stay up past midnight.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 176,
+              "printed_page": 164
+            }
+          },
+          {
+            "id": "hsk3-course-l18-t007",
+            "speaker": "白家月",
+            "hanzi": "听起来很有意思。春节放几天假？",
+            "pinyin": null,
+            "translation": "That sounds really fun. How many days off do you get for Spring Festival?",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 176,
+              "printed_page": 164
+            }
+          },
+          {
+            "id": "hsk3-course-l18-t008",
+            "speaker": "李文",
+            "hanzi": "大概七八天。",
+            "pinyin": null,
+            "translation": "About seven or eight days.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 176,
+              "printed_page": 164
+            }
+          }
+        ],
+        "comprehension_questions": [
+          {
+            "id": "hsk3-course-l18-q01",
+            "number": 1,
+            "question_zh": "李文为什么很高兴？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 177,
+              "printed_page": 165
+            }
+          },
+          {
+            "id": "hsk3-course-l18-q02",
+            "number": 2,
+            "question_zh": "李文和家人春节的时候会做什么？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 177,
+              "printed_page": 165
+            }
+          },
+          {
+            "id": "hsk3-course-l18-q03",
+            "number": 3,
+            "question_zh": "春节大概放几天假？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 177,
+              "printed_page": 165
+            }
+          }
+        ],
+        "comprehension_prompt": {
+          "zh": "分角色朗读对话，读后回答问题。",
+          "en": "Role-play the dialogue and then answer the questions."
+        }
+      }
+    },
+    {
+      "id": "hsk3-course-l18-s05",
+      "type": "vocabulary",
+      "order": 5,
+      "title": {
+        "zh": "生词",
+        "en": "New Words"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 176,
+        "printed_page": 164
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "18-2",
+        "audio": {
+          "track_indicator": "18-2",
+          "available": true,
+          "asset_uri": "assets/audio/hsk3-course/lesson-18/18-2.mp3"
+        },
+        "entries": [
+          {
+            "id": "hsk3-course-l18-v001",
+            "item_number": 1,
+            "hanzi": "怎样",
+            "pinyin": "zěnyàng",
+            "part_of_speech": [
+              "pron."
+            ],
+            "definitions": {
+              "en": "(used to inquire about the nature, condition, manner, etc. of sth) how"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 176,
+              "printed_page": 164
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l18-v002",
+            "item_number": 2,
+            "hanzi": "过节",
+            "pinyin": "guòjié",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "celebrate a festival"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 176,
+              "printed_page": 164
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l18-v003",
+            "item_number": 3,
+            "hanzi": "节",
+            "pinyin": "jié",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "festival"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 176,
+              "printed_page": 164
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l18-v004",
+            "item_number": 4,
+            "hanzi": "节日",
+            "pinyin": "jiérì",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "festival"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 176,
+              "printed_page": 164
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l18-v005",
+            "item_number": 5,
+            "hanzi": "联欢",
+            "pinyin": "liánhuān",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "have a get-together"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 176,
+              "printed_page": 164
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l18-v006",
+            "item_number": 6,
+            "hanzi": "大概",
+            "pinyin": "dàgài",
+            "part_of_speech": [
+              "adv.",
+              "adj."
+            ],
+            "definitions": {
+              "en": "probably; rough"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 176,
+              "printed_page": 164
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l18-v007",
+            "item_number": 1,
+            "hanzi": "春节",
+            "pinyin": "Chūnjié",
+            "part_of_speech": [],
+            "definitions": {
+              "en": "Chinese New Year"
+            },
+            "group": "proper_name",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 176,
+              "printed_page": 164
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l18-s06",
+      "type": "grammar",
+      "order": 6,
+      "title": {
+        "zh": "小语讲堂",
+        "en": "Xiaoyu’s Classroom"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 177,
+        "printed_page": 165
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "points": [
+          {
+            "id": "hsk3-course-l18-g01",
+            "number": 1,
+            "topic_zh": "概数表达法",
+            "topic_en": "Approximate Numbers",
+            "explanation_zh": "汉语中相邻的两个数字连用，表示不确定的数量。例如：",
+            "explanation_en": "In Chinese, two adjacent numbers used together indicate an approximate quantity. For example:",
+            "examples": [
+              {
+                "id": "hsk3-course-l18-ge01",
+                "number": 1,
+                "hanzi": "春节大概放七八天假。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk3-course-pdf",
+                  "pdf_page": 177,
+                  "printed_page": 165
+                }
+              },
+              {
+                "id": "hsk3-course-l18-ge02",
+                "number": 2,
+                "hanzi": "教室里来了五六个学生。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk3-course-pdf",
+                  "pdf_page": 177,
+                  "printed_page": 165
+                }
+              },
+              {
+                "id": "hsk3-course-l18-ge03",
+                "number": 3,
+                "hanzi": "这些照片是三四年前照的吧？",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk3-course-pdf",
+                  "pdf_page": 177,
+                  "printed_page": 165
+                }
+              }
+            ],
+            "table": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 177,
+              "printed_page": 165
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l18-s07",
+      "type": "exercise",
+      "order": 7,
+      "title": {
+        "zh": "用“概数表达法”回答问题",
+        "en": "Answer the questions using “approximate numbers”"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 177,
+        "printed_page": 165
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk3-course-l18-ex04",
+            "number": 1,
+            "prompt_zh": "用“概数表达法”回答问题。",
+            "prompt_en": "Answer the questions using “approximate numbers”.",
+            "exercise_type": "other",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk3-course-l18-ex04-i01",
+                "number": 1,
+                "prompt_zh": "你一般晚上几点睡觉？\n____。"
+              },
+              {
+                "id": "hsk3-course-l18-ex04-i02",
+                "number": 2,
+                "prompt_zh": "你每天学习多长时间汉语？\n____。"
+              },
+              {
+                "id": "hsk3-course-l18-ex04-i03",
+                "number": 3,
+                "prompt_zh": "你们国家新年一般放几天假？\n____。"
+              }
+            ],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 177,
+              "printed_page": 165
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l18-s08",
+      "type": "exercise",
+      "order": 8,
+      "title": {
+        "zh": "课文2",
+        "en": "Text 2"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 177,
+        "printed_page": 165
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk3-course-l18-ex05",
+            "number": 1,
+            "prompt_zh": "听两遍对话，选择正确答案。",
+            "prompt_en": "Listen to the dialogue twice and choose the correct answer.",
+            "exercise_type": "multiple_choice",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk3-course-l18-ex05-i01",
+                "number": 1,
+                "prompt_zh": "白家月为什么去李文家？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "送礼物"
+                  },
+                  {
+                    "label": "B",
+                    "text": "学包饺子"
+                  },
+                  {
+                    "label": "C",
+                    "text": "一起过年"
+                  }
+                ]
+              },
+              {
+                "id": "hsk3-course-l18-ex05-i02",
+                "number": 2,
+                "prompt_zh": "李文家今天晚上吃什么？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "饺子"
+                  },
+                  {
+                    "label": "B",
+                    "text": "包子"
+                  },
+                  {
+                    "label": "C",
+                    "text": "面条儿"
+                  }
+                ]
+              }
+            ],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 177,
+              "printed_page": 165
+            },
+            "audio": {
+              "track_indicator": "18-3",
+              "available": true,
+              "asset_uri": "assets/audio/hsk3-course/lesson-18/18-3.mp3"
+            }
+          }
+        ],
+        "context": {
+          "zh": "在李文家，白家月给李文的父母拜年。",
+          "en": "At Li Wen’s home, Bai Jiayue wished Li Wen’s parents a Happy New Year."
+        }
+      }
+    },
+    {
+      "id": "hsk3-course-l18-s09",
+      "type": "text",
+      "order": 9,
+      "title": {
+        "zh": "课文2",
+        "en": "Text 2"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 178,
+        "printed_page": 166
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": [
+          "The English translations of this text are printed in the appendix 课文英文翻译 (PDF page 209), not next to the text."
+        ]
+      },
+      "content": {
+        "subtype": "dialogue",
+        "context": {
+          "zh": "在李文家，白家月给李文的父母拜年。",
+          "en": "At Li Wen’s home, Bai Jiayue wished Li Wen’s parents a Happy New Year."
+        },
+        "track_indicator": "18-3",
+        "audio": {
+          "track_indicator": "18-3",
+          "available": true,
+          "asset_uri": "assets/audio/hsk3-course/lesson-18/18-3.mp3"
+        },
+        "lines": [
+          {
+            "id": "hsk3-course-l18-t009",
+            "speaker": "白家月",
+            "hanzi": "张阿姨，李叔叔。过年好！这是我准备的礼物，请收下。",
+            "pinyin": null,
+            "translation": "Auntie Zhang, Uncle Li—Happy New Year! I brought a gift for you. I hope you like it.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 178,
+              "printed_page": 166
+            }
+          },
+          {
+            "id": "hsk3-course-l18-t010",
+            "speaker": "李叔叔",
+            "hanzi": "谢谢家月，你太客气了！",
+            "pinyin": null,
+            "translation": "Thank you, Jiayue. That’s very kind of you!",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 178,
+              "printed_page": 166
+            }
+          },
+          {
+            "id": "hsk3-course-l18-t011",
+            "speaker": "张阿姨",
+            "hanzi": "总听小文说起你，今天终于有机会见面了。",
+            "pinyin": null,
+            "translation": "Xiaowen always talks about you. I’m so glad we finally get to meet.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 178,
+              "printed_page": 166
+            }
+          },
+          {
+            "id": "hsk3-course-l18-t012",
+            "speaker": "白家月",
+            "hanzi": "谢谢您和叔叔请我来家里做客。",
+            "pinyin": null,
+            "translation": "Thank you for having me over.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 178,
+              "printed_page": 166
+            }
+          },
+          {
+            "id": "hsk3-course-l18-t013",
+            "speaker": "李叔叔",
+            "hanzi": "桌子上有饮料，还有矿泉水，你想喝什么就自己拿。",
+            "pinyin": null,
+            "translation": "There are drinks and bottled water on the table—help yourself to whatever you’d like.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 178,
+              "printed_page": 166
+            }
+          },
+          {
+            "id": "hsk3-course-l18-t014",
+            "speaker": "张阿姨",
+            "hanzi": "你先坐着看会儿电视，饺子很快就包好了。",
+            "pinyin": null,
+            "translation": "Have a seat and watch some TV for a bit. The jiaozi will be ready soon.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 178,
+              "printed_page": 166
+            }
+          },
+          {
+            "id": "hsk3-course-l18-t015",
+            "speaker": "白家月",
+            "hanzi": "我刚刚看视频学会了包饺子，我跟你们一起包吧。",
+            "pinyin": null,
+            "translation": "I learned how to make jiaozi from a video. Let me help you make them!",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 178,
+              "printed_page": 166
+            }
+          }
+        ],
+        "comprehension_questions": [
+          {
+            "id": "hsk3-course-l18-q04",
+            "number": 1,
+            "question_zh": "白家月送礼物的时候说什么了？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 178,
+              "printed_page": 166
+            }
+          },
+          {
+            "id": "hsk3-course-l18-q05",
+            "number": 2,
+            "question_zh": "李文的家人是怎么欢迎白家月的？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 178,
+              "printed_page": 166
+            }
+          },
+          {
+            "id": "hsk3-course-l18-q06",
+            "number": 3,
+            "question_zh": "白家月想跟李文的家人一起做什么？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 178,
+              "printed_page": 166
+            }
+          }
+        ],
+        "comprehension_prompt": {
+          "zh": "分角色朗读对话，读后回答问题。",
+          "en": "Role-play the dialogue and then answer the questions."
+        }
+      }
+    },
+    {
+      "id": "hsk3-course-l18-s10",
+      "type": "vocabulary",
+      "order": 10,
+      "title": {
+        "zh": "生词",
+        "en": "New Words"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 178,
+        "printed_page": 166
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "18-4",
+        "audio": {
+          "track_indicator": "18-4",
+          "available": true,
+          "asset_uri": "assets/audio/hsk3-course/lesson-18/18-4.mp3"
+        },
+        "entries": [
+          {
+            "id": "hsk3-course-l18-v008",
+            "item_number": 7,
+            "hanzi": "阿姨",
+            "pinyin": "āyí",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "aunt"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 178,
+              "printed_page": 166
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l18-v009",
+            "item_number": 8,
+            "hanzi": "叔叔",
+            "pinyin": "shūshu",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "uncle"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 178,
+              "printed_page": 166
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l18-v010",
+            "item_number": 9,
+            "hanzi": "收",
+            "pinyin": "shōu",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "accept"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 178,
+              "printed_page": 166
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l18-v011",
+            "item_number": 10,
+            "hanzi": "总",
+            "pinyin": "zǒng",
+            "part_of_speech": [
+              "adv."
+            ],
+            "definitions": {
+              "en": "always"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 178,
+              "printed_page": 166
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l18-v012",
+            "item_number": 11,
+            "hanzi": "起",
+            "pinyin": "qǐ",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "used after a verb to indicate the person or thing involved in the action"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 178,
+              "printed_page": 166
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l18-v013",
+            "item_number": 12,
+            "hanzi": "见面",
+            "pinyin": "jiànmiàn",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "meet"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 178,
+              "printed_page": 166
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l18-v014",
+            "item_number": 13,
+            "hanzi": "矿泉水",
+            "pinyin": "kuàngquánshuǐ",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "mineral water"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 178,
+              "printed_page": 166
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l18-v015",
+            "item_number": 14,
+            "hanzi": "刚刚",
+            "pinyin": "gānggāng",
+            "part_of_speech": [
+              "adv."
+            ],
+            "definitions": {
+              "en": "just now"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 178,
+              "printed_page": 166
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l18-s11",
+      "type": "grammar",
+      "order": 11,
+      "title": {
+        "zh": "小语讲堂",
+        "en": "Xiaoyu’s Classroom"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 178,
+        "printed_page": 166
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "points": [
+          {
+            "id": "hsk3-course-l18-g02",
+            "number": 2,
+            "topic_zh": "“刚才”和“刚刚”",
+            "topic_en": "Comparison of “刚才” and “刚刚”",
+            "explanation_zh": "“刚才”是时间名词，表示很短的时间以前，一般来说就是几分钟以前。“刚才”可以放在句首，也可以放在主语后面，动词前面。例如：\n“刚刚”是时间副词，表示对说话人来说事情发生的时间不长，可能是几分钟、几天甚至几个月。“刚刚”应该放在主语后面，动词前面。例如：",
+            "explanation_en": "“刚才” is a time noun that refers to the immediate past, usually just a few minutes ago. It can be placed at the beginning of a sentence, or between the subject and the verb. For example:\n“刚刚” is an adverb of time indicating that an event happened not long ago from the speaker’s perspective. It could be minutes, days, or even months ago. It is placed after the subject, before the verb. For example:",
+            "examples": [
+              {
+                "id": "hsk3-course-l18-ge04",
+                "number": 1,
+                "hanzi": "刚才的电话是我妈妈打来的。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk3-course-pdf",
+                  "pdf_page": 179,
+                  "printed_page": 167
+                }
+              },
+              {
+                "id": "hsk3-course-l18-ge05",
+                "number": 2,
+                "hanzi": "我刚才看过一遍，不想再看了。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk3-course-pdf",
+                  "pdf_page": 179,
+                  "printed_page": 167
+                }
+              },
+              {
+                "id": "hsk3-course-l18-ge06",
+                "number": 1,
+                "hanzi": "我刚刚看视频学会了包饺子。",
+                "pinyin": null,
+                "translation": null,
+                "group": 2,
+                "source": {
+                  "source_id": "hsk3-course-pdf",
+                  "pdf_page": 179,
+                  "printed_page": 167
+                }
+              },
+              {
+                "id": "hsk3-course-l18-ge07",
+                "number": 2,
+                "hanzi": "他刚刚来北京两个月。",
+                "pinyin": null,
+                "translation": null,
+                "group": 2,
+                "source": {
+                  "source_id": "hsk3-course-pdf",
+                  "pdf_page": 179,
+                  "printed_page": 167
+                }
+              }
+            ],
+            "table": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 178,
+              "printed_page": 166
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l18-s12",
+      "type": "exercise",
+      "order": 12,
+      "title": {
+        "zh": "用“刚刚”或者“刚才”填空",
+        "en": "Fill in the blanks using “刚刚” or “刚才”"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 179,
+        "printed_page": 167
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk3-course-l18-ex06",
+            "number": 1,
+            "prompt_zh": "用“刚刚”或者“刚才”填空。",
+            "prompt_en": "Fill in the blanks using “刚刚” or “刚才”.",
+            "exercise_type": "fill_in_the_blank",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk3-course-l18-ex06-i01",
+                "number": 1,
+                "prompt_zh": "请你再说一遍____的问题。"
+              },
+              {
+                "id": "hsk3-course-l18-ex06-i02",
+                "number": 2,
+                "prompt_zh": "你____来了两三天就要走，为什么？"
+              },
+              {
+                "id": "hsk3-course-l18-ex06-i03",
+                "number": 3,
+                "prompt_zh": "我不是____开始学习中文的，我已经学了一年了。"
+              }
+            ],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 179,
+              "printed_page": 167
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l18-s13",
+      "type": "exercise",
+      "order": 13,
+      "title": {
+        "zh": "课文3",
+        "en": "Text 3"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 179,
+        "printed_page": 167
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk3-course-l18-ex07",
+            "number": 1,
+            "prompt_zh": "听两遍对话，选择正确答案。",
+            "prompt_en": "Listen to the dialogue twice and choose the correct answer.",
+            "exercise_type": "multiple_choice",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk3-course-l18-ex07-i01",
+                "number": 1,
+                "prompt_zh": "白家月和李文妈妈在做什么？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "一起看电视"
+                  },
+                  {
+                    "label": "B",
+                    "text": "一起看视频"
+                  },
+                  {
+                    "label": "C",
+                    "text": "一起看照片"
+                  }
+                ]
+              },
+              {
+                "id": "hsk3-course-l18-ex07-i02",
+                "number": 2,
+                "prompt_zh": "李文什么时候毕业？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "一个月以后"
+                  },
+                  {
+                    "label": "B",
+                    "text": "一个学期以后"
+                  },
+                  {
+                    "label": "C",
+                    "text": "三四年以后"
+                  }
+                ]
+              }
+            ],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 179,
+              "printed_page": 167
+            },
+            "audio": {
+              "track_indicator": "18-5",
+              "available": true,
+              "asset_uri": "assets/audio/hsk3-course/lesson-18/18-5.mp3"
+            }
+          }
+        ],
+        "context": {
+          "zh": "在李文家，李文妈妈和白家月在聊天儿。",
+          "en": "At Li Wen’s home, Li Wen’s mother and Bai Jiayue were chatting."
+        }
+      }
+    },
+    {
+      "id": "hsk3-course-l18-s14",
+      "type": "text",
+      "order": 14,
+      "title": {
+        "zh": "课文3",
+        "en": "Text 3"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 180,
+        "printed_page": 168
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": [
+          "The English translations of this text are printed in the appendix 课文英文翻译 (PDF page 209), not next to the text."
+        ]
+      },
+      "content": {
+        "subtype": "dialogue",
+        "context": {
+          "zh": "在李文家，李文妈妈和白家月在聊天儿。",
+          "en": "At Li Wen’s home, Li Wen’s mother and Bai Jiayue were chatting."
+        },
+        "track_indicator": "18-5",
+        "audio": {
+          "track_indicator": "18-5",
+          "available": true,
+          "asset_uri": "assets/audio/hsk3-course/lesson-18/18-5.mp3"
+        },
+        "lines": [
+          {
+            "id": "hsk3-course-l18-t016",
+            "speaker": "白家月",
+            "hanzi": "这张照片是李文出国前照的吗？",
+            "pinyin": null,
+            "translation": "Was this photo taken before Li Wen went abroad?",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 180,
+              "printed_page": 168
+            }
+          },
+          {
+            "id": "hsk3-course-l18-t017",
+            "speaker": "张阿姨",
+            "hanzi": "对，这是他从北京出发时，我们全家在机场照的。",
+            "pinyin": null,
+            "translation": "Yes, it was taken at the airport in Beijing when our whole family saw him off.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 180,
+              "printed_page": 168
+            }
+          },
+          {
+            "id": "hsk3-course-l18-t018",
+            "speaker": "白家月",
+            "hanzi": "那是三四年前吧？",
+            "pinyin": null,
+            "translation": "That was about three or four years ago, right?",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 180,
+              "printed_page": 168
+            }
+          },
+          {
+            "id": "hsk3-course-l18-t019",
+            "speaker": "张阿姨",
+            "hanzi": "是啊，时间过得真快，好像是不久前发生的一样。",
+            "pinyin": null,
+            "translation": "Yes, time really flies—it feels like it happened just yesterday.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 180,
+              "printed_page": 168
+            }
+          },
+          {
+            "id": "hsk3-course-l18-t020",
+            "speaker": "白家月",
+            "hanzi": "您一定特别想李文吧？",
+            "pinyin": null,
+            "translation": "You must really miss Li Wen, don’t you?",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 180,
+              "printed_page": 168
+            }
+          },
+          {
+            "id": "hsk3-course-l18-t021",
+            "speaker": "张阿姨",
+            "hanzi": "他刚离开家时，我很不习惯，只要几天不跟他视频，就很想他。",
+            "pinyin": null,
+            "translation": "When he first left home, it was hard for me to get used to it. If I didn’t video chat with him for a few days, I’d miss him terribly.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 180,
+              "printed_page": 168
+            }
+          },
+          {
+            "id": "hsk3-course-l18-t022",
+            "speaker": "白家月",
+            "hanzi": "还有最后一个学期就要毕业了，他很快就会回来了。",
+            "pinyin": null,
+            "translation": "Well, just one more semester until he graduates. He’ll be back soon.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 180,
+              "printed_page": 168
+            }
+          }
+        ],
+        "comprehension_questions": [
+          {
+            "id": "hsk3-course-l18-q07",
+            "number": 1,
+            "question_zh": "李文第一次出国留学，是从哪儿出发的？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 180,
+              "printed_page": 168
+            }
+          },
+          {
+            "id": "hsk3-course-l18-q08",
+            "number": 2,
+            "question_zh": "李文全家的照片是什么时候照的？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 180,
+              "printed_page": 168
+            }
+          },
+          {
+            "id": "hsk3-course-l18-q09",
+            "number": 3,
+            "question_zh": "李文刚离开家的时候，张阿姨怎么样？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 180,
+              "printed_page": 168
+            }
+          }
+        ],
+        "comprehension_prompt": {
+          "zh": "分角色朗读对话，读后回答问题。",
+          "en": "Role-play the dialogue and then answer the questions."
+        }
+      }
+    },
+    {
+      "id": "hsk3-course-l18-s15",
+      "type": "vocabulary",
+      "order": 15,
+      "title": {
+        "zh": "生词",
+        "en": "New Words"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 180,
+        "printed_page": 168
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "18-6",
+        "audio": {
+          "track_indicator": "18-6",
+          "available": true,
+          "asset_uri": "assets/audio/hsk3-course/lesson-18/18-6.mp3"
+        },
+        "entries": [
+          {
+            "id": "hsk3-course-l18-v016",
+            "item_number": 15,
+            "hanzi": "出发",
+            "pinyin": "chūfā",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "depart"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 180,
+              "printed_page": 168
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l18-v017",
+            "item_number": 16,
+            "hanzi": "不久",
+            "pinyin": "bùjiǔ",
+            "part_of_speech": [
+              "adj."
+            ],
+            "definitions": {
+              "en": "soon"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 180,
+              "printed_page": 168
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l18-v018",
+            "item_number": 17,
+            "hanzi": "发生",
+            "pinyin": "fāshēng",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "happen"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 180,
+              "printed_page": 168
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l18-v019",
+            "item_number": 18,
+            "hanzi": "刚",
+            "pinyin": "gāng",
+            "part_of_speech": [
+              "adv."
+            ],
+            "definitions": {
+              "en": "(only a very short time ago) just"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 180,
+              "printed_page": 168
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l18-v020",
+            "item_number": 19,
+            "hanzi": "只要",
+            "pinyin": "zhǐyào",
+            "part_of_speech": [
+              "conj."
+            ],
+            "definitions": {
+              "en": "as long as"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 180,
+              "printed_page": 168
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l18-v021",
+            "item_number": 20,
+            "hanzi": "学期",
+            "pinyin": "xuéqī",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "semester"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 180,
+              "printed_page": 168
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l18-v022",
+            "item_number": 21,
+            "hanzi": "毕业",
+            "pinyin": "bìyè",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "graduate"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 180,
+              "printed_page": 168
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l18-s16",
+      "type": "grammar",
+      "order": 16,
+      "title": {
+        "zh": "小语讲堂",
+        "en": "Xiaoyu’s Classroom"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 180,
+        "printed_page": 168
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "points": [
+          {
+            "id": "hsk3-course-l18-g03",
+            "number": 3,
+            "topic_zh": "条件复句“只要……，就……”",
+            "topic_en": "Conditional Complex Sentence “只要……，就……”",
+            "explanation_zh": "“只要……，就……”中，“只要”后面是所需要的充分条件，有这个条件就能产生“就”后面的结果。主语可以放在“只要”前，也可以放在“只要”后。如果句子有两个主语，第二个主语要放在“就”前面。例如：",
+            "explanation_en": "In the conditional complex sentence “只要……，就……”, the clause after “只要” presents a sufficient condition that guarantees the result following “就”. The subject can be placed either before or after “只要”. If there are two subjects, the second subject must be placed before “就”. For example:",
+            "examples": [
+              {
+                "id": "hsk3-course-l18-ge08",
+                "number": 1,
+                "hanzi": "我只要几天不跟他视频，就很想他。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk3-course-pdf",
+                  "pdf_page": 181,
+                  "printed_page": 169
+                }
+              },
+              {
+                "id": "hsk3-course-l18-ge09",
+                "number": 2,
+                "hanzi": "只要你同意，我们就这么决定了。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk3-course-pdf",
+                  "pdf_page": 181,
+                  "printed_page": 169
+                }
+              },
+              {
+                "id": "hsk3-course-l18-ge10",
+                "number": 3,
+                "hanzi": "只要你坚持每天早睡，身体就一定会好起来。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk3-course-pdf",
+                  "pdf_page": 181,
+                  "printed_page": 169
+                }
+              }
+            ],
+            "table": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 180,
+              "printed_page": 168
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l18-s17",
+      "type": "exercise",
+      "order": 17,
+      "title": {
+        "zh": "完成对话",
+        "en": "Complete the dialogues"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 181,
+        "printed_page": 169
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk3-course-l18-ex08",
+            "number": 1,
+            "prompt_zh": "完成对话。",
+            "prompt_en": "Complete the dialogues.",
+            "exercise_type": "dialogue_completion",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk3-course-l18-ex08-i01",
+                "number": 1,
+                "prompt_zh": "A：你对大家都这么好啊？\nB：我相信只要我对别人好，____。"
+              },
+              {
+                "id": "hsk3-course-l18-ex08-i02",
+                "number": 2,
+                "prompt_zh": "A：只要你努力学习，____。\nB：老师，我一定会努力的。"
+              },
+              {
+                "id": "hsk3-course-l18-ex08-i03",
+                "number": 3,
+                "prompt_zh": "A：张阿姨，谢谢您做了这么多菜，一定累得很。\nB：不累，____，我就不觉得累。"
+              }
+            ],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 181,
+              "printed_page": 169
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l18-s18",
+      "type": "exercise",
+      "order": 18,
+      "title": {
+        "zh": "课文4",
+        "en": "Text 4"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 181,
+        "printed_page": 169
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk3-course-l18-ex09",
+            "number": 1,
+            "prompt_zh": "听两遍课文，选择正确答案。",
+            "prompt_en": "Listen to the text twice and choose the correct answer.",
+            "exercise_type": "multiple_choice",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk3-course-l18-ex09-i01",
+                "number": 1,
+                "prompt_zh": "白家月这次来中国，让她最高兴的事是什么？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "过春节"
+                  },
+                  {
+                    "label": "B",
+                    "text": "吃饺子"
+                  },
+                  {
+                    "label": "C",
+                    "text": "认识李文的父母"
+                  }
+                ]
+              },
+              {
+                "id": "hsk3-course-l18-ex09-i02",
+                "number": 2,
+                "prompt_zh": "在李文身上，白家月学到什么了？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "如果想学医，就要努力学习"
+                  },
+                  {
+                    "label": "B",
+                    "text": "只有成绩好，才能出国留学"
+                  },
+                  {
+                    "label": "C",
+                    "text": "只要坚持努力，就能完成目标"
+                  }
+                ]
+              }
+            ],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 181,
+              "printed_page": 169
+            },
+            "audio": {
+              "track_indicator": "18-7",
+              "available": true,
+              "asset_uri": "assets/audio/hsk3-course/lesson-18/18-7.mp3"
+            }
+          }
+        ],
+        "context": {
+          "zh": "在家里，白家月在写日记。",
+          "en": "At home, Bai Jiayue was writing in her diary."
+        }
+      }
+    },
+    {
+      "id": "hsk3-course-l18-s19",
+      "type": "text",
+      "order": 19,
+      "title": {
+        "zh": "课文4",
+        "en": "Text 4"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 181,
+        "printed_page": 169
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": [
+          "The English translations of this text are printed in the appendix 课文英文翻译 (PDF page 209), not next to the text."
+        ]
+      },
+      "content": {
+        "subtype": "passage",
+        "context": {
+          "zh": "在家里，白家月在写日记。",
+          "en": "At home, Bai Jiayue was writing in her diary."
+        },
+        "track_indicator": "18-7",
+        "audio": {
+          "track_indicator": "18-7",
+          "available": true,
+          "asset_uri": "assets/audio/hsk3-course/lesson-18/18-7.mp3"
+        },
+        "lines": [
+          {
+            "id": "hsk3-course-l18-t023",
+            "speaker": null,
+            "hanzi": "这次来中国，我最高兴的是认识了李文的父母。",
+            "pinyin": null,
+            "translation": "What made me happiest during this trip to China was getting to know Li Wen’s parents.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 181,
+              "printed_page": 169
+            }
+          },
+          {
+            "id": "hsk3-course-l18-t024",
+            "speaker": null,
+            "hanzi": "他们给我看了李文出生时的照片，还给我讲了很多他过去的故事。",
+            "pinyin": null,
+            "translation": "They showed me photos taken when Li Wen was born and told me many stories about his childhood.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 181,
+              "printed_page": 169
+            }
+          },
+          {
+            "id": "hsk3-course-l18-t025",
+            "speaker": null,
+            "hanzi": "李文高中的时候想学医，从那时起就努力学习。",
+            "pinyin": null,
+            "translation": "In high school, he wanted to study medicine and has worked hard ever since.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 181,
+              "printed_page": 169
+            }
+          },
+          {
+            "id": "hsk3-course-l18-t026",
+            "speaker": null,
+            "hanzi": "高三的时候，因为成绩特别好，他得到了出国留学的机会。",
+            "pinyin": null,
+            "translation": "In his senior year, his outstanding grades earned him the opportunity to study abroad.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 181,
+              "printed_page": 169
+            }
+          },
+          {
+            "id": "hsk3-course-l18-t027",
+            "speaker": null,
+            "hanzi": "在他身上，我懂得了，只要一直坚持，就能完成自己的目标。",
+            "pinyin": null,
+            "translation": "Through his story, I learned that as long as you persevere, you can achieve your goals.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 181,
+              "printed_page": 169
+            }
+          },
+          {
+            "id": "hsk3-course-l18-t028",
+            "speaker": null,
+            "hanzi": "我相信，他以后一定会发展得更好。",
+            "pinyin": null,
+            "translation": "I believe he will go on to accomplish even greater things in the future.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 181,
+              "printed_page": 169
+            }
+          }
+        ],
+        "comprehension_questions": [
+          {
+            "id": "hsk3-course-l18-q10",
+            "number": 1,
+            "question_zh": "李文的父母给白家月看什么了？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 182,
+              "printed_page": 170
+            }
+          },
+          {
+            "id": "hsk3-course-l18-q11",
+            "number": 2,
+            "question_zh": "白家月从李文的父母那里了解到什么了？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 182,
+              "printed_page": 170
+            }
+          },
+          {
+            "id": "hsk3-course-l18-q12",
+            "number": 3,
+            "question_zh": "李文为什么能得到出国留学的机会？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 182,
+              "printed_page": 170
+            }
+          }
+        ],
+        "comprehension_prompt": {
+          "zh": "朗读课文，读后回答问题。",
+          "en": "Read the text and then answer the questions."
+        }
+      }
+    },
+    {
+      "id": "hsk3-course-l18-s20",
+      "type": "vocabulary",
+      "order": 20,
+      "title": {
+        "zh": "生词",
+        "en": "New Words"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 182,
+        "printed_page": 170
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "18-8",
+        "audio": {
+          "track_indicator": "18-8",
+          "available": true,
+          "asset_uri": "assets/audio/hsk3-course/lesson-18/18-8.mp3"
+        },
+        "entries": [
+          {
+            "id": "hsk3-course-l18-v023",
+            "item_number": 22,
+            "hanzi": "出生",
+            "pinyin": "chūshēng",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "be born"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 182,
+              "printed_page": 170
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l18-v024",
+            "item_number": 23,
+            "hanzi": "过去",
+            "pinyin": "guòqù",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "past"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 182,
+              "printed_page": 170
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l18-v025",
+            "item_number": 24,
+            "hanzi": "懂得",
+            "pinyin": "dǒngde",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "understand; know"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 182,
+              "printed_page": 170
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l18-v026",
+            "item_number": 25,
+            "hanzi": "坚持",
+            "pinyin": "jiānchí",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "persevere in"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 182,
+              "printed_page": 170
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l18-v027",
+            "item_number": 26,
+            "hanzi": "完成",
+            "pinyin": "wánchéng",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "complete; finish"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 182,
+              "printed_page": 170
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l18-v028",
+            "item_number": 27,
+            "hanzi": "目标",
+            "pinyin": "mùbiāo",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "goal"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 182,
+              "printed_page": 170
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l18-v029",
+            "item_number": 28,
+            "hanzi": "发展",
+            "pinyin": "fāzhǎn",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "develop"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 182,
+              "printed_page": 170
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l18-s21",
+      "type": "grammar",
+      "order": 21,
+      "title": {
+        "zh": "小语讲堂",
+        "en": "Xiaoyu’s Classroom"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 182,
+        "printed_page": 170
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "points": [
+          {
+            "id": "hsk3-course-l18-g04",
+            "number": 4,
+            "topic_zh": "固定格式“从……起”",
+            "topic_en": "Fixed Pattern “从……起”",
+            "explanation_zh": "固定格式“从……起”有“从……开始”的意思，多表示时间。常用在句首，作状语。例如：",
+            "explanation_en": "The fixed pattern “从……起” means “从……开始” (starting from...) and is often used to indicate time. It is usually placed at the beginning of a sentence as an adverbial. For example:",
+            "examples": [
+              {
+                "id": "hsk3-course-l18-ge11",
+                "number": 1,
+                "hanzi": "他从那时起就努力学习。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk3-course-pdf",
+                  "pdf_page": 182,
+                  "printed_page": 170
+                }
+              },
+              {
+                "id": "hsk3-course-l18-ge12",
+                "number": 2,
+                "hanzi": "从那天起，我们就变成了好朋友。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk3-course-pdf",
+                  "pdf_page": 182,
+                  "printed_page": 170
+                }
+              },
+              {
+                "id": "hsk3-course-l18-ge13",
+                "number": 3,
+                "hanzi": "从那次旅游起，我对中国文化更有兴趣了。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk3-course-pdf",
+                  "pdf_page": 182,
+                  "printed_page": 170
+                }
+              }
+            ],
+            "table": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 182,
+              "printed_page": 170
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l18-s22",
+      "type": "exercise",
+      "order": 22,
+      "title": {
+        "zh": "完成句子",
+        "en": "Complete the sentences"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 182,
+        "printed_page": 170
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk3-course-l18-ex10",
+            "number": 1,
+            "prompt_zh": "完成句子。",
+            "prompt_en": "Complete the sentences.",
+            "exercise_type": "sentence_completion",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk3-course-l18-ex10-i01",
+                "number": 1,
+                "prompt_zh": "从搬到北京起，____。"
+              },
+              {
+                "id": "hsk3-course-l18-ex10-i02",
+                "number": 2,
+                "prompt_zh": "从____起，我每天都锻炼二三十分钟。"
+              },
+              {
+                "id": "hsk3-course-l18-ex10-i03",
+                "number": 3,
+                "prompt_zh": "____，我就开始喜欢拍照了。"
+              }
+            ],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 182,
+              "printed_page": 170
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l18-s23",
+      "type": "exercise",
+      "order": 23,
+      "title": {
+        "zh": "综合练习",
+        "en": "Comprehensive Exercises"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 182,
+        "printed_page": 170
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk3-course-l18-ex11",
+            "number": 1,
+            "prompt_zh": "选词填空。",
+            "prompt_en": "Choose the proper words to fill in the blanks.",
+            "exercise_type": "fill_in_the_blank",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk3-course-l18-ex11-i01",
+                "number": 1,
+                "prompt_zh": "我____来中国几个月，还没在中国过过春节。"
+              },
+              {
+                "id": "hsk3-course-l18-ex11-i02",
+                "number": 2,
+                "prompt_zh": "这是我给您和叔叔准备的小礼物，请您____下。"
+              },
+              {
+                "id": "hsk3-course-l18-ex11-i03",
+                "number": 3,
+                "prompt_zh": "过年的时候，小孩子____会收到大人给的红包。"
+              },
+              {
+                "id": "hsk3-course-l18-ex11-i04",
+                "number": 4,
+                "prompt_zh": "从上个月____，妈妈就开始为春节做准备了。"
+              },
+              {
+                "id": "hsk3-course-l18-ex11-i05",
+                "number": 5,
+                "prompt_zh": "春节的时候只要有时间，就一定要跟小时候的朋友们____。"
+              }
+            ],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 182,
+              "printed_page": 170
+            },
+            "word_bank": [
+              {
+                "label": "A",
+                "hanzi": "刚"
+              },
+              {
+                "label": "B",
+                "hanzi": "总"
+              },
+              {
+                "label": "C",
+                "hanzi": "起"
+              },
+              {
+                "label": "D",
+                "hanzi": "收"
+              },
+              {
+                "label": "E",
+                "hanzi": "见面"
+              }
+            ]
+          },
+          {
+            "id": "hsk3-course-l18-ex12",
+            "number": 2,
+            "prompt_zh": "选词填空。",
+            "prompt_en": "Choose the proper words to fill in the blanks.",
+            "exercise_type": "fill_in_the_blank",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk3-course-l18-ex12-i01",
+                "number": 6,
+                "prompt_zh": "A：你想____过今年的春节？\nB：我好几年没回爸爸妈妈家了，今年打算回去过节。"
+              },
+              {
+                "id": "hsk3-course-l18-ex12-i02",
+                "number": 7,
+                "prompt_zh": "A：这一年____了很多开心的事。\nB：希望明年更好，祝我们大家都新年快乐！"
+              },
+              {
+                "id": "hsk3-course-l18-ex12-i03",
+                "number": 8,
+                "prompt_zh": "A：你今年怎么过春节？\nB：我回家住____三四天，然后出去旅游。"
+              },
+              {
+                "id": "hsk3-course-l18-ex12-i04",
+                "number": 9,
+                "prompt_zh": "A：快12点了，你是不是想睡觉了？\nB：我一定要____到12点，新的一年开始以后再睡觉。"
+              },
+              {
+                "id": "hsk3-course-l18-ex12-i05",
+                "number": 10,
+                "prompt_zh": "A：新年就要到了，可是今年的目标还没____呢。\nB：没关系，明年我们一起努力吧。"
+              }
+            ],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 183,
+              "printed_page": 171
+            },
+            "word_bank": [
+              {
+                "label": "A",
+                "hanzi": "完成"
+              },
+              {
+                "label": "B",
+                "hanzi": "坚持"
+              },
+              {
+                "label": "C",
+                "hanzi": "发生"
+              },
+              {
+                "label": "D",
+                "hanzi": "怎样"
+              },
+              {
+                "label": "E",
+                "hanzi": "大概"
+              }
+            ]
+          },
+          {
+            "id": "hsk3-course-l18-ex13",
+            "number": 3,
+            "prompt_zh": "用本课新学的词语和语言点描述图片。",
+            "prompt_en": "Describe the pictures using the newly-learned words and language points in this lesson.",
+            "exercise_type": "picture_description",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk3-course-l18-ex13-i01",
+                "number": 1,
+                "prompt_zh": "A：马上就要过春节了，你____？\nB：我刚刚____，要和家人一起过。\nA：太好了，你和家人已经很久没____了吧？\nB：是啊，我大概____没回家过春节了。"
+              },
+              {
+                "id": "hsk3-course-l18-ex13-i02",
+                "number": 2,
+                "prompt_zh": "A：行李都准备好了吗？什么时候____？\nB：还有大概____。我一想到自己在外国生活就难过。\nA：别难过，你____，就跟我视频。\nB：好的。从____，我要学会照顾自己。"
+              },
+              {
+                "id": "hsk3-course-l18-ex13-i03",
+                "number": 3,
+                "prompt_zh": "A：你是在哪儿____的？\nB：在一个小城市，那里这几年____。\nA：我听说你们国家工作机会很多，____，就能找到好工作。\nB：没错，所以你应该从____努力学习，以后来我们国家。"
+              }
+            ],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 183,
+              "printed_page": 171
+            },
+            "visual": {
+              "available": false,
+              "note": "The printed pictures are not bundled."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l18-s24",
+      "type": "classroom_activity",
+      "order": 24,
+      "title": {
+        "zh": "课堂活动",
+        "en": "Classroom Activity"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 184,
+        "printed_page": 172
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "activity_title_zh": "多人活动",
+        "activity_title_en": "Group Work",
+        "instructions_zh": "四人一组，每人介绍自己国家的一个传统节日。介绍内容包括：节日名称、节日的时间、怎么庆祝这个节日、节日的特色食物和意义等。练习时，使用本课所学的词语和语言点。",
+        "instructions_en": "Work in groups of four. Each person introduces a traditional festival from their own country. The introduction should cover the festival’s name, date, celebrations, special foods, and its significance. During the activity, use the words and language points covered in this lesson."
+      }
+    },
+    {
+      "id": "hsk3-course-l18-s25",
+      "type": "summary",
+      "order": 25,
+      "title": {
+        "zh": "学习小结",
+        "en": "Learning Summary"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 184,
+        "printed_page": 172
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "intro_zh": "16~18课我的学习情况：",
+        "intro_en": "My learning performance from Lessons 16–18:",
+        "vocabulary_learning": {
+          "title_zh": "词语学习",
+          "title_en": "Vocabulary Learning",
+          "rows": [
+            {
+              "zh": "我已经记住并会使用的词语",
+              "en": "The words I have remembered and can use"
+            },
+            {
+              "zh": "我还没记住的词语",
+              "en": "The words I haven’t remembered"
+            }
+          ]
+        },
+        "checklist_title_zh": "我理解并会用",
+        "checklist_title_en": "I Understand and Can Use",
+        "checklist_columns": [
+          {
+            "zh": "理解",
+            "en": "I understand"
+          },
+          {
+            "zh": "会用",
+            "en": "I can use"
+          }
+        ],
+        "items": [
+          {
+            "zh": "并列复句“一会儿……，一会儿……”",
+            "en": "Coordinate Complex Sentence “一会儿……，一会儿……”",
+            "example": "它一会儿在你脚边睡觉，一会儿在你身上爬。"
+          },
+          {
+            "zh": "介词“关于”",
+            "en": "Preposition “关于”",
+            "example": "关于这个问题，我得慢慢给你讲。"
+          },
+          {
+            "zh": "固定短语“一般来说”",
+            "en": "Set Phrase “一般来说”",
+            "example": "一般来说，熊猫每天要睡很多次觉。"
+          },
+          {
+            "zh": "比较句（11）",
+            "en": "Comparative Sentences (11)",
+            "example": "冬天比夏天早关门一个小时。"
+          },
+          {
+            "zh": "介词“向”",
+            "en": "Preposition “向”",
+            "example": "别再向前走了。"
+          },
+          {
+            "zh": "反问句“不是……吗？”",
+            "en": "Rhetorical Question “不是……吗？”",
+            "example": "你不是喜欢玩电脑吗？你可以去看看跟电脑有关系的书。"
+          },
+          {
+            "zh": "递进复句“……，更……”",
+            "en": "Progressive Complex Sentence “……，更……”",
+            "example": "我还没想好学什么，更没想好去哪个国家。"
+          },
+          {
+            "zh": "条件复句“只有……，才……”",
+            "en": "Conditional Complex Sentence “只有……，才……”",
+            "example": "只有想清楚自己真正喜欢什么，才能做出最合适的选择。"
+          },
+          {
+            "zh": "概数表达法",
+            "en": "Approximate Numbers",
+            "example": "春节大概放七八天假。"
+          },
+          {
+            "zh": "“刚才”和“刚刚”",
+            "en": "Comparison of “刚才” and “刚刚”",
+            "example": "刚才的电话是我妈妈打来的。"
+          },
+          {
+            "zh": "条件复句“只要……，就……”",
+            "en": "Conditional Complex Sentence “只要……，就……”",
+            "example": "我只要几天不跟他视频，就很想他。"
+          },
+          {
+            "zh": "固定格式“从……起”",
+            "en": "Fixed Pattern “从……起”",
+            "example": "他从那时起就努力学习。"
+          }
+        ],
+        "improve_title_zh": "我需要努力的",
+        "improve_title_en": "Points I Need to Improve"
+      }
+    }
+  ]
+}

@@ -7,7 +7,7 @@ import {
   type SearchLanguage,
   type SearchScope,
 } from "./search-options";
-import { parseLessonNumber } from "@/lib/corpus/ids";
+import { parseLessonSlug } from "@/lib/corpus/ids";
 
 
 export function parseSearchParams(params: URLSearchParams) {
@@ -25,7 +25,7 @@ export function parseSearchParams(params: URLSearchParams) {
     throw new Error("Choose contains or whole word.");
   if (query.length > 100)
     throw new Error("Keep the search query under 100 characters.");
-  if (rawLesson !== null && parseLessonNumber(rawLesson) === null)
+  if (rawLesson !== null && parseLessonSlug(rawLesson) === null)
     throw new Error("Invalid lesson filter.");
   if (
     !/^\d{1,2}$/.test(rawLimit) ||
@@ -38,7 +38,7 @@ export function parseSearchParams(params: URLSearchParams) {
     language: language as SearchLanguage,
     wholeWord: match === "whole",
     query,
-    lessonNumber: rawLesson === null ? undefined : Number(rawLesson),
+    lessonId: parseLessonSlug(rawLesson) ?? undefined,
     limit: Number(rawLimit),
   };
 }

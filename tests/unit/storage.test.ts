@@ -161,6 +161,24 @@ describe("local learning storage", () => {
       (await restored.lessonProgress.get("dc2-ec1-l04"))?.lessonNumber,
     ).toBe(4);
   });
+  it("restores learner records of every textbook, next to the same lesson number of another", async () => {
+    const original = database();
+    const restored = database();
+    const updatedAt = new Date().toISOString();
+    const progress = (lessonId: string, lessonNumber: number) => ({
+      lessonId, lessonNumber, lastSectionId: `${lessonId}-s01`, completedSectionIds: [`${lessonId}-s01`], updatedAt,
+    });
+    await original.lessonProgress.bulkPut([progress("dc2-ec1-l01", 1), progress("hsk2-course-l01", 1), progress("hsk3-course-l18", 18)]);
+    await original.studyMarks.put({ id: "hsk3-course-l18-v001", studied: false, flagged: true, updatedAt });
+    await original.studyDestinations.put({ id: "lesson", href: "/lessons/hsk3-course-l18?view=source", label: "Lesson 18", position: 0, updatedAt });
+    const { text } = await exportData(original);
+    expect(await importData(text, restored)).toBe(5);
+    expect((await restored.lessonProgress.toArray()).map((entry) => entry.lessonId).sort()).toEqual(["dc2-ec1-l01", "hsk2-course-l01", "hsk3-course-l18"]);
+    expect((await restored.studyMarks.get("hsk3-course-l18-v001"))?.flagged).toBe(true);
+    expect((await restored.studyDestinations.get("lesson"))?.href).toBe("/lessons/hsk3-course-l18?view=source");
+    const foreign = text.replaceAll("hsk3-course-l18", "other-book-l18");
+    await expect(importData(foreign, database())).rejects.toThrow();
+  });
   it("imports a backup that still holds Specialized HSK topic records", async () => {
     const original = database();
     const restored = database();

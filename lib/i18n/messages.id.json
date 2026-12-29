@@ -279,6 +279,7 @@
   "Growing": "Berkembang",
   "Guided · character visible": "Dipandu · karakter terlihat",
   "HSK": "HSK",
+  "HSK levels": "Level HSK",
   "Handwriting": "Tulisan tangan",
   "Hanzi": "Hanzi",
   "Hanzi, pinyin, English": "Hanzi, pinyin, bahasa Indonesia",
@@ -724,6 +725,7 @@
   "Tap to hear the word, as often as you like.": "Ketuk untuk mendengar kata ini, sebanyak yang Anda mau.",
   "Tap word tiles into the right order to rebuild a sentence.": "Ketuk kepingan kata sesuai urutan yang benar untuk menyusun kalimat.",
   "Textbook lessons": "Pelajaran dari buku",
+  "Text {number}": "Teks {number}",
   "That lesson could not be found.": "Pelajaran tersebut tidak ditemukan.",
   "The Messages API base, such as https://api.anthropic.com.": "Basis Messages API, misalnya https://api.anthropic.com.",
   "The answer is {answer}.": "Jawabannya adalah {answer}.",
@@ -1420,5 +1422,16 @@
   "Lessons coming later": "Pelajaran segera hadir",
   "{title}, lessons coming later": "{title}, pelajaran hadir nanti",
   "This world has no lessons yet. Look around; they are coming later.": "Dunia ini belum punya pelajaran. Lihat-lihat dulu; pelajarannya hadir nanti.",
-  "Explore {title}": "Jelajahi {title}"
+  "Explore {title}": "Jelajahi {title}",
+  "Appendices": "Lampiran",
+  "From {lesson}": "Dari {lesson}",
+  "Continue {lesson}": "Lanjutkan {lesson}",
+  "Start {lesson}": "Mulai {lesson}",
+  "Reading {lesson}…": "Membaca {lesson}…",
+  "The book prints no answer key. These answers are AI-suggested.": "Buku ini tidak mencetak kunci jawaban. Jawaban ini disarankan oleh AI.",
+  "Play the textbook recording": "Putar rekaman buku pelajaran",
+  "Stop the textbook recording": "Hentikan rekaman buku pelajaran",
+  "modal verb": "verba modal",
+  "numeral-measure word": "kata bilangan-penggolong",
+  "Could not play the recording. Check your connection and try again.": "Rekaman tidak dapat diputar. Periksa koneksi Anda lalu coba lagi."
 }

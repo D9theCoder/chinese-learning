@@ -1,0 +1,2643 @@
+{
+  "schema_version": "1.0.0",
+  "id": "hsk3-course-l05",
+  "book_id": "hsk3-course",
+  "lesson_number": 5,
+  "title": {
+    "zh": "这样的照片才好看",
+    "en": "Photos like these are the best"
+  },
+  "source": {
+    "source_id": "hsk3-course-pdf",
+    "pdf_page_start": 50,
+    "pdf_page_end": 58,
+    "printed_page_start": 38,
+    "printed_page_end": 46
+  },
+  "extraction": {
+    "status": "completed",
+    "method": "ai_transcription_from_rendered_pages",
+    "extracted_date": "2026-12-29"
+  },
+  "sections": [
+    {
+      "id": "hsk3-course-l05-s01",
+      "type": "other",
+      "order": 1,
+      "title": {
+        "zh": "目标",
+        "en": "Objectives"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 50,
+        "printed_page": 38
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "objectives": [
+          {
+            "number": 1,
+            "zh": "能听懂并介绍自己喜爱的休闲生活。",
+            "en": "Be able to understand and talk about your favorite leisure activities."
+          },
+          {
+            "number": 2,
+            "zh": "能听懂并表达两个动作行为接连发生。",
+            "en": "Be able to understand and describe two actions that occur consecutively."
+          },
+          {
+            "number": 3,
+            "zh": "掌握存现句（3）的用法，能表达人或事物的出现或消失。",
+            "en": "Master the use of existential sentences (3) to express the appearance or disappearance of people or things."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l05-s02",
+      "type": "exercise",
+      "order": 2,
+      "title": {
+        "zh": "热身",
+        "en": "Warm-Up"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 50,
+        "printed_page": 38
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk3-course-l05-ex01",
+            "number": 1,
+            "prompt_zh": "给下面的词语选择对应的图片。",
+            "prompt_en": "Match the words/phrases with the pictures.",
+            "exercise_type": "picture_matching",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 50,
+              "printed_page": 38
+            },
+            "visual": {
+              "available": false,
+              "note": "The printed pictures are not bundled."
+            },
+            "word_bank": [
+              {
+                "label": "A",
+                "hanzi": "太阳",
+                "pinyin": "tàiyáng"
+              },
+              {
+                "label": "B",
+                "hanzi": "爬山",
+                "pinyin": "pá shān"
+              },
+              {
+                "label": "C",
+                "hanzi": "鞋",
+                "pinyin": "xié"
+              },
+              {
+                "label": "D",
+                "hanzi": "拍照",
+                "pinyin": "pāizhào"
+              },
+              {
+                "label": "E",
+                "hanzi": "音乐",
+                "pinyin": "yīnyuè"
+              },
+              {
+                "label": "F",
+                "hanzi": "树",
+                "pinyin": "shù"
+              }
+            ]
+          },
+          {
+            "id": "hsk3-course-l05-ex02",
+            "number": 2,
+            "prompt_zh": "两人一组，根据实际情况对话。",
+            "prompt_en": "Work in pairs and have a dialogue based on real-life situations.",
+            "exercise_type": "speaking",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk3-course-l05-ex02-i01",
+                "number": 1,
+                "prompt_zh": "你对什么事情感兴趣？为什么？",
+                "prompt_en": "What are you interested in? Why?"
+              },
+              {
+                "id": "hsk3-course-l05-ex02-i02",
+                "number": 2,
+                "prompt_zh": "你手机里最满意的照片是哪张？为什么？",
+                "prompt_en": "Which photo on your cell phone are you most satisfied with, and why?"
+              }
+            ],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 50,
+              "printed_page": 38
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l05-s03",
+      "type": "exercise",
+      "order": 3,
+      "title": {
+        "zh": "课文1",
+        "en": "Text 1"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 51,
+        "printed_page": 39
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk3-course-l05-ex03",
+            "number": 1,
+            "prompt_zh": "听两遍对话，选择正确答案。",
+            "prompt_en": "Listen to the dialogue twice and choose the correct answer.",
+            "exercise_type": "multiple_choice",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk3-course-l05-ex03-i01",
+                "number": 1,
+                "prompt_zh": "今天天气怎么样？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "阴天"
+                  },
+                  {
+                    "label": "B",
+                    "text": "很热"
+                  },
+                  {
+                    "label": "C",
+                    "text": "晴天"
+                  }
+                ]
+              },
+              {
+                "id": "hsk3-course-l05-ex03-i02",
+                "number": 2,
+                "prompt_zh": "白家月为什么要给王一雪打电话？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "找她吃饭"
+                  },
+                  {
+                    "label": "B",
+                    "text": "问她天气"
+                  },
+                  {
+                    "label": "C",
+                    "text": "找她爬山"
+                  }
+                ]
+              }
+            ],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 51,
+              "printed_page": 39
+            },
+            "audio": {
+              "track_indicator": "5-1",
+              "available": true,
+              "asset_uri": "assets/audio/hsk3-course/lesson-05/5-1.mp3"
+            }
+          }
+        ],
+        "context": {
+          "zh": "在街上，白家月和李文边散步边聊天儿。",
+          "en": "On the street, Bai Jiayue and Li Wen were chatting while walking."
+        }
+      }
+    },
+    {
+      "id": "hsk3-course-l05-s04",
+      "type": "text",
+      "order": 4,
+      "title": {
+        "zh": "课文1",
+        "en": "Text 1"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 51,
+        "printed_page": 39
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": [
+          "The English translations of this text are printed in the appendix 课文英文翻译 (PDF page 198), not next to the text."
+        ]
+      },
+      "content": {
+        "subtype": "dialogue",
+        "context": {
+          "zh": "在街上，白家月和李文边散步边聊天儿。",
+          "en": "On the street, Bai Jiayue and Li Wen were chatting while walking."
+        },
+        "track_indicator": "5-1",
+        "audio": {
+          "track_indicator": "5-1",
+          "available": true,
+          "asset_uri": "assets/audio/hsk3-course/lesson-05/5-1.mp3"
+        },
+        "lines": [
+          {
+            "id": "hsk3-course-l05-t001",
+            "speaker": "白家月",
+            "hanzi": "这个星期总是阴天，今天终于晴了。",
+            "pinyin": null,
+            "translation": "It’s been cloudy all week, but it’s sunny today.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 51,
+              "printed_page": 39
+            }
+          },
+          {
+            "id": "hsk3-course-l05-t002",
+            "speaker": "李文",
+            "hanzi": "现在天气好得很！我们去爬山怎么样？",
+            "pinyin": null,
+            "translation": "The weather is perfect now! How about going hiking?",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 51,
+              "printed_page": 39
+            }
+          },
+          {
+            "id": "hsk3-course-l05-t003",
+            "speaker": "白家月",
+            "hanzi": "好啊！又能锻炼身体，又能照好看的照片。",
+            "pinyin": null,
+            "translation": "Great idea! We can get some exercise and take some nice photos.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 51,
+              "printed_page": 39
+            }
+          },
+          {
+            "id": "hsk3-course-l05-t004",
+            "speaker": "李文",
+            "hanzi": "那我带点儿水和吃的，咱们现在就去？",
+            "pinyin": null,
+            "translation": "I’ll bring some water and snacks. Shall we go now?",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 51,
+              "printed_page": 39
+            }
+          },
+          {
+            "id": "hsk3-course-l05-t005",
+            "speaker": "白家月",
+            "hanzi": "我回去穿上运动鞋，拿上大衣。要不要叫一雪姐一起去？",
+            "pinyin": null,
+            "translation": "I’ll go back to change into my sneakers and grab my overcoat. Should we invite Yixue to join us?",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 51,
+              "printed_page": 39
+            }
+          },
+          {
+            "id": "hsk3-course-l05-t006",
+            "speaker": "李文",
+            "hanzi": "好主意。给她打个电话吧。",
+            "pinyin": null,
+            "translation": "Good idea. Let’s give her a call.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 51,
+              "printed_page": 39
+            }
+          }
+        ],
+        "comprehension_questions": [
+          {
+            "id": "hsk3-course-l05-q01",
+            "number": 1,
+            "question_zh": "白家月觉得爬山怎么样？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 51,
+              "printed_page": 39
+            }
+          },
+          {
+            "id": "hsk3-course-l05-q02",
+            "number": 2,
+            "question_zh": "李文要带什么东西？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 51,
+              "printed_page": 39
+            }
+          },
+          {
+            "id": "hsk3-course-l05-q03",
+            "number": 3,
+            "question_zh": "白家月要先回去做什么？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 51,
+              "printed_page": 39
+            }
+          }
+        ],
+        "comprehension_prompt": {
+          "zh": "分角色朗读对话，读后回答问题。",
+          "en": "Role-play the dialogue and then answer the questions."
+        }
+      }
+    },
+    {
+      "id": "hsk3-course-l05-s05",
+      "type": "vocabulary",
+      "order": 5,
+      "title": {
+        "zh": "生词",
+        "en": "New Words"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 51,
+        "printed_page": 39
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "5-2",
+        "audio": {
+          "track_indicator": "5-2",
+          "available": true,
+          "asset_uri": "assets/audio/hsk3-course/lesson-05/5-2.mp3"
+        },
+        "entries": [
+          {
+            "id": "hsk3-course-l05-v001",
+            "item_number": 1,
+            "hanzi": "总是",
+            "pinyin": "zǒngshì",
+            "part_of_speech": [
+              "adv."
+            ],
+            "definitions": {
+              "en": "always"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 51,
+              "printed_page": 39
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l05-v002",
+            "item_number": 2,
+            "hanzi": "终于",
+            "pinyin": "zhōngyú",
+            "part_of_speech": [
+              "adv."
+            ],
+            "definitions": {
+              "en": "finally"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 51,
+              "printed_page": 39
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l05-v003",
+            "item_number": 3,
+            "hanzi": "爬",
+            "pinyin": "pá",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "climb"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 51,
+              "printed_page": 39
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l05-v004",
+            "item_number": 4,
+            "hanzi": "山",
+            "pinyin": "shān",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "mountain; hill"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 51,
+              "printed_page": 39
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l05-v005",
+            "item_number": 5,
+            "hanzi": "锻炼",
+            "pinyin": "duànliàn",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "take exercise"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 51,
+              "printed_page": 39
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l05-v006",
+            "item_number": 6,
+            "hanzi": "照",
+            "pinyin": "zhào",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "take a picture"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 51,
+              "printed_page": 39
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l05-v007",
+            "item_number": 7,
+            "hanzi": "鞋",
+            "pinyin": "xié",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "shoe"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 51,
+              "printed_page": 39
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l05-v008",
+            "item_number": 8,
+            "hanzi": "大衣",
+            "pinyin": "dàyī",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "overcoat"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 51,
+              "printed_page": 39
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l05-s06",
+      "type": "grammar",
+      "order": 6,
+      "title": {
+        "zh": "小语讲堂",
+        "en": "Xiaoyu’s Classroom"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 52,
+        "printed_page": 40
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "points": [
+          {
+            "id": "hsk3-course-l05-g01",
+            "number": 1,
+            "topic_zh": "程度补语（2）",
+            "topic_en": "Complement of Degree (2)",
+            "explanation_zh": "程度补语“得很”用在形容词的后面，表示程度高，一般用在口语中。例如：",
+            "explanation_en": "The complement of degree “得很” is used after an adjective to indicate a high degree. It is commonly used in colloquial speech. For example:",
+            "examples": [
+              {
+                "id": "hsk3-course-l05-ge01",
+                "number": 1,
+                "hanzi": "现在天气好得很。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk3-course-pdf",
+                  "pdf_page": 52,
+                  "printed_page": 40
+                }
+              },
+              {
+                "id": "hsk3-course-l05-ge02",
+                "number": 2,
+                "hanzi": "房间里面热得很。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk3-course-pdf",
+                  "pdf_page": 52,
+                  "printed_page": 40
+                }
+              },
+              {
+                "id": "hsk3-course-l05-ge03",
+                "number": 3,
+                "hanzi": "我觉得爬山累得很。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk3-course-pdf",
+                  "pdf_page": 52,
+                  "printed_page": 40
+                }
+              }
+            ],
+            "table": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 52,
+              "printed_page": 40
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l05-s07",
+      "type": "exercise",
+      "order": 7,
+      "title": {
+        "zh": "改写句子",
+        "en": "Rewrite the sentences"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 52,
+        "printed_page": 40
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk3-course-l05-ex04",
+            "number": 1,
+            "prompt_zh": "改写句子。",
+            "prompt_en": "Rewrite the sentences.",
+            "exercise_type": "sentence_rewriting",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk3-course-l05-ex04-i01",
+                "number": 1,
+                "prompt_zh": "这里的东西很贵，我什么也不想买。\n____。"
+              },
+              {
+                "id": "hsk3-course-l05-ex04-i02",
+                "number": 2,
+                "prompt_zh": "超市里的水果特别多，想吃什么有什么。\n____。"
+              },
+              {
+                "id": "hsk3-course-l05-ex04-i03",
+                "number": 3,
+                "prompt_zh": "我好多天没看见他了，他这个月非常忙。\n____。"
+              }
+            ],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 52,
+              "printed_page": 40
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l05-s08",
+      "type": "exercise",
+      "order": 8,
+      "title": {
+        "zh": "课文2",
+        "en": "Text 2"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 52,
+        "printed_page": 40
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk3-course-l05-ex05",
+            "number": 1,
+            "prompt_zh": "听两遍对话，选择正确答案。",
+            "prompt_en": "Listen to the dialogue twice and choose the correct answer.",
+            "exercise_type": "multiple_choice",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk3-course-l05-ex05-i01",
+                "number": 1,
+                "prompt_zh": "王一雪和白家月在做什么？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "拍照"
+                  },
+                  {
+                    "label": "B",
+                    "text": "买相机"
+                  },
+                  {
+                    "label": "C",
+                    "text": "看照片"
+                  }
+                ]
+              },
+              {
+                "id": "hsk3-course-l05-ex05-i02",
+                "number": 2,
+                "prompt_zh": "白家月和王一飞都喜欢做什么？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "拍照"
+                  },
+                  {
+                    "label": "B",
+                    "text": "爬山"
+                  },
+                  {
+                    "label": "C",
+                    "text": "比较拍照水平"
+                  }
+                ]
+              }
+            ],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 52,
+              "printed_page": 40
+            },
+            "audio": {
+              "track_indicator": "5-3",
+              "available": true,
+              "asset_uri": "assets/audio/hsk3-course/lesson-05/5-3.mp3"
+            }
+          }
+        ],
+        "context": {
+          "zh": "在出租车上，王一雪和白家月在聊天儿。",
+          "en": "In the taxi, Wang Yixue and Bai Jiayue were chatting."
+        }
+      }
+    },
+    {
+      "id": "hsk3-course-l05-s09",
+      "type": "text",
+      "order": 9,
+      "title": {
+        "zh": "课文2",
+        "en": "Text 2"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 53,
+        "printed_page": 41
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": [
+          "The English translations of this text are printed in the appendix 课文英文翻译 (PDF page 198), not next to the text."
+        ]
+      },
+      "content": {
+        "subtype": "dialogue",
+        "context": {
+          "zh": "在出租车上，王一雪和白家月在聊天儿。",
+          "en": "In the taxi, Wang Yixue and Bai Jiayue were chatting."
+        },
+        "track_indicator": "5-3",
+        "audio": {
+          "track_indicator": "5-3",
+          "available": true,
+          "asset_uri": "assets/audio/hsk3-course/lesson-05/5-3.mp3"
+        },
+        "lines": [
+          {
+            "id": "hsk3-course-l05-t007",
+            "speaker": "白家月",
+            "hanzi": "这些照片是谁给您照的？张张都非常好看。",
+            "pinyin": null,
+            "translation": "Who took these photos for you? Every one of them looks great.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 53,
+              "printed_page": 41
+            }
+          },
+          {
+            "id": "hsk3-course-l05-t008",
+            "speaker": "王一雪",
+            "hanzi": "一飞。她对拍照一直很感兴趣，经常给我照相。",
+            "pinyin": null,
+            "translation": "Yifei. She’s always been interested in photography and often takes pictures of me.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 53,
+              "printed_page": 41
+            }
+          },
+          {
+            "id": "hsk3-course-l05-t009",
+            "speaker": "白家月",
+            "hanzi": "我喜欢您大笑的这张，看起来很漂亮。",
+            "pinyin": null,
+            "translation": "I really like this one where you’re laughing—you look so pretty.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 53,
+              "printed_page": 41
+            }
+          },
+          {
+            "id": "hsk3-course-l05-t010",
+            "speaker": "王一雪",
+            "hanzi": "我觉得这张有点儿难看，那时候我不知道她在给我照相。",
+            "pinyin": null,
+            "translation": "I think this one is a bit unflattering. I didn’t realize she was taking a picture of me at the time.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 53,
+              "printed_page": 41
+            }
+          },
+          {
+            "id": "hsk3-course-l05-t011",
+            "speaker": "白家月",
+            "hanzi": "这样的照片才好看。我也喜欢拍照，爬山的时候我给您照几张照片吧。",
+            "pinyin": null,
+            "translation": "That’s exactly what makes it so great! I like taking photos too. How about I take some pictures of you when we go hiking?",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 53,
+              "printed_page": 41
+            }
+          },
+          {
+            "id": "hsk3-course-l05-t012",
+            "speaker": "王一雪",
+            "hanzi": "好，我可以比较一下你们两个谁的水平高。",
+            "pinyin": null,
+            "translation": "Great! Then I can compare which of you two has the better photography skills.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 53,
+              "printed_page": 41
+            }
+          }
+        ],
+        "comprehension_questions": [
+          {
+            "id": "hsk3-course-l05-q04",
+            "number": 1,
+            "question_zh": "白家月喜欢哪张照片？为什么？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 53,
+              "printed_page": 41
+            }
+          },
+          {
+            "id": "hsk3-course-l05-q05",
+            "number": 2,
+            "question_zh": "王一雪为什么不喜欢这张照片？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 53,
+              "printed_page": 41
+            }
+          },
+          {
+            "id": "hsk3-course-l05-q06",
+            "number": 3,
+            "question_zh": "爬山的时候，白家月打算做什么？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 53,
+              "printed_page": 41
+            }
+          }
+        ],
+        "comprehension_prompt": {
+          "zh": "分角色朗读对话，读后回答问题。",
+          "en": "Role-play the dialogue and then answer the questions."
+        }
+      }
+    },
+    {
+      "id": "hsk3-course-l05-s10",
+      "type": "vocabulary",
+      "order": 10,
+      "title": {
+        "zh": "生词",
+        "en": "New Words"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 53,
+        "printed_page": 41
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "5-4",
+        "audio": {
+          "track_indicator": "5-4",
+          "available": true,
+          "asset_uri": "assets/audio/hsk3-course/lesson-05/5-4.mp3"
+        },
+        "entries": [
+          {
+            "id": "hsk3-course-l05-v009",
+            "item_number": 9,
+            "hanzi": "拍照",
+            "pinyin": "pāizhào",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "take a picture"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 53,
+              "printed_page": 41
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l05-v010",
+            "item_number": 10,
+            "hanzi": "感兴趣",
+            "pinyin": "gǎn xìngqù",
+            "part_of_speech": [],
+            "definitions": {
+              "en": "be interested in"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 53,
+              "printed_page": 41
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l05-v011",
+            "item_number": 11,
+            "hanzi": "照相",
+            "pinyin": "zhàoxiàng",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "take a picture"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 53,
+              "printed_page": 41
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l05-v012",
+            "item_number": 12,
+            "hanzi": "难看",
+            "pinyin": "nánkàn",
+            "part_of_speech": [
+              "adj."
+            ],
+            "definitions": {
+              "en": "bad-looking; ugly"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 53,
+              "printed_page": 41
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l05-v013",
+            "item_number": 13,
+            "hanzi": "比较",
+            "pinyin": "bǐjiào",
+            "part_of_speech": [
+              "v.",
+              "adv."
+            ],
+            "definitions": {
+              "en": "compare; relatively"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 53,
+              "printed_page": 41
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l05-v014",
+            "item_number": 14,
+            "hanzi": "水平",
+            "pinyin": "shuǐpíng",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "level"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 53,
+              "printed_page": 41
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l05-s11",
+      "type": "grammar",
+      "order": 11,
+      "title": {
+        "zh": "小语讲堂",
+        "en": "Xiaoyu’s Classroom"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 53,
+        "printed_page": 41
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "points": [
+          {
+            "id": "hsk3-course-l05-g02",
+            "number": 2,
+            "topic_zh": "量词重叠",
+            "topic_en": "Reduplication of Measure Words",
+            "explanation_zh": "汉语中很多量词可以重叠，用来强调在某个范围内的每个成员都具有某种特征，后面一般用“都”。例如：",
+            "explanation_en": "In Chinese, many measure words can be reduplicated to emphasize that each member within a certain scope has a certain characteristic. The word “都” is usually used after them. For example:",
+            "examples": [
+              {
+                "id": "hsk3-course-l05-ge04",
+                "number": 1,
+                "hanzi": "这些照片张张都非常好看。（=每张照片都非常好看。）",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk3-course-pdf",
+                  "pdf_page": 53,
+                  "printed_page": 41
+                }
+              },
+              {
+                "id": "hsk3-course-l05-ge05",
+                "number": 2,
+                "hanzi": "这些苹果个个都很大。（=每个苹果都很大。）",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk3-course-pdf",
+                  "pdf_page": 53,
+                  "printed_page": 41
+                }
+              },
+              {
+                "id": "hsk3-course-l05-ge06",
+                "number": 3,
+                "hanzi": "我想出去拍照，但是天天下雨。（=每天都下雨。）",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk3-course-pdf",
+                  "pdf_page": 53,
+                  "printed_page": 41
+                }
+              }
+            ],
+            "table": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 53,
+              "printed_page": 41
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l05-s12",
+      "type": "exercise",
+      "order": 12,
+      "title": {
+        "zh": "完成对话",
+        "en": "Complete the dialogues"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 54,
+        "printed_page": 42
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk3-course-l05-ex06",
+            "number": 1,
+            "prompt_zh": "完成对话。",
+            "prompt_en": "Complete the dialogues.",
+            "exercise_type": "dialogue_completion",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk3-course-l05-ex06-i01",
+                "number": 1,
+                "prompt_zh": "A：你喜欢哪个菜？\nB：____。（个）"
+              },
+              {
+                "id": "hsk3-course-l05-ex06-i02",
+                "number": 2,
+                "prompt_zh": "A：你觉得这些衣服怎么样？\nB：____。（件）"
+              },
+              {
+                "id": "hsk3-course-l05-ex06-i03",
+                "number": 3,
+                "prompt_zh": "A：你今年回北京过年吗？\nB：____。（年）"
+              }
+            ],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 54,
+              "printed_page": 42
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l05-s13",
+      "type": "exercise",
+      "order": 13,
+      "title": {
+        "zh": "课文3",
+        "en": "Text 3"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 54,
+        "printed_page": 42
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk3-course-l05-ex07",
+            "number": 1,
+            "prompt_zh": "听两遍对话，选择正确答案。",
+            "prompt_en": "Listen to the dialogue twice and choose the correct answer.",
+            "exercise_type": "multiple_choice",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk3-course-l05-ex07-i01",
+                "number": 1,
+                "prompt_zh": "白家月和王一雪在做什么？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "拍照"
+                  },
+                  {
+                    "label": "B",
+                    "text": "看鸟"
+                  },
+                  {
+                    "label": "C",
+                    "text": "找手机"
+                  }
+                ]
+              },
+              {
+                "id": "hsk3-course-l05-ex07-i02",
+                "number": 2,
+                "prompt_zh": "拍照的时候，白家月让王一雪干什么？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "看着她"
+                  },
+                  {
+                    "label": "B",
+                    "text": "看着鸟"
+                  },
+                  {
+                    "label": "C",
+                    "text": "想干什么就干什么"
+                  }
+                ]
+              }
+            ],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 54,
+              "printed_page": 42
+            },
+            "audio": {
+              "track_indicator": "5-5",
+              "available": true,
+              "asset_uri": "assets/audio/hsk3-course/lesson-05/5-5.mp3"
+            }
+          }
+        ],
+        "context": {
+          "zh": "在山上，王一雪和白家月边走边聊。",
+          "en": "On the hill, Wang Yixue and Bai Jiayue were chatting while walking."
+        }
+      }
+    },
+    {
+      "id": "hsk3-course-l05-s14",
+      "type": "text",
+      "order": 14,
+      "title": {
+        "zh": "课文3",
+        "en": "Text 3"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 54,
+        "printed_page": 42
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": [
+          "The English translations of this text are printed in the appendix 课文英文翻译 (PDF page 198), not next to the text."
+        ]
+      },
+      "content": {
+        "subtype": "dialogue",
+        "context": {
+          "zh": "在山上，王一雪和白家月边走边聊。",
+          "en": "On the hill, Wang Yixue and Bai Jiayue were chatting while walking."
+        },
+        "track_indicator": "5-5",
+        "audio": {
+          "track_indicator": "5-5",
+          "available": true,
+          "asset_uri": "assets/audio/hsk3-course/lesson-05/5-5.mp3"
+        },
+        "lines": [
+          {
+            "id": "hsk3-course-l05-t013",
+            "speaker": "王一雪",
+            "hanzi": "家月，这里挺漂亮的，咱们在这里拍照吧。",
+            "pinyin": null,
+            "translation": "Jiayue, it’s really beautiful here. Let’s take some pictures at this spot.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 54,
+              "printed_page": 42
+            }
+          },
+          {
+            "id": "hsk3-course-l05-t014",
+            "speaker": "白家月",
+            "hanzi": "这边没有太阳，咱们去那边吧。",
+            "pinyin": null,
+            "translation": "There’s no sunlight here. Let’s go over there instead.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 54,
+              "printed_page": 42
+            }
+          },
+          {
+            "id": "hsk3-course-l05-t015",
+            "speaker": "王一雪",
+            "hanzi": "好。你觉得我站在这些树中间怎么样？",
+            "pinyin": null,
+            "translation": "Alright. What do you think of me standing among these trees?",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 54,
+              "printed_page": 42
+            }
+          },
+          {
+            "id": "hsk3-course-l05-t016",
+            "speaker": "白家月",
+            "hanzi": "挺好的。等一下，后边走过去两个人。",
+            "pinyin": null,
+            "translation": "That looks good. Wait a moment—two people are walking behind you.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 54,
+              "printed_page": 42
+            }
+          },
+          {
+            "id": "hsk3-course-l05-t017",
+            "speaker": "王一雪",
+            "hanzi": "我准备好了，你照的时候告诉我。",
+            "pinyin": null,
+            "translation": "I’m ready. Tell me when you’re going to take the photo.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 54,
+              "printed_page": 42
+            }
+          },
+          {
+            "id": "hsk3-course-l05-t018",
+            "speaker": "白家月",
+            "hanzi": "你不用看着我，想干什么都可以。",
+            "pinyin": null,
+            "translation": "You don’t have to look at me. Just do whatever feels natural.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 54,
+              "printed_page": 42
+            }
+          },
+          {
+            "id": "hsk3-course-l05-t019",
+            "speaker": "王一雪",
+            "hanzi": "树上飞来了几只鸟，我就看它们吧。",
+            "pinyin": null,
+            "translation": "Some birds just flew onto the tree. I’ll watch them then.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 54,
+              "printed_page": 42
+            }
+          },
+          {
+            "id": "hsk3-course-l05-t020",
+            "speaker": "白家月",
+            "hanzi": "啊，手机没电了。",
+            "pinyin": null,
+            "translation": "Oh no, the phone’s out of battery.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 54,
+              "printed_page": 42
+            }
+          }
+        ],
+        "comprehension_questions": [
+          {
+            "id": "hsk3-course-l05-q07",
+            "number": 1,
+            "question_zh": "王一雪想站在哪儿拍照？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 54,
+              "printed_page": 42
+            }
+          },
+          {
+            "id": "hsk3-course-l05-q08",
+            "number": 2,
+            "question_zh": "白家月为什么要等一下再照？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 54,
+              "printed_page": 42
+            }
+          },
+          {
+            "id": "hsk3-course-l05-q09",
+            "number": 3,
+            "question_zh": "白家月的手机怎么了？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 54,
+              "printed_page": 42
+            }
+          }
+        ],
+        "comprehension_prompt": {
+          "zh": "分角色朗读对话，读后回答问题。",
+          "en": "Role-play the dialogue and then answer the questions."
+        }
+      }
+    },
+    {
+      "id": "hsk3-course-l05-s15",
+      "type": "vocabulary",
+      "order": 15,
+      "title": {
+        "zh": "生词",
+        "en": "New Words"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 54,
+        "printed_page": 42
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "5-6",
+        "audio": {
+          "track_indicator": "5-6",
+          "available": true,
+          "asset_uri": "assets/audio/hsk3-course/lesson-05/5-6.mp3"
+        },
+        "entries": [
+          {
+            "id": "hsk3-course-l05-v015",
+            "item_number": 15,
+            "hanzi": "太阳",
+            "pinyin": "tàiyáng",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "sun"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 54,
+              "printed_page": 42
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l05-v016",
+            "item_number": 16,
+            "hanzi": "树",
+            "pinyin": "shù",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "tree"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 54,
+              "printed_page": 42
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l05-v017",
+            "item_number": 17,
+            "hanzi": "干",
+            "pinyin": "gàn",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "do"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 54,
+              "printed_page": 42
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l05-v018",
+            "item_number": 18,
+            "hanzi": "电",
+            "pinyin": "diàn",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "electricity"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 54,
+              "printed_page": 42
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l05-s16",
+      "type": "grammar",
+      "order": 16,
+      "title": {
+        "zh": "小语讲堂",
+        "en": "Xiaoyu’s Classroom"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 55,
+        "printed_page": 43
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "points": [
+          {
+            "id": "hsk3-course-l05-g03",
+            "number": 3,
+            "topic_zh": "存现句（3）",
+            "topic_en": "Existential Sentences (3)",
+            "explanation_zh": "汉语中，叙述某个处所有人、事物出现或消失，可以用存现句。基本结构：处所词语+动词+趋向补语/结果补语+（动态助词）+数量短语+人/物。",
+            "explanation_en": "In Chinese, existential sentences are used to describe the appearance or disappearance of people or things in a certain place. Basic structure: Locative Word/Phrase+Verb+Complement of Direction/Complement of Result+(Aspect Particle)+Numeral-Measure Word Phrase+Person/Thing.",
+            "examples": [
+              {
+                "id": "hsk3-course-l05-ge07",
+                "number": 1,
+                "hanzi": "后边走过去两个人。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk3-course-pdf",
+                  "pdf_page": 55,
+                  "printed_page": 43
+                }
+              },
+              {
+                "id": "hsk3-course-l05-ge08",
+                "number": 2,
+                "hanzi": "前面开过来很多车。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk3-course-pdf",
+                  "pdf_page": 55,
+                  "printed_page": 43
+                }
+              },
+              {
+                "id": "hsk3-course-l05-ge09",
+                "number": 3,
+                "hanzi": "楼上下来了几个人。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk3-course-pdf",
+                  "pdf_page": 55,
+                  "printed_page": 43
+                }
+              }
+            ],
+            "table": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 55,
+              "printed_page": 43
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l05-s17",
+      "type": "exercise",
+      "order": 17,
+      "title": {
+        "zh": "完成句子",
+        "en": "Complete the sentences"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 55,
+        "printed_page": 43
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk3-course-l05-ex08",
+            "number": 1,
+            "prompt_zh": "完成句子。",
+            "prompt_en": "Complete the sentences.",
+            "exercise_type": "sentence_completion",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk3-course-l05-ex08-i01",
+                "number": 1,
+                "prompt_zh": "教室里____。"
+              },
+              {
+                "id": "hsk3-course-l05-ex08-i02",
+                "number": 2,
+                "prompt_zh": "____一个人。"
+              },
+              {
+                "id": "hsk3-course-l05-ex08-i03",
+                "number": 3,
+                "prompt_zh": "____飞过来____。"
+              }
+            ],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 55,
+              "printed_page": 43
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l05-s18",
+      "type": "exercise",
+      "order": 18,
+      "title": {
+        "zh": "课文4",
+        "en": "Text 4"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 55,
+        "printed_page": 43
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk3-course-l05-ex09",
+            "number": 1,
+            "prompt_zh": "听两遍课文，选择正确答案。",
+            "prompt_en": "Listen to the text twice and choose the correct answer.",
+            "exercise_type": "multiple_choice",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk3-course-l05-ex09-i01",
+                "number": 1,
+                "prompt_zh": "王一雪觉得照片怎么样？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "她还没看到"
+                  },
+                  {
+                    "label": "B",
+                    "text": "每张都很漂亮"
+                  },
+                  {
+                    "label": "C",
+                    "text": "没有一飞照得好"
+                  }
+                ]
+              },
+              {
+                "id": "hsk3-course-l05-ex09-i02",
+                "number": 2,
+                "prompt_zh": "王一雪送给白家月什么了？（ ）",
+                "options": [
+                  {
+                    "label": "A",
+                    "text": "一些照片"
+                  },
+                  {
+                    "label": "B",
+                    "text": "一张门票"
+                  },
+                  {
+                    "label": "C",
+                    "text": "她做的中国菜"
+                  }
+                ]
+              }
+            ],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 55,
+              "printed_page": 43
+            },
+            "audio": {
+              "track_indicator": "5-7",
+              "available": true,
+              "asset_uri": "assets/audio/hsk3-course/lesson-05/5-7.mp3"
+            }
+          }
+        ],
+        "context": {
+          "zh": "在咖啡厅里，王一雪给白家月发短信。",
+          "en": "In the café, Wang Yixue sent a text to Bai Jiayue."
+        }
+      }
+    },
+    {
+      "id": "hsk3-course-l05-s19",
+      "type": "text",
+      "order": 19,
+      "title": {
+        "zh": "课文4",
+        "en": "Text 4"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 55,
+        "printed_page": 43
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": [
+          "The English translations of this text are printed in the appendix 课文英文翻译 (PDF page 198), not next to the text."
+        ]
+      },
+      "content": {
+        "subtype": "passage",
+        "context": {
+          "zh": "在咖啡厅里，王一雪给白家月发短信。",
+          "en": "In the café, Wang Yixue sent a text to Bai Jiayue."
+        },
+        "track_indicator": "5-7",
+        "audio": {
+          "track_indicator": "5-7",
+          "available": true,
+          "asset_uri": "assets/audio/hsk3-course/lesson-05/5-7.mp3"
+        },
+        "lines": [
+          {
+            "id": "hsk3-course-l05-t021",
+            "speaker": null,
+            "hanzi": "家月，我收到了你的那封邮件，也看到了你给我照的照片，张张都很漂亮。",
+            "pinyin": null,
+            "translation": "Jiayue, I received your email and saw the photos you took of me—every single one is beautiful.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 55,
+              "printed_page": 43
+            }
+          },
+          {
+            "id": "hsk3-course-l05-t022",
+            "speaker": null,
+            "hanzi": "我已经告诉了一飞，你的拍照水平比她高，她难过得很，哈哈。",
+            "pinyin": null,
+            "translation": "I’ve already told Yifei that your photography skills are better than hers, and she’s quite upset about it. Haha.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 55,
+              "printed_page": 43
+            }
+          },
+          {
+            "id": "hsk3-course-l05-t023",
+            "speaker": null,
+            "hanzi": "不知道你对中国的音乐有没有兴趣？",
+            "pinyin": null,
+            "translation": "I’m wondering if you’re interested in Chinese music.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 55,
+              "printed_page": 43
+            }
+          },
+          {
+            "id": "hsk3-course-l05-t024",
+            "speaker": null,
+            "hanzi": "我送你一张明天下午音乐会的门票。",
+            "pinyin": null,
+            "translation": "I have a ticket for tomorrow afternoon’s concert for you.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 55,
+              "printed_page": 43
+            }
+          },
+          {
+            "id": "hsk3-course-l05-t025",
+            "speaker": null,
+            "hanzi": "音乐会七点多结束，你听完了音乐会就来我家吃饭，尝尝我做的中国菜。",
+            "pinyin": null,
+            "translation": "The concert will finish a little after 7 p.m. Once it’s over, come to my place for dinner and try some of my homemade Chinese dishes.",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 55,
+              "printed_page": 43
+            }
+          },
+          {
+            "id": "hsk3-course-l05-t026",
+            "speaker": null,
+            "hanzi": "你觉得怎么样？",
+            "pinyin": null,
+            "translation": "What do you think?",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 55,
+              "printed_page": 43
+            }
+          }
+        ],
+        "comprehension_questions": [
+          {
+            "id": "hsk3-course-l05-q10",
+            "number": 1,
+            "question_zh": "王一雪觉得白家月的拍照水平怎么样？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 56,
+              "printed_page": 44
+            }
+          },
+          {
+            "id": "hsk3-course-l05-q11",
+            "number": 2,
+            "question_zh": "音乐会什么时候结束？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 56,
+              "printed_page": 44
+            }
+          },
+          {
+            "id": "hsk3-course-l05-q12",
+            "number": 3,
+            "question_zh": "听完音乐会，白家月可能做什么？",
+            "question_pinyin": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 56,
+              "printed_page": 44
+            }
+          }
+        ],
+        "comprehension_prompt": {
+          "zh": "朗读课文，读后回答问题。",
+          "en": "Read the text and then answer the questions."
+        }
+      }
+    },
+    {
+      "id": "hsk3-course-l05-s20",
+      "type": "vocabulary",
+      "order": 20,
+      "title": {
+        "zh": "生词",
+        "en": "New Words"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 56,
+        "printed_page": 44
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "track_indicator": "5-8",
+        "audio": {
+          "track_indicator": "5-8",
+          "available": true,
+          "asset_uri": "assets/audio/hsk3-course/lesson-05/5-8.mp3"
+        },
+        "entries": [
+          {
+            "id": "hsk3-course-l05-v019",
+            "item_number": 19,
+            "hanzi": "收到",
+            "pinyin": "shōudào",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "receive"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 56,
+              "printed_page": 44
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l05-v020",
+            "item_number": 20,
+            "hanzi": "封",
+            "pinyin": "fēng",
+            "part_of_speech": [
+              "m."
+            ],
+            "definitions": {
+              "en": "for letters or mail"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 56,
+              "printed_page": 44
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l05-v021",
+            "item_number": 21,
+            "hanzi": "邮件",
+            "pinyin": "yóujiàn",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "email"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 56,
+              "printed_page": 44
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l05-v022",
+            "item_number": 22,
+            "hanzi": "难过",
+            "pinyin": "nánguò",
+            "part_of_speech": [
+              "adj."
+            ],
+            "definitions": {
+              "en": "sad"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 56,
+              "printed_page": 44
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l05-v023",
+            "item_number": 23,
+            "hanzi": "哈哈",
+            "pinyin": "hāhā",
+            "part_of_speech": [],
+            "definitions": {
+              "en": "(indicating laughter) haha"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 56,
+              "printed_page": 44
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l05-v024",
+            "item_number": 24,
+            "hanzi": "音乐",
+            "pinyin": "yīnyuè",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "music"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 56,
+              "printed_page": 44
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l05-v025",
+            "item_number": 25,
+            "hanzi": "兴趣",
+            "pinyin": "xìngqù",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "interest"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 56,
+              "printed_page": 44
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l05-v026",
+            "item_number": 26,
+            "hanzi": "会",
+            "pinyin": "huì",
+            "part_of_speech": [
+              "n."
+            ],
+            "definitions": {
+              "en": "gathering; party"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 56,
+              "printed_page": 44
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          },
+          {
+            "id": "hsk3-course-l05-v027",
+            "item_number": 27,
+            "hanzi": "结束",
+            "pinyin": "jiéshù",
+            "part_of_speech": [
+              "v."
+            ],
+            "definitions": {
+              "en": "finish"
+            },
+            "group": "main",
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 56,
+              "printed_page": 44
+            },
+            "verification": {
+              "status": "machine_checked",
+              "source_origin": "textbook",
+              "issues": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l05-s21",
+      "type": "grammar",
+      "order": 21,
+      "title": {
+        "zh": "小语讲堂",
+        "en": "Xiaoyu’s Classroom"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 56,
+        "printed_page": 44
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "points": [
+          {
+            "id": "hsk3-course-l05-g04",
+            "number": 4,
+            "topic_zh": "紧缩复句“……了……就……”",
+            "topic_en": "Contracted Complex Sentence “……了……就……”",
+            "explanation_zh": "紧缩复句“……了……就……”表示两个动作行为紧接着发生。如果第二个动作行为也已经完成，则需要在句尾再加一个“了”。基本结构：动词₁+了……就+动词₂……。例如：",
+            "explanation_en": "The contracted complex sentence “……了……就……” indicates that two actions occur in immediate succession. If the second action is also completed, another “了” should be added at the end of the sentence. Basic structure: Verb₁+了……就+Verb₂……. For example:",
+            "examples": [
+              {
+                "id": "hsk3-course-l05-ge10",
+                "number": 1,
+                "hanzi": "你听完了音乐会就来我家吃饭。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk3-course-pdf",
+                  "pdf_page": 56,
+                  "printed_page": 44
+                }
+              },
+              {
+                "id": "hsk3-course-l05-ge11",
+                "number": 2,
+                "hanzi": "我吃了早饭就去学校了。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk3-course-pdf",
+                  "pdf_page": 56,
+                  "printed_page": 44
+                }
+              },
+              {
+                "id": "hsk3-course-l05-ge12",
+                "number": 3,
+                "hanzi": "昨天我们下了课就回家了。",
+                "pinyin": null,
+                "translation": null,
+                "source": {
+                  "source_id": "hsk3-course-pdf",
+                  "pdf_page": 56,
+                  "printed_page": 44
+                }
+              }
+            ],
+            "table": null,
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 56,
+              "printed_page": 44
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l05-s22",
+      "type": "exercise",
+      "order": 22,
+      "title": {
+        "zh": "完成句子",
+        "en": "Complete the sentences"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 56,
+        "printed_page": 44
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk3-course-l05-ex10",
+            "number": 1,
+            "prompt_zh": "完成句子。",
+            "prompt_en": "Complete the sentences.",
+            "exercise_type": "sentence_completion",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk3-course-l05-ex10-i01",
+                "number": 1,
+                "prompt_zh": "爸爸每次上了飞机就____。"
+              },
+              {
+                "id": "hsk3-course-l05-ex10-i02",
+                "number": 2,
+                "prompt_zh": "今天我没吃早饭，所以下了课就____。"
+              },
+              {
+                "id": "hsk3-course-l05-ex10-i03",
+                "number": 3,
+                "prompt_zh": "我今天有点儿不舒服，____。"
+              }
+            ],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 56,
+              "printed_page": 44
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l05-s23",
+      "type": "exercise",
+      "order": 23,
+      "title": {
+        "zh": "综合练习",
+        "en": "Comprehensive Exercises"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 56,
+        "printed_page": 44
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "exercises": [
+          {
+            "id": "hsk3-course-l05-ex11",
+            "number": 1,
+            "prompt_zh": "选词填空。",
+            "prompt_en": "Choose the proper words/phrases to fill in the blanks.",
+            "exercise_type": "fill_in_the_blank",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk3-course-l05-ex11-i01",
+                "number": 1,
+                "prompt_zh": "他的拍照____比我高多了。"
+              },
+              {
+                "id": "hsk3-course-l05-ex11-i02",
+                "number": 2,
+                "prompt_zh": "我____了一封学校的邮件。"
+              },
+              {
+                "id": "hsk3-course-l05-ex11-i03",
+                "number": 3,
+                "prompt_zh": "明天又是星期天，我不知道应该____什么。"
+              },
+              {
+                "id": "hsk3-course-l05-ex11-i04",
+                "number": 4,
+                "prompt_zh": "我还没准备好呢，我看着你的时候你再____。"
+              },
+              {
+                "id": "hsk3-course-l05-ex11-i05",
+                "number": 5,
+                "prompt_zh": "我觉得前两张照片好看，第三张有点儿____，你选前两张吧。"
+              }
+            ],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 56,
+              "printed_page": 44
+            },
+            "word_bank": [
+              {
+                "label": "A",
+                "hanzi": "照"
+              },
+              {
+                "label": "B",
+                "hanzi": "干"
+              },
+              {
+                "label": "C",
+                "hanzi": "水平"
+              },
+              {
+                "label": "D",
+                "hanzi": "难看"
+              },
+              {
+                "label": "E",
+                "hanzi": "收到"
+              }
+            ],
+            "notes": [
+              {
+                "zh": "“又”在这个句子中表示这个情况规律性地重复出现。",
+                "en": "In this sentence, “又” indicates that the situation repeats regularly."
+              }
+            ]
+          },
+          {
+            "id": "hsk3-course-l05-ex12",
+            "number": 2,
+            "prompt_zh": "选词填空。",
+            "prompt_en": "Choose the proper words/phrases to fill in the blanks.",
+            "exercise_type": "fill_in_the_blank",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk3-course-l05-ex12-i01",
+                "number": 6,
+                "prompt_zh": "A：他们的飞机到了吗？\nB：____到了，晚点了五个多小时。"
+              },
+              {
+                "id": "hsk3-course-l05-ex12-i02",
+                "number": 7,
+                "prompt_zh": "A：为什么我照的照片____不好看？\nB：我姐姐会拍照，我让她教教你。"
+              },
+              {
+                "id": "hsk3-course-l05-ex12-i03",
+                "number": 8,
+                "prompt_zh": "A：喂，你在哪儿？怎么没接电话？\nB：我在看电影呢，还有十分钟就____了。"
+              },
+              {
+                "id": "hsk3-course-l05-ex12-i04",
+                "number": 9,
+                "prompt_zh": "A：假期我想去北京，也想去上海，不知道怎么选。\nB：我帮你____一下。"
+              },
+              {
+                "id": "hsk3-course-l05-ex12-i05",
+                "number": 10,
+                "prompt_zh": "A：我有两张音乐会的票，咱们一起去吧。\nB：我对音乐不____。家月喜欢，你问问她。"
+              }
+            ],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 57,
+              "printed_page": 45
+            },
+            "word_bank": [
+              {
+                "label": "A",
+                "hanzi": "结束"
+              },
+              {
+                "label": "B",
+                "hanzi": "总是"
+              },
+              {
+                "label": "C",
+                "hanzi": "终于"
+              },
+              {
+                "label": "D",
+                "hanzi": "感兴趣"
+              },
+              {
+                "label": "E",
+                "hanzi": "比较"
+              }
+            ]
+          },
+          {
+            "id": "hsk3-course-l05-ex13",
+            "number": 3,
+            "prompt_zh": "用本课新学的词语和语言点描述图片。",
+            "prompt_en": "Describe the pictures using the newly-learned words and language points in this lesson.",
+            "exercise_type": "picture_description",
+            "answer_status": "not_provided",
+            "answer": null,
+            "items": [
+              {
+                "id": "hsk3-course-l05-ex13-i01",
+                "number": 1,
+                "prompt_zh": "A：我____一本书，是你买的吗？\nB：对，我昨天看了一个电影，特别好看，所以我____就上网买了这本书。\nA：你这么说，我也对____了。\nB：你一定会喜欢的。"
+              },
+              {
+                "id": "hsk3-course-l05-ex13-i02",
+                "number": 2,
+                "prompt_zh": "A：这些照片____好看得很。都是你照的吗？\nB：对，我喜欢____，但是经常没时间出去。\nA：你的水平很高啊，下次给我照几张。\nB：我今天也带着相机呢，咱们____。"
+              },
+              {
+                "id": "hsk3-course-l05-ex13-i03",
+                "number": 3,
+                "prompt_zh": "A：假期____过得这么快，还有两天就要____了。\nB：是啊，我真想____都休息。\nA：邮箱（yóuxiāng, email address）里____一封新邮件，我看看。\nB：别看了，现在是假期，不应该工作。"
+              }
+            ],
+            "source": {
+              "source_id": "hsk3-course-pdf",
+              "pdf_page": 57,
+              "printed_page": 45
+            },
+            "visual": {
+              "available": false,
+              "note": "The printed pictures are not bundled."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsk3-course-l05-s24",
+      "type": "classroom_activity",
+      "order": 24,
+      "title": {
+        "zh": "课堂活动",
+        "en": "Classroom Activity"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 58,
+        "printed_page": 46
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "activity_title_zh": "双人活动",
+        "activity_title_en": "Pair Work",
+        "instructions_zh": "两人一组，互相问答，完成表格。在交流中，需要介绍自己的兴趣爱好并说明原因，同时尽量多使用本课所学的词语和语言点。",
+        "instructions_en": "Work in pairs. Ask each other questions to complete the table. During the conversation, introduce your hobbies and explain why you like them. Try to use as many of the words and language points covered in this lesson as possible.",
+        "table": {
+          "columns": [
+            "问题",
+            "我的回答",
+            "同学的回答"
+          ],
+          "rows": [
+            [
+              "你对拍照感兴趣吗？为什么？",
+              "我对拍照感兴趣，因为……",
+              "我也对拍照感兴趣，因为……\n我对拍照不感兴趣，因为……"
+            ],
+            [
+              "天气好的时候，你会去爬山吗？为什么？",
+              null,
+              null
+            ],
+            [
+              "你喜欢听什么样的音乐？为什么？",
+              null,
+              null
+            ],
+            [
+              "你最近（zuìjìn, recently）做的有意思的事情是什么？",
+              null,
+              null
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "hsk3-course-l05-s25",
+      "type": "other",
+      "order": 25,
+      "title": {
+        "zh": "小语的彩蛋",
+        "en": "Xiaoyu’s Bonus Content"
+      },
+      "source": {
+        "source_id": "hsk3-course-pdf",
+        "pdf_page": 58,
+        "printed_page": 46
+      },
+      "verification": {
+        "status": "machine_checked",
+        "source_origin": "textbook",
+        "issues": []
+      },
+      "content": {
+        "topic_zh": "大银幕上的中国故事",
+        "topic_en": "Chinese Stories on the Big Screen",
+        "video": {
+          "track_indicator": "5-1",
+          "available": false,
+          "asset_uri": null,
+          "note": "The printed page links to a video that is not bundled."
+        }
+      }
+    }
+  ]
+}

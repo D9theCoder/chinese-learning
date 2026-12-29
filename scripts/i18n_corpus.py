@@ -4,6 +4,7 @@
 for translators. `merge IN_DIR` validates translated packs against the source
 packs and writes the app's Indonesian data files. `check` verifies that the
 committed Indonesian data covers every English string.
+The lesson packs cover dc2-ec1 only; untranslated books show their English.
 """
 import json
 import re
@@ -211,7 +212,7 @@ def check():
         print("\n".join(problems[:40]))
         print(f"{len(problems)} Indonesian coverage problems")
         sys.exit(1)
-    print("Indonesian corpus covers every English string")
+    print("Indonesian data covers every English string of dc2-ec1 and Express")
 
 
 if __name__ == "__main__":

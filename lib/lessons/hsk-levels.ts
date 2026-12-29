@@ -3,6 +3,7 @@ import type { LessonSummary } from "@/lib/corpus/repository";
 import planetsFile from "@/lib/express/world/planets.json";
 import { buildPlanets } from "@/lib/express/world/planets";
 import type { BookShape, PlanetConfig } from "@/lib/express/world/types";
+import { hskLevelOf } from "./books";
 
 export type LessonBookAppendix = Pick<BookMetadata["appendices"][number], "id" | "title" | "completeness">;
 
@@ -31,10 +32,16 @@ export type LessonLevelGroup =
       books: [];
     };
 
+const inLessonOrder = (book: MountedLessonBook): MountedLessonBook => ({
+  ...book,
+  lessons: [...book.lessons].sort((a, b) => a.lesson_number - b.lesson_number),
+});
+
 /**
  * Group mounted textbook lessons under configured HSK levels using the shared
  * planet loader (`buildPlanets`), preserving HSK order without inventing
- * content for locked levels.
+ * content for locked levels. "published" here means the level has lessons to
+ * read; it says nothing about its Express planet.
  */
 export function buildLessonLevels(
   mountedBooks: readonly MountedLessonBook[],
@@ -51,6 +58,10 @@ export function buildLessonLevels(
 
   return buildPlanets(configs, shapes).map((planet) => {
     if (planet.status !== "published") {
+      // A textbook is readable before its Express planet is published.
+      const reading = mountedBooks.filter((book) => hskLevelOf(book.id) === planet.hskLevel);
+      if (reading.length)
+        return { id: planet.id, hskLevel: planet.hskLevel, status: "published", books: reading.map(inLessonOrder) };
       return {
         id: planet.id,
         hskLevel: planet.hskLevel,
@@ -64,10 +75,7 @@ export function buildLessonLevels(
       if (!book) {
         throw new Error(`Planet ${planet.id} references unmounted book ${bookId}`);
       }
-      return {
-        ...book,
-        lessons: [...book.lessons].sort((a, b) => a.lesson_number - b.lesson_number),
-      };
+      return inLessonOrder(book);
     });
 
     return {
