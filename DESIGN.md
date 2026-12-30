@@ -258,6 +258,7 @@ Soft and flat. Sheets have 16px corners, controls 10px and shapes inside a contr
 
 ## Layout and navigation
 
+- **A phone screen starts with the thing to do** (owner, 2026-12-30: "too many unnecessary scroll"). The task and its answers fit above the bottom bar at 390 x 844. Put a picture beside its words, not above them. Status notes, records and settings follow the task. A long list opens on a part of itself with "Show all": Home's copybook on three lessons, Lessons on one HSK level, search on five results of each kind. `tests/e2e/mobile-fit.spec.ts` checks it.
 - **Phone first.** A thumb, one column, one main action. The header is the name and two words, Search and Settings.
 - **Five tabs, the same on both sizes:** Home 家, Lessons 书, World 世, Practice 写, Review 习 (`lib/navigation/destinations.ts`). The character is decoration beside its label. The open tab is bold over a short bar on the phone, and a rounded tint on the desktop rail.
 - **Desktop from 760px:** no header. A 224px rail (`--rail-width`) holds the name, the tabs with the due count, Vocabulary, Settings and the search field (`/` focuses it). Content uses the full width beside it. Text keeps its own measure.
@@ -272,7 +273,7 @@ Soft and flat. Sheets have 16px corners, controls 10px and shapes inside a contr
 
 **Reader.** A text is printed on its lesson's paper: receipt, ticket, menu, calendar, letter or sign (`data-paper`). The print is a narrow, plain pale edge around the sheet, never a checked or striped pattern. The words are always the loudest thing there. The note about red words shows only while the text has some. Words of the lesson take their ink. A sum under a shopping text is authored in `textReceipts` from figures in that text. A new book needs an entry per lesson in `props.ts`; until then it gets a plain book.
 
-**Review.** The round as a strip of words, then one word on a sheet in the ink it has now. From 1180px the week ahead and the memory overview stand beside it. The four answers show the word in four inks. Each answer says what it means (in the button on desktop, below on phones), and none looks more correct than another.
+**Review.** The round as a strip of words, then one word on a sheet in the ink it has now. From 1180px the note about added cards, the week ahead and the memory overview stand beside it; on phones they follow the card, and the round starts without a button. The four answers show the word in four inks. Each answer says what it means (in the button on desktop, below on phones), and none looks more correct than another.
 
 **Practice.** Two entries, each showing the thing you do there.
 

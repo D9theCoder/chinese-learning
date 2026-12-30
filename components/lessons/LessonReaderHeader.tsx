@@ -80,8 +80,11 @@ export function LessonReaderHeader({
   pinyin,
   meanings,
   onTogglePreference,
+  pastStart,
 }: {
   lesson: LessonCorpus;
+  /** Past the first slide a phone keeps only the title, so the text starts higher. */
+  pastStart: boolean;
   layout: ReaderLayout;
   onLayoutChange: (layout: ReaderLayout) => void;
   hasPinyin: boolean;
@@ -92,7 +95,7 @@ export function LessonReaderHeader({
 }) {
   const t = useT();
   return (
-    <header className="reader-header mb-4 grid gap-2">
+    <header className="reader-header mb-4 grid gap-2" data-past-start={pastStart ? "" : undefined}>
       <div className="flex items-start gap-2 min-w-0">
         <Button asChild variant="ghost" size="icon" className="flex-none -ml-2.5">
           <Link href="/lessons" aria-label={t("Back to lessons")} data-icon-host="">
@@ -107,7 +110,7 @@ export function LessonReaderHeader({
             </h1>
             {lesson.title.zh ? <SoundButton id={`lesson-title:${lesson.id}`} hanzi={lesson.title.zh} /> : null}
             {lesson.title.pinyin || lesson.title.en ? (
-              <p className="m-0 min-w-0 basis-full min-[760px]:basis-auto text-(length:--type-label)">
+              <p className="reader-title-more m-0 min-w-0 basis-full min-[760px]:basis-auto text-(length:--type-label)">
                 {lesson.title.pinyin ? (
                   <span className="pinyin mr-2">
                     <PinyinText>{lesson.title.pinyin}</PinyinText>
@@ -117,7 +120,7 @@ export function LessonReaderHeader({
               </p>
             ) : null}
           </div>
-          <p className="small muted m-0 flex flex-wrap items-center gap-x-3 gap-y-1">
+          <p className="reader-title-more small muted m-0 flex flex-wrap items-center gap-x-3 gap-y-1">
             <span>{lessonLabel(t, lesson.id)}</span>
             {lesson.extraction.status !== "completed" ? (
               <StatusMark state="partial">

@@ -92,7 +92,7 @@ export function StudyHub({ kind }: { kind: keyof typeof hubs }) {
 
   return (
     <>
-      <div className="mb-[30px]">
+      <div className="mb-4 md:mb-[30px]">
         <h1>{t(hub.title)}</h1>
         <p className="text-muted-foreground">{t(hub.description)}</p>
       </div>

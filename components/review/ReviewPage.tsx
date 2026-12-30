@@ -96,11 +96,10 @@ export function ReviewPage({
           ) : null
         }
       />
-      {cards ? <SmartQueue onChange={refresh} hideIntro={!cards.length} /> : null}
       {cards?.length ? (
-        <div className="mb-5 flex flex-wrap items-end gap-x-6 gap-y-4">
+        <div className="review-filters mb-5 flex flex-wrap items-end gap-x-6 gap-y-4">
           <div className="grid gap-2">
-            <span id="review-kind-label" className="text-(length:--type-label) font-semibold">
+            <span id="review-kind-label" className="max-md:sr-only text-(length:--type-label) font-semibold">
               <T>Review</T>
             </span>
             <SlidingGroup segmented role="group" aria-labelledby="review-kind-label">
@@ -169,7 +168,7 @@ export function ReviewPage({
         </div>
       ) : current ? (
         <div ref={sessionRef} className="scroll-mt-6">
-          <div className="mt-5 mb-3 grid gap-2">
+          <div className="review-round mt-5 mb-3 grid gap-2">
             <p className="small muted m-0" role="status">
               <T params={{ done: session.completedIds.length, total: session.cardIds.length }}>{session.cardIds.length === 1 ? "{done} of {total} card rated this session" : "{done} of {total} cards rated this session"}</T>
             </p>
@@ -273,10 +272,15 @@ export function ReviewPage({
           />
       ) : null}
     </div>
-    {cards?.length ? (
+    {cards ? (
       <aside className="min-w-0" aria-label={t("Your review records")}>
-        <ReviewForecast forecast={dueForecast(scoped, now)} />
-        <MemoryOverview counts={memoryStages(scoped)} slipping={slippingCards(scoped)} />
+        <SmartQueue onChange={refresh} hideIntro={!cards.length} />
+        {cards.length ? (
+          <>
+            <ReviewForecast forecast={dueForecast(scoped, now)} />
+            <MemoryOverview counts={memoryStages(scoped)} slipping={slippingCards(scoped)} />
+          </>
+        ) : null}
       </aside>
     ) : null}
     </div>

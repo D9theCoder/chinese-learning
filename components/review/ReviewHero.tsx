@@ -48,12 +48,12 @@ export function ReviewHero({
               ? t("All caught up. The next card returns {date}.", { date: dateTime.format(new Date(nextDueAt)) })
               : t("All caught up.");
   return (
-    <section className="mb-7 grid gap-4">
+    <section className="review-hero mb-7 grid gap-4" data-state={state}>
       <h1 className="m-0"><T>Vocabulary review</T></h1>
-      <p className="m-0 max-w-[46ch] text-muted-foreground">{status}</p>
-      <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+      <p className="review-hero-status m-0 max-w-[46ch] text-muted-foreground">{status}</p>
+      <div className="review-hero-actions flex flex-wrap items-center gap-x-5 gap-y-3">
         {state === "due" ? (
-          <Button disabled={busy} onClick={onStart}>
+          <Button className="review-hero-start" disabled={busy} onClick={onStart}>
             {inSession ? `Continue · ${sessionLeft} left` : `Start a round of ${round}`}
           </Button>
         ) : null}

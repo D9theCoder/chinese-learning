@@ -99,6 +99,7 @@ test("section study and flags survive reload and support quick return", async ({
   await expect(lockedHsk4).toBeVisible();
   await expect(lockedHsk4).not.toHaveAttribute("tabindex", "0");
   await expect(page.getByRole("link", { name: /HSK 4/ })).toHaveCount(0);
+  await page.getByRole("navigation", { name: "HSK levels" }).getByRole("link", { name: "HSK 2" }).click();
   await expect(page.getByRole("heading", { name: "HSK 2", exact: true })).toBeVisible();
   await expect(page.locator('[data-lesson-row][href="/lessons/1"]')).toContainText("1 section studied");
   await expect(page.locator('[data-lesson-row][href="/lessons/1"]')).toContainText("1 flagged");

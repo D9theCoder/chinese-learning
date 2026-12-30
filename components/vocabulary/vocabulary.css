@@ -188,3 +188,19 @@ mark.search-hit {
     white-space: nowrap;
   }
 }
+
+/* Phones: All previews five results of each kind (PHONE_PREVIEW in SearchPage). */
+.search-group-more[data-slot="button"] { display: none; }
+@media (max-width: 759px) {
+  .search-group-more[data-slot="button"] { display: flex; width: 100%; margin-top: 10px; }
+  .search-group[data-preview] :is(.vocabulary-entry, .search-group-results > *):nth-child(n + 6) { display: none; }
+}
+
+/* Phones: the word and its pinyin share a line, the meaning takes the next one. */
+@media (max-width: 759px) {
+  .search-vocabulary-list .vocabulary-stacked .vocab-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; padding-block: 8px; }
+  .search-vocabulary-list .vocab-row .zh { font-size: var(--type-chinese-compact); }
+  .search-vocabulary-list .vocab-row .vocab-context { flex: 1 0 100%; gap: 0 10px; flex-wrap: nowrap; align-items: baseline; }
+  .search-vocabulary-list .vocab-context .meaning { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .search-vocabulary-list .vocab-context > .small:not(.vocab-row-pos) { display: none; }
+}

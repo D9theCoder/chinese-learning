@@ -221,6 +221,9 @@ automatic check exists.
 | 2026-12-29 | A late address change replaced letters typed after it | C: `url-draft` tests, random typing |
 | 2026-12-30 | Ge-chan's note covered the copybook on phones | C: `mobile-ui-audit-s2`, "never covers the copybook" |
 | 2026-12-30 | Focusing Ge-chan's note on phones made it grow and moved the page | C: `mobile-ui-audit-s2`, "keeps its size when focused" |
+| 2026-12-30 | Pair lanterns and Sentence scramble showed the question card twice after a redraw (two siblings shared one React key) | C: `mobile-fit`, "one question card that holds all its text" |
+| 2026-12-30 | A quiz question spilled out of its card on phones | C: `mobile-fit`, "one question card that holds all its text" |
+| 2026-12-30 | Pinyin in Pair lanterns had 1.7:1 contrast | C: `mobile-fit`, "print pinyin that can be read" |
 
 ## Adding to this
 

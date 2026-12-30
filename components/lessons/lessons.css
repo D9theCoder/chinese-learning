@@ -93,6 +93,29 @@ html.reader-smooth-scroll {
   font-size: var(--type-label);
 }
 .lesson-card-seal { display: inline-flex; align-items: center; gap: 6px; }
+/* Phones: one level at a time, and a lesson in three short lines beside its object. */
+@media (max-width: 759px) {
+  .lesson-level[data-away] { display: none; }
+  .lesson-level { margin-block: 20px 24px; }
+  [data-slot="button"].lesson-level-link[data-shown] { border-color: transparent; background: var(--band); color: var(--band-foreground); }
+  .lessons-hero { margin-bottom: 16px; }
+  .lessons-continue { padding: 10px 14px; }
+  .lessons-continue .lesson-cover { width: 64px; }
+  .lesson-card { grid-template-columns: 64px minmax(0, 1fr); padding-block: 10px; }
+  .lesson-card-state { margin-top: 2px; }
+  .lesson-card-state .lesson-cells { flex: 1 1 84px; width: auto; }
+  .lesson-card-title { font-size: var(--type-title); }
+  .reader-header { margin-bottom: 10px; }
+  .reader-header h1 { font-size: var(--type-title); }
+  .reader-cover { width: 48px; }
+  .reader .reader-section-heading h2 { font-size: var(--type-title-compact); }
+  .reader-header[data-past-start] :is(.reader-cover, .reader-title-more) { display: none; }
+  .reader .section-actions { margin-top: 14px; }
+  .reader .section-actions [data-slot="button"] { --btn-px: 12px; padding-inline: 12px; }
+}
+@media (max-width: 359px) {
+  .reader-cover { display: none; }
+}
 .lesson-appendix { display: flex; align-items: center; gap: 16px; min-height: 56px; padding: 14px 0; }
 .lesson-appendix p { margin: 2px 0 0; }
 @media (min-width: 760px) {

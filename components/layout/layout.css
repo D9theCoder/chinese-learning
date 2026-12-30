@@ -31,7 +31,7 @@
 .app-layout { display: flex; }
 .app-rail { display: none; }
 .main-content {
-  padding: 24px 22px calc(7.5rem + env(safe-area-inset-bottom));
+  padding: 14px 22px calc(7.5rem + env(safe-area-inset-bottom));
   min-width: 0;
   width: 100%;
   overflow-wrap: anywhere;
@@ -90,7 +90,7 @@
 }
 .main-content {
   /* B5: whatever the bottom bar's real height, the last control ends above it. */
-  padding-bottom: max(calc(7.5rem + env(safe-area-inset-bottom)), calc(var(--chrome-nav, 0px) + 24px));
+  padding-bottom: calc(var(--chrome-nav, 6rem) + 24px);
 }
 .main-content:has(> .writing-page) {
   padding-bottom: calc(var(--chrome-nav, 5rem) + 16px);
@@ -210,6 +210,15 @@
   font-size: clamp(36px, 12vw, 54px);
 }
 .hub-art-choices span[data-picked] { border-color: transparent; background: var(--band); }
+/* Phones: the picture sits beside its words, so every activity is on the first screen. */
+@media (max-width: 759px) {
+  .hub-entry { grid-template-columns: 96px minmax(0, 1fr); align-content: center; column-gap: 16px; padding: 14px; }
+  .hub-art { grid-row: 1 / span 3; height: 96px; }
+  .hub-art-sheet { width: 96px; font-size: 68px; }
+  .hub-art-choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .hub-art-choices span { padding: 6px 0; font-size: 27px; }
+  .hub-entry-title { margin-top: 0; }
+}
 @media (min-width: 1040px) {
   .hub-entries { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
 }

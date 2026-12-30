@@ -57,6 +57,19 @@
 .rating-name { font-size: var(--type-body); font-weight: 700; }
 .rating-interval { font-size: var(--type-micro); font-weight: 400; font-variant-numeric: tabular-nums; color: var(--muted-foreground); }
 
+/* Phones: the word and its answers fit the first screen. The page says what is
+   due once, beside the card, and the round needs no button to reach it. */
+@media (max-width: 759px) {
+  .review-hero[data-state="due"] { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px 12px; margin-bottom: 12px; }
+  .review-hero[data-state="due"] :is(.review-hero-status, .review-hero-start) { display: none; }
+  .review-hero[data-state="due"] h1 { font-size: var(--type-title); }
+  .review-filters { margin-bottom: 10px; }
+  .review-card .session-heading { flex-wrap: nowrap; align-items: center; }
+  .review-round { margin-block: 0 4px; }
+  .review-sheet { min-height: 136px; margin-block: 6px 10px; padding-block: 12px; }
+  .review-answer { min-height: 0; margin-bottom: 12px; }
+}
+
 /* Deck: Review's housekeeping sheet (cards, add a chapter, flagged). A bottom
    sheet on phones; centred and wider from 760px so the card browser's filters
    sit on one row. Unlayered, so it overrides the registry sheet's utilities. */

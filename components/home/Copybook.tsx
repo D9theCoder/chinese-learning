@@ -20,14 +20,23 @@ type CopybookProps = {
   titles: ReadonlyMap<string, string>;
 };
 
+/** Lessons a phone shows before the learner asks for the rest. */
+const NEARBY = 3;
+
 /** One textbook as a page of characters, each in the ink the learner has given it. */
 export function Copybook({ levels, openLevel, startedLessonIds, words, titles }: CopybookProps) {
   const t = useT();
   const router = useRouter();
   const [chosen, setChosen] = useState<number>();
+  const [whole, setWhole] = useState(false);
   const level = levels.find((entry) => entry.level === (chosen ?? openLevel)) ?? levels[0];
   const characters = useMemo(() => inkByCharacter(words), [words]);
   if (!level) return null;
+
+  // A phone opens on the lesson being read and its neighbours, not on the whole book.
+  const reading = level.lessons.findLastIndex((lesson) => startedLessonIds.has(lesson.id));
+  const first = Math.max(0, Math.min(reading - 1, level.lessons.length - NEARBY));
+  const isFar = (index: number) => index < first || index >= first + NEARBY;
 
   const counts = { inked: 0, fading: 0, trace: 0 };
   const inkedBy = new Map<string, number>();
@@ -48,7 +57,7 @@ export function Copybook({ levels, openLevel, startedLessonIds, words, titles }:
   }
 
   return (
-    <section className="copybook" aria-labelledby="copybook-title">
+    <section className="copybook" data-whole={whole ? "" : undefined} aria-labelledby="copybook-title">
       <div className="copybook-head">
         <h2 id="copybook-title">{t("Your copybook")}</h2>
         {levels.length > 1 ? (
@@ -75,8 +84,8 @@ export function Copybook({ levels, openLevel, startedLessonIds, words, titles }:
       </p>
       {/* The pointer shortcut to a character's entry. Search opens the same page from the keyboard. */}
       <ul className="copybook-page" onClick={lookUp}>
-        {level.lessons.map((lesson) => (
-          <li key={lesson.id}>
+        {level.lessons.map((lesson, index) => (
+          <li key={lesson.id} data-far={isFar(index) ? "" : undefined}>
             <Link
               href={lessonPath(lesson.id)}
               className="copybook-lesson"
@@ -110,6 +119,11 @@ export function Copybook({ levels, openLevel, startedLessonIds, words, titles }:
           </li>
         ))}
       </ul>
+      {!whole && level.lessons.length > NEARBY ? (
+        <Button type="button" variant="secondary" className="copybook-more" onClick={() => setWhole(true)}>
+          {t("Show all {count} lessons", { count: level.lessons.length })}
+        </Button>
+      ) : null}
     </section>
   );
 }

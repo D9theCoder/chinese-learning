@@ -27,8 +27,8 @@ function ContrastGroupColumn({ group }: { group: ContrastGroup }) {
   const words = Array.isArray(group.words) ? group.words.filter((word): word is string => typeof word === "string") : [];
   return (
     <div className="grid content-start gap-1">
-      {pair ? <h4 className="m-0 text-(length:--type-section)"><PinyinText>{pair.replaceAll(" — ", " · ")}</PinyinText></h4> : null}
-      <ul className="m-0 grid list-none gap-2 p-0">
+      {pair ? <h4 className="m-0 text-(length:--type-section) max-md:text-(length:--type-subheading)"><PinyinText>{pair.replaceAll(" — ", " · ")}</PinyinText></h4> : null}
+      <ul className="m-0 grid list-none gap-2 p-0 max-md:flex max-md:flex-wrap">
         {words.map((word, index) => (
           <li key={`${word}-${index}`} className="m-0 flex flex-wrap items-center gap-2">
             <ContrastRow word={word} />

@@ -3,6 +3,7 @@ import { studiedSectionCount } from "@/lib/lessons/hidden-sections";
 import type { LessonLevelGroup } from "@/lib/lessons/hsk-levels";
 import { useT } from "@/lib/i18n/LanguageProvider";
 
+import { useState } from "react";
 import { useLiveQuery } from "dexie-react-hooks";
 import type { LessonSummary } from "@/lib/corpus/repository";
 import { db } from "@/lib/storage/db.client";
@@ -74,6 +75,12 @@ export function LessonCatalog({ levels }: { levels: LessonLevelGroup[] }) {
   const currentId = lessonProgress?.length
     ? lessonProgress.reduce((latest, entry) => (entry.updatedAt > latest.updatedAt ? entry : latest)).lessonId
     : undefined;
+
+  const [chosenLevel, setChosenLevel] = useState<number>();
+  const shownLevel =
+    chosenLevel ??
+    publishedLevels.find((level) => level.books.some((book) => book.lessons.some(({ id }) => id === currentId)))?.hskLevel ??
+    publishedLevels[0]?.hskLevel;
 
   function renderLesson(lesson: LessonSummary) {
     const sectionPrefix = `${lesson.id}-s`;
@@ -152,8 +159,12 @@ export function LessonCatalog({ levels }: { levels: LessonLevelGroup[] }) {
         {publishedLevels.length > 1 ? (
           <nav aria-label={t("HSK levels")} className="flex flex-wrap gap-2">
             {publishedLevels.map((level) => (
-              <Button key={level.id} asChild variant="secondary" size="sm">
-                <a href={`#hsk-level-${level.hskLevel}`}>{t("HSK {level}", { level: level.hskLevel })}</a>
+              <Button key={level.id} asChild variant="secondary" size="sm" className="lesson-level-link">
+                <a
+                  href={`#hsk-level-${level.hskLevel}`}
+                  data-shown={level.hskLevel === shownLevel ? "" : undefined}
+                  onClick={() => setChosenLevel(level.hskLevel)}
+                >{t("HSK {level}", { level: level.hskLevel })}</a>
               </Button>
             ))}
           </nav>
@@ -164,7 +175,7 @@ export function LessonCatalog({ levels }: { levels: LessonLevelGroup[] }) {
               const headingId = `hsk-level-${level.hskLevel}`;
               const totalLessons = level.books.reduce((sum, book) => sum + book.lessons.length, 0);
               return (
-                <section key={level.id} aria-labelledby={headingId} className="lesson-level">
+                <section key={level.id} aria-labelledby={headingId} className="lesson-level" data-away={level.hskLevel === shownLevel ? undefined : ""}>
                   <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
                     <h2 id={headingId} className="m-0 scroll-mt-6 text-(length:--type-headline)">
                       {t("HSK {level}", { level: level.hskLevel })}

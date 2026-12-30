@@ -397,6 +397,7 @@ function LessonReaderContent({
             pinyin={pinyin}
             meanings={meanings}
             onTogglePreference={saveToggle}
+            pastStart={layout === "paged" && currentSlideIndex > 0}
           />
           {message ? <Alert variant="error">{message}</Alert> : null}
           {destinationError ? <Alert variant="error">{t(destinationError)}</Alert> : null}
@@ -436,38 +437,38 @@ function LessonReaderContent({
               <Button
                 type="button"
                 variant="secondary"
-                className="max-md:flex-auto"
+                className="max-md:w-11 max-md:px-0"
                 disabled={currentSlideIndex <= 0}
                 onClick={() => turnToSlide(slides[currentSlideIndex - 1])}
               >
                 <Icon name="previous" />
-                <T>Previous</T>
+                <span className="max-md:sr-only"><T>Previous</T></span>
               </Button>
-              <p className="m-0 text-(length:--type-label) text-muted-foreground tabular-nums max-md:order-first max-md:basis-full md:min-w-0 md:flex-1 md:basis-0 md:text-center" aria-live="polite">
+              <p className="m-0 text-(length:--type-label) text-muted-foreground tabular-nums max-[359px]:order-first max-[359px]:basis-full min-w-[6rem] flex-1 max-md:text-(length:--type-micro) md:min-w-0 md:flex-1 md:basis-0 md:text-center" aria-live="polite">
                 <T params={{ current: currentSlideIndex + 1, total: slides.length }}>
                   {"Slide {current} of {total}"}
                 </T>
                 {/* The minimap states progress on wide screens; phones read it here. */}
-                <span className="min-[1100px]:hidden md:block">
-                  {" · "}
+                <span className="min-[1100px]:hidden block">
+                  <span className="md:hidden sr-only">{" · "}</span>
                   <T params={{ done: studiedCount, total: lesson.sections.length }}>{"{done}/{total} studied"}</T>
                 </span>
               </p>
               {lastSlide && hasNextLesson ? (
-                <Button asChild className="max-md:flex-auto">
+                <Button asChild className="flex-none">
                   <Link href={nextLessonHref}>
                     <T>Next lesson</T>
                     <Icon name="next" />
                   </Link>
                 </Button>
               ) : lastSlide ? (
-                <Button asChild variant="secondary" className="max-md:flex-auto">
+                <Button asChild variant="secondary" className="flex-none">
                   <Link href="/lessons">
                     <T>Back to lessons</T>
                   </Link>
                 </Button>
               ) : (
-                <Button type="button" className="max-md:flex-auto" onClick={() => turnToSlide(slides[currentSlideIndex + 1])}>
+                <Button type="button" className="flex-none" onClick={() => turnToSlide(slides[currentSlideIndex + 1])}>
                   <T>Next</T>
                   <Icon name="next" />
                 </Button>

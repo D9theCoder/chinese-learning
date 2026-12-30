@@ -145,6 +145,21 @@
   .copybook-characters [data-ink]:hover { border-radius: var(--radius-inner); background: var(--accent); color: var(--foreground); }
 }
 
+/* Phones: one character sits beside its answer, and the copybook opens on the
+   lessons around the one being read. */
+@media (max-width: 759px) {
+  [data-slot="button"].ink-sheet { min-height: 168px; padding: 10px; }
+  .ink-sheet svg { flex-basis: 140px; }
+  .word-to-ink:has(.ink-sheet[data-characters="1"]) { grid-template-columns: 168px minmax(0, 1fr); align-items: center; column-gap: 16px; }
+  .word-to-ink:has(.ink-sheet[data-characters="1"]) .ink-answer { align-items: flex-start; padding: 0; text-align: left; }
+  .copybook { margin-top: 24px; }
+  .copybook:not([data-whole]) li[data-far] { display: none; }
+}
+.copybook-more[data-slot="button"] { width: 100%; margin-top: 8px; }
+@media (min-width: 760px) {
+  .copybook-more[data-slot="button"] { display: none; }
+}
+
 /* Phones: Ge-chan's note is the last thing on the page, never over a character. */
 @media (max-width: 759px) {
   .home-page > .fun-fact-float { position: static; width: auto !important; margin-top: 28px; }
