@@ -52,8 +52,32 @@ import { lessonIdFor, lessonPath } from "@/lib/corpus/ids";
 const readerLayoutClass =
   "min-w-0 min-[1100px]:grid min-[1100px]:[grid-template-columns:minmax(0,_1fr)_248px] min-[1100px]:gap-7 min-[1100px]:items-start";
 
-const readerPagerClass =
-  "mt-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-2 bg-background pb-3 max-[1099px]:pr-18 sticky z-10 bottom-(--chrome-nav,0px) md:bottom-0";
+const readerPagerRowClass =
+  "flex max-w-225 items-center max-[359px]:flex-wrap justify-between gap-x-3 gap-y-2 max-[1099px]:pr-18";
+
+/** The last slide's longer label takes two lines on a phone rather than a taller dock. */
+const readerPagerEndClass =
+  "flex-none max-md:max-w-28 max-md:whitespace-normal max-md:text-center max-md:text-(length:--type-label) max-md:leading-tight";
+
+/** Publishes the fixed pager's height as --reader-dock, so the page's end, keyboard
+ * focus and the checked-answer band stay clear of it at any text size. */
+function useDockHeight(shown: boolean) {
+  const pager = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const node = pager.current;
+    if (!shown || !node) return;
+    const root = document.documentElement;
+    const measure = () => root.style.setProperty("--reader-dock", `${node.offsetHeight}px`);
+    measure();
+    const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(measure);
+    observer?.observe(node);
+    return () => {
+      observer?.disconnect();
+      root.style.removeProperty("--reader-dock");
+    };
+  }, [shown]);
+  return pager;
+}
 
 function containsTranslation(
   value: unknown,
@@ -141,6 +165,7 @@ function LessonReaderContent({
   });
 
   const reader = useRef<HTMLElement>(null);
+  const pager = useDockHeight(layout === "paged" && slides.length > 0);
 
   useFragmentNavigation({
     lessonId: lesson.id,
@@ -427,52 +452,53 @@ function LessonReaderContent({
           />
           </LessonInkProvider>
           {layout === "paged" && slides.length > 0 ? (
-            <nav className={cn(readerPagerClass, "reader-pager")} aria-label={t("Slide navigation")}>
+            <nav ref={pager} className="reader-pager" aria-label={t("Slide navigation")}>
               <Progress
-                className="order-first mb-1 basis-full max-[1099px]:-mr-18 max-[1099px]:basis-[calc(100%+4.5rem)]"
                 aria-label={t("Position in this lesson")}
                 value={currentSlideIndex + 1}
                 max={slides.length}
               />
-              <Button
-                type="button"
-                variant="secondary"
-                className="max-md:w-11 max-md:px-0"
-                disabled={currentSlideIndex <= 0}
-                onClick={() => turnToSlide(slides[currentSlideIndex - 1])}
-              >
-                <Icon name="previous" />
-                <span className="max-md:sr-only"><T>Previous</T></span>
-              </Button>
-              <p className="m-0 text-(length:--type-label) text-muted-foreground tabular-nums max-[359px]:order-first max-[359px]:basis-full min-w-[6rem] flex-1 max-md:text-(length:--type-micro) md:min-w-0 md:flex-1 md:basis-0 md:text-center" aria-live="polite">
-                <T params={{ current: currentSlideIndex + 1, total: slides.length }}>
-                  {"Slide {current} of {total}"}
-                </T>
-                {/* The minimap states progress on wide screens; phones read it here. */}
-                <span className="min-[1100px]:hidden block">
-                  <span className="md:hidden sr-only">{" · "}</span>
-                  <T params={{ done: studiedCount, total: lesson.sections.length }}>{"{done}/{total} studied"}</T>
-                </span>
-              </p>
-              {lastSlide && hasNextLesson ? (
-                <Button asChild className="flex-none">
-                  <Link href={nextLessonHref}>
-                    <T>Next lesson</T>
+              <div className={readerPagerRowClass}>
+                <Button
+                  type="button"
+                  variant="secondary"
+                  className="max-md:w-11 max-md:px-0"
+                  disabled={currentSlideIndex <= 0}
+                  onClick={() => turnToSlide(slides[currentSlideIndex - 1])}
+                >
+                  <Icon name="previous" />
+                  <span className="max-md:sr-only"><T>Previous</T></span>
+                </Button>
+                <p className="m-0 text-(length:--type-label) text-muted-foreground tabular-nums max-[359px]:order-first max-[359px]:basis-full min-w-0 flex-1 max-md:text-(length:--type-micro) md:min-w-0 md:flex-1 md:basis-0 md:text-center" aria-live="polite">
+                  <T params={{ current: currentSlideIndex + 1, total: slides.length }}>
+                    {"Slide {current} of {total}"}
+                  </T>
+                  {/* The minimap states progress on wide screens; phones read it here. */}
+                  <span className="min-[1100px]:hidden block">
+                    <span className="md:hidden sr-only">{" · "}</span>
+                    <T params={{ done: studiedCount, total: lesson.sections.length }}>{"{done}/{total} studied"}</T>
+                  </span>
+                </p>
+                {lastSlide && hasNextLesson ? (
+                  <Button asChild className={readerPagerEndClass}>
+                    <Link href={nextLessonHref}>
+                      <T>Next lesson</T>
+                      <span className="max-md:hidden"><Icon name="next" /></span>
+                    </Link>
+                  </Button>
+                ) : lastSlide ? (
+                  <Button asChild variant="secondary" className={readerPagerEndClass}>
+                    <Link href="/lessons">
+                      <T>Back to lessons</T>
+                    </Link>
+                  </Button>
+                ) : (
+                  <Button type="button" className="flex-none" onClick={() => turnToSlide(slides[currentSlideIndex + 1])}>
+                    <T>Next</T>
                     <Icon name="next" />
-                  </Link>
-                </Button>
-              ) : lastSlide ? (
-                <Button asChild variant="secondary" className="flex-none">
-                  <Link href="/lessons">
-                    <T>Back to lessons</T>
-                  </Link>
-                </Button>
-              ) : (
-                <Button type="button" className="flex-none" onClick={() => turnToSlide(slides[currentSlideIndex + 1])}>
-                  <T>Next</T>
-                  <Icon name="next" />
-                </Button>
-              )}
+                  </Button>
+                )}
+              </div>
             </nav>
           ) : null}
         </article>

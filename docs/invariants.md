@@ -224,6 +224,7 @@ automatic check exists.
 | 2026-12-30 | Pair lanterns and Sentence scramble showed the question card twice after a redraw (two siblings shared one React key) | C: `mobile-fit`, "one question card that holds all its text" |
 | 2026-12-30 | A quiz question spilled out of its card on phones | C: `mobile-fit`, "one question card that holds all its text" |
 | 2026-12-30 | Pinyin in Pair lanterns had 1.7:1 contrast | C: `mobile-fit`, "print pinyin that can be read" |
+| 2026-12-30 | The lesson pager moved up and down with the length of the slide | C: `mobile-fit`, "the lesson pager stays in one place" |
 
 ## Adding to this
 

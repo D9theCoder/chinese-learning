@@ -94,3 +94,37 @@ test("a lesson text starts in the top third of a phone after the first slide", a
   const heading = await page.locator(".lesson-section:visible h2").first().boundingBox();
   expect(heading!.y).toBeLessThan(844 / 3 - 60);
 });
+
+for (const [width, height] of [[320, 640], [390, 844], [820, 1000], [1000, 1200], [1440, 1300]]) {
+  test(`the lesson pager stays in one place on every slide at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await page.goto("/lessons/1");
+    const pager = page.getByRole("navigation", { name: "Slide navigation" });
+    const next = pager.getByRole("button", { name: "Next", exact: true });
+    const total = Number(/of (\d+)/.exec((await pager.textContent()) ?? "")![1]);
+    const floor = await page.evaluate(() => {
+      const nav = document.querySelector(".bottom-nav")!;
+      return nav.checkVisibility() ? nav.getBoundingClientRect().top : innerHeight;
+    });
+    await expect.poll(() => bottom(pager)).toBeCloseTo(floor, 0);
+    const place = await next.boundingBox();
+    const dock = await pager.boundingBox();
+    for (let slide = 2; slide < total; slide += 1) {
+      await next.click();
+      await expect(pager).toContainText(`Slide ${slide} of ${total}`);
+      expect(await next.boundingBox()).toEqual(place);
+    }
+    await next.click();
+    await expect(pager).toContainText(`Slide ${total} of ${total}`);
+    expect(await pager.boundingBox()).toEqual(dock);
+    await page.evaluate(() => scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" }));
+    const end = await bottom(page.locator(".reader .lesson-section:visible"));
+    expect(end).toBeLessThanOrEqual((await pager.boundingBox())!.y);
+    const map = page.getByRole("button", { name: "Open section map" });
+    if (await map.isVisible()) {
+      const button = (await map.boundingBox())!;
+      expect(button.y).toBeGreaterThanOrEqual(dock!.y);
+      expect(button.x).toBeGreaterThanOrEqual(place!.x + place!.width);
+    }
+  });
+}

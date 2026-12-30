@@ -282,11 +282,9 @@
   overflow: hidden;
 }
 /* The lesson pager is a dock on the study ground; its progress is the dock's top rule. */
-/* On phones the text's paper reaches the screen edges, so the dock must cover them too. */
-@media (max-width: 759px) {
-  .reader-pager { box-shadow: -14px 0 var(--background), 14px 0 var(--background); }
-}
 .reader-pager [data-slot="progress"] {
+  position: absolute;
+  inset: 0 0 auto;
   height: 2px;
   border-radius: 0;
   background: var(--border);

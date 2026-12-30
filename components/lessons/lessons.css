@@ -395,3 +395,43 @@ html.reader-smooth-scroll {
     padding: 14px;
   }
 }
+
+/* ---- Reader: the pager is fixed to the bottom ------------------------------
+   Its place never depends on how long the slide is, so Next stays under the
+   pointer. The fallbacks match the measured heights, for the first paint. */
+.reader-pager {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: var(--chrome-nav, 77px);
+  z-index: 10;
+  padding: 12px 22px;
+  background: var(--background);
+}
+html:has(.reader-pager) { scroll-padding-bottom: calc(var(--chrome-nav, 77px) + var(--reader-dock, 70px) + 12px); }
+.main-content:has(.reader-pager) { padding-bottom: calc(var(--chrome-nav, 77px) + var(--reader-dock, 70px) + 16px); }
+:root:has(.reader-pager) [data-slot="result-band"] { bottom: calc(var(--chrome-nav, 77px) + var(--reader-dock, 70px)); }
+.main-content:not([data-world-screen]):has(.reader-pager):has([data-slot="result-band"]) {
+  padding-bottom: calc(var(--chrome-nav, 77px) + var(--reader-dock, 70px) + 11rem);
+}
+@media (max-width: 420px) {
+  .reader-pager { padding-inline: 18px; }
+}
+@media (min-width: 760px) {
+  .reader-pager {
+    left: var(--rail-width);
+    bottom: 0;
+    padding: 12px 36px calc(env(safe-area-inset-bottom) + 12px);
+  }
+}
+@media (min-width: 1040px) {
+  :root[data-tutor-docked] .reader-pager { right: 400px; }
+}
+/* The section map keeps its own column: 248px, the 28px gap, the page's 36px edge. */
+@media (min-width: 1100px) {
+  .reader-pager { right: 312px; padding-right: 0; }
+  :root[data-tutor-docked] .reader-pager { right: 712px; }
+}
+@media print {
+  .reader-pager { position: static; }
+}

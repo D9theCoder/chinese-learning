@@ -27,7 +27,7 @@ const lessonMapPreviewClass =
   "min-h-14 mt-3.5 mb-2.5 mx-0 rounded-(--radius) border border-border bg-background/60 p-2.5 text-(length:--type-label) leading-[1.5]";
 
 const lessonMapToggleClass =
-  "fixed right-[max(18px,_env(safe-area-inset-right))] bottom-[calc(5.5rem_+_env(safe-area-inset-bottom))] z-[21] w-13 h-13 p-0 rounded-(--radius-control) data-[state=open]:bg-primary-hover md:bottom-6 min-[1100px]:hidden";
+  "fixed right-[max(18px,_env(safe-area-inset-right))] bottom-[calc(var(--chrome-nav,77px)_+_9px)] z-[21] w-13 h-13 p-0 rounded-(--radius-control) data-[state=open]:bg-primary-hover md:bottom-[calc(env(safe-area-inset-bottom)_+_9px)] min-[1100px]:hidden";
 
 export type MinimapSection = {
   id: string;
