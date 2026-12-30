@@ -2,9 +2,9 @@
 
 Private Next.js learning app built from
 [nextjs_chinese_learning_app_handoff.md](./docs/kanban/reference/nextjs_chinese_learning_app_handoff.md).
-The study interface is a practice copybook: indigo ink on ruled paper, Kai
-Hanzi with original printed pinyin, English controls, and step-by-step
-interactive study in Express Learn beside a paged textbook reader. See [implementation status](docs/kanban/reference/implementation-status.md)
+The study interface is a copybook the learner inks: characters are red while they
+are to trace and turn black as they are remembered. Lessons, Practice and Review
+share one plain paper look, and the Express World keeps its painted night look. See [implementation status](docs/kanban/reference/implementation-status.md)
 for completed work and remaining release checks.
 
 [PRODUCT.md](PRODUCT.md) records the confirmed product context.
@@ -210,9 +210,6 @@ browser and required host libraries first. See
 
 - `bun run assets:icons` regenerates `public/icons/icon.svg` and the 192/512 PNG
   icons with origin sidecars from the attributed character geometry.
-- `bun run assets:hub-glyphs` bakes the hub-tile brush and seal marks into
-  `components/ui/hub-glyphs.generated.ts`, caching the pinned OFL font sources
-  under `node_modules/.cache/hub-glyphs`.
 - `bun run quiz:context <lesson>` prints the chapter vocabulary, source
   sentences, allowed earlier words and characters, and answer spellings for quiz
   authoring.

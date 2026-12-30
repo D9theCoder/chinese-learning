@@ -20,8 +20,7 @@ html.reader-smooth-scroll {
   max-height: calc(100dvh - 48px);
   overflow-y: auto;
   padding: 16px;
-  border-radius: var(--radius);
-  background: var(--surface);
+  border: 1px solid var(--border);
 }
 }
 @media (min-width: 1040px) {
@@ -37,17 +36,145 @@ html.reader-smooth-scroll {
   }
 }
 
-/* Lesson catalog rows. `.zh` is styled by unlayered base.css, so utilities on it
-   lose; the row's compact Hanzi lives here instead. :where() keeps the
-   specificity of `.zh`, so the large-text preference still wins. */
-:where([data-lesson-row]) .zh {
-  margin: 0;
-  font-size: var(--type-chinese-compact);
-  color: var(--primary);
-  overflow-wrap: anywhere;
+/* ---- Covers: each lesson is one object ------------------------------------ */
+.lesson-cover { height: auto; overflow: visible; }
+.lesson-cover rect { rx: 2.5px; }
+.lesson-cover-figure,
+.ticket-figure { font-family: var(--font-ticket); font-weight: 900; font-variant-numeric: tabular-nums; }
+.lesson-cells { display: flex; gap: 2px; width: 100%; }
+.lesson-cells span { border-radius: 3px; flex: 1; height: 5px; background: var(--rule-guide); }
+.lesson-cells span[data-inked] { background: var(--foreground); }
+
+.lessons-hero { display: grid; gap: 4px 24px; margin-bottom: 28px; }
+.lessons-hero h1 { margin: 0; }
+.lessons-hero-facts { color: var(--muted-foreground); }
+.lessons-hero-facts p { margin: 0; }
+.lessons-hero-facts ul { display: flex; flex-wrap: wrap; gap: 2px 20px; margin: 4px 0 0; padding: 0; list-style: none; font-size: var(--type-label); }
+.lessons-continue {
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-top: 14px;
+  padding: 14px 20px;
+  background: var(--band);
+  color: var(--band-foreground);
+  text-decoration: none;
 }
-@media (hover: hover) {
-  :where([data-lesson-row]):hover .zh { color: var(--writing-ink); }
+.lessons-continue:hover { background: var(--band-hover); }
+.lessons-continue .lesson-cover { width: 96px; flex: none; }
+.lessons-continue > span { display: grid; min-width: 0; }
+.lessons-continue strong { font-size: var(--type-section); }
+.lessons-continue [lang="zh-Hans"] { font-size: var(--type-chinese); line-height: 1.35; }
+
+.lesson-level { margin: 28px 0 36px; }
+.lesson-shelf { display: grid; grid-template-columns: minmax(0, 1fr); }
+.lesson-card {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  gap: 4px 16px;
+  align-items: start;
+  width: 100%;
+  padding: 14px 40px 14px 0;
+}
+.lesson-card-text { display: grid; line-height: 1.4; }
+.lesson-card-title { display: flex; gap: 8px; align-items: baseline; font-size: var(--type-chinese); line-height: 1.3; }
+.lesson-card-number { flex: none; font-size: var(--type-section); font-weight: 700; }
+.lesson-card-meaning { color: var(--muted-foreground); font-size: var(--type-label); }
+.lesson-card-state {
+  grid-column: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+  margin-top: 4px;
+  font-size: var(--type-label);
+}
+.lesson-card-seal { display: inline-flex; align-items: center; gap: 6px; }
+@media (min-width: 760px) {
+  .lesson-shelf { grid-template-columns: repeat(auto-fill, minmax(min(100%, 208px), 1fr)); gap: 14px; }
+  .lesson-card { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr auto; height: 100%; padding: 22px 18px 16px; }
+  .lesson-card .lesson-cover { width: 150px; margin: 0 auto 12px; }
+  .lesson-card-state { grid-column: 1; }
+}
+@media (min-width: 1040px) {
+  .lessons-hero { grid-template-columns: minmax(0, 1fr) auto; align-items: end; }
+  .lessons-hero-facts { grid-column: 1; }
+  .lessons-continue { grid-column: 2; grid-row: 1 / span 2; margin: 0; min-width: 340px; }
+}
+
+/* ---- Reader: the text on its own printed paper ---------------------------
+   Six papers serve every lesson (lib/lessons/props.ts). The ground is the
+   setting; the words are always plain ink on plain paper. */
+.reader-cover { width: 76px; flex: none; }
+/* Black parts of an object need an edge on night paper. */
+:root[data-theme="dark"] .lesson-cover [data-solid] { stroke: var(--foreground); stroke-width: 2; }
+.lesson-ground {
+  border-radius: var(--radius);
+  margin: 4px -14px 0;
+  padding: 14px;
+  background: var(--ground);
+}
+.lesson-paper {
+  border-radius: var(--radius-inner);
+  max-width: 680px;
+  margin-inline: auto;
+  padding: 16px 8px;
+  background: var(--surface);
+}
+/* Checked cloth under a till receipt, cut along its dashes. */
+.lesson-ground[data-paper="receipt"] {
+  background:
+    linear-gradient(90deg, color-mix(in srgb, var(--ground-line) 45%, transparent) 50%, transparent 0) 0 0 / 28px 28px,
+    linear-gradient(color-mix(in srgb, var(--ground-line) 45%, transparent) 50%, transparent 0) 0 0 / 28px 28px,
+    var(--surface);
+}
+.lesson-ground[data-paper="receipt"] .lesson-paper { border-block: 2px dashed var(--ground-line); }
+/* A ticket: half-round bites at each side. */
+.lesson-ground[data-paper="ticket"] .lesson-paper {
+  padding-inline: 18px;
+  mask:
+    radial-gradient(circle at 0 50%, transparent 6px, #000 6.5px) 0 0 / 51% 26px repeat-y,
+    radial-gradient(circle at 100% 50%, transparent 6px, #000 6.5px) 100% 0 / 51% 26px repeat-y;
+}
+/* A menu card with its printed inner line. */
+.lesson-ground[data-paper="menu"] .lesson-paper { outline: 1px solid var(--prop-red); outline-offset: -6px; padding: 20px 14px; }
+/* A day torn from the calendar: red head, two rings. */
+.lesson-ground[data-paper="calendar"] .lesson-paper {
+  padding-top: 34px;
+  background:
+    radial-gradient(circle, var(--surface) 4px, transparent 4.5px) calc(50% - 60px) 0 / 18px 18px no-repeat,
+    radial-gradient(circle, var(--surface) 4px, transparent 4.5px) calc(50% + 60px) 0 / 18px 18px no-repeat,
+    linear-gradient(var(--prop-red) 0 0) 0 0 / 100% 18px no-repeat,
+    var(--surface);
+}
+/* Letter paper: red ruling inside an airmail edge. */
+.lesson-ground[data-paper="letter"] {
+  padding: 8px;
+  background: repeating-linear-gradient(-45deg, var(--ground-line) 0 12px, var(--surface) 12px 24px, var(--border) 24px 36px, var(--surface) 36px 48px);
+}
+.lesson-ground[data-paper="letter"] .lesson-paper { max-width: none; }
+.lesson-ground[data-paper="letter"] .dialogue-line { border-bottom: 1px solid var(--rule-guide); }
+/* A painted street sign. */
+.lesson-ground[data-paper="sign"] { background: var(--ground-yellow); }
+.lesson-ground[data-paper="sign"] .lesson-paper { border: 3px solid var(--prop-red); }
+
+.reader .dialogue-line { padding: 10px 12px; }
+.reader .dialogue-line .dialogue-speaker { font-size: var(--type-label); font-weight: 700; line-height: 1.7; }
+.ink-word { text-decoration: underline dotted currentColor 2px; text-underline-offset: 6px; }
+.ink-word[data-ink="1"], .ink-word[data-ink="2"] { text-decoration: none; }
+/* The note explains red words, so it goes when the text has none left. */
+.lesson-ground:not(:has([data-ink="0"], [data-ink="1"], [data-ink="2"])) + .ink-note { display: none; }
+.ink-note { margin: 12px 0 0; font-size: var(--type-label); color: var(--muted-foreground); }
+.receipt-total { margin: 14px 12px 4px; border-top: 2px dashed var(--muted-foreground); }
+.receipt-total p { display: flex; align-items: baseline; gap: 10px; margin: 8px 0 0; max-width: none; font-variant-numeric: tabular-nums; }
+.receipt-total [lang="zh-Hans"] { font-size: var(--type-title); }
+.receipt-total .ticket-figure { margin-left: auto; font-size: var(--type-chinese); }
+.receipt-total .receipt-sum { margin-top: 12px; padding-top: 10px; border-top: 2px dashed var(--muted-foreground); }
+.receipt-total .receipt-sum .ticket-figure { font-size: 2.75rem; line-height: 1; }
+@media (min-width: 760px) {
+  .lesson-ground { margin-inline: 0; padding: 34px 28px; }
+  .lesson-paper { padding: 26px 22px; }
 }
 
 /* Reader View menu: layout and display switches behind one button. */

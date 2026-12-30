@@ -18,7 +18,7 @@ test("B4: at 200% text the tab bar keeps one row and the header title clears its
   const boxes = await page.evaluate(() => {
     const rect = (selector: string) => document.querySelector(selector)?.getBoundingClientRect();
     return {
-      wordmark: rect("header .brand-wordmark"),
+      wordmark: rect("header .brand"),
       search: rect("header .header-search-link"),
       scrollWidth: document.documentElement.scrollWidth,
     };
@@ -27,7 +27,7 @@ test("B4: at 200% text the tab bar keeps one row and the header title clears its
   expect(boxes.scrollWidth).toBeLessThanOrEqual(390);
 });
 
-test("B2: the vocabulary sheet fits a short phone without scrolling and has 16px top corners", async ({ page }) => {
+test("B2: the vocabulary sheet fits a short phone without scrolling and has soft corners", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 667 });
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/vocabulary?q=工作&kind=vocabulary&language=hanzi");

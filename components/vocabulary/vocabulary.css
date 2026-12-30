@@ -93,14 +93,9 @@
   gap: 8px;
   padding: 16px 20px;
   border: 1px solid var(--control-border);
-  border-bottom: 3px solid var(--control-edge);
+  border-bottom: var(--key-edge) solid var(--control-edge);
   border-radius: var(--radius);
   background-color: var(--card-surface);
-  background-image:
-    radial-gradient(100% 100% at 100% 100%, var(--area-lessons-tint) 0%, transparent 72%);
-  background-position: right bottom;
-  background-size: 112px 84px;
-  background-repeat: no-repeat;
   transition:
     background-color var(--motion-feedback) var(--motion-ease-out),
     border-color var(--motion-feedback) var(--motion-ease-out);

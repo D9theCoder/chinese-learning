@@ -94,11 +94,15 @@ Refuted and left as they are:
 | A translation never changes Chinese or pinyin | Proved (all lessons) |
 | Search on the device gives the same results as the server, in the same order | Tested, random searches in both languages |
 | Paging mounts only opened slides, shows one, and keeps what was typed | Tested |
+| Home's copybook prints every taught character once, in the lesson that teaches it first | Proved (all books) |
+| Every lesson has an object, and the words on it come from that lesson | Proved (all lessons) |
+| Colouring the words of a text keeps the printed line exactly | Tested, random lines |
 
 ### Learner records and time
 
 | Invariant | Check |
 | --- | --- |
+| A word's ink follows how long its memory lasts; a due word fades one step and never returns to red | Tested |
 | A finished attempt is never rewritten, and the last text typed is kept while storage works | Tested, with slow storage |
 | Import does exactly what its preview says, twice is the same as once, and a bad file changes nothing | Tested |
 | Streaks and forecasts count calendar days | Proved (all days of 2026 in 7 time zones) |

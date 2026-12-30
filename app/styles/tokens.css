@@ -84,17 +84,6 @@
   --radius-cell: 0px;
   --color-rule: var(--rule);
   --color-rule-guide: var(--rule-guide);
-  --color-area-lessons: var(--area-lessons);
-  --color-area-lessons-edge: var(--area-lessons-edge);
-  --color-area-lessons-tint: var(--area-lessons-tint);
-  --color-area-review: var(--area-review);
-  --color-area-review-tint: var(--area-review-tint);
-  --color-area-quiz: var(--area-quiz);
-  --color-area-quiz-tint: var(--area-quiz-tint);
-  --color-area-writing: var(--area-writing);
-  --color-area-writing-tint: var(--area-writing-tint);
-  --color-area-saved: var(--area-saved);
-  --color-area-saved-tint: var(--area-saved-tint);
   --font-hanzi: var(--font-hanzi-stack);
   /* The app's responsive steps: `xs:` 420px, `md:` 760px, `lg:` 1040px. */
   --breakpoint-xs: 420px;

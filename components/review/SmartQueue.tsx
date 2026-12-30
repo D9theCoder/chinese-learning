@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import { SparklesIcon, UndoIcon } from "@/components/icons";
+import { UndoIcon } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { StudyAlert } from "@/components/ui/study-alert";
 import { withdrawUnrated } from "@/lib/review/fsrs";
@@ -82,7 +82,6 @@ export function SmartQueue({ onChange, hideIntro = false }: { onChange: () => vo
         </StudyAlert>
       ) : null}
       <p className="m-0 flex flex-wrap items-center gap-x-2 text-(length:--type-label) text-muted-foreground">
-        <SparklesIcon aria-hidden="true" className="size-4 shrink-0" />
         {enabled
           ? hideIntro
             ? t("Auto-add from study")

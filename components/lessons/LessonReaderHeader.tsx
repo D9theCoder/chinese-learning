@@ -1,6 +1,5 @@
 "use client";
 
-import { HanziCells } from "@/components/ui/hanzi-cells";
 import Link from "next/link";
 import type { LessonCorpus } from "@/lib/corpus/lesson.generated";
 import type { ReaderLayout } from "@/lib/storage/preferences";
@@ -14,6 +13,7 @@ import { PinyinText } from "@/components/ui/pinyin-text";
 import { SoundButton } from "@/components/pronunciation/Pronunciation";
 import { useT } from "@/lib/i18n/LanguageProvider";
 import { T } from "@/components/ui/T";
+import { LessonCover } from "./LessonCover";
 import { LessonViewControls } from "./LessonViewControls";
 import { lessonLabel } from "@/lib/lessons/books";
 
@@ -68,7 +68,7 @@ function ReaderViewMenu({
   );
 }
 
-/** One header row: back, the title in practice cells with its sound, pinyin
+/** One header row: back, the lesson's object, its title with its sound, pinyin
  * and English, and the View menu. The lesson number and partial-extraction
  * mark sit in one small line under the title. */
 export function LessonReaderHeader({
@@ -99,10 +99,11 @@ export function LessonReaderHeader({
             <Icon name="back" />
           </Link>
         </Button>
+        <LessonCover lessonId={lesson.id} className="reader-cover" />
         <div className="min-w-0 flex-1 grid gap-0.5 reader-title-group">
           <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 min-w-0 pronunciation-heading">
-            <h1 className="text-(length:--type-lesson-title) font-[450] m-0">
-              <HanziCells text={lesson.title.zh} />
+            <h1 className="text-(length:--type-lesson-title) font-normal m-0" lang="zh-Hans">
+              {lesson.title.zh}
             </h1>
             {lesson.title.zh ? <SoundButton id={`lesson-title:${lesson.id}`} hanzi={lesson.title.zh} /> : null}
             {lesson.title.pinyin || lesson.title.en ? (

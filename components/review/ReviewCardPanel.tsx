@@ -16,20 +16,29 @@ import { writingHref } from "@/lib/navigation/return-context";
 import { useT } from "@/lib/i18n/LanguageProvider";
 import type { ReviewCard } from "@/lib/storage/db.client";
 import { cn } from "cn";
+import { inkOf, type InkStep } from "@/lib/review/ink";
 
 const ratingGuideClass =
-  "grid gap-1 mt-0 mb-3.5 mx-0 p-0 list-none text-(length:--type-label) text-muted-foreground";
+  "grid gap-1 mt-4 mb-0 mx-0 p-0 list-none text-(length:--type-label) text-muted-foreground md:sr-only";
 
 const reviewAnswerClass =
   "[transform-origin:top_center] [animation:review-unfold_var(--motion-reveal)_var(--motion-ease-out)]";
 
 const WritingRecall = dynamic(() => import("./WritingRecall"));
 const ratings = [
-  { rating: Rating.Again, label: "Again", recall: "I could not recall it." },
-  { rating: Rating.Hard, label: "Hard", recall: "I recalled it, but only with effort." },
-  { rating: Rating.Good, label: "Good", recall: "I recalled it correctly." },
-  { rating: Rating.Easy, label: "Easy", recall: "I recalled it immediately." },
-] as const;
+  { rating: Rating.Again, label: "Again", ink: 0, recall: "I could not recall it." },
+  { rating: Rating.Hard, label: "Hard", ink: 1, recall: "I recalled it, but only with effort." },
+  { rating: Rating.Good, label: "Good", ink: 2, recall: "I recalled it correctly." },
+  { rating: Rating.Easy, label: "Easy", ink: 3, recall: "I recalled it immediately." },
+] as const satisfies readonly { rating: Rating; label: string; recall: string; ink: InkStep }[];
+
+const DAY = 86_400_000;
+
+/** What stands on the rating buttons: a short word whole, a longer one by its first character. */
+function ratingGlyph(front: string) {
+  const characters = Array.from(front);
+  return characters.length <= 2 ? front : characters[0];
+}
 
 export function ReviewCardPanel({
   card,
@@ -61,6 +70,8 @@ export function ReviewCardPanel({
   const back = card.back.split("\n");
   const recall = card.kind === "writing" && writingMode === "recall";
   const [opened] = useState(() => Date.now());
+  const ink = inkOf(card, opened).step;
+  const lastReview = card.card.last_review ? Math.floor((opened - new Date(card.card.last_review).getTime()) / DAY) : null;
   let intervals: ReturnType<typeof intervalPreview> | null = null;
   try {
     intervals = intervalPreview(card, opened);
@@ -92,7 +103,7 @@ export function ReviewCardPanel({
   }, [busy, choices, onRate, recall, revealed]);
   return (
     <Card
-      className="block gap-0 px-6 mb-6.5 review-card"
+      className="review-card"
       data-state={revealed ? "revealed" : "front"}
     >
       <SessionHeading>
@@ -108,15 +119,15 @@ export function ReviewCardPanel({
         <WritingRecall card={card} revealed={revealed} onReveal={() => setRevealed(true)} />
       ) : (
         <>
-          <div className="relative my-7 flex items-center justify-center gap-3">
-            <div className="text-(length:--type-review) text-center font-[450] review-front" lang="zh-Hans">
+          <div className="review-sheet trace-sheet">
+            <div className="review-front" lang="zh-Hans" data-ink={ink} data-long={Array.from(card.front).length > 4 ? "" : undefined}>
               {card.front}
             </div>
             <SoundButton id={`review:${card.id}`} hanzi={card.front} />
           </div>
           {revealed ? (
             <div className={reviewAnswerClass}>
-              <div className="text-center whitespace-pre-wrap min-h-17.5">
+              <div className="review-answer">
                 {!isGrammarCard(card) && back.length > 1 ? (
                   <>
                     <div className="pinyin">
@@ -127,6 +138,13 @@ export function ReviewCardPanel({
                 ) : (
                   card.back || t("No additional source text is supplied.")
                 )}
+                {lastReview !== null && lastReview >= 0 ? (
+                  <p className="small muted">
+                    {lastReview === 0
+                      ? t("Last reviewed today.")
+                      : t(lastReview === 1 ? "Last reviewed {count} day ago." : "Last reviewed {count} days ago.", { count: lastReview })}
+                  </p>
+                ) : null}
               </div>
               {card.kind === "writing" ? (
                 <Button asChild variant="secondary" className="w-full button-block">
@@ -138,7 +156,7 @@ export function ReviewCardPanel({
             </div>
           ) : choices ? (
             <div className="grid gap-2.5" role="group" aria-label={t("Which meaning is it?")}>
-              <p className="m-0 text-center text-(length:--type-label) text-muted-foreground">
+              <p className="m-0 mx-auto text-center text-(length:--type-label) text-muted-foreground">
                 <T>Which meaning is it?</T>
               </p>
               {choices.options.map((option, index) => (
@@ -179,15 +197,8 @@ export function ReviewCardPanel({
       ) : null}
       {revealed ? (
         <>
-          <ul className={cn(ratingGuideClass, "rating-guide")} id="rating-guide">
-            {ratings.map((item) => (
-              <li key={item.rating}>
-                <strong><T>{item.label}</T>:</strong> <T>{item.recall}</T>
-              </li>
-            ))}
-          </ul>
           <div
-            className="grid [grid-template-columns:1fr_1fr] gap-2.5 rating-buttons"
+            className="rating-buttons"
             role="group"
             aria-label={t("How well did you recall it?")}
             aria-describedby="rating-guide"
@@ -200,18 +211,27 @@ export function ReviewCardPanel({
                 data-rating={item.label.toLowerCase()}
                 aria-label={t(item.label)}
                 aria-keyshortcuts={String(index + 1)}
-                className="flex-col! gap-0!"
+
                 onClick={() => void onRate(item.rating)}
               >
-                <span><T>{item.label}</T></span>
+                <span className="rating-glyph" lang="zh-Hans" data-ink={item.ink} aria-hidden="true">{ratingGlyph(card.front)}</span>
+                <span className="rating-name"><T>{item.label}</T></span>
+                <span className="rating-recall" aria-hidden="true"><T>{item.recall}</T></span>
                 {intervals ? (
-                  <span aria-hidden="true" className="text-(length:--type-micro) font-normal tabular-nums opacity-80">
+                  <span aria-hidden="true" className="rating-interval">
                     {intervals[item.rating]}
                   </span>
                 ) : null}
               </Button>
             ))}
           </div>
+          <ul className={cn(ratingGuideClass, "rating-guide")} id="rating-guide">
+            {ratings.map((item) => (
+              <li key={item.rating}>
+                <strong><T>{item.label}</T>:</strong> <T>{item.recall}</T>
+              </li>
+            ))}
+          </ul>
         </>
       ) : null}
       <p className="small muted mt-5">

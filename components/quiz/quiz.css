@@ -1,22 +1,26 @@
-/* Quiz: the setup page keeps the study surfaces; play happens on a deep-teal
-   night stage lit by paper lanterns. Colors extend the existing teal, mint,
-   and tone-red family; motion respects the global reduced-motion block. */
+/* Quiz: the setup page keeps the study surfaces; play happens on an ink stage
+   lit by paper lanterns. Motion respects the global reduced-motion block. */
 
-/* Dark theme: paper becomes a lifted teal card on the night stage (1.5:1 against
-   --night, DESIGN.md "Dark quiz paper"; a static panel, so no border and no 3px
-   edge); feedback keeps its cinnabar and mint meaning at dark-ground contrast.
-   Supporting text on the paper uses the on-night muted ink (4.9:1 on it; the
-   usual dark muted ink measures 4.2:1 there). */
+/* Dark theme: paper becomes a lifted sheet on the ink stage, and feedback keeps
+   its plum and green meaning at dark-ground contrast. */
 :root[data-theme="dark"] :is(.quiz-setup, .quiz-stage) {
-  --quiz-paper: #28464b;
-  --quiz-paper-hover: #2e5056;
+  --quiz-paper: #4a3f38;
+  --quiz-paper-hover: #574a42;
   --muted-foreground: var(--on-night-muted);
   --quiz-edge: var(--night-deep);
-  --quiz-correct-border: #5fae92;
-  --quiz-wrong-bg: #3b1e21;
-  --quiz-wrong-text: #f6a9ac;
-  --quiz-missed-hover: #4a2528;
-  --quiz-knew-hover: #255a4e;
+  --quiz-correct-border: #5aa877;
+  --quiz-wrong-bg: #381426;
+  --quiz-wrong-text: #ffb3d3;
+  --quiz-missed-hover: #4c1c34;
+  --quiz-knew-hover: #1d4229;
+}
+
+/* Setup on light paper: the little stages are warm brown, not black. */
+:root:not([data-theme="dark"]) .quiz-setup { --quiz-night: #54463c; }
+:root:not([data-theme="dark"]) .quiz-mode[data-slot="button"][aria-pressed="true"] {
+  --night: var(--band);
+  --night-deep: #54463c;
+  --gold: var(--gold-deep);
 }
 
 /* ---------- Setup: games on the left, the loadout on the right ---------- */
@@ -45,8 +49,6 @@
   --btn-pb: 8px;
   --btn-px: 8px;
   --card-surface: var(--surface);
-  --card-accent: var(--area-quiz);
-  --card-accent-tint: var(--area-quiz-tint);
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto auto auto;
@@ -58,15 +60,10 @@
   height: 100%;
   padding: var(--btn-pt) var(--btn-px) var(--btn-pb);
   border: 1px solid var(--control-border);
-  border-bottom: 3px solid var(--control-edge);
+  border-bottom: var(--key-edge) solid var(--control-edge);
   border-radius: var(--radius);
   box-shadow: none;
   background-color: var(--card-surface);
-  background-image:
-    radial-gradient(100% 100% at 100% 100%, var(--card-accent-tint) 0%, transparent 72%);
-  background-position: right bottom;
-  background-size: 112px 84px;
-  background-repeat: no-repeat;
   color: var(--foreground);
   text-align: left;
   white-space: normal;
@@ -77,15 +74,13 @@
 }
 .quiz-modes .quiz-mode[data-slot="button"][aria-pressed="true"] {
   --card-surface: var(--night);
-  --card-accent: var(--gold);
-  --card-accent-tint: rgb(255 210 122 / 0.12);
   border-color: var(--night-deep);
   border-bottom-color: var(--night-deep);
   background-color: var(--card-surface);
 }
 :root[data-theme="dark"] .quiz-modes .quiz-mode[data-slot="button"][aria-pressed="true"] {
-  border-color: rgb(255 255 255 / 0.2);
-  border-bottom-color: var(--night-deep);
+  border-color: var(--foreground);
+  outline: 1px solid var(--foreground);
 }
 .quiz-mode-window {
   display: block;
@@ -96,7 +91,6 @@
   background: var(--quiz-night);
   overflow: hidden;
 }
-.quiz-modes .quiz-mode[aria-pressed="true"] .quiz-mode-window { background: var(--night-deep); }
 .quiz-mode-name { padding: 0 4px; font-size: var(--type-label); font-weight: 650; line-height: 1.3; color: var(--primary); }
 .quiz-modes .quiz-mode[aria-pressed="true"] .quiz-mode-name { color: var(--on-night); }
 .quiz-mode-meta { padding: 0 4px; font-size: var(--type-micro); font-weight: 600; color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
@@ -127,8 +121,7 @@
   padding: 0 10px;
   border: 0;
   border-radius: var(--radius-inner);
-  background: rgb(255 255 255 / 0.08);
-  box-shadow: inset 0 -2px 0 var(--night-deep);
+  background: color-mix(in srgb, var(--on-night) 7%, transparent);
   color: var(--on-night);
   font-size: var(--type-label);
   font-weight: 600;
@@ -138,13 +131,13 @@
 }
 /* A 44px hit area around the 40px chip; the visual height is unchanged. */
 .quiz-chip[data-slot="button"]::after { content: ""; position: absolute; inset: -2px 0; }
-.quiz-chip[data-slot="button"]:hover { background: rgb(255 255 255 / 0.16); }
-.quiz-chip[data-slot="button"][aria-pressed="true"] { background: var(--surface); color: var(--primary); box-shadow: inset 0 -2px 0 var(--control-edge); }
+.quiz-chip[data-slot="button"]:hover { background: color-mix(in srgb, var(--on-night) 14%, transparent); }
+.quiz-chip[data-slot="button"][aria-pressed="true"] { background: var(--primary); color: var(--primary-foreground); }
 /* Dark: a surface chip is darker than the idle chip, so the selected chip lifts
    toward primary like the segmented thumb (1.7:1 on the idle chip) with a light edge. */
 :root[data-theme="dark"] .quiz-chip[data-slot="button"][aria-pressed="true"] {
   background: color-mix(in srgb, var(--surface) 70%, var(--primary));
-  box-shadow: inset 0 -2px 0 var(--primary-edge);
+  color: var(--primary);
 }
 .quiz-status { margin: 0 0 10px; color: var(--on-night-muted); }
 .quiz-start .quiz-start-button[data-slot="button"] { min-height: 48px; font-size: var(--type-subheading); }
@@ -174,7 +167,7 @@
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
-.quiz-start-bar [data-slot="button"] { flex: none; color: var(--night-deep); }
+.quiz-start-bar [data-slot="button"] { flex: none; color: #1c1814; }
 @media (max-width: 759px) {
   .quiz-loadout .quiz-start-button { display: none; }
   .quiz-setup { padding-bottom: 72px; }
@@ -202,23 +195,16 @@
   --btn-pt: 10px;
   --btn-pb: 10px;
   --card-surface: var(--surface);
-  --card-accent: var(--area-quiz);
-  --card-accent-tint: var(--area-quiz-tint);
   display: flex;
   align-items: center;
   gap: 10px;
   min-width: 220px;
   padding: var(--btn-pt) 14px var(--btn-pb) 10px;
   border: 1px solid var(--control-border);
-  border-bottom: 3px solid var(--control-edge);
+  border-bottom: var(--key-edge) solid var(--control-edge);
   border-radius: var(--radius);
   box-shadow: none;
   background-color: var(--card-surface);
-  background-image:
-    radial-gradient(100% 100% at 100% 100%, var(--card-accent-tint) 0%, transparent 72%);
-  background-position: right bottom;
-  background-size: 112px 84px;
-  background-repeat: no-repeat;
   color: var(--foreground);
   text-align: left;
   cursor: pointer;
@@ -233,7 +219,7 @@
 @media (prefers-reduced-motion: no-preference) {
   .quiz-shelf .quiz-ticket[data-slot="button"]:not(:disabled):active {
     border-bottom-width: 1px;
-    padding-top: calc(var(--btn-pt) + 2px);
+    padding-top: calc(var(--btn-pt) + var(--key-edge) - 1px);
   }
 }
 .quiz-ticket-art { flex: none; width: 64px; border-radius: var(--radius-inner); background: var(--quiz-night); overflow: hidden; }
@@ -593,8 +579,8 @@
 
 .quiz-lantern[data-lit="false"] .lantern-paper { fill: var(--quiz-lantern-unlit); }
 .quiz-lantern[data-lit="false"] .lantern-cap,
-.quiz-lantern[data-lit="false"] .lantern-tassel { fill: #6f8584; stroke: #6f8584; }
-.quiz-lantern[data-lit="false"] .lantern-rib { stroke: #2b4446; }
+.quiz-lantern[data-lit="false"] .lantern-tassel { fill: #857a72; stroke: #857a72; }
+.quiz-lantern[data-lit="false"] .lantern-rib { stroke: #4d423b; }
 .quiz-lantern[data-lit="false"] .lantern-glow { opacity: 0; animation: lantern-snuff 600ms ease-out; }
 .quiz-lantern[data-lit="false"] .lantern-smoke { animation: lantern-smoke 1.6s ease-out 200ms; }
 .quiz-lantern[data-lit="true"] .lantern-glow { animation: lantern-relight 700ms ease-out, lantern-flicker 2.6s ease-in-out 700ms infinite; }
@@ -725,7 +711,7 @@
   .quiz-flash[data-flipped="true"] .quiz-flash-front { visibility: hidden; }
 }
 
-.quiz-stage .quiz-rate[data-slot="button"] { min-height: 52px; border: 0; border-bottom: 3px solid var(--control-edge); }
+.quiz-stage .quiz-rate[data-slot="button"] { min-height: 52px; border: 0; border-bottom: var(--key-edge) solid var(--control-edge); }
 .quiz-stage .quiz-rate[data-rate="missed"] { background: var(--quiz-wrong-bg); color: var(--quiz-wrong-text); border-bottom-color: var(--danger-edge); }
 .quiz-stage .quiz-rate[data-rate="knew"] { background: var(--accent); color: var(--primary); border-bottom-color: var(--accent-edge); }
 @media (prefers-reduced-motion: no-preference) {
@@ -743,7 +729,7 @@
   min-height: 58px;
   padding: 10px 14px 8px 10px;
   border: 1px solid var(--control-border);
-  border-bottom: 3px solid var(--quiz-edge, var(--control-edge));
+  border-bottom: var(--key-edge) solid var(--quiz-edge, var(--control-edge));
   border-radius: var(--radius-control);
   background: var(--quiz-paper);
   color: var(--foreground);
@@ -770,7 +756,7 @@
 .quiz-stage .quiz-match .quiz-choice[data-result="wrong"], .quiz-stage .quiz-scramble .quiz-choice[data-result="wrong"] { animation: card-shake 420ms ease-in-out; }
 .quiz-stage .quiz-choice[data-result="idle"] { opacity: 0.45 !important; }
 .quiz-stage .quiz-choice[data-result="correct"] { background: var(--accent); border-color: var(--quiz-correct-border); color: var(--primary); animation: choice-correct 480ms var(--quiz-ease-spring); }
-.quiz-stage .quiz-choice[data-result="correct"] .quiz-choice-key { background: var(--area-lessons-edge); color: #ffffff; }
+.quiz-stage .quiz-choice[data-result="correct"] .quiz-choice-key { background: var(--success-text); color: var(--success-background); }
 .quiz-stage .quiz-choice[data-result="wrong"] { background: var(--quiz-wrong-bg); border-color: var(--quiz-cinnabar); color: var(--quiz-wrong-text); }
 .quiz-stage .quiz-choice[data-result="wrong"] .quiz-choice-key { background: var(--quiz-cinnabar); color: #ffffff; }
 
@@ -862,9 +848,9 @@
 @keyframes finish-rise { from { transform: translateY(70px); opacity: 0.2; } to { transform: none; opacity: 1; } }
 
 .finish-lantern-out .lantern-paper { fill: var(--quiz-lantern-unlit); }
-.finish-lantern-out .lantern-rib { stroke: #2b4446; }
+.finish-lantern-out .lantern-rib { stroke: #4d423b; }
 .finish-lantern-out .lantern-cap,
-.finish-lantern-out .lantern-tassel { fill: #6f8584; stroke: #6f8584; }
+.finish-lantern-out .lantern-tassel { fill: #857a72; stroke: #857a72; }
 
 @keyframes finish-smoke {
   0% { stroke-dashoffset: 60; opacity: 0; }

@@ -6,16 +6,13 @@ const light = tokens(base, ":root {");
 const dark = { ...light, ...tokens(base, ':root[data-theme="dark"]:not([data-world])') };
 const world = { ...tokens(read("components/express/world/player/world-player.css"), ".world-player {") };
 
-// DESIGN.md "Dark pressable edges": a dark edge is lighter than its face, 1.5:1 or more.
+// A dark control's outline is lighter than its face, 1.5:1 or more. Solid buttons are flat and need none.
 const pairs: [string, string][] = [
   ["control-edge", "surface"],
   ["control-edge", "muted"],
   ["accent-edge", "accent"],
   ["danger-edge", "danger-background"],
   ["success-edge", "success-background"],
-  ["area-lessons-edge", "surface"],
-  ["primary-edge", "primary"],
-  ["action-edge", "action"],
 ];
 
 describe("A1: dark pressable edges", () => {
@@ -32,12 +29,9 @@ describe("A1: dark pressable edges", () => {
     expect(contrast(resolve(world[edge], world), resolve(world[face], world))).toBeGreaterThanOrEqual(1.5);
   });
 
-  it("keeps the light edges unchanged", () => {
-    expect(light["control-edge"]).toBe("#68635a");
-    expect(light["accent-edge"]).toBe("#3f8f6b");
-    expect(light["danger-edge"]).toBe("#c96a6e");
-    expect(light["success-edge"]).toBe("#3f8f6b");
-    expect(light["area-lessons-edge"]).toBe("#2a6148");
+  it("stands flat on paper and raised in the World", () => {
+    expect(light["key-edge"]).toBe("1px");
+    expect(read("app/styles/world-tokens.css")).toContain("--key-edge: 3px;");
   });
 
   it("gives dark secondary buttons the control border, not the faint border", () => {

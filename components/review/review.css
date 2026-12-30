@@ -1,24 +1,61 @@
 /* Styles owned by components/review. Imported right after base.css (see app/globals.css),
    before the shared primitives in ui.css, so the cascade matches the former base.css order. */
 
-/* Recall ratings keep equal shape and emphasis; each carries only a modest
-   text and border cue for the recalled rating. Good is not a primary CTA and
-   no rating is graded as correct. */
+/* ---- The card: one word on a marked sheet, in the ink it has now ---------- */
+.review-card[data-slot="card"] {
+  display: block;
+  padding: 0;
+  background: transparent;
+  margin-bottom: 28px;
+}
+.review-strip {
+  position: relative;
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  font-size: var(--type-title);
+  line-height: 1.5;
+}
+.review-strip span { border-radius: var(--radius-inner); flex: none; padding: 2px 6px; border: 2px solid transparent; }
+.review-strip span[data-open] { border-color: var(--rule); background: var(--surface); }
+.review-sheet {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 210px;
+  margin: 14px 0;
+  padding: 24px 52px;
+}
+.review-sheet > [data-slot="button"] { position: absolute; right: 8px; bottom: 8px; }
+.review-front { text-align: center; font-size: clamp(4.5rem, 24vw, 7.5rem); line-height: 1.15; overflow-wrap: anywhere; }
+.review-front[data-long] { font-size: clamp(2rem, 9vw, 3.5rem); }
+.review-answer { min-height: 70px; margin-bottom: 18px; text-align: center; white-space: pre-wrap; font-size: var(--type-section); }
+.review-answer .pinyin { font-size: var(--type-lesson-title); line-height: 1.35; }
+.review-answer p { margin: 4px auto 0; }
+
+/* Four answers, one word in four inks. The ink pictures the memory; the label
+   and the guide state it, and no answer looks more correct than another. */
+.rating-buttons { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
 .rating-buttons [data-slot="button"][data-rating] {
-  font-weight: 600;
+  --btn-px: 4px;
+  flex-direction: column;
+  gap: 0;
+  border-color: var(--border);
 }
-.rating-buttons [data-rating="again"] {
-  color: var(--error-text);
+.rating-buttons [data-slot="button"][data-rating]:hover { border-color: var(--foreground); }
+.rating-glyph { font-size: clamp(1.75rem, 9.5vw, 2.5rem); font-weight: 400; line-height: 1.25; white-space: nowrap; }
+.rating-recall { display: none; max-width: 20ch; font-size: var(--type-label); font-weight: 400; line-height: 1.35; white-space: normal; color: var(--muted-foreground); }
+@media (min-width: 760px) {
+  .rating-recall { display: block; }
+  .rating-buttons [data-slot="button"][data-rating] { --btn-px: 12px; justify-content: flex-start; padding-block: 12px; }
+  .rating-interval { margin-top: auto; padding-top: 6px; }
 }
-.rating-buttons [data-rating="hard"] {
-  color: var(--warning-text);
-}
-.rating-buttons [data-rating="good"] {
-  color: var(--primary);
-}
-.rating-buttons [data-rating="easy"] {
-  color: var(--success-text);
-}
+.rating-name { font-size: var(--type-body); font-weight: 700; }
+.rating-interval { font-size: var(--type-micro); font-weight: 400; font-variant-numeric: tabular-nums; color: var(--muted-foreground); }
 
 /* Deck: Review's housekeeping sheet (cards, add a chapter, flagged). A bottom
    sheet on phones; centred and wider from 760px so the card browser's filters
@@ -90,12 +127,4 @@
     grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 1fr));
     margin-top: 0;
   }
-}
-.night-panel [data-slot="button"].review-deck-button {
-  background: transparent;
-  color: var(--on-night);
-  border-color: color-mix(in oklab, var(--on-night-muted) 45%, transparent);
-}
-.night-panel [data-slot="button"].review-deck-button:hover {
-  background: color-mix(in oklab, var(--on-night) 10%, transparent);
 }

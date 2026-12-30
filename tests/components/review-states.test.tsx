@@ -50,7 +50,8 @@ describe("review states", () => {
   it("shows due cards, and after the last rating shows the resulting state", async () => {
     await db.reviewCards.add(reviewCard("due", NOW - 1_000));
     render(<ReviewPage />);
-    expect(await screen.findByText("学")).toBeTruthy();
+    expect(await screen.findByRole("button", { name: "Reveal source meaning" })).toBeTruthy();
+    expect(document.querySelector(".review-front")?.textContent).toBe("学");
     fireEvent.click(screen.getByRole("button", { name: "Reveal source meaning" }));
     fireEvent.click(screen.getByRole("button", { name: "Good" }));
     await waitFor(() => expect(screen.getByText("All caught up")).toBeTruthy());

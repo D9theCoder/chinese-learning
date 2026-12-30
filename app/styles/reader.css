@@ -29,9 +29,7 @@
 .reader .source-fields > div { margin: 8px 0; }
 .source-prose { max-width: 72ch; }
 
-.reader .dialogue-line { padding: 8px 14px; }
 .dialogue-line .zh { margin-bottom: 4px; }
-.dialogue-line:nth-child(odd) { background: var(--vocabulary-hover); }
 .source-table th { background: var(--table-head); color: var(--primary); }
 .source-table tbody tr:nth-child(even) td { background: var(--vocabulary-hover); }
 

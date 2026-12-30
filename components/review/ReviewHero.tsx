@@ -1,15 +1,11 @@
 "use client";
 import { FlameIcon } from "@/components/icons";
 import { Button } from "@/components/ui/button";
-import { NightPanel } from "@/components/ui/night-panel";
 import type { ReactNode } from "react";
 import { cn } from "cn";
 import { T } from "@/components/ui/T";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
 import { REVIEW_ROUND_CAP } from "@/lib/review/auto-queue";
-
-type Forecast = { start: number; count: number }[];
-
 
 export function ReviewHero({
   state,
@@ -18,7 +14,6 @@ export function ReviewHero({
   sessionLeft,
   nextDueAt,
   streak,
-  forecast,
   onStart,
   busy,
   deck,
@@ -29,7 +24,6 @@ export function ReviewHero({
   sessionLeft: number;
   nextDueAt: number | null;
   streak: number;
-  forecast: Forecast;
   onStart: () => void;
   busy: boolean;
   /** The Deck button: cards, adding a chapter and flagged material live in its sheet. */
@@ -37,8 +31,6 @@ export function ReviewHero({
 }) {
   const { t, language } = useLanguage();
   const dateTime = new Intl.DateTimeFormat(language, { weekday: "short", hour: "numeric", minute: "2-digit" });
-  const weekday = new Intl.DateTimeFormat(language, { weekday: "short" });
-  const peak = Math.max(1, ...forecast.map((entry) => entry.count));
   const round = Math.min(due, REVIEW_ROUND_CAP);
   const minutes = Math.max(1, Math.round((round * 9) / 60));
   const status =
@@ -56,30 +48,37 @@ export function ReviewHero({
               ? t("All caught up. The next card returns {date}.", { date: dateTime.format(new Date(nextDueAt)) })
               : t("All caught up.");
   return (
-    <NightPanel className="mb-7 grid gap-7 lg:grid-cols-[minmax(0,1fr)_minmax(0,320px)] lg:items-end">
-      <div className="grid gap-4">
-        <h1 className="m-0"><T>Vocabulary review</T></h1>
-        <p className="m-0 max-w-[46ch] text-on-night">{status}</p>
-        <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
-          {state === "due" ? (
-            <Button data-tone="gold" disabled={busy} onClick={onStart}>
-              {inSession ? `Continue · ${sessionLeft} left` : `Start a round of ${round}`}
-            </Button>
-          ) : null}
-          {deck}
-          {streak ? (
-            <span className="inline-flex items-center gap-1.5 text-(length:--type-label) font-semibold text-glow">
-              <FlameIcon aria-hidden="true" size={18} />
-              <T params={{ count: streak }}>{"{count}-day review streak"}</T>
-            </span>
-          ) : null}
-        </div>
+    <section className="mb-7 grid gap-4">
+      <h1 className="m-0"><T>Vocabulary review</T></h1>
+      <p className="m-0 max-w-[46ch] text-muted-foreground">{status}</p>
+      <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+        {state === "due" ? (
+          <Button disabled={busy} onClick={onStart}>
+            {inSession ? `Continue · ${sessionLeft} left` : `Start a round of ${round}`}
+          </Button>
+        ) : null}
+        {deck}
+        {streak ? (
+          <span className="inline-flex items-center gap-1.5 text-(length:--type-label) font-semibold">
+            <FlameIcon aria-hidden="true" size={18} />
+            <T params={{ count: streak }}>{"{count}-day review streak"}</T>
+          </span>
+        ) : null}
       </div>
-      {state === "due" || state === "caught-up" ? (
-        <div>
-          <p id="review-forecast-title" className="m-0 mb-2 text-(length:--type-label) text-on-night-muted">
+    </section>
+  );
+}
+
+/** How many cards return on each of the next seven days. */
+export function ReviewForecast({ forecast }: { forecast: { start: number; count: number }[] }) {
+  const { t, language } = useLanguage();
+  const weekday = new Intl.DateTimeFormat(language, { weekday: "short" });
+  const peak = Math.max(1, ...forecast.map((entry) => entry.count));
+  return (
+    <section className="mt-9 min-[1180px]:mt-0">
+          <h2 id="review-forecast-title">
             <T>Due this week</T>
-          </p>
+          </h2>
           <ol
             aria-labelledby="review-forecast-title"
             className="m-0 grid h-[88px] list-none grid-cols-7 items-end gap-1.5 p-0 md:h-[112px]"
@@ -91,14 +90,14 @@ export function ReviewHero({
                   <span className="sr-only">
                     {label}: {entry.count} {entry.count === 1 ? "card" : "cards"}
                   </span>
-                  <span aria-hidden="true" className="text-(length:--type-micro) tabular-nums text-on-night-muted">
+                  <span aria-hidden="true" className="text-(length:--type-micro) tabular-nums text-muted-foreground">
                     {entry.count || ""}
                   </span>
                   <span aria-hidden="true" className="flex h-full items-end">
                     <span
                       className={cn(
                         "block w-full rounded-t-(--radius-control)",
-                        entry.count ? (index === 0 ? "bg-gold" : "bg-on-night-muted/55") : "bg-on-night-muted/15",
+                        entry.count ? (index === 0 ? "bg-primary" : "bg-muted-foreground/45") : "bg-muted",
                       )}
                       style={{ height: `${entry.count ? Math.max(8, (entry.count / peak) * 100) : 4}%` }}
                     />
@@ -107,7 +106,7 @@ export function ReviewHero({
                     aria-hidden="true"
                     className={cn(
                       "text-(length:--type-micro) whitespace-nowrap",
-                      index === 0 ? "font-semibold text-on-night" : "text-on-night-muted",
+                      index === 0 ? "font-semibold text-foreground" : "text-muted-foreground",
                     )}
                   >
                     {label}
@@ -116,8 +115,6 @@ export function ReviewHero({
               );
             })}
           </ol>
-        </div>
-      ) : null}
-    </NightPanel>
+    </section>
   );
 }

@@ -8,13 +8,13 @@ import { T } from "@/components/ui/T";
 import { useT } from "@/lib/i18n/LanguageProvider";
 
 const stages: { stage: MemoryStage; label: string; note: string; className: string }[] = [
-  { stage: "new", label: "New", note: "not yet reviewed", className: "bg-muted-foreground/35" },
-  { stage: "learning", label: "Learning", note: "short steps", className: "bg-warning-text/70" },
-  { stage: "young", label: "Growing", note: "under three weeks", className: "bg-selected-border" },
-  { stage: "mature", label: "Held", note: "three weeks or more", className: "bg-success-text" },
+  { stage: "new", label: "New", note: "not yet reviewed", className: "bg-(--ink-0)" },
+  { stage: "learning", label: "Learning", note: "short steps", className: "bg-(--ink-1)" },
+  { stage: "young", label: "Growing", note: "under three weeks", className: "bg-(--ink-2)" },
+  { stage: "mature", label: "Held", note: "three weeks or more", className: "bg-(--ink-3)" },
 ];
 
-/** How the deck is settling into memory, and which words keep slipping away. */
+/** How the deck is settling into memory, in the four inks, and which words keep slipping away. */
 export function MemoryOverview({
   counts,
   slipping,
@@ -29,7 +29,7 @@ export function MemoryOverview({
     <section aria-labelledby="memory-title" className="mt-9">
       <h2 id="memory-title"><T>Your memory</T></h2>
       <div
-        className="mt-3 flex h-3.5 overflow-hidden rounded-(--radius-control) bg-muted"
+        className="mt-3 flex h-3.5 overflow-hidden bg-muted"
         role="img"
         aria-label={stages.map((item) => `${counts[item.stage]} ${t(item.label).toLowerCase()}`).join(", ")}
       >
@@ -43,10 +43,10 @@ export function MemoryOverview({
           ) : null,
         )}
       </div>
-      <dl className="mt-4 grid grid-cols-2 gap-x-6 gap-y-3 md:grid-cols-4">
+      <dl className="mt-4 grid grid-cols-2 gap-x-6 gap-y-3 md:max-[1179px]:grid-cols-4">
         {stages.map((item) => (
           <div key={item.stage} className="grid grid-cols-[10px_1fr] items-baseline gap-x-2">
-            <span aria-hidden="true" className={cn("size-2.5 translate-y-[-1px] rounded-full", item.className)} />
+            <span aria-hidden="true" className={cn("size-2.5 translate-y-[-1px]", item.className)} />
             <dt className="text-(length:--type-label) font-semibold"><T>{item.label}</T></dt>
             <dd className="col-start-2 m-0 text-(length:--type-label) text-muted-foreground">
               <span className="font-semibold tabular-nums text-foreground">{counts[item.stage]}</span> · {item.note}

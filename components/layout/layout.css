@@ -6,76 +6,87 @@
   min-width: 0;
   min-height: 44px;
   align-items: center;
-  gap: 12px;
   text-decoration: none;
-  font-size: var(--type-brand);
-  font-weight: 650;
+  font-size: var(--type-section);
+  font-weight: 700;
 }
-[data-slot="brand-mark"] { flex: none; }
-.brand { gap: 10px; }
-.header-settings {
+/* Phone header: the name and two words. From 760px the rail carries all three. */
+.app-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 20px;
+  padding: 4px 18px;
+  background: var(--background);
+}
+.app-header .brand { flex: 1; }
+.header-link {
   display: flex;
   align-items: center;
-  gap: 8px;
-  min-width: 44px;
   min-height: 44px;
-  padding: 0 10px;
-  border-radius: var(--radius-control);
-  justify-content: center;
   text-decoration: none;
-  font-size: var(--type-label);
-  color: var(--header-muted);
+  font-size: var(--type-body);
 }
-.header-settings[aria-current] {
-  background: rgb(255 255 255 / 0.12);
-  color: var(--on-night);
-}
-.app-layout {
-  max-width: 1320px;
-  margin: auto;
-  display: flex;
-}
+.header-link[aria-current] { font-weight: 700; }
+.app-layout { display: flex; }
+.app-rail { display: none; }
 .main-content {
-  padding: 32px 22px calc(7.5rem + env(safe-area-inset-bottom));
+  padding: 24px 22px calc(7.5rem + env(safe-area-inset-bottom));
   min-width: 0;
   width: 100%;
   overflow-wrap: anywhere;
 }
-.desktop-nav {
-  display: none;
+/* The tab's character: decoration beside its label, so it has empty alternative text. */
+:is(.bottom-nav, .desktop-nav) a[data-glyph]::before {
+  content: attr(data-glyph) / "";
+  flex: none;
+  font-family: var(--font-hanzi-stack);
+  font-weight: 400;
+  line-height: 1.15;
 }
 .bottom-nav {
   position: fixed;
   bottom: 0;
   left: 0;
   right: 0;
-  background: var(--surface);
-  border-top: 1px solid var(--border);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-around;
   z-index: 20;
-  padding: 8px 0 max(12px, env(safe-area-inset-bottom));
+  display: flex;
+  background: var(--surface);
+  border-top: 1px solid var(--rule);
+  padding: 6px 0 max(8px, env(safe-area-inset-bottom));
 }
-/* The mint backing is the gliding indicator: a pill centred over the icon. */
-.bottom-nav {
-  --slide-bg: var(--accent);
-  --slide-radius: var(--radius-control);
-  /* B4: five tabs stay on one row at any text size. The label follows the
-     learner's text size up to what a fifth of the phone width can hold, then
-     stops growing, so the labels never wrap or overlap. */
-  flex-wrap: nowrap;
-}
+/* Five tabs stay on one row at any text size: the label follows the learner's
+   text size up to what a fifth of the phone width can hold, then stops growing. */
 .bottom-nav a {
   flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
   min-width: 0;
+  min-height: 60px;
+  padding-bottom: 9px;
+  text-decoration: none;
+  text-align: center;
   font-size: min(var(--type-micro), 3.4vw);
+  line-height: 1.3;
 }
+.bottom-nav a::before { font-size: 30px; }
 .bottom-nav a span {
   max-width: 100%;
   overflow: hidden;
   text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.bottom-nav a[aria-current] { font-weight: 700; }
+/* A brush bar under the open tab. It glides, and it is the only marker. */
+.bottom-nav { --slide-bg: transparent; }
+.bottom-nav > .slide-indicator {
+  width: 28px;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--cinnabar);
+  transform: translate(calc(var(--slide-x, 0px) + (var(--slide-w, 0px) - 28px) / 2), calc(var(--slide-y, 0px) + var(--slide-h, 0px) - 3px));
 }
 .main-content {
   /* B5: whatever the bottom bar's real height, the last control ends above it. */
@@ -90,41 +101,73 @@
   padding-bottom: calc(var(--chrome-nav, 0px) + 11rem);
 }
 @media (min-width: 760px) {
-/* The rail's width, published so fixed bars (ResultBand) can stay clear of it. The
-   1320px frame is centred, so on wide screens the rail starts that far in. */
-:root { --rail-width: calc(205px + max(0px, (100vw - 1320px) / 2)); }
+/* The rail's width, published so fixed bars (ResultBand) can stay clear of it. */
+:root { --rail-width: 224px; }
 /* B7: the checked-answer band spans the content column, not the rail beneath it.
    Raised specificity so it outranks ui.css's `left: 0` without touching that file. */
 :root [data-slot="result-band"] { left: var(--rail-width, 0px); }
 .main-content:has(> .writing-page) { padding-bottom: 12px; }
 .main-content {
-    padding: 40px 36px 60px;
+    padding: 36px 36px 60px;
   }
-.desktop-nav {
+.app-header,
+.bottom-nav {
+    display: none;
+  }
+.app-rail {
     display: flex;
     flex-direction: column;
-    width: 205px;
     flex: none;
     align-self: flex-start;
     position: sticky;
     top: 0;
-    max-height: 100dvh;
+    width: var(--rail-width);
+    height: 100dvh;
     overflow-y: auto;
-    padding: 35px 18px;
-    gap: 5px;
+    padding-bottom: 24px;
+    border-right: 1px solid var(--rule);
   }
+.app-rail .brand {
+    flex: none;
+    padding: 16px 24px;
+  }
+.app-rail p {
+    margin: 16px 24px 0;
+    font-size: var(--type-label);
+    line-height: 1.45;
+    color: var(--muted-foreground);
+  }
+.app-rail .study-bar-search { margin: 12px 12px 0; }
 .desktop-nav {
-    --slide-radius: var(--radius-control);
+    padding-inline: 12px;
+    --slide-bg: var(--here);
+    --slide-fg: var(--foreground);
+    display: flex;
+    flex-direction: column;
   }
-.bottom-nav {
-    display: none;
+.desktop-nav a {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    min-height: 44px;
+    padding: 6px 12px;
+    border-radius: var(--radius-control);
+    text-decoration: none;
+    overflow-wrap: anywhere;
   }
-.header-search-link {
-    display: none;
+.desktop-nav a[data-glyph] { min-height: 52px; }
+.desktop-nav a::before { font-size: 27px; }
+.desktop-nav a:hover { background: var(--muted); }
+.desktop-nav a[aria-current] { font-weight: 700; }
+.desktop-nav .nav-separator[data-orientation="horizontal"] {
+    width: auto;
+    margin: 14px 12px;
+    background: var(--rule-guide);
   }
-/* Settings lives in the side navigation from here up; the header keeps only the theme switch. */
-.header-settings {
-    display: none;
+.nav-due {
+    margin-left: auto;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
   }
 }
 @media (max-width: 420px) {
@@ -134,99 +177,41 @@
   }
 }
 
-/* EZ Chinese wordmark: live text so it scales with the learner's text size.
-   EZ is heavy in grid green (rule green on the night header, the darker
-   selected-border on paper); Chinese is quieter in the ground's ink. */
-.brand-wordmark {
-  min-width: 0;
-  overflow-wrap: normal;
-  /* Follows the text size up to what the phone header can hold beside its buttons. */
-  font-size: min(var(--type-brand), 5.2vw);
-  letter-spacing: -0.01em;
-  /* B4: at 200% text the name wraps onto two lines inside its own column
-     instead of running under the search and theme buttons. */
-  white-space: normal;
-  line-height: 1.15;
-}
-.brand-wordmark-ez { font-weight: 750; color: var(--selected-border); }
-.brand-wordmark-name { font-weight: 600; color: var(--primary); }
-.brand-wordmark[data-ground="night"] .brand-wordmark-ez { color: var(--header-grid); }
-.brand-wordmark[data-ground="night"] .brand-wordmark-name { color: var(--on-night); }
-
-/* ---- Study bar: the desktop header finds, resumes and shows today ------- */
-.study-bar {
-  display: none;
-  flex: 1 1 auto;
-  min-width: 0;
-  align-items: center;
-  justify-content: center;
-  gap: 16px;
-}
-.study-bar-search {
-  flex: 1 1 520px;
-  max-width: 520px;
-  min-width: 160px;
-}
-/* On the night header the field is a darker well; focus lifts it to paper. */
-.study-bar-search [data-slot="input-group"] {
-  border-color: rgb(255 255 255 / 0.28);
-  background: rgb(255 255 255 / 0.08);
-  color: var(--on-night);
-}
 /* 44px touch target (DESIGN.md): the group and its field share one height. */
 .study-bar-search [data-slot="input-group"] { height: 44px; }
 .study-bar-search [data-slot="input-group"] input { height: 100%; text-overflow: ellipsis; }
-.study-bar-search [data-slot="input-group"] input::placeholder { color: var(--on-night-muted); }
-.study-bar-search [data-slot="input-group"] [data-slot="input-group-addon"] { color: var(--on-night-muted); }
-.study-bar-search [data-slot="input-group"] .key-hint { border-color: rgb(255 255 255 / 0.28); color: var(--on-night-muted); }
-.study-bar-search [data-slot="input-group"]:focus-within {
-  border-color: var(--header-grid);
+
+/* ---- Practice and Learn hubs ---------------------------------------------- */
+.hub-entries { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.hub-entry {
+  display: grid;
+  align-content: start;
+  padding: 22px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
   background: var(--surface);
-  color: var(--foreground);
-  box-shadow: none;
-}
-.study-bar-search [data-slot="input-group"]:focus-within :is([data-slot="input-group-addon"], input::placeholder) { color: var(--muted-foreground); }
-.today-strip {
-  display: flex;
-  flex: none;
-  align-items: center;
-  gap: 4px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.today-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  min-height: 44px;
-  padding: 0 10px;
-  border-radius: var(--radius-control);
-  color: var(--on-night);
-  font-size: var(--type-label);
-  font-weight: 600;
   text-decoration: none;
-  white-space: nowrap;
-  transition: background-color var(--motion-feedback) var(--motion-ease-out);
 }
-.today-chip:hover { background: rgb(255 255 255 / 0.1); }
-.today-chip svg { color: var(--header-grid); flex: none; }
-.today-count { font-variant-numeric: tabular-nums; }
-.today-label { color: var(--on-night-muted); font-weight: 500; }
-.today-continue { color: var(--on-night); font-weight: 600; }
-.today-lesson-title { font-family: var(--font-hanzi-stack); font-weight: 450; }
-.today-chip .today-goal { --cell: 16px; }
-.today-goal-count { display: none; }
-@media (min-width: 760px) {
-  .study-bar { display: flex; }
-  .brand { flex: none; }
+.hub-entry:hover { background: var(--muted); }
+.hub-entry-title { margin-top: 14px; font-size: var(--type-title); font-weight: 700; }
+.hub-entry-note { color: var(--muted-foreground); font-size: var(--type-label); }
+.hub-art { display: flex; align-items: center; justify-content: center; height: 180px; line-height: 1; }
+.hub-art-sheet { width: 180px; margin-inline: auto; font-size: 130px; color: var(--ink-0); }
+.hub-art-choices { gap: 8px; width: 100%; }
+.hub-art-choices span {
+  flex: 1;
+  min-width: 0;
+  max-width: 88px;
+  padding: 14px 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  text-align: center;
+  font-size: clamp(36px, 12vw, 54px);
 }
-/* Narrow desktop: counters collapse to icons with counts. */
-@media (max-width: 1099px) {
-  .today-chip .today-label,
-  .today-chip .today-goal { display: none; }
-  .today-goal-count { display: inline; }
-  .today-chip { padding: 0 8px; gap: 5px; }
+.hub-art-choices span[data-picked] { border-color: transparent; background: var(--band); }
+@media (min-width: 1040px) {
+  .hub-entries { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
 }
 
 /* Floating menus sit above the sheet (51) at the documented 60. Overrides the

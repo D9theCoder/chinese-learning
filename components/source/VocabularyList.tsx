@@ -30,6 +30,7 @@ import { partOfSpeechName } from "@/lib/corpus/part-of-speech";
 import { prefetchExamples, VocabularyExamples } from "@/components/source/VocabularyExamples";
 import { useCompactSheet, useSheetOverflow, useTrimmedExamples, wordSheetClass, wordSheetCloseClass, wordSheetWritingClass } from "@/components/source/sheet-layout";
 import { lessonLabel } from "@/lib/lessons/books";
+import { useInkStep } from "@/components/lessons/InkText";
 
 function DockTitle({ className, ...props }: ComponentProps<"h2">) {
   return <h2 className={className} {...props} />;
@@ -99,6 +100,7 @@ function VocabularyRows({
   snapshot: { writing, study },
 }: VocabularyProps & { snapshot: VocabularyProgress }) {
   const t = useT();
+  const inkStep = useInkStep();
   const docked = dockTarget !== null;
   const [openId, setOpenId] = useState<string | null>(null);
   const controlled = onSelectedChange !== undefined;
@@ -450,7 +452,7 @@ function VocabularyRows({
                 }}
                 aria-label={rowLabel}
               >
-                <span lang="zh-Hans" className="zh">
+                <span lang="zh-Hans" className="zh" data-ink={layout === "columns" ? inkStep(hanziText) : undefined}>
                   {hanziText}
                 </span>
                 {text(entry.pinyin) ? (
@@ -463,7 +465,7 @@ function VocabularyRows({
                 {layout === "stacked" ? null : <Icon name="arrow" />}
                 <span className="vocab-context">
                   {layout === "stacked" && strings(entry.part_of_speech).length ? (
-                    <span className="vocab-row-pos small muted">
+                    <span className="vocab-row-pos small muted shrink-0 whitespace-nowrap">
                       {strings(entry.part_of_speech).map((value) => partOfSpeechName(value, t)).join(", ")}
                     </span>
                   ) : null}
@@ -482,7 +484,7 @@ function VocabularyRows({
                   ) : null}
                   <WritingCue status={getWordWritingStatus(text(entry.hanzi) ?? "", progress)} />
                   {records(entry.source_occurrences).length > 1 && (
-                    <span className="small muted">
+                    <span className="small muted shrink-0 whitespace-nowrap">
                       <T params={{ count: records(entry.source_occurrences).length }}>{"{count} source occurrences"}</T>
                     </span>
                   )}

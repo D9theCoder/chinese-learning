@@ -3,16 +3,16 @@ import { expect, test } from "@playwright/test";
 test("five mobile tabs reach their destinations and keep their parent selected", async ({ page }, testInfo) => {
   await page.goto("/");
   const nav = page.getByRole("navigation", { name: "Mobile navigation" });
-  await expect(nav.getByRole("link")).toHaveText(["Home", "Lessons", "Express", "Practice", "Review"]);
-  await expect(page.locator('main a[href="/quiz"]')).toBeVisible();
+  await expect(nav.getByRole("link")).toHaveText(["Home", "Lessons", "World", "Practice", "Review"]);
+  await expect(page.locator('main a[href="/review"]')).toBeVisible();
 
   await nav.getByRole("link", { name: "Lessons", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Your lessons", exact: true })).toBeVisible();
   await expect(nav.locator('a[aria-current="page"]')).toHaveText("Lessons");
-  await nav.getByRole("link", { name: "Express", exact: true }).click();
+  await nav.getByRole("link", { name: "World", exact: true }).click();
   // /express serves the Express world.
   await expect(page.locator("[data-world-screen] h1")).toBeVisible();
-  await expect(nav.locator('a[aria-current="page"]')).toHaveText("Express");
+  await expect(nav.locator('a[aria-current="page"]')).toHaveText("World");
 
   await nav.getByRole("link", { name: "Practice", exact: true }).click();
   await expect(page).toHaveTitle("Practice | EZ Chinese");
@@ -64,7 +64,7 @@ test("hubs reflow on narrow phones and enlarged text, with direct desktop activi
           expect(last!.y + last!.height).toBeLessThanOrEqual(bar!.y);
         } else {
           const rail = page.getByRole("navigation", { name: "Main navigation" });
-          for (const path of ["/lessons", "/express", "/writing", "/quiz", "/vocabulary", "/settings"]) {
+          for (const path of ["/", "/lessons", "/express", "/practice", "/review", "/vocabulary", "/settings"]) {
             await expect(rail.locator(`a[href="${path}"]`)).toBeVisible();
           }
         }

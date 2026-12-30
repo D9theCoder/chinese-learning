@@ -14,10 +14,6 @@
   background: var(--night-deep);
   color: var(--on-night);
 }
-:root[data-world] .app-layout {
-  max-width: none;
-  margin: 0;
-}
 :root[data-world] .main-content {
   display: flex;
   flex-direction: column;
@@ -29,56 +25,31 @@
 
 /* Phone: the bottom bar. */
 :root[data-world] .bottom-nav {
-  --slide-bg: var(--color-night-accent);
   --slide-fg: var(--on-night);
   background: var(--color-night-bar);
   border-top: 1px solid var(--color-night-hairline);
 }
-:root[data-world] .bottom-nav a {
-  color: var(--on-night-muted);
-}
-:root[data-world] .bottom-nav a[aria-current] {
-  color: var(--on-night);
-}
-:root[data-world] .bottom-nav a[aria-current] svg {
-  background: var(--color-night-accent);
-  border-radius: var(--radius-control);
-}
-:root[data-world] .bottom-nav[data-slide-ready] a[aria-current] svg {
-  background: transparent;
-}
+:root[data-world] .bottom-nav > .slide-indicator { background: var(--on-night); }
+:root[data-world] .bottom-nav a { color: var(--on-night-muted); }
+:root[data-world] .bottom-nav a[aria-current] { color: var(--on-night); }
 
-/* Desktop: the 205px left rail, full height with its hairline. */
+/* Desktop: the same rail in its night form. */
 @media (min-width: 760px) {
-  /* The world frame is full-bleed, so the rail always starts at x=0 (layout.css centres it on wide screens). */
-  :root[data-world] { --rail-width: 205px; }
-  :root[data-world] .main-content {
-    padding: 0;
-  }
-  :root[data-world] .desktop-nav {
-    --slide-bg: var(--color-night-accent);
-    --slide-fg: var(--on-night);
-    height: 100dvh;
-    max-height: none;
+  :root[data-world] .main-content { padding: 0; }
+  :root[data-world] .app-rail {
     background: var(--color-night-bar);
     border-right: 1px solid var(--color-night-hairline);
   }
-  :root[data-world] .desktop-nav a {
-    color: var(--on-night-muted);
+  :root[data-world] .app-rail .brand { color: var(--on-night); }
+  :root[data-world] .desktop-nav {
+    --slide-bg: var(--color-night-accent);
+    --slide-fg: var(--on-night);
   }
+  :root[data-world] .desktop-nav a { color: var(--on-night-muted); }
   :root[data-world] .desktop-nav a:hover {
     background: transparent;
     color: var(--on-night);
   }
-  :root[data-world] .desktop-nav a[aria-current] {
-    background: var(--color-night-accent);
-    color: var(--on-night);
-  }
-  :root[data-world] .desktop-nav[data-slide-ready] a[aria-current] {
-    background: transparent;
-  }
-  :root[data-world] .desktop-nav p,
-  :root[data-world] .desktop-nav [data-slot="separator"] {
-    display: none;
-  }
+  :root[data-world] .desktop-nav a[aria-current] { color: var(--on-night); }
+  :root[data-world] .desktop-nav .nav-separator[data-orientation="horizontal"] { background: var(--color-night-hairline); }
 }

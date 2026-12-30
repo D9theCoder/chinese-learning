@@ -29,6 +29,8 @@ import { T } from "@/components/ui/T";
 import { LessonSection } from "./LessonSection";
 import { LessonReaderHeader } from "./LessonReaderHeader";
 import { LessonBody } from "./LessonBody";
+import { LessonInkProvider } from "./InkText";
+import { lessonWords } from "@/lib/corpus/copybook";
 import {
   buildLessonSlides,
   findSlideForSection,
@@ -334,6 +336,8 @@ function LessonReaderContent({
   const sectionIsFlagged = (id: string) => marks[id]?.flagged ?? false;
   const progressLoading = progressRecordLoading || marksLoading;
 
+  const words = useMemo(() => lessonWords(lesson), [lesson]);
+
   const renderSlide = (slide: LessonSlide, hidden: boolean) => (
     <LessonSection
       key={`paged:${slide.id}`}
@@ -411,6 +415,7 @@ function LessonReaderContent({
               </T>
             </Alert>
           ) : null}
+          <LessonInkProvider words={words}>
           <LessonBody
             lesson={lesson}
             layout={layout}
@@ -419,6 +424,7 @@ function LessonReaderContent({
             renderSlide={renderSlide}
             renderFullSection={renderFullSection}
           />
+          </LessonInkProvider>
           {layout === "paged" && slides.length > 0 ? (
             <nav className={cn(readerPagerClass, "reader-pager")} aria-label={t("Slide navigation")}>
               <Progress

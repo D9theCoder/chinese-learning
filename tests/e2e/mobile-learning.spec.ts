@@ -90,7 +90,7 @@ test("select menus and search tabs preserve preferences, character context, and 
 
   await page.goto("/vocabulary");
   await expectRevealed(page);
-  // From 760px the header field is the search field and results follow typing.
+  // From 760px the rail's field is the search field and results follow typing.
   const phoneViewport = page.viewportSize()!;
   await page.setViewportSize({ width: 1280, height: 900 });
   const field = page.getByRole("searchbox", { name: "Search words, grammar, sentences" });
@@ -600,7 +600,7 @@ test("desktop and phone capture in one inspection batch", async ({
     await tablet.goto(`${baseURL}/`);
     await expectRevealed(tablet);
     await expect(tablet.getByRole("heading", { name: "Your study space" })).toBeVisible();
-    await expect(tablet.locator("[data-lesson-row]")).toHaveCount(3);
+    await expect(tablet.locator(".copybook-lesson")).toHaveCount(15);
     expect(
       await tablet.evaluate(
         () => document.documentElement.scrollWidth <= window.innerWidth,
@@ -674,7 +674,7 @@ test("desktop and phone capture in one inspection batch", async ({
   expect(canvasBox!.y + canvasBox!.height).toBeLessThan(navBox!.y);
   await page.screenshot({ path: ".impeccable/review/mobile-writing.png" });
 
-  // On phones, Vocabulary search lives in the header and Lessons/Express have their own tabs.
+  // On phones, Vocabulary search lives in the header and Lessons/World have their own tabs.
   await page.goto("/vocabulary");
   await expectRevealed(page);
   await expect(page.locator('.header-search-link[href="/vocabulary"][aria-current="page"]')).toBeVisible();
@@ -696,7 +696,7 @@ test("desktop and phone capture in one inspection batch", async ({
   }
   await desktop.goto(`${baseURL}/settings`);
   await expectRevealed(desktop);
-  // On desktop Settings lives in the side navigation; the header keeps only the theme switch.
+  // On desktop Settings lives in the side navigation; the phone header is gone.
   await expect(desktop.locator('.desktop-nav a[aria-current="page"]', { hasText: "Settings" })).toBeVisible();
   await expect(desktop.locator('.header-settings[href="/settings"]')).toBeHidden();
 

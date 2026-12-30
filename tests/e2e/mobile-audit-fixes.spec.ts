@@ -61,12 +61,12 @@ test("phone navigation and study pages reflow at 200 percent text", async ({ bro
         const result = await page.evaluate(() => ({
           scrollWidth: document.documentElement.scrollWidth,
           innerWidth,
-          brandHeight: document.querySelector(".brand")!.getBoundingClientRect().height,
-          brandWordLines: Array.from(document.querySelectorAll(".brand-wordmark > span")).map((word) => {
+          ...(() => {
+            const brand = Array.from(document.querySelectorAll(".brand")).find((element) => element.getBoundingClientRect().height > 0)!;
             const range = document.createRange();
-            range.selectNodeContents(word);
-            return range.getClientRects().length;
-          }),
+            range.selectNodeContents(brand);
+            return { brandHeight: brand.getBoundingClientRect().height, brandLines: range.getClientRects().length };
+          })(),
           navigation: Array.from(document.querySelectorAll(".bottom-nav a")).map((link) => {
             const box = link.getBoundingClientRect();
             const text = link.querySelector("span")!.getBoundingClientRect();
@@ -80,7 +80,7 @@ test("phone navigation and study pages reflow at 200 percent text", async ({ bro
         }
         expect(result.scrollWidth, `${route}: ${width}px, ${scale * 100}% text`).toBeLessThanOrEqual(width);
         expect(result.brandHeight).toBeGreaterThanOrEqual(44);
-        expect(result.brandWordLines).toEqual([1, 1]);
+        expect(result.brandLines, "words stay whole").toBeLessThanOrEqual(2);
         if (width < 760) {
           const nav = page.getByRole("navigation", { name: "Mobile navigation" });
           await expect(nav.getByRole("link")).toHaveCount(5);

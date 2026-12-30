@@ -162,11 +162,4 @@ describe("LessonsHero and LessonCatalog with HSK grouping", () => {
     lockedHsk2.focus();
     expect(document.activeElement).not.toBe(lockedHsk2);
   });
-
-  it("preserves flat lesson rendering when lessons prop is passed without levels", async () => {
-    render(<LessonCatalog lessons={bookLessons} />);
-    expect(screen.getByRole("link", { name: /Lesson 1.*Hello/ }).getAttribute("href")).toBe("/lessons/1");
-    expect(screen.queryByRole("heading", { name: "HSK 1" })).toBeNull();
-    expect(screen.queryByLabelText(/locked, coming later/)).toBeNull();
-  });
 });

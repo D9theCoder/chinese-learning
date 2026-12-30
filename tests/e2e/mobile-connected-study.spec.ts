@@ -80,7 +80,7 @@ test("Express practice survives reload and Home resumes it without enrolling or 
   await page.goto("/");
   await expect(page.locator(".recent-study")).toContainText("Chapter 4 practice");
   await expect(page.getByRole("link", { name: "Start Lesson 1" })).toBeVisible();
-  await page.locator(".recent-study").getByRole("link", { name: "Continue learning" }).click();
+  await page.locator(".recent-study").click();
   await expect(page.getByRole("heading", { name: "Entry 2 of 8" })).toBeVisible();
   for (let i = 2; i <= 8; i++) {
     await page.getByRole("button", { name: "Reveal supporting text" }).click();
@@ -193,7 +193,7 @@ test("Home restores an Express reading position and the selected writing charact
     database.close(); return saved.position ?? 0;
   })).toBeGreaterThan(position - 20);
   await page.goto("/");
-  await page.locator(".recent-study").getByRole("link", { name: "Continue learning" }).click();
+  await page.locator(".recent-study").click();
   await expect(page.locator(".vocab-row")).toHaveCount(43);
   await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(position - 120);
   await page.goto("/writing?character=你&source=dc2-ec1-l01-v001&return=%2Fexpress%2Fwords%2Fdc2-ec1%2F7");
@@ -203,6 +203,6 @@ test("Home restores an Express reading position and the selected writing charact
   expect(new URL(page.url()).searchParams.get("return")).toBe("/express/words/dc2-ec1/7");
   await page.goto("/");
   await expect(page.locator(".recent-study")).toContainText("Character writing practice");
-  await page.locator(".recent-study").getByRole("link", { name: "Continue learning" }).click();
+  await page.locator(".recent-study").click();
   await expect(page.locator(".writing-summary .pronunciation-heading > .zh")).toHaveText(selected!);
 });

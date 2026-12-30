@@ -11,12 +11,13 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { StudyEmpty } from "@/components/ui/StudyEmpty";
 import { T } from "@/components/ui/T";
 import { DevicePronunciationProvider, PronunciationNotice } from "@/components/pronunciation/Pronunciation";
-import { ReviewHero } from "@/components/review/ReviewHero";
+import { ReviewForecast, ReviewHero } from "@/components/review/ReviewHero";
 import { MemoryOverview } from "@/components/review/MemoryOverview";
 import { pauseCard, undoLastRating } from "@/lib/review/fsrs";
 import { dueForecast, memoryStages, reviewStreak, slippingCards } from "@/lib/review/insights";
 import type { ReviewSession } from "@/lib/storage/db.client";
 import { ReviewCardPanel } from "./ReviewCardPanel";
+import { ReviewStrip } from "./ReviewStrip";
 import { SmartQueue } from "./SmartQueue";
 import { DeckSheet, type DeckTab } from "./DeckSheet";
 import { meaningChoices } from "@/lib/review/choices";
@@ -69,7 +70,8 @@ export function ReviewPage({
   const openDeck = (tab: DeckTab) => setDeck({ open: true, tab });
   return (
     <DevicePronunciationProvider scope="review">
-    <div className="max-w-215">
+    <div className="grid gap-x-14 min-[1180px]:grid-cols-[minmax(0,760px)_minmax(250px,320px)]">
+    <div className="min-w-0">
       <ReviewHero
         state={heroState}
         due={summary?.due.length ?? 0}
@@ -77,7 +79,6 @@ export function ReviewPage({
         sessionLeft={session.cardIds.length - session.completedIds.length}
         nextDueAt={summary?.nextDueAt ?? null}
         streak={logs ? reviewStreak(logs, now) : 0}
-        forecast={cards ? dueForecast(scoped, now) : []}
         busy={busy}
         onStart={startRound}
         deck={
@@ -177,6 +178,11 @@ export function ReviewPage({
               max={session.cardIds.length}
               aria-label={t("Cards rated this session")}
             />
+            <ReviewStrip
+              cards={session.cardIds.flatMap((id) => cards?.find((card) => card.id === id) ?? [])}
+              currentId={current.id}
+              now={now}
+            />
           </div>
           <ReviewCardPanel
             key={`${current.id}:${writingMode}`}
@@ -257,8 +263,6 @@ export function ReviewPage({
         </>
       )}
       {cards ? (
-        <>
-          <MemoryOverview counts={memoryStages(scoped)} slipping={slippingCards(scoped)} />
           <DeckSheet
             open={deck.open}
             tab={deck.tab}
@@ -267,8 +271,14 @@ export function ReviewPage({
             onTabChange={(tab) => setDeck((value) => ({ ...value, tab }))}
             onChange={refresh}
           />
-        </>
       ) : null}
+    </div>
+    {cards?.length ? (
+      <aside className="min-w-0" aria-label={t("Your review records")}>
+        <ReviewForecast forecast={dueForecast(scoped, now)} />
+        <MemoryOverview counts={memoryStages(scoped)} slipping={slippingCards(scoped)} />
+      </aside>
+    ) : null}
     </div>
     </DevicePronunciationProvider>
   );

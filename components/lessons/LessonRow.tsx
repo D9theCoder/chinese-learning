@@ -11,10 +11,7 @@ import { prefetchPage } from "@/lib/navigation/prefetch-page";
 export function LessonEntry({ className, ...props }: ComponentProps<typeof ListCard>) {
   return (
     <ListCard
-      className={cn(
-        "relative mb-3 flex items-center gap-2 [--card-pr:2px]",
-        className,
-      )}
+      className={className}
       {...props}
     />
   );
@@ -37,7 +34,7 @@ export function LessonRow({ className, href, ...props }: Omit<ComponentProps<typ
       data-lesson-row=""
       data-icon-host=""
       className={cn(
-        "group flex min-w-0 flex-1 items-center gap-4 border-b-0 py-5 pr-2 pl-[22px] no-underline transition-[background-color,border-color,color,opacity] duration-(--motion-feedback) ease-(--motion-ease-out)",
+        "group min-w-0 flex-1 text-foreground no-underline",
         className,
       )}
       {...props}
