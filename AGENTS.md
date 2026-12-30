@@ -40,7 +40,7 @@ Match existing two-space indentation, double quotes, and semicolons in TypeScrip
 
 ## Testing Guidelines
 
-Use `*.test.ts` under `tests/unit/`, `fast-check` properties under `tests/properties/`, `*.test.tsx` under `tests/components/` with React Testing Library, and `*.spec.ts` under `tests/e2e/`. No numeric coverage threshold is configured. Cover changed behavior, especially source fidelity, persistence, and learner-record migration. For every bug fix, add a property that states what the bug broke, see it fail first, and add a line to the ledger in `docs/invariants.md`; `await` every `fc.assert`. After building, run `bun run test:e2e`; install Playwright Chromium/WebKit and host libraries. Mobile emulation does not establish physical-device acceptance.
+Use `*.test.ts` under `tests/unit/`, `fast-check` properties under `tests/properties/`, `*.test.tsx` under `tests/components/` with React Testing Library, and `*.spec.ts` under `tests/e2e/`. No numeric coverage threshold is configured. Cover changed behavior, especially source fidelity, persistence, and learner-record migration. For every bug fix, add a property that states what the bug broke, see it fail first, and add a line to the ledger in `docs/invariants.md`; `await` every `fc.assert`. Unit files share workers unless they call `vi.mock` (see `vitest.config.ts`), so restore any global a unit test changes. After building, run `bun run test:e2e`; install Playwright Chromium/WebKit and host libraries. Mobile emulation does not establish physical-device acceptance.
 
 ## Commit & Pull Request Guidelines
 

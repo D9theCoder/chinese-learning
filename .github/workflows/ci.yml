@@ -77,3 +77,48 @@ jobs:
 
       - name: Corpus validation
         run: python scripts/validate_corpus.py .
+
+  build-and-start:
+    name: build-and-start
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: package.json
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: bun ci && python -m pip install jsonschema==4.23.0
+
+      - name: Build
+        run: bun run build
+
+      - name: Serve production and development
+        run: bash scripts/smoke-server.sh start && bash scripts/smoke-server.sh dev
+
+  proofs:
+    name: proofs
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: package.json
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: python -m pip install z3-solver
+
+      - name: Prove invariants
+        run: bun run prove
