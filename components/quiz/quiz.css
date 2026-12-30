@@ -563,7 +563,7 @@
 
 .quiz-stage :focus-visible { outline-color: var(--quiz-glow); }
 .quiz-stage .small { color: var(--quiz-on-night-muted); }
-.quiz-stage .quiz-paper .small { color: var(--muted-foreground); }
+.quiz-stage :is(.quiz-paper, .quiz-choice) .small { color: var(--muted-foreground); }
 
 .quiz-stage .quiz-quit[data-slot="button"] { color: var(--quiz-on-night); }
 .quiz-stage .quiz-quit[data-slot="button"]:hover { background: rgb(255 255 255 / 0.1); }
@@ -859,9 +859,11 @@
 /* With reduced motion the cleared scene keeps its fireworks visible. */
 
 /* ---------- Layout ---------- */
+@media (max-width: 759px) {
+  /* Power-ups do nothing once the question is answered; the answer needs the room. */
+  .quiz-stage[data-phase="feedback"] .quiz-loadout { display: none; }
+}
 @media (max-width: 420px) {
-  
-  
   .quiz-bonus p { min-width: 0; }
 }
 

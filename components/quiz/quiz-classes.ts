@@ -23,7 +23,7 @@ export const quizCardMetaClass =
 
 export const quizCardPaperClass = (reduced = false) =>
   cn(
-    "bg-(color:--quiz-paper) text-foreground rounded-(--radius) relative pt-5.5 pb-6 px-5 flex-[1_1_auto] min-h-37.5 flex flex-col justify-center md:min-h-45 md:pt-6 md:pb-6.5 md:px-7 [@media_(max-height:_760px)]:min-h-30 [@media_(max-height:_760px)]:py-3.5",
+    "bg-(color:--quiz-paper) text-foreground rounded-(--radius) relative pt-7 pb-6 px-5 flex-[1_0_auto] min-h-37.5 flex flex-col justify-center md:min-h-45 md:pt-6 md:pb-6.5 md:px-7 [@media_(max-height:_760px)]:min-h-30 [@media_(max-height:_760px)]:pt-7 [@media_(max-height:_760px)]:pb-3.5",
     !reduced && "[animation:card-enter_360ms_var(--motion-ease-out)] data-[result=wrong]:[animation:card-shake_420ms_ease-in-out]",
   );
 
@@ -31,7 +31,7 @@ export const quizChoiceKeyClass =
   "grid place-items-center flex-none w-7 h-7 rounded-(--radius-inner) bg-muted text-muted-foreground text-(length:--type-label) font-bold tabular-nums";
 
 export const quizChoicesClass =
-  "grid [grid-template-columns:1fr] gap-2.5 data-[lang=zh]:[grid-template-columns:repeat(2,_minmax(0,_1fr))] md:data-[lang=en]:[grid-template-columns:repeat(2,_minmax(0,_1fr))]";
+  "grid [grid-template-columns:1fr] gap-2.5 data-[lang=zh]:[grid-template-columns:repeat(2,_minmax(0,_1fr))] data-[short]:[grid-template-columns:repeat(2,_minmax(0,_1fr))] md:data-[lang=en]:[grid-template-columns:repeat(2,_minmax(0,_1fr))]";
 
 export const quizComboValueClass = "text-(length:--type-label) font-semibold text-(color:--quiz-on-night-muted)";
 

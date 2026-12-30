@@ -51,7 +51,7 @@ const drawings: Record<PropKind, (prop: LessonProp) => ReactNode> = {
     <>
       <rect x="8" y="20" width="104" height="50" fill={paper} stroke={edge} strokeWidth="1.5" />
       <rect x="8" y="20" width="32" height="50" fill={red} />
-      <Zh x={24} y={45} size={23} fill={paper}>{hanzi[0]}</Zh>
+      <Zh x={24} y={45} size={28} fill={paper}>{hanzi[0]}</Zh>
       <path d="M84 22V68" {...line} stroke={ink} strokeWidth="2" strokeDasharray="3 5" />
       <path d="M48 34H76M48 45H70M48 56H76" {...line} stroke={ink} strokeWidth="3" />
       <path d="M93 30V60M98 30V60M103 30V60" {...line} stroke={edge} strokeWidth="1.5" />

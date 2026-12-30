@@ -287,6 +287,7 @@ export function ChoiceGrid({
     <div
       className={cn(quizChoicesClass, "quiz-choices")}
       data-lang={zh ? "zh" : "en"}
+      data-short={options.every((option) => option.length <= 8) ? "" : undefined}
       role="group"
       aria-label={t("Answers")}
     >

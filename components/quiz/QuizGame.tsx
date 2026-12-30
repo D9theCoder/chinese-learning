@@ -243,7 +243,7 @@ function QuizRun({ config, deck, href, chapters, all }: Props) {
         />
       ) : question.kind === "match" ? (
         <MatchBoard
-          key={questionKey}
+          key={`board:${questionKey}`}
           question={question}
           state={state}
           onMiss={(wordIds) => {
@@ -262,7 +262,7 @@ function QuizRun({ config, deck, href, chapters, all }: Props) {
         />
       ) : question.kind === "scramble" ? (
         <ScrambleBoard
-          key={questionKey}
+          key={`board:${questionKey}`}
           question={question}
           state={state}
           onCheck={(correct) => answer(null, correct)}
