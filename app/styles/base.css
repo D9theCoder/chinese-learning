@@ -48,31 +48,31 @@
   font-display: swap;
 }
 :root {
-  --background: #fbf8f2;
+  --background: #f8f8f5;
   --foreground: #2b2520;
-  --surface: #fffefb;
+  --surface: #fefefd;
   --primary: #2b2520;
   --primary-hover: #463c35;
   --action: #2b2520;
   --action-hover: #463c35;
   --action-edge: #2b2520;
   --primary-edge: #2b2520;
-  --primary-foreground: #fffefb;
-  --muted: #f3ede3;
-  --muted-foreground: #665b52;
-  --border: #e5dacc;
+  --primary-foreground: #fefefd;
+  --muted: #f0f0ec;
+  --muted-foreground: #5f5b56;
+  --border: #dedfd9;
   --accent: #f7e3a0;
-  --accent-edge: #8a7c6f;
-  --pinyin-ink: #665b52;
+  --accent-edge: #85807a;
+  --pinyin-ink: #5f5b56;
   --tone-1: #9a3546;
   --tone-2: #315e91;
   --tone-3: #726018;
   --tone-4: #754b8b;
   --info-background: #eef1f6;
   --info-text: #2b3f63;
-  --control-border: #8f8275;
-  --control-edge: #8f8275;
-  --scrollbar-thumb: #c3b7a9;
+  --control-border: #87837c;
+  --control-edge: #87837c;
+  --scrollbar-thumb: #bcbbb5;
   --destructive: #8e1b4f;
   --danger-background: #fbecf3;
   --danger-edge: #8e1b4f;
@@ -83,14 +83,14 @@
   --success-edge: #2c6b41;
   --success-text: #1f5633;
   --selected-border: #2b2520;
-  --vocabulary-hover: #f3ede3;
-  --vocabulary-border: #eadfd2;
-  --dialogue-border: #eadfd2;
-  --table-head: #f3ede3;
-  --skeleton: #ebe3d8;
-  --header-muted: #665b52;
-  --writing-border: #8f8275;
-  --writing-guide: #ecd9cc;
+  --vocabulary-hover: #f0f0ec;
+  --vocabulary-border: #e4e5df;
+  --dialogue-border: #e4e5df;
+  --table-head: #f0f0ec;
+  --skeleton: #e7e7e2;
+  --header-muted: #5f5b56;
+  --writing-border: #87837c;
+  --writing-guide: #ecd8d1;
   --writing-ink: #2b2520;
   --writing-outline: #e9b8aa;
   --writing-highlight: #c0402d;
@@ -104,14 +104,14 @@
   --segment-track: var(--here);
   --segment-thumb: var(--surface);
   --segment-bar: 0px;
-  --rule: #dfc6b8;
-  --rule-guide: #eee0d3;
+  --rule: #e2c9c1;
+  --rule-guide: #f0e0db;
   --focus: #2a6df0;
   --header-grid: #2b2520;
   /* Ink fields: the black bands behind the one next step. */
   --night: #2b2520;
   --night-deep: #1c1814;
-  --on-night: #fffefb;
+  --on-night: #fefefd;
   --on-night-muted: #cdc3bc;
   --on-night-edge: #ffffff;
   --gold: #f3cb52;
@@ -120,18 +120,18 @@
   --cinnabar: #c0402d;
 
   /* The page you are on, and the one next step. Neither shouts in the dark. */
-  --here: #f1e8db;
-  --band: #f4e2d3;
-  --band-hover: #efd8c5;
+  --here: #eaebe6;
+  --band: #f5e3dc;
+  --band-hover: #f0d7cd;
   --band-foreground: #2b2520;
   /* Pale prints behind a lesson's text. */
-  --ground: #f4e3d9;
-  --ground-line: #e8c6b8;
+  --ground: #f5e5df;
+  --ground-line: #e9c9be;
   --ground-yellow: #f8ebc0;
 
   /* Ink: how far a word has gone from red (to trace) to black (remembered).
      Steps 1 and 2 mix the two; --ink-later is a lesson not opened yet. */
-  --ink-later: #94897e;
+  --ink-later: #8f8b85;
   --ink-0: #c0402d;
   --ink-1: #93382a;
   --ink-2: #5f2f26;
@@ -140,7 +140,7 @@
   --prop-red: #c8432f;
   --prop-yellow: #f3cb52;
   --prop-ink: #2b2520;
-  --prop-paper: #fffefb;
+  --prop-paper: #fefefd;
   --prop-edge: #a08c7c;
 
   /* Typography: one Chinese-capable UI stack and the semantic roles in
@@ -360,7 +360,12 @@ h3 {
 }
 p {
   margin: 0 0 16px;
-  max-width: 72ch;
+  max-width: 62ch;
+}
+p,
+li,
+dd {
+  text-wrap: pretty;
 }
 }
 .muted {

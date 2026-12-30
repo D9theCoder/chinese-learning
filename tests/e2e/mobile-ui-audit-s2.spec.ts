@@ -103,3 +103,13 @@ test("Home on a phone: Ge-chan's note never covers the copybook", async ({ page 
   ]);
   expect(noteTop).toBeGreaterThanOrEqual(copybookEnd);
 });
+
+test("Home on a phone: Ge-chan's note keeps its size when focused", async ({ page }) => {
+  await page.goto("/");
+  const note = page.locator(".fun-fact-float");
+  await expect(note).toBeAttached({ timeout: 8000 });
+  const height = () => note.evaluate((node) => (node as HTMLElement).offsetHeight);
+  const resting = await height();
+  await note.locator(".fun-fact-toggle").focus();
+  expect(await height()).toBe(resting);
+});

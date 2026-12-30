@@ -93,7 +93,11 @@ html.reader-smooth-scroll {
   font-size: var(--type-label);
 }
 .lesson-card-seal { display: inline-flex; align-items: center; gap: 6px; }
+.lesson-appendix { display: flex; align-items: center; gap: 16px; min-height: 56px; padding: 14px 0; }
+.lesson-appendix p { margin: 2px 0 0; }
 @media (min-width: 760px) {
+  .lesson-appendix { padding: 14px 18px; }
+  .lesson-appendices { display: grid; gap: 10px; }
   .lesson-shelf { grid-template-columns: repeat(auto-fill, minmax(min(100%, 208px), 1fr)); gap: 14px; }
   .lesson-card { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr auto; height: 100%; padding: 22px 18px 16px; }
   .lesson-card .lesson-cover { width: 150px; margin: 0 auto 12px; }

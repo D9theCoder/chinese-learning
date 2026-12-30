@@ -13,7 +13,7 @@ Scope: every screen outside the Express world. Mode: Operate (Read inside the le
 
 THESIS: Learners trace red characters in black ink. Every word is red until it is learned, turns black as memory lengthens, and fades when a review is due, so progress is the design. Refuses the default dashboard of tiles and counters.
 
-OWN-WORLD: Cream practice paper, warm brown-black ink, one soft printing red. Red is spent on characters being learned, on lesson art and on hairline ruling; actions, headings and menus are ink. Rounded flat sheets, thin warm lines, no shadows, no black slabs (owner, 2026-12-30: "too neo brutalist", "more pleasant in the eye"). Kai Hanzi at display size; Andika, a literacy face with full tone marks, for everything Latin. Lesson props (receipt, ticket, menu, calendar, letter, sign) carry a soft market yellow, with pale prints around a text.
+OWN-WORLD: Near-neutral rice-paper white, warm brown-black ink, one soft printing red. Red is spent on characters being learned, on lesson art and on hairline ruling; actions, headings and menus are ink. Rounded flat sheets, thin warm lines, no shadows, no black slabs (owner, 2026-12-30: "too neo brutalist", "more pleasant in the eye"). Kai Hanzi at display size; Andika, a literacy face with full tone marks, for everything Latin. Lesson props (receipt, ticket, menu, calendar, letter, sign) carry a soft market yellow, with pale prints around a text.
 
 STORY: The learner sees which word is fading, inks it, reviews, and watches one page of characters turn black over months.
 

@@ -191,24 +191,26 @@ export function LessonCatalog({ levels }: { levels: LessonLevelGroup[] }) {
                           <div className="mt-7 mb-1.5 flex flex-wrap items-center justify-between gap-3">
                             <h3 className="m-0 text-(length:--type-title)">{t("Appendices")}</h3>
                           </div>
-                          {book.appendices.map((appendix) => (
-                            <LessonEntry key={appendix.id}>
-                              <LessonRow href={`/appendices/${appendix.id}`}>
-                                <div className="min-w-0 flex-1">
-                                  <div lang="zh-Hans">{appendix.title}</div>
-                                  {appendix.completeness === "partial" ? (
-                                    <>
-                                      <StatusMark state="partial">{appendix.completeness}</StatusMark>
-                                      <p className="text-(length:--type-label) text-muted-foreground">
-                                        {t("The source includes the beginning of this summary.")}
-                                      </p>
-                                    </>
-                                  ) : null}
-                                </div>
-                                <Icon name="arrow" className={lessonRowArrowClass} />
-                              </LessonRow>
-                            </LessonEntry>
-                          ))}
+                          <div className="lesson-appendices">
+                            {book.appendices.map((appendix) => (
+                              <LessonEntry key={appendix.id}>
+                                <LessonRow href={`/appendices/${appendix.id}`} className="lesson-appendix">
+                                  <div className="min-w-0 flex-1">
+                                    <div lang="zh-Hans">{appendix.title}</div>
+                                    {appendix.completeness === "partial" ? (
+                                      <>
+                                        <StatusMark state="partial">{appendix.completeness}</StatusMark>
+                                        <p className="text-(length:--type-label) text-muted-foreground">
+                                          {t("The source includes the beginning of this summary.")}
+                                        </p>
+                                      </>
+                                    ) : null}
+                                  </div>
+                                  <Icon name="arrow" className={lessonRowArrowClass} />
+                                </LessonRow>
+                              </LessonEntry>
+                            ))}
+                          </div>
                         </>
                       ) : null}
                     </div>

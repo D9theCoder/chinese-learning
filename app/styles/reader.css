@@ -27,7 +27,7 @@
 }
 .source-fields > div { margin: 12px 0; }
 .reader .source-fields > div { margin: 8px 0; }
-.source-prose { max-width: 72ch; }
+.source-prose { max-width: 62ch; }
 
 .dialogue-line .zh { margin-bottom: 4px; }
 .source-table th { background: var(--table-head); color: var(--primary); }

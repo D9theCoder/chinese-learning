@@ -2,31 +2,31 @@
 name: EZ Chinese
 description: A copybook the learner inks. Red characters are to trace, black ones are remembered.
 colors:
-  background: "#fbf8f2"
+  background: "#f8f8f5"
   foreground: "#2b2520"
-  surface: "#fffefb"
+  surface: "#fefefd"
   primary: "#2b2520"
   primary-hover: "#463c35"
   action: "#2b2520"
   action-hover: "#463c35"
   action-edge: "#2b2520"
   primary-edge: "#2b2520"
-  primary-foreground: "#fffefb"
-  muted: "#f3ede3"
-  muted-foreground: "#665b52"
-  border: "#e5dacc"
+  primary-foreground: "#fefefd"
+  muted: "#f0f0ec"
+  muted-foreground: "#5f5b56"
+  border: "#dedfd9"
   accent: "#f7e3a0"
-  accent-edge: "#8a7c6f"
-  pinyin-ink: "#665b52"
+  accent-edge: "#85807a"
+  pinyin-ink: "#5f5b56"
   tone-1: "#9a3546"
   tone-2: "#315e91"
   tone-3: "#726018"
   tone-4: "#754b8b"
   info-background: "#eef1f6"
   info-text: "#2b3f63"
-  control-border: "#8f8275"
-  control-edge: "#8f8275"
-  scrollbar-thumb: "#c3b7a9"
+  control-border: "#87837c"
+  control-edge: "#87837c"
+  scrollbar-thumb: "#bcbbb5"
   destructive: "#8e1b4f"
   danger-background: "#fbecf3"
   danger-edge: "#8e1b4f"
@@ -37,39 +37,39 @@ colors:
   success-edge: "#2c6b41"
   success-text: "#1f5633"
   selected-border: "#2b2520"
-  vocabulary-hover: "#f3ede3"
-  vocabulary-border: "#eadfd2"
-  dialogue-border: "#eadfd2"
-  table-head: "#f3ede3"
-  skeleton: "#ebe3d8"
-  header-muted: "#665b52"
-  writing-border: "#8f8275"
-  writing-guide: "#ecd9cc"
+  vocabulary-hover: "#f0f0ec"
+  vocabulary-border: "#e4e5df"
+  dialogue-border: "#e4e5df"
+  table-head: "#f0f0ec"
+  skeleton: "#e7e7e2"
+  header-muted: "#5f5b56"
+  writing-border: "#87837c"
+  writing-guide: "#ecd8d1"
   writing-ink: "#2b2520"
   writing-outline: "#e9b8aa"
   writing-highlight: "#c0402d"
   sheet-overlay: "#2b252066"
-  rule: "#dfc6b8"
-  rule-guide: "#eee0d3"
+  rule: "#e2c9c1"
+  rule-guide: "#f0e0db"
   focus: "#2a6df0"
   header-grid: "#2b2520"
   night: "#2b2520"
   night-deep: "#1c1814"
-  on-night: "#fffefb"
+  on-night: "#fefefd"
   on-night-muted: "#cdc3bc"
   on-night-edge: "#ffffff"
   gold: "#f3cb52"
   gold-deep: "#8a6a00"
   glow: "#f8dc85"
   cinnabar: "#c0402d"
-  here: "#f1e8db"
-  band: "#f4e2d3"
-  band-hover: "#efd8c5"
+  here: "#eaebe6"
+  band: "#f5e3dc"
+  band-hover: "#f0d7cd"
   band-foreground: "#2b2520"
-  ground: "#f4e3d9"
-  ground-line: "#e8c6b8"
+  ground: "#f5e5df"
+  ground-line: "#e9c9be"
   ground-yellow: "#f8ebc0"
-  ink-later: "#94897e"
+  ink-later: "#8f8b85"
   ink-0: "#c0402d"
   ink-1: "#93382a"
   ink-2: "#5f2f26"
@@ -77,8 +77,21 @@ colors:
   prop-red: "#c8432f"
   prop-yellow: "#f3cb52"
   prop-ink: "#2b2520"
-  prop-paper: "#fffefb"
+  prop-paper: "#fefefd"
   prop-edge: "#a08c7c"
+  world-shade: "rgb(16 24 42 / 0.6)"
+  world-shade-soft: "rgb(16 24 42 / 0.32)"
+  world-shadow: "rgb(8 12 24 / 0.35)"
+  world-cinnabar: "#c8423b"
+  world-jade: "#2a6148"
+  world-navy: "#1f2a44"
+  world-lamp: "#e3b54f"
+  world-lamp-pale: "#ffd27a"
+  world-parchment: "#f1d9a6"
+  world-slate: "#3c4460"
+  mask: "#000"
+  lantern-rib-unlit: "#4d423b"
+  lantern-cap-unlit: "#857a72"
 typography:
   headline:
     fontFamily: "Andika, system-ui, -apple-system, Segoe UI, Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif"
@@ -102,13 +115,60 @@ typography:
     fontFamily: "Hanzi Kai, Andika, Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif"
     fontSize: "1.5rem"
     lineHeight: 1.7
+  world-game:
+    fontFamily: "Express Baloo, Andika, sans-serif"
   ticket:
     fontFamily: '"Ticket Digits", "Arial Narrow", sans-serif'
     fontWeight: 900
+  display-sheet:
+    fontSize: "7rem"
+  display-review:
+    fontSize: "7.5rem"
+  display-review-phone:
+    fontSize: "4.5rem"
+  display-word:
+    fontSize: "3.5rem"
+  display-word-phone:
+    fontSize: "3rem"
+  display-answer:
+    fontSize: "2.5rem"
+  display-answer-phone:
+    fontSize: "1.75rem"
+  display-review-word-phone:
+    fontSize: "2rem"
+  receipt-sum:
+    fontSize: "2.75rem"
+  quiz-prompt:
+    fontSize: "2.4rem"
+  quiz-prompt-phone:
+    fontSize: "1.6rem"
+  copybook-character:
+    fontSize: "31px"
+  rail-glyph:
+    fontSize: "27px"
+  hub-sheet:
+    fontSize: "130px"
+  hub-choice:
+    fontSize: "54px"
+  hub-choice-phone:
+    fontSize: "36px"
+  quiz-art:
+    fontSize: "26px"
+  quiz-art-pinyin:
+    fontSize: "19px"
+  quiz-art-small:
+    fontSize: "17px"
+  quiz-art-tiny:
+    fontSize: "12px"
+  quiz-art-word:
+    fontSize: "8.5px"
 rounded:
   sheet: "16px"
   control: "10px"
   inner: "8px"
+  cell: "6px"
+  mark: "3px"
+  round: "999px"
 components:
   button-primary:
     backgroundColor: "{colors.primary}"
@@ -169,7 +229,7 @@ This is the one signature. It appears on Home (the whole book as one page of cha
 
 ## Colour
 
-The page must be easy to look at for an hour. Paper is cream, sheets are a lighter cream, ink is a warm brown-black, and red is the soft vermilion of a printed tracing book. There is no pure white, pure black or bright red.
+The page must be easy to look at for an hour. Paper is a near-neutral rice-paper white (not cream: owner decision 2026-12-30), sheets are a lighter white, ink is a warm brown-black, and red is the soft vermilion of a printed tracing book. There is no pure white, pure black or bright red.
 
 - **Red** is for characters to trace and lesson objects. It is not for links, buttons, headings, selection or errors, and never a large filled area.
 - **Tint** (`--here`) marks the page you are on, studied sections and the track of a switch. **Band** (`--band`) is the one next step on a screen. Neither is black.
@@ -187,12 +247,12 @@ Text is at least 4.5:1 on its ground, large characters and control outlines at l
 - **Andika** (SIL OFL, self-hosted) sets English, pinyin and controls. It was made for people learning to read: the letters are plain, and every pinyin tone mark is drawn.
 - **Hanzi Kai** (LXGW WenKai subset) sets every Hanzi through `--font-hanzi-stack`. Rebuild it with `scripts/prepare-hanzi-font.py` when interface or corpus Hanzi change.
 - **Ticket Digits** (Sofia Sans Extra Condensed) sets prices, dates and sums on lesson objects and receipts, and nothing else.
-- Sizes are the `--type-*` tokens in rem, so text scaling works. Paragraphs stop at 72ch. No small label above a heading.
+- Sizes are the `--type-*` tokens in rem, so text scaling works. Paragraphs stop at 62ch (under 80 characters in Andika) and wrap without leaving one word alone on the last line. No small label above a heading.
 - Keep Chinese and its printed pinyin close and in their own sizes. Never create pinyin to fill a gap, and never guess which syllable belongs to which character.
 
 ## Shape and depth
 
-Soft and flat. Sheets have 16px corners, controls 10px and shapes inside a control 8px. Depth comes from a lighter sheet on cream paper and a thin warm line. There are no shadows, no thick outlines and no hard blocks of colour side by side.
+Soft and flat. Sheets have 16px corners, controls 10px and shapes inside a control 8px. Depth comes from a lighter sheet on rice paper and a thin quiet line. There are no shadows, no thick outlines and no hard blocks of colour side by side.
 
 **Tracing paper** (`.trace-sheet`) holds the word being worked on, with pale dashed centre guides behind a character to trace. It never has corner brackets.
 
@@ -206,7 +266,7 @@ Soft and flat. Sheets have 16px corners, controls 10px and shapes inside a contr
 
 ## Screens
 
-**Home.** The word that has waited longest, large enough to ink stroke by stroke. A due word keeps its answer hidden until it is inked, so Home never spoils a review. Beside it: what is due, the band back into the lesson, flagged material. Below: the open book, one ruled line per lesson, with the title in the margin as the link and the characters beside it. Ge-chan's note sits in the rail on desktop and at the end of the page on phones, so it never covers a character. Pressing a character opens it in Search.
+**Home.** The word that has waited longest, large enough to ink stroke by stroke. A due word keeps its answer hidden until it is inked, so Home never spoils a review. Beside it: what is due, the band back into the lesson, flagged material. Below: the open book, one ruled line per lesson, with the title in the margin as the link and the characters beside it. Ge-chan's note sits in the rail on desktop and at the end of the page on phones, so it never covers a character. There it keeps one size, so focusing it moves nothing. Pressing a character opens it in Search.
 
 **Lessons.** Each lesson is one object from its own text: a price tag, a ticket, a menu. `lib/lessons/props.ts` maps all 48 and `LessonCover` draws them as SVG. Words on an object always come from that lesson (tested). The list is ruled rows on phones and a shelf of cards from 760px, with one cell per section and an outline on the lesson last read.
 

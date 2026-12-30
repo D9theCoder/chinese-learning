@@ -220,6 +220,7 @@ automatic check exists.
 | a8889a3 | Face off centre in the chat avatar | C: none (CSS) |
 | 2026-12-29 | A late address change replaced letters typed after it | C: `url-draft` tests, random typing |
 | 2026-12-30 | Ge-chan's note covered the copybook on phones | C: `mobile-ui-audit-s2`, "never covers the copybook" |
+| 2026-12-30 | Focusing Ge-chan's note on phones made it grow and moved the page | C: `mobile-ui-audit-s2`, "keeps its size when focused" |
 
 ## Adding to this
 

@@ -143,6 +143,11 @@
 /* Phones: Ge-chan's note is the last thing on the page, never over a character. */
 @media (max-width: 759px) {
   .home-page > .fun-fact-float { position: static; width: auto !important; margin-top: 28px; }
+  /* In the page flow the resting note keeps its full size, so focusing it moves nothing. */
+  .home-page > .fun-fact-float .fun-fact-hanzi { display: revert !important; }
+  .home-page > .fun-fact-float .fun-fact-title { white-space: normal !important; }
+  .home-page > .fun-fact-float .fun-fact-eyebrow > :first-child { display: revert !important; }
+  .home-page > .fun-fact-float .fun-fact-toggle { padding-block: 10px !important; }
 }
 @media (min-width: 760px) {
   .copybook { margin-top: 44px; }

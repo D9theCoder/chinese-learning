@@ -65,7 +65,7 @@
   --night: var(--surface);
   --night-deep: var(--here);
   --on-night: var(--foreground);
-  --on-night-muted: #665b52;
+  --on-night-muted: #5f5b56;
   --on-night-edge: var(--control-border);
   --glow: var(--focus);
 }
