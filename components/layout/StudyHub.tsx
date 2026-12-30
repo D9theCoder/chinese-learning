@@ -143,7 +143,7 @@ function HubArt({ art }: { art: HubArtKind }) {
       </span>
     );
   return (
-    <span className="hub-art hub-art-sheet trace-sheet trace-guides" lang="zh-Hans" aria-hidden="true">
+    <span className="hub-art hub-art-sheet trace-sheet trace-frame" lang="zh-Hans" aria-hidden="true">
       {{ trace: "写", book: "书", world: "世" }[art]}
     </span>
   );

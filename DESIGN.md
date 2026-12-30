@@ -254,7 +254,7 @@ Text is at least 4.5:1 on its ground, large characters and control outlines at l
 
 Soft and flat. Sheets have 16px corners, controls 10px and shapes inside a control 8px. Depth comes from a lighter sheet on rice paper and a thin quiet line. There are no shadows, no thick outlines and no hard blocks of colour side by side.
 
-**Tracing paper** (`.trace-sheet`) holds the word being worked on, with pale dashed centre guides behind a character to trace. It never has corner brackets.
+**Tracing paper** (`.trace-sheet`) holds the word being worked on, with the solid inner frame of a 回宫格 copybook square around each character to trace (`.trace-frame`). Small Hanzi cells are plain ruled squares. Only the writing square keeps centre lines, because they help place a stroke. Never dashed crosshairs or corner brackets (owner, 2026-12-30).
 
 ## Layout and navigation
 
@@ -270,7 +270,7 @@ Soft and flat. Sheets have 16px corners, controls 10px and shapes inside a contr
 
 **Lessons.** Each lesson is one object from its own text: a price tag, a ticket, a menu. `lib/lessons/props.ts` maps all 48 and `LessonCover` draws them as SVG. Words on an object always come from that lesson (tested). The list is ruled rows on phones and a shelf of cards from 760px, with one cell per section and an outline on the lesson last read.
 
-**Reader.** A text is printed on its lesson's paper: receipt, ticket, menu, calendar, letter or sign (`data-paper`). The print is a narrow, pale edge around the sheet. The words are always the loudest thing there. The note about red words shows only while the text has some. Words of the lesson take their ink. A sum under a shopping text is authored in `textReceipts` from figures in that text. A new book needs an entry per lesson in `props.ts`; until then it gets a plain book.
+**Reader.** A text is printed on its lesson's paper: receipt, ticket, menu, calendar, letter or sign (`data-paper`). The print is a narrow, plain pale edge around the sheet, never a checked or striped pattern. The words are always the loudest thing there. The note about red words shows only while the text has some. Words of the lesson take their ink. A sum under a shopping text is authored in `textReceipts` from figures in that text. A new book needs an entry per lesson in `props.ts`; until then it gets a plain book.
 
 **Review.** The round as a strip of words, then one word on a sheet in the ink it has now. From 1180px the week ahead and the memory overview stand beside it. The four answers show the word in four inks. Each answer says what it means (in the button on desktop, below on phones), and none looks more correct than another.
 
@@ -913,8 +913,9 @@ answers, and for English answers from (760px).
 
 Quiz motion is the system's one expressive exception. Points, lanterns, the
 seal, and the fuse use their own durations (roughly 360ms–1.1s for responses,
-2–4s for ambient sway and flicker) and a spring easing
-`cubic-bezier(0.34, 1.56, 0.64, 1)` for drops and correct picks. The shield's
+2–4s for ambient sway and flicker) and settle with
+`--motion-ease-out`. Nothing in Quiz or Writing bounces past its size (owner, 2026-12-30);
+only the World keeps a bounce. The shield's
 green glow and the reward pulse's expanding gold ring are the only shadow-like
 effects; they are light, not elevation.
 

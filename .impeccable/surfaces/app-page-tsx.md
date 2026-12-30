@@ -17,7 +17,7 @@ OWN-WORLD: Near-neutral rice-paper white, warm brown-black ink, one soft printin
 
 STORY: The learner sees which word is fading, inks it, reviews, and watches one page of characters turn black over months.
 
-FIRST VIEWPORT: Home. One fading character stands on a rounded sheet of tracing paper with pale centre guides and no corner brackets, red strokes turning dark on each tap, with its reading beside it once inked. Then Review and Continue (tinted band, thumb reach), then the current book, one ruled line per lesson.
+FIRST VIEWPORT: Home. One fading character stands on a rounded sheet of tracing paper with a thin inner frame and no corner brackets, red strokes turning dark on each tap, with its reading beside it once inked. Then Review and Continue (tinted band, thumb reach), then the current book, one ruled line per lesson.
 
 FORM: seed: none (pinned) "start a new branch to implement design" and "major design revamp", said of the artifact and the accepted review. Signature interaction: tap to ink the next stroke. Motion grammar: ink colour changes in place; nothing slides for decoration.
 

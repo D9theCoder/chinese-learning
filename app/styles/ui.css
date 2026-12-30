@@ -336,13 +336,12 @@
 }
 
 /* ---- Hanzi cells: the copybook's practice grid ---------------------------
-   One character per ruled square with dashed centre guides. Cells share their
+   One character per ruled square. Cells share their
    rules (negative margins), so a word reads as one printed strip. Size follows
    the font size of whatever holds it. */
 .hanzi-cells {
   --cell: 1.5em;
   --cell-rule: var(--rule);
-  --cell-guide: var(--rule-guide);
   display: flex;
   flex-wrap: wrap;
   padding: 0 1px 1px 0;
@@ -359,14 +358,10 @@
   margin: 0 -1px -1px 0;
   border: 1px solid var(--cell-rule);
   border-radius: var(--radius-cell);
-  background:
-    repeating-linear-gradient(to bottom, var(--cell-guide) 0 3px, transparent 3px 6px) center / 1px 100% no-repeat,
-    repeating-linear-gradient(to right, var(--cell-guide) 0 3px, transparent 3px 6px) center / 100% 1px no-repeat;
 }
 .night-panel .hanzi-cells,
 [data-slot="progress-cells"][data-tone="night"].hanzi-cells {
   --cell-rule: rgb(255 255 255 / 0.36);
-  --cell-guide: rgb(255 255 255 / 0.18);
 }
 :root:not([data-world], [data-theme="dark"]) .night-panel [data-slot="progress-cells"] .hanzi-cell { border-color: var(--rule); }
 [data-slot="progress-cells"] .hanzi-cell[data-state="visited"] {

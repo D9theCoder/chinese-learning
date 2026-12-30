@@ -307,7 +307,7 @@
 .quiz-mode:is(:hover, :focus-visible, [aria-pressed="true"]) .art-fan { animation: art-fan 3.2s var(--motion-ease-out) infinite; }
 .quiz-mode:is(:hover, :focus-visible, [aria-pressed="true"]) .art-seal { animation: art-seal 3.2s var(--motion-ease-out) infinite; }
 .quiz-mode:is(:hover, :focus-visible, [aria-pressed="true"]) .art-spark { animation: art-spark 3.2s var(--motion-ease-out) calc(var(--spark) * 0.12s) infinite; }
-.quiz-mode:is(:hover, :focus-visible, [aria-pressed="true"]) .art-drop { animation: art-drop 3.6s var(--quiz-ease-spring) infinite; }
+.quiz-mode:is(:hover, :focus-visible, [aria-pressed="true"]) .art-drop { animation: art-drop 3.6s var(--motion-ease-out) infinite; }
 .quiz-mode:is(:hover, :focus-visible, [aria-pressed="true"]) .art-reject { animation: art-reject 3.6s var(--motion-ease-out) infinite; }
 .quiz-mode:is(:hover, :focus-visible, [aria-pressed="true"]) .art-dim { animation: art-dim 3.6s var(--motion-ease-out) infinite; }
 .quiz-mode:is(:hover, :focus-visible, [aria-pressed="true"]) .art-ring { animation: art-ring 3.6s var(--motion-ease-out) infinite; }
@@ -323,7 +323,7 @@
 .quiz-mode:is(:hover, :focus-visible, [aria-pressed="true"]) .art-cursor { animation: art-cursor 3.2s var(--motion-ease-out) infinite; }
 .quiz-mode:is(:hover, :focus-visible, [aria-pressed="true"]) .art-bar { animation: art-bar 3.2s ease-in-out calc(var(--bar) * 0.05s) infinite; }
 .quiz-mode:is(:hover, :focus-visible, [aria-pressed="true"]) .art-pulse { animation: art-pulse 3.2s linear infinite; }
-.quiz-mode:is(:hover, :focus-visible, [aria-pressed="true"]) .art-pickme { animation: art-pickme 3.2s var(--quiz-ease-spring) infinite; }
+.quiz-mode:is(:hover, :focus-visible, [aria-pressed="true"]) .art-pickme { animation: art-pickme 3.2s var(--motion-ease-out) infinite; }
 .quiz-mode:is(:hover, :focus-visible, [aria-pressed="true"]) .art-halo { animation: art-halo 3.2s var(--motion-ease-out) infinite; }
 .quiz-mode:is(:hover, :focus-visible, [aria-pressed="true"]) [data-art="listen"] .art-speaker { animation: art-thump 3.2s var(--motion-ease-out) infinite; }
 .quiz-mode:is(:hover, :focus-visible, [aria-pressed="true"]) .art-try { animation: art-try 3.2s var(--motion-ease-out) infinite; }
@@ -608,7 +608,7 @@
 .quiz-combo[data-level="3"] .quiz-combo-value .quiz-number { color: var(--quiz-glow); }
 
 .quiz-reward-meter span { width: 9px; height: 9px; transform: rotate(45deg); border: 1.5px solid var(--quiz-gold-deep); border-radius: var(--radius-cell); transition: background-color var(--motion-reveal) ease; }
-.quiz-reward-meter span[data-filled="true"] { background: var(--quiz-gold); border-color: var(--quiz-gold); animation: meter-fill 380ms var(--quiz-ease-spring); }
+.quiz-reward-meter span[data-filled="true"] { background: var(--quiz-gold); border-color: var(--quiz-gold); animation: meter-fill 380ms var(--motion-ease-out); }
 @keyframes meter-fill { from { transform: rotate(45deg) scale(0.4); } to { transform: rotate(45deg) scale(1); } }
 
 .quiz-flame[data-level="2"] .flame-body { transform: scale(0.8); animation: flame-flicker 900ms ease-in-out infinite alternate; }
@@ -659,7 +659,7 @@
   background: var(--night);
   color: var(--gold);
   box-shadow: 0 0 0 6px var(--quiz-paper), 0 0 0 7px var(--border);
-  transition: transform var(--motion-feedback) var(--quiz-ease-spring), background var(--motion-feedback) var(--motion-ease-out);
+  transition: transform var(--motion-feedback) var(--motion-ease-out), background var(--motion-feedback) var(--motion-ease-out);
 }
 .quiz-stage .quiz-listen-play[data-slot="button"] svg { width: 38px; height: 38px; }
 .quiz-stage .quiz-listen-play[data-slot="button"]:hover:not(:disabled) { background: var(--night-deep); transform: scale(1.04); }
@@ -686,14 +686,12 @@
 
 @keyframes seal-stamp {
   0% { opacity: 0; transform: scale(1.9) rotate(-22deg); }
-  55% { opacity: 1; transform: scale(0.9) rotate(-8deg); }
-  75% { transform: scale(1.04) rotate(-9deg); }
-  100% { transform: scale(1) rotate(-9deg); }
+  70%, 100% { opacity: 1; transform: scale(1) rotate(-9deg); }
 }
 
 /* Fill in the blanks */
 
-.quiz-blank ins { text-decoration: none; color: var(--primary); animation: blank-drop 420ms var(--quiz-ease-spring); }
+.quiz-blank ins { text-decoration: none; color: var(--primary); animation: blank-drop 420ms var(--motion-ease-out); }
 .quiz-blank del { color: var(--quiz-wrong-text); font-size: 0.7em; text-decoration-thickness: 2px; }
 @keyframes blank-breathe { 50% { background: rgb(227 181 79 / 0.3); } }
 @keyframes blank-drop { from { opacity: 0; transform: translateY(-18px); } to { opacity: 1; transform: none; } }
@@ -756,7 +754,7 @@
 .quiz-match .quiz-choice-text[lang="zh-Hans"], .quiz-scramble .quiz-choice-text { font-size: var(--type-chinese-compact); font-weight: 450; letter-spacing: 0.03em; }
 .quiz-stage .quiz-match .quiz-choice[data-result="wrong"], .quiz-stage .quiz-scramble .quiz-choice[data-result="wrong"] { animation: card-shake 420ms ease-in-out; }
 .quiz-stage .quiz-choice[data-result="idle"] { opacity: 0.45 !important; }
-.quiz-stage .quiz-choice[data-result="correct"] { background: var(--accent); border-color: var(--quiz-correct-border); color: var(--primary); animation: choice-correct 480ms var(--quiz-ease-spring); }
+.quiz-stage .quiz-choice[data-result="correct"] { background: var(--accent); border-color: var(--quiz-correct-border); color: var(--primary); animation: choice-correct 480ms var(--motion-ease-out); }
 .quiz-stage .quiz-choice[data-result="correct"] .quiz-choice-key { background: var(--success-text); color: var(--success-background); }
 .quiz-stage .quiz-choice[data-result="wrong"] { background: var(--quiz-wrong-bg); border-color: var(--quiz-cinnabar); color: var(--quiz-wrong-text); }
 .quiz-stage .quiz-choice[data-result="wrong"] .quiz-choice-key { background: var(--quiz-cinnabar); color: #ffffff; }

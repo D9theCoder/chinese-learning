@@ -128,14 +128,14 @@ html.reader-smooth-scroll {
   padding: 16px 8px;
   background: var(--surface);
 }
-/* Checked cloth under a till receipt, cut along its dashes. */
-.lesson-ground[data-paper="receipt"] {
-  background:
-    linear-gradient(90deg, color-mix(in srgb, var(--ground-line) 45%, transparent) 50%, transparent 0) 0 0 / 28px 28px,
-    linear-gradient(color-mix(in srgb, var(--ground-line) 45%, transparent) 50%, transparent 0) 0 0 / 28px 28px,
-    var(--surface);
+/* A till receipt, torn off along its perforations. */
+.lesson-ground[data-paper="receipt"] .lesson-paper {
+  border-radius: 0;
+  padding-block: 30px;
+  mask:
+    radial-gradient(circle at 50% 0, transparent 5px, #000 5.5px) 0 0 / 18px 51% repeat-x,
+    radial-gradient(circle at 50% 100%, transparent 5px, #000 5.5px) 0 100% / 18px 51% repeat-x;
 }
-.lesson-ground[data-paper="receipt"] .lesson-paper { border-block: 2px dashed var(--ground-line); }
 /* A ticket: half-round bites at each side. */
 .lesson-ground[data-paper="ticket"] .lesson-paper {
   padding-inline: 18px;
@@ -154,12 +154,11 @@ html.reader-smooth-scroll {
     linear-gradient(var(--prop-red) 0 0) 0 0 / 100% 18px no-repeat,
     var(--surface);
 }
-/* Letter paper: red ruling inside an airmail edge. */
+/* Letter paper: red ruling inside one thin printed line. */
 .lesson-ground[data-paper="letter"] {
-  padding: 8px;
-  background: repeating-linear-gradient(-45deg, var(--ground-line) 0 12px, var(--surface) 12px 24px, var(--border) 24px 36px, var(--surface) 36px 48px);
+  padding: 14px;
 }
-.lesson-ground[data-paper="letter"] .lesson-paper { max-width: none; }
+.lesson-ground[data-paper="letter"] .lesson-paper { max-width: none; padding: 20px 12px; outline: 1px solid var(--ground-line); outline-offset: -7px; }
 .lesson-ground[data-paper="letter"] .dialogue-line { border-bottom: 1px solid var(--rule-guide); }
 /* A painted street sign. */
 .lesson-ground[data-paper="sign"] { background: var(--ground-yellow); }
@@ -181,6 +180,7 @@ html.reader-smooth-scroll {
 @media (min-width: 760px) {
   .lesson-ground { margin-inline: 0; padding: 34px 28px; }
   .lesson-paper { padding: 26px 22px; }
+  .lesson-ground[data-paper="letter"] .lesson-paper { padding: 26px; }
 }
 
 /* Reader View menu: layout and display switches behind one button. */

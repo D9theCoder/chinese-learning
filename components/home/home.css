@@ -10,19 +10,24 @@
 [data-ink="3"] { color: var(--ink-3); }
 [data-ink="later"] { color: var(--ink-later); }
 
-/* The sheet being worked on: tracing paper with its pale centre guides. */
+/* The sheet being worked on, with the solid inner frame of a 回宫格 copybook
+   square around each character to trace. */
 .trace-sheet,
 [data-slot="button"].ink-sheet.trace-sheet {
   border: 1px solid var(--border);
   border-radius: var(--radius);
   background: var(--surface);
 }
-.trace-guides,
-.ink-sheet svg {
-  background:
-    repeating-linear-gradient(90deg, var(--rule-guide) 0 5px, transparent 5px 10px) 0 50% / 100% 1px no-repeat,
-    repeating-linear-gradient(var(--rule-guide) 0 5px, transparent 5px 10px) 50% 0 / 1px 100% no-repeat;
+.trace-frame { position: relative; }
+.trace-frame::before {
+  content: "";
+  position: absolute;
+  inset: 13%;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-cell);
+  pointer-events: none;
 }
+.ink-sheet svg { box-sizing: border-box; border: 1px solid var(--rule); border-radius: var(--radius-cell); }
 
 .home-top { display: grid; gap: 14px; }
 .word-to-ink { display: grid; }
