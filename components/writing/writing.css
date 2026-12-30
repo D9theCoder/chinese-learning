@@ -97,3 +97,10 @@
   pointer-events: none;
 }
 .confetti-canvas[data-tier="pop"] { z-index: 60; }
+
+/* Outline is a switch, not the next step: on is a tint, so Practice writing stays the one dark button. */
+:root:not([data-world]) .writing-page [data-slot="button"][data-variant="secondary"][aria-pressed="true"] {
+  border-color: var(--control-border);
+  background: var(--band);
+  color: var(--band-foreground);
+}

@@ -321,7 +321,7 @@
 [data-slot="list-card"]:has([data-lesson-row]:hover) { background: var(--muted); }
 @media (min-width: 760px) {
   [data-slot="list-card"] { border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
-  [data-slot="list-card"][data-current] { outline: 2px solid var(--ink-0); outline-offset: -1px; }
+  [data-slot="list-card"][data-current] { outline: 2px solid var(--foreground); outline-offset: -1px; }
   [data-slot="list-card"] > [data-slot="button"] { top: 6px; right: 6px; }
 }
 [data-slot="list-card"] a > svg:last-child,
@@ -368,6 +368,7 @@
   --cell-rule: rgb(255 255 255 / 0.36);
   --cell-guide: rgb(255 255 255 / 0.18);
 }
+:root:not([data-world], [data-theme="dark"]) .night-panel [data-slot="progress-cells"] .hanzi-cell { border-color: var(--rule); }
 [data-slot="progress-cells"] .hanzi-cell[data-state="visited"] {
   background-color: var(--accent);
   border-color: var(--selected-border);

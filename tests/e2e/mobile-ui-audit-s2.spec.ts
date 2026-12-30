@@ -92,3 +92,14 @@ test("B1: Ge-chan rests as a one-line peek and docks in the rail on desktop", as
   expect(box!.x + box!.width).toBeLessThanOrEqual(205);
   expect(await note.evaluate((node) => getComputedStyle(node).boxShadow)).toBe("none");
 });
+
+test("Home on a phone: Ge-chan's note never covers the copybook", async ({ page }) => {
+  await page.goto("/");
+  const note = page.locator(".fun-fact-note");
+  await expect(note).toBeAttached({ timeout: 8000 });
+  const [noteTop, copybookEnd] = await page.evaluate(() => [
+    document.querySelector(".fun-fact-float")!.getBoundingClientRect().top,
+    document.querySelector(".copybook")!.getBoundingClientRect().bottom,
+  ]);
+  expect(noteTop).toBeGreaterThanOrEqual(copybookEnd);
+});

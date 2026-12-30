@@ -13,11 +13,11 @@ Scope: every screen outside the Express world. Mode: Operate (Read inside the le
 
 THESIS: Learners trace red characters in black ink. Every word is red until it is learned, turns black as memory lengthens, and fades when a review is due, so progress is the design. Refuses the default dashboard of tiles and counters.
 
-OWN-WORLD: White practice paper, near-black ink, one printing red. Red is spent on characters being learned, on lesson art and on hairline ruling; actions, headings and menus are ink. Square corners, flat fields, no shadows. Kai Hanzi at display size; Andika, a literacy face with full tone marks, for everything Latin. Lesson props (receipt, ticket, menu, calendar, letter, sign) carry market yellow and gingham.
+OWN-WORLD: Cream practice paper, warm brown-black ink, one soft printing red. Red is spent on characters being learned, on lesson art and on hairline ruling; actions, headings and menus are ink. Rounded flat sheets, thin warm lines, no shadows, no black slabs (owner, 2026-12-30: "too neo brutalist", "more pleasant in the eye"). Kai Hanzi at display size; Andika, a literacy face with full tone marks, for everything Latin. Lesson props (receipt, ticket, menu, calendar, letter, sign) carry a soft market yellow, with pale prints around a text.
 
 STORY: The learner sees which word is fading, inks it, reviews, and watches one page of characters turn black over months.
 
-FIRST VIEWPORT: Home. One fading character fills a crop-marked square, red strokes turning black on each tap, beside a red field that gives the reading once inked. Then two rows, Review and Continue (black field, primary, thumb reach), then the current book as one unbroken page of characters.
+FIRST VIEWPORT: Home. One fading character stands on a rounded sheet of tracing paper with pale centre guides and no corner brackets, red strokes turning dark on each tap, with its reading beside it once inked. Then Review and Continue (tinted band, thumb reach), then the current book, one ruled line per lesson.
 
 FORM: seed: none (pinned) "start a new branch to implement design" and "major design revamp", said of the artifact and the accepted review. Signature interaction: tap to ink the next stroke. Motion grammar: ink colour changes in place; nothing slides for decoration.
 

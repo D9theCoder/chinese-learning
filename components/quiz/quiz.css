@@ -22,6 +22,7 @@
   --night-deep: #54463c;
   --gold: var(--gold-deep);
 }
+:root:not([data-theme="dark"]) .quiz-setup .quiz-mode[data-slot="button"] { border-color: var(--border); }
 
 /* ---------- Setup: games on the left, the loadout on the right ---------- */
 

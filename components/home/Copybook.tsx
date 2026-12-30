@@ -71,7 +71,7 @@ export function Copybook({ levels, openLevel, startedLessonIds, words, titles }:
         <strong>{t("{count} in ink", { count: counts.inked })}</strong>
         <strong data-ink="1">{t("{count} fading", { count: counts.fading })}</strong>
         <strong data-ink="0">{t("{count} to trace", { count: counts.trace })}</strong>
-        <span>{t("A short bar is thin ink, a long bar is more. Black has no bar.")}</span>
+        <span>{t("A short bar is thin ink, a long bar is more. Full ink has no bar.")}</span>
       </p>
       {/* The pointer shortcut to a character's entry. Search opens the same page from the keyboard. */}
       <ul className="copybook-page" onClick={lookUp}>

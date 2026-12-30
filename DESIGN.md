@@ -2,31 +2,31 @@
 name: EZ Chinese
 description: A copybook the learner inks. Red characters are to trace, black ones are remembered.
 colors:
-  background: "#ffffff"
-  foreground: "#17130f"
-  surface: "#ffffff"
-  primary: "#17130f"
-  primary-hover: "#3a312b"
-  action: "#17130f"
-  action-hover: "#3a312b"
-  action-edge: "#17130f"
-  primary-edge: "#17130f"
-  primary-foreground: "#ffffff"
-  muted: "#f6f2ef"
-  muted-foreground: "#5b4f49"
-  border: "#efc4bd"
-  accent: "#ffe680"
-  accent-edge: "#17130f"
-  pinyin-ink: "#5b4f49"
+  background: "#fbf8f2"
+  foreground: "#2b2520"
+  surface: "#fffefb"
+  primary: "#2b2520"
+  primary-hover: "#463c35"
+  action: "#2b2520"
+  action-hover: "#463c35"
+  action-edge: "#2b2520"
+  primary-edge: "#2b2520"
+  primary-foreground: "#fffefb"
+  muted: "#f3ede3"
+  muted-foreground: "#665b52"
+  border: "#e5dacc"
+  accent: "#f7e3a0"
+  accent-edge: "#8a7c6f"
+  pinyin-ink: "#665b52"
   tone-1: "#9a3546"
   tone-2: "#315e91"
   tone-3: "#726018"
   tone-4: "#754b8b"
   info-background: "#eef1f6"
   info-text: "#2b3f63"
-  control-border: "#17130f"
-  control-edge: "#17130f"
-  scrollbar-thumb: "#b5a9a2"
+  control-border: "#8f8275"
+  control-edge: "#8f8275"
+  scrollbar-thumb: "#c3b7a9"
   destructive: "#8e1b4f"
   danger-background: "#fbecf3"
   danger-edge: "#8e1b4f"
@@ -36,41 +36,49 @@ colors:
   success-background: "#e9f3ea"
   success-edge: "#2c6b41"
   success-text: "#1f5633"
-  selected-border: "#17130f"
-  vocabulary-hover: "#f6f2ef"
-  vocabulary-border: "#f3d3cd"
-  dialogue-border: "#f3d3cd"
-  table-head: "#f6f2ef"
-  skeleton: "#ece5e1"
-  header-muted: "#5b4f49"
-  writing-border: "#17130f"
-  writing-guide: "#f3d3cd"
-  writing-ink: "#17130f"
-  writing-outline: "#f0b3aa"
-  writing-highlight: "#d3291a"
-  sheet-overlay: "#17130f80"
-  rule: "#e2877c"
-  rule-guide: "#f3c6bf"
+  selected-border: "#2b2520"
+  vocabulary-hover: "#f3ede3"
+  vocabulary-border: "#eadfd2"
+  dialogue-border: "#eadfd2"
+  table-head: "#f3ede3"
+  skeleton: "#ebe3d8"
+  header-muted: "#665b52"
+  writing-border: "#8f8275"
+  writing-guide: "#ecd9cc"
+  writing-ink: "#2b2520"
+  writing-outline: "#e9b8aa"
+  writing-highlight: "#c0402d"
+  sheet-overlay: "#2b252066"
+  rule: "#dfc6b8"
+  rule-guide: "#eee0d3"
   focus: "#2a6df0"
-  header-grid: "#17130f"
-  night: "#17130f"
-  night-deep: "#0d0a08"
-  on-night: "#ffffff"
+  header-grid: "#2b2520"
+  night: "#2b2520"
+  night-deep: "#1c1814"
+  on-night: "#fffefb"
   on-night-muted: "#cdc3bc"
   on-night-edge: "#ffffff"
-  gold: "#ffd91c"
+  gold: "#f3cb52"
   gold-deep: "#8a6a00"
-  glow: "#ffe352"
-  cinnabar: "#d3291a"
-  ink-later: "#8d847d"
-  ink-0: "#d3291a"
-  ink-1: "#9c2417"
-  ink-2: "#5a1d14"
-  ink-3: "#17130f"
-  prop-red: "#d3291a"
-  prop-yellow: "#ffd91c"
-  prop-ink: "#17130f"
-  prop-paper: "#ffffff"
+  glow: "#f8dc85"
+  cinnabar: "#c0402d"
+  here: "#f1e8db"
+  band: "#f4e2d3"
+  band-hover: "#efd8c5"
+  band-foreground: "#2b2520"
+  ground: "#f4e3d9"
+  ground-line: "#e8c6b8"
+  ground-yellow: "#f8ebc0"
+  ink-later: "#94897e"
+  ink-0: "#c0402d"
+  ink-1: "#93382a"
+  ink-2: "#5f2f26"
+  ink-3: "#2b2520"
+  prop-red: "#c8432f"
+  prop-yellow: "#f3cb52"
+  prop-ink: "#2b2520"
+  prop-paper: "#fffefb"
+  prop-edge: "#a08c7c"
 typography:
   headline:
     fontFamily: "Andika, system-ui, -apple-system, Segoe UI, Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif"
@@ -98,26 +106,30 @@ typography:
     fontFamily: '"Ticket Digits", "Arial Narrow", sans-serif'
     fontWeight: 900
 rounded:
-  paper: "0px"
+  sheet: "16px"
+  control: "10px"
+  inner: "8px"
 components:
   button-primary:
     backgroundColor: "{colors.primary}"
     textColor: "{colors.primary-foreground}"
-    rounded: "{rounded.paper}"
+    rounded: "{rounded.control}"
     padding: "11px 18px"
   button-secondary:
     backgroundColor: "{colors.surface}"
     textColor: "{colors.primary}"
-    rounded: "{rounded.paper}"
+    rounded: "{rounded.control}"
     padding: "11px 18px"
-  ink-band:
-    backgroundColor: "{colors.primary}"
-    textColor: "{colors.primary-foreground}"
-    padding: "12px 18px"
-  answer-panel:
-    backgroundColor: "{colors.prop-red}"
-    textColor: "#ffffff"
-    padding: "32px 28px"
+  band:
+    backgroundColor: "{colors.band}"
+    textColor: "{colors.band-foreground}"
+    rounded: "{rounded.sheet}"
+    padding: "14px 20px"
+  sheet:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.foreground}"
+    rounded: "{rounded.sheet}"
+    padding: "22px"
 ---
 
 # Design System: EZ Chinese
@@ -157,15 +169,16 @@ This is the one signature. It appears on Home (the whole book as one page of cha
 
 ## Colour
 
-Paper is white, ink is a warm near-black, and red means "being learned".
+The page must be easy to look at for an hour. Paper is cream, sheets are a lighter cream, ink is a warm brown-black, and red is the soft vermilion of a printed tracing book. There is no pure white, pure black or bright red.
 
-- **Red is spent on four things:** characters to trace, lesson objects and their papers, the answer panel beside the word on Home, and the pale printed ruling (`--rule`, `--border`). It is not for links, buttons, headings, menu characters or errors.
-- **Ink bands** (`--primary` with `--primary-foreground`) mark the one next step and the open tab. In the dark theme they are light, like all strong ink.
-- **Yellow** (`--accent`) marks a found or selected passage. Market yellow (`--prop-yellow`) belongs to lesson objects. **Gold** scores in the quiz.
-- **Errors are plum** (`--destructive`, `--error-text`), so a mistake never looks like a word to learn. Success is green, warnings are yellow.
-- Tone colours stay in printed pinyin only.
+- **Red** is for characters to trace and lesson objects. It is not for links, buttons, headings, selection or errors, and never a large filled area.
+- **Tint** (`--here`) marks the page you are on, studied sections and the track of a switch. **Band** (`--band`) is the one next step on a screen. Neither is black.
+- **Dark ink fill** (`--primary`) is only for a small control: the main button, a selected chip, a switch.
+- **Yellow** marks a found passage (`--accent`) and starts and scores the quiz (`--gold`).
+- **Errors are plum**, success is green, warnings are yellow. Tone colours stay in printed pinyin only.
+- **Pale prints** (`--ground`, `--ground-line`, `--ground-yellow`) are the only colours behind a lesson text.
 
-**Dark theme: night paper.** The same tokens under `:root[data-theme="dark"]`. The strongest ink is light and red still means "to trace". Components never branch on the theme. Lesson objects keep their own colours.
+**Dark theme: night paper.** Warm brown-black with cream ink, and red becomes a soft coral. A band is a lifted brown, never a bright slab. Components do not branch on the theme.
 
 Text is at least 4.5:1 on its ground, large characters and control outlines at least 3:1. `tests/unit/ink-contrast.test.ts` and the `ui-audit-*` tests check the token pairs.
 
@@ -179,31 +192,31 @@ Text is at least 4.5:1 on its ground, large characters and control outlines at l
 
 ## Shape and depth
 
-Square corners, no shadows, flat buttons. Things are separated by space, a pale red rule or a change of ground, never by a box inside a box. `--key-edge` is `1px` on paper and `3px` in the World, so shared tiles are flat here and raised there.
+Soft and flat. Sheets have 16px corners, controls 10px and shapes inside a control 8px. Depth comes from a lighter sheet on cream paper and a thin warm line. There are no shadows, no thick outlines and no hard blocks of colour side by side.
 
-**Crop marks** (`.crop-marks`) frame the one sheet being worked on: the word on Home, the review card, the writing entry in Practice. One per screen.
+**Tracing paper** (`.trace-sheet`) holds the word being worked on, with pale dashed centre guides behind a character to trace. It never has corner brackets.
 
 ## Layout and navigation
 
 - **Phone first.** A thumb, one column, one main action. The header is the name and two words, Search and Settings.
-- **Five tabs, the same on both sizes:** Home 家, Lessons 书, World 世, Practice 写, Review 习 (`lib/navigation/destinations.ts`). The character is decoration beside its label. The open tab is bold over a brush bar on the phone, and an ink row on the desktop rail.
+- **Five tabs, the same on both sizes:** Home 家, Lessons 书, World 世, Practice 写, Review 习 (`lib/navigation/destinations.ts`). The character is decoration beside its label. The open tab is bold over a short bar on the phone, and a rounded tint on the desktop rail.
 - **Desktop from 760px:** no header. A 224px rail (`--rail-width`) holds the name, the tabs with the due count, Vocabulary, Settings and the search field (`/` focuses it). Content uses the full width beside it. Text keeps its own measure.
-- Home runs edge to edge. Other pages have 36px margins on desktop, 22px on phones.
+- Every page has 36px margins on desktop and 22px on phones (18px under 420px).
 - `--chrome-top` and `--chrome-nav` publish the real header and bar heights for full-height views.
 
 ## Screens
 
-**Home.** The word that has waited longest, large enough to ink stroke by stroke. A due word keeps its answer hidden until it is inked, so Home never spoils a review. Beside it: what is due, the one ink band back into the lesson, flagged material. Below: the open book as a page of characters. Lesson numbers are the links. Pressing a character opens it in Search.
+**Home.** The word that has waited longest, large enough to ink stroke by stroke. A due word keeps its answer hidden until it is inked, so Home never spoils a review. Beside it: what is due, the band back into the lesson, flagged material. Below: the open book, one ruled line per lesson, with the title in the margin as the link and the characters beside it. Ge-chan's note sits in the rail on desktop and at the end of the page on phones, so it never covers a character. Pressing a character opens it in Search.
 
-**Lessons.** Each lesson is one object from its own text: a price tag, a ticket, a menu. `lib/lessons/props.ts` maps all 48 and `LessonCover` draws them as SVG. Words on an object always come from that lesson (tested). The list is ruled rows on phones and a shelf of cards from 760px, with one cell per section and an ink outline on the lesson last read.
+**Lessons.** Each lesson is one object from its own text: a price tag, a ticket, a menu. `lib/lessons/props.ts` maps all 48 and `LessonCover` draws them as SVG. Words on an object always come from that lesson (tested). The list is ruled rows on phones and a shelf of cards from 760px, with one cell per section and an outline on the lesson last read.
 
-**Reader.** A text is printed on its lesson's paper: receipt, ticket, menu, calendar, letter or sign (`data-paper`). The pattern stays in the ground around the sheet, and the words are always plain ink on plain paper. Words of the lesson take their ink. A sum under a shopping text is authored in `textReceipts` from figures in that text. A new book needs an entry per lesson in `props.ts`; until then it gets a plain book.
+**Reader.** A text is printed on its lesson's paper: receipt, ticket, menu, calendar, letter or sign (`data-paper`). The print is a narrow, pale edge around the sheet. The words are always the loudest thing there. The note about red words shows only while the text has some. Words of the lesson take their ink. A sum under a shopping text is authored in `textReceipts` from figures in that text. A new book needs an entry per lesson in `props.ts`; until then it gets a plain book.
 
-**Review.** The round as a strip of words, then one word on a marked sheet in the ink it has now. The four answers show the word in four inks. The labels and the guide still say what each answer means, and none looks more correct than another.
+**Review.** The round as a strip of words, then one word on a sheet in the ink it has now. From 1180px the week ahead and the memory overview stand beside it. The four answers show the word in four inks. Each answer says what it means (in the button on desktop, below on phones), and none looks more correct than another.
 
 **Practice.** Two entries, each showing the thing you do there.
 
-**Quiz.** Play stays on the ink stage with lanterns and gold.
+**Quiz.** Setup is on paper. Play stays on the night stage with lanterns and gold.
 
 ## Motion
 
@@ -212,11 +225,12 @@ One authored moment: the brush that inks a stroke on Home. Everything else is sh
 ## Do and don't
 
 - **Do** take a word's colour from `lib/review/ink.ts`.
-- **Do** give a new screen one ink band at most.
+- **Do** give a new screen one band at most.
 - **Do** check phone and desktop, light and dark, and 200% text.
 - **Don't** use red for an action, a heading or an error.
 - **Don't** put text on a patterned ground.
-- **Don't** add rounded corners, shadows, gradients or one-sided colour bars.
+- **Don't** make it neo-brutalist (owner, 2026-12-30): no black slabs, thick outlines, hard square blocks or corner brackets.
+- **Don't** add shadows, gradients or one-sided colour bars.
 - **Don't** change textbook content, order or pinyin to fit a layout.
 
 ## The World
@@ -586,7 +600,7 @@ implementation.
 
 | Interface pattern | Required shared foundation | Implementation purpose |
 |---|---|---|
-| Buttons and action links | `Button` and common variants | Consistent size, spacing, flat square controls, focus, disabled and loading states |
+| Buttons and action links | `Button` and common variants | Consistent size, spacing, flat rounded controls, focus, disabled and loading states |
 | Tappable choices and word banks | `ChoiceTile` | Consistent 44px choice/tile targets, selected/correct/incorrect states |
 | Checked-answer feedback band | `ResultBand` | Thumb-reach bottom feedback with live-region announcement, safe-area/nav clearance, and primary next action |
 | Study-tip popovers | `Bubble` | Tap-triggered flat popover with 44px trigger, explicit dismiss, and **Study tip** attribution |
@@ -594,7 +608,7 @@ implementation.
 | Search scope filters | `Tabs`, `TabsList`, `TabsTrigger`, `TabsContent` | Compact, mutually exclusive in-page search scopes with accessible panels |
 | Informational and failure notices | `Alert` with explicit variants | Consistent severity, recovery guidance and status announcements |
 | Vocabulary overlay | Shared `Dialog` / `Sheet` composition | Consistent overlay, title, description, close control and focus restoration |
-| Panels, status and counts | `Card`, `StatusMark`, `Badge` (counts only), `Separator` | Flat square surfaces, status marks beside words, and predictable spacing |
+| Panels, status and counts | `Card`, `StatusMark`, `Badge` (counts only), `Separator` | Flat rounded surfaces, status marks beside words, and predictable spacing |
 | Loading and empty states | `Skeleton`, `Empty` | Consistent feedback and useful next actions |
 
 Use visible labels and help text for essential instructions. Placeholder text

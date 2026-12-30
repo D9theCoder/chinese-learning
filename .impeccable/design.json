@@ -5,137 +5,137 @@
   "extensions": {
     "colorMeta": {
       "background": {
-        "role": "neutral",
+        "role": "background",
         "displayName": "Background",
-        "canonical": "#ffffff"
+        "canonical": "#fbf8f2"
       },
       "foreground": {
-        "role": "neutral",
+        "role": "foreground",
         "displayName": "Foreground",
-        "canonical": "#17130f"
+        "canonical": "#2b2520"
       },
       "surface": {
-        "role": "neutral",
+        "role": "surface",
         "displayName": "Surface",
-        "canonical": "#ffffff"
+        "canonical": "#fffefb"
       },
       "primary": {
         "role": "primary",
         "displayName": "Primary",
-        "canonical": "#17130f"
+        "canonical": "#2b2520"
       },
       "primary-hover": {
-        "role": "primary",
+        "role": "primary-hover",
         "displayName": "Primary Hover",
-        "canonical": "#3a312b"
+        "canonical": "#463c35"
       },
       "action": {
         "role": "action",
         "displayName": "Action",
-        "canonical": "#17130f"
+        "canonical": "#2b2520"
       },
       "action-hover": {
         "role": "action-hover",
         "displayName": "Action Hover",
-        "canonical": "#3a312b"
+        "canonical": "#463c35"
       },
       "action-edge": {
         "role": "action-edge",
         "displayName": "Action Edge",
-        "canonical": "#17130f"
+        "canonical": "#2b2520"
       },
       "primary-edge": {
         "role": "primary-edge",
         "displayName": "Primary Edge",
-        "canonical": "#17130f"
+        "canonical": "#2b2520"
       },
       "primary-foreground": {
-        "role": "neutral",
+        "role": "primary-foreground",
         "displayName": "Primary Foreground",
-        "canonical": "#ffffff"
+        "canonical": "#fffefb"
       },
       "muted": {
-        "role": "neutral",
+        "role": "muted",
         "displayName": "Muted",
-        "canonical": "#f6f2ef"
+        "canonical": "#f3ede3"
       },
       "muted-foreground": {
-        "role": "neutral",
+        "role": "muted-foreground",
         "displayName": "Muted Foreground",
-        "canonical": "#5b4f49"
+        "canonical": "#665b52"
       },
       "border": {
-        "role": "neutral",
+        "role": "border",
         "displayName": "Border",
-        "canonical": "#efc4bd"
+        "canonical": "#e5dacc"
       },
       "accent": {
-        "role": "primary",
+        "role": "accent",
         "displayName": "Accent",
-        "canonical": "#ffe680"
+        "canonical": "#f7e3a0"
       },
       "accent-edge": {
         "role": "accent-edge",
         "displayName": "Accent Edge",
-        "canonical": "#17130f"
+        "canonical": "#8a7c6f"
       },
       "pinyin-ink": {
-        "role": "neutral",
+        "role": "pinyin-ink",
         "displayName": "Pinyin Ink",
-        "canonical": "#5b4f49"
+        "canonical": "#665b52"
       },
       "tone-1": {
-        "role": "neutral",
+        "role": "tone-1",
         "displayName": "Tone 1",
         "canonical": "#9a3546"
       },
       "tone-2": {
-        "role": "neutral",
+        "role": "tone-2",
         "displayName": "Tone 2",
         "canonical": "#315e91"
       },
       "tone-3": {
-        "role": "neutral",
+        "role": "tone-3",
         "displayName": "Tone 3",
         "canonical": "#726018"
       },
       "tone-4": {
-        "role": "neutral",
+        "role": "tone-4",
         "displayName": "Tone 4",
         "canonical": "#754b8b"
       },
       "info-background": {
-        "role": "neutral",
+        "role": "info-background",
         "displayName": "Info Background",
         "canonical": "#eef1f6"
       },
       "info-text": {
-        "role": "neutral",
+        "role": "info-text",
         "displayName": "Info Text",
         "canonical": "#2b3f63"
       },
       "control-border": {
-        "role": "neutral",
+        "role": "control-border",
         "displayName": "Control Border",
-        "canonical": "#17130f"
+        "canonical": "#8f8275"
       },
       "control-edge": {
         "role": "control-edge",
         "displayName": "Control Edge",
-        "canonical": "#17130f"
+        "canonical": "#8f8275"
       },
       "scrollbar-thumb": {
-        "role": "neutral",
+        "role": "scrollbar-thumb",
         "displayName": "Scrollbar Thumb",
-        "canonical": "#b5a9a2"
+        "canonical": "#c3b7a9"
       },
       "destructive": {
-        "role": "neutral",
+        "role": "destructive",
         "displayName": "Destructive",
         "canonical": "#8e1b4f"
       },
       "danger-background": {
-        "role": "neutral",
+        "role": "danger-background",
         "displayName": "Danger Background",
         "canonical": "#fbecf3"
       },
@@ -145,22 +145,22 @@
         "canonical": "#8e1b4f"
       },
       "error-text": {
-        "role": "neutral",
+        "role": "error-text",
         "displayName": "Error Text",
         "canonical": "#7a1543"
       },
       "warning-background": {
-        "role": "neutral",
+        "role": "warning-background",
         "displayName": "Warning Background",
         "canonical": "#fff3c2"
       },
       "warning-text": {
-        "role": "neutral",
+        "role": "warning-text",
         "displayName": "Warning Text",
         "canonical": "#664a00"
       },
       "success-background": {
-        "role": "neutral",
+        "role": "success-background",
         "displayName": "Success Background",
         "canonical": "#e9f3ea"
       },
@@ -170,109 +170,109 @@
         "canonical": "#2c6b41"
       },
       "success-text": {
-        "role": "neutral",
+        "role": "success-text",
         "displayName": "Success Text",
         "canonical": "#1f5633"
       },
       "selected-border": {
-        "role": "neutral",
+        "role": "selected-border",
         "displayName": "Selected Border",
-        "canonical": "#17130f"
+        "canonical": "#2b2520"
       },
       "vocabulary-hover": {
-        "role": "neutral",
+        "role": "vocabulary-hover",
         "displayName": "Vocabulary Hover",
-        "canonical": "#f6f2ef"
+        "canonical": "#f3ede3"
       },
       "vocabulary-border": {
-        "role": "neutral",
+        "role": "vocabulary-border",
         "displayName": "Vocabulary Border",
-        "canonical": "#f3d3cd"
+        "canonical": "#eadfd2"
       },
       "dialogue-border": {
-        "role": "neutral",
+        "role": "dialogue-border",
         "displayName": "Dialogue Border",
-        "canonical": "#f3d3cd"
+        "canonical": "#eadfd2"
       },
       "table-head": {
-        "role": "neutral",
+        "role": "table-head",
         "displayName": "Table Head",
-        "canonical": "#f6f2ef"
+        "canonical": "#f3ede3"
       },
       "skeleton": {
-        "role": "neutral",
+        "role": "skeleton",
         "displayName": "Skeleton",
-        "canonical": "#ece5e1"
+        "canonical": "#ebe3d8"
       },
       "header-muted": {
-        "role": "neutral",
+        "role": "header-muted",
         "displayName": "Header Muted",
-        "canonical": "#5b4f49"
+        "canonical": "#665b52"
       },
       "writing-border": {
-        "role": "neutral",
+        "role": "writing-border",
         "displayName": "Writing Border",
-        "canonical": "#17130f"
+        "canonical": "#8f8275"
       },
       "writing-guide": {
-        "role": "neutral",
+        "role": "writing-guide",
         "displayName": "Writing Guide",
-        "canonical": "#f3d3cd"
+        "canonical": "#ecd9cc"
       },
       "writing-ink": {
-        "role": "primary",
+        "role": "writing-ink",
         "displayName": "Writing Ink",
-        "canonical": "#17130f"
+        "canonical": "#2b2520"
       },
       "writing-outline": {
-        "role": "neutral",
+        "role": "writing-outline",
         "displayName": "Writing Outline",
-        "canonical": "#f0b3aa"
+        "canonical": "#e9b8aa"
       },
       "writing-highlight": {
-        "role": "primary",
+        "role": "writing-highlight",
         "displayName": "Writing Highlight",
-        "canonical": "#d3291a"
+        "canonical": "#c0402d"
       },
       "sheet-overlay": {
-        "role": "neutral",
+        "role": "sheet-overlay",
         "displayName": "Sheet Overlay",
-        "canonical": "#17130f80"
+        "canonical": "#2b252066"
       },
       "rule": {
         "role": "rule",
         "displayName": "Rule",
-        "canonical": "#e2877c"
+        "canonical": "#dfc6b8"
       },
       "rule-guide": {
-        "role": "neutral",
+        "role": "rule-guide",
         "displayName": "Rule Guide",
-        "canonical": "#f3c6bf"
+        "canonical": "#eee0d3"
       },
       "focus": {
-        "role": "neutral",
+        "role": "focus",
         "displayName": "Focus",
         "canonical": "#2a6df0"
       },
       "header-grid": {
         "role": "header-grid",
         "displayName": "Header Grid",
-        "canonical": "#17130f"
+        "canonical": "#2b2520"
       },
       "night": {
         "role": "night",
         "displayName": "Night",
-        "canonical": "#17130f"
+        "canonical": "#2b2520"
       },
       "night-deep": {
         "role": "night-deep",
         "displayName": "Night Deep",
-        "canonical": "#0d0a08"
+        "canonical": "#1c1814"
       },
       "on-night": {
         "role": "on-night",
         "displayName": "On Night",
-        "canonical": "#ffffff"
+        "canonical": "#fffefb"
       },
       "on-night-muted": {
         "role": "on-night-muted",
@@ -287,7 +287,7 @@
       "gold": {
         "role": "gold",
         "displayName": "Gold",
-        "canonical": "#ffd91c"
+        "canonical": "#f3cb52"
       },
       "gold-deep": {
         "role": "gold-deep",
@@ -297,57 +297,97 @@
       "glow": {
         "role": "glow",
         "displayName": "Glow",
-        "canonical": "#ffe352"
+        "canonical": "#f8dc85"
       },
       "cinnabar": {
         "role": "cinnabar",
         "displayName": "Cinnabar",
-        "canonical": "#d3291a"
+        "canonical": "#c0402d"
+      },
+      "here": {
+        "role": "here",
+        "displayName": "Here",
+        "canonical": "#f1e8db"
+      },
+      "band": {
+        "role": "band",
+        "displayName": "Band",
+        "canonical": "#f4e2d3"
+      },
+      "band-hover": {
+        "role": "band-hover",
+        "displayName": "Band Hover",
+        "canonical": "#efd8c5"
+      },
+      "band-foreground": {
+        "role": "band-foreground",
+        "displayName": "Band Foreground",
+        "canonical": "#2b2520"
+      },
+      "ground": {
+        "role": "ground",
+        "displayName": "Ground",
+        "canonical": "#f4e3d9"
+      },
+      "ground-line": {
+        "role": "ground-line",
+        "displayName": "Ground Line",
+        "canonical": "#e8c6b8"
+      },
+      "ground-yellow": {
+        "role": "ground-yellow",
+        "displayName": "Ground Yellow",
+        "canonical": "#f8ebc0"
       },
       "ink-later": {
         "role": "ink-later",
         "displayName": "Ink Later",
-        "canonical": "#8d847d"
+        "canonical": "#94897e"
       },
       "ink-0": {
         "role": "ink-0",
         "displayName": "Ink 0",
-        "canonical": "#d3291a"
+        "canonical": "#c0402d"
       },
       "ink-1": {
         "role": "ink-1",
         "displayName": "Ink 1",
-        "canonical": "#9c2417"
+        "canonical": "#93382a"
       },
       "ink-2": {
         "role": "ink-2",
         "displayName": "Ink 2",
-        "canonical": "#5a1d14"
+        "canonical": "#5f2f26"
       },
       "ink-3": {
         "role": "ink-3",
         "displayName": "Ink 3",
-        "canonical": "#17130f"
+        "canonical": "#2b2520"
       },
       "prop-red": {
         "role": "prop-red",
         "displayName": "Prop Red",
-        "canonical": "#d3291a"
+        "canonical": "#c8432f"
       },
       "prop-yellow": {
         "role": "prop-yellow",
         "displayName": "Prop Yellow",
-        "canonical": "#ffd91c"
+        "canonical": "#f3cb52"
       },
       "prop-ink": {
         "role": "prop-ink",
         "displayName": "Prop Ink",
-        "canonical": "#17130f"
+        "canonical": "#2b2520"
       },
       "prop-paper": {
         "role": "prop-paper",
         "displayName": "Prop Paper",
-        "canonical": "#ffffff"
+        "canonical": "#fffefb"
+      },
+      "prop-edge": {
+        "role": "prop-edge",
+        "displayName": "Prop Edge",
+        "canonical": "#a08c7c"
       }
     },
     "typographyMeta": {
@@ -466,25 +506,25 @@
       "name": "Primary button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "Flat ink button with square corners.",
+      "description": "Flat ink button with 10px corners.",
       "html": "<button type=\"button\" class=\"ds-p\">Start the round</button>",
-      "css": ".ds-p{font-family:Andika,system-ui,sans-serif;min-height:44px;padding:11px 18px;border:0;border-radius:0;background:#17130f;color:#ffffff;font-weight:700}"
+      "css": ".ds-p{font-family:Andika,system-ui,sans-serif;min-height:44px;padding:11px 18px;border:0;border-radius:10px;background:#2b2520;color:#fffefb;font-weight:700}"
     },
     {
       "name": "Secondary button",
       "kind": "button",
       "refersTo": "button-secondary",
-      "description": "Paper button with an ink outline.",
+      "description": "Paper button with a soft outline.",
       "html": "<button type=\"button\" class=\"ds-s\">Skip</button>",
-      "css": ".ds-s{font-family:Andika,system-ui,sans-serif;min-height:44px;padding:11px 18px;border:1px solid #17130f;border-radius:0;background:#ffffff;color:#17130f;font-weight:700}"
+      "css": ".ds-s{font-family:Andika,system-ui,sans-serif;min-height:44px;padding:11px 18px;border:1px solid #8f8275;border-radius:10px;background:#fffefb;color:#2b2520;font-weight:700}"
     },
     {
-      "name": "Ink band",
+      "name": "Band",
       "kind": "link",
-      "refersTo": "ink-band",
+      "refersTo": "band",
       "description": "The one next step on a screen.",
       "html": "<a class=\"ds-b\" href=\"#\">Continue lesson 6</a>",
-      "css": ".ds-b{font-family:Andika,system-ui,sans-serif;display:block;padding:12px 18px;background:#17130f;color:#ffffff;font-weight:700;text-decoration:none}"
+      "css": ".ds-b{font-family:Andika,system-ui,sans-serif;display:block;padding:14px 20px;border-radius:16px;background:#f4e2d3;color:#2b2520;font-weight:700;text-decoration:none}"
     },
     {
       "name": "Ink steps",
@@ -492,7 +532,7 @@
       "refersTo": "chinese",
       "description": "One character from to trace to remembered. Steps 1 and 2 carry a bar.",
       "html": "<p class=\"ds-i\" lang=\"zh-Hans\"><i>水</i><i>水</i><i>水</i><i>水</i></p>",
-      "css": ".ds-i{font-size:40px;font-family:\"Hanzi Kai\",serif}.ds-i i{font-style:normal;margin-right:10px}.ds-i i:nth-child(1){color:#d3291a}.ds-i i:nth-child(2){color:#9c2417;border-bottom:3px solid #9c2417}.ds-i i:nth-child(3){color:#5a1d14;border-bottom:3px solid #5a1d14}.ds-i i:nth-child(4){color:#17130f}"
+      "css": ".ds-i{font-size:40px;font-family:\"Hanzi Kai\",serif}.ds-i i{font-style:normal;margin-right:10px}.ds-i i:nth-child(1){color:#c0402d}.ds-i i:nth-child(2){color:#93382a;border-bottom:2px solid #93382a}.ds-i i:nth-child(3){color:#5f2f26;border-bottom:2px solid #5f2f26}.ds-i i:nth-child(4){color:#2b2520}"
     },
     {
       "name": "Quiz primary action",
@@ -561,13 +601,13 @@
   ],
   "narrative": {
     "northStar": "A copybook you ink",
-    "overview": "Characters are red while they are to trace and turn black as they are remembered. White paper, warm black ink, square flat shapes, pale red ruling. The World keeps its own painted night look.",
+    "overview": "Characters are soft red while they are to trace and turn dark as they are remembered. Cream paper, warm ink, rounded flat sheets, tinted bands. The World keeps its own painted night look.",
     "keyCharacteristics": [
       "One ink rule for every word, from its saved memory",
-      "Red only for characters to learn, lesson objects, the answer panel and ruling",
+      "Red only for characters to learn and lesson objects",
       "Lesson objects and papers taken from the lesson's own text",
       "Five tabs, the same on phone and desktop",
-      "Square, flat, no shadows"
+      "Soft and flat: rounded sheets, thin warm lines, no black slabs"
     ],
     "rules": [
       {
@@ -587,13 +627,13 @@
       }
     ],
     "dos": [
-      "Give a screen one ink band at most.",
+      "Give a screen one band at most.",
       "Repeat colour with a bar, an underline or words.",
       "Check phone, desktop, light, dark and 200% text."
     ],
     "donts": [
       "Do not put text on a patterned ground.",
-      "Do not add rounded corners, shadows, gradients or one-sided colour bars to paper screens.",
+      "No neo-brutalism: no black slabs, thick outlines, hard square blocks or corner brackets. No shadows or gradients.",
       "Do not change textbook content to fit a layout."
     ]
   }

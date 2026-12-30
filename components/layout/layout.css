@@ -85,7 +85,7 @@
   width: 28px;
   height: 3px;
   border-radius: 3px;
-  background: var(--cinnabar);
+  background: var(--foreground);
   transform: translate(calc(var(--slide-x, 0px) + (var(--slide-w, 0px) - 28px) / 2), calc(var(--slide-y, 0px) + var(--slide-h, 0px) - 3px));
 }
 .main-content {

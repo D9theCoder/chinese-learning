@@ -462,7 +462,7 @@
   "Review the {count} that are due": "Ulang {count} yang jatuh tempo",
   "Review the {count} that is due": "Ulang {count} yang jatuh tempo",
   "Tap the character to ink it.": "Ketuk karakternya untuk menebalkannya.",
-  "A short bar is thin ink, a long bar is more. Black has no bar.": "Garis pendek berarti tinta tipis, garis panjang berarti lebih tebal. Hitam tanpa garis.",
+  "A short bar is thin ink, a long bar is more. Full ink has no bar.": "Garis pendek berarti tinta tipis, garis panjang berarti lebih tebal. Tinta penuh tanpa garis.",
   "{count} of {total} in ink": "{count} dari {total} sudah bertinta",
   "Your review records": "Catatan ulasan Anda",
   "The sum in this text": "Jumlah dalam teks ini",

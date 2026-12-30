@@ -146,14 +146,14 @@
 }
 @media (min-width: 760px) {
   .copybook { margin-top: 44px; }
-  .copybook-page > li { grid-template-columns: 196px minmax(0, 1fr); gap: 20px; padding: 14px 0; }
-  .copybook-lesson { grid-template-columns: 28px minmax(0, 1fr); align-content: start; padding-top: 8px; }
-  .copybook-count { grid-column: 2; justify-self: start; }
   .copybook-characters { --cell: 46px; grid-template-columns: repeat(auto-fill, var(--cell)); }
   .word-to-ink { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
   .ink-answer { align-items: flex-start; padding: 24px 28px 24px 14px; text-align: left; }
 }
 @media (min-width: 1040px) {
+  .copybook-page > li { grid-template-columns: 196px minmax(0, 1fr); gap: 20px; padding: 14px 0; }
+  .copybook-lesson { grid-template-columns: 28px minmax(0, 1fr); align-content: start; padding-top: 8px; }
+  .copybook-count { grid-column: 2; justify-self: start; }
   .home-top { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(340px, 1fr); gap: 28px; }
   [data-slot="button"].ink-sheet { min-height: 260px; }
   .ink-sheet svg { flex-basis: 210px; }
