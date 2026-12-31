@@ -112,7 +112,7 @@ export function StudyActions({
         <BookmarkIcon size={18} fill={mark?.flagged ? "currentColor" : "none"} aria-hidden="true" />
         {!compact && (mark?.flagged ? t("Flagged") : t("Flag for later"))}
       </Button>
-      {save === "failed" && <StudyAlert variant="error">{t("Could not save. Check browser storage and retry.")}</StudyAlert>}
+      {save === "failed" && <StudyAlert variant="error">{t("Could not save. Check that this browser can save site data, then retry.")}</StudyAlert>}
     </div>
   );
 }
@@ -154,7 +154,7 @@ export function CharacterPracticeLinks({
                 className={cn(characterChipStudyStateClass, "character-chip study-state")}
                 data-state={status}
                 key={character}
-                aria-label={t("Practice writing {character}", { character })}
+                aria-label={t("Practise writing {character}", { character })}
                 aria-describedby={`${id}-${character}-status`}
                 title={`${character} · ${t(writingLabels[status])}`}
                 onClick={() => onPractice(character)}
@@ -177,7 +177,7 @@ export function CharacterPracticeLinks({
               <Link
                 prefetch={false}
                 href={writingHref(character, { sourceId, returnTo })}
-                aria-label={t("Practice writing {character}", { character })}
+                aria-label={t("Practise writing {character}", { character })}
                 aria-describedby={`${id}-${character}-status`}
                 title={`${character} · ${t(writingLabels[status])}`}
               >

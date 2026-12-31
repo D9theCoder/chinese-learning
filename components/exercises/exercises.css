@@ -12,7 +12,7 @@
   /* A gold-tinted edge keeps the tile visible on the dark theme's near-black page. */
   --listening-edge: color-mix(in oklab, var(--gold) 35%, var(--night-deep));
   border: 1px solid var(--listening-edge);
-  border-bottom: 3px solid var(--listening-edge);
+  border-bottom: var(--key-edge) solid var(--listening-edge);
   border-radius: var(--radius-control);
   background: var(--night);
   color: var(--gold);
@@ -26,8 +26,10 @@
   width: 30px;
   height: 30px;
 }
-.listening-play[data-slot="button"]:hover:not(:disabled) {
-  background: var(--night-deep);
+@media (hover: hover) {
+  .listening-play[data-slot="button"]:hover:not(:disabled) {
+    background: var(--night-deep);
+  }
 }
 .listening-play[data-slot="button"]:active:not(:disabled) {
   border-bottom-width: 1px;

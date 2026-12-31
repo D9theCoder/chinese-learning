@@ -18,7 +18,7 @@ export function ExerciseResponse({ exerciseId }: { exerciseId: string }) {
     <AttemptGate
       exerciseId={exerciseId}
       loading={<T>Loading saved responses…</T>}
-      failed={<T>Saved responses could not be read. Check browser storage.</T>}
+      failed={<T>Saved responses could not be read. Check that this browser allows site data.</T>}
     >
       {(session) => <ResponseForm exerciseId={exerciseId} session={session} />}
     </AttemptGate>
@@ -38,7 +38,7 @@ function ResponseForm({ exerciseId, session }: { exerciseId: string; session: Ex
       setNotice(
         saved
           ? { text: t("Draft saved on this device."), failed: false }
-          : { text: t("Your response could not be saved. Keep a copy and check browser storage."), failed: true },
+          : { text: t("Your response could not be saved. Keep a copy, then check that this browser can save site data."), failed: true },
       ),
   );
   function change(value: string) {
@@ -51,9 +51,9 @@ function ResponseForm({ exerciseId, session }: { exerciseId: string; session: Ex
     draft.cancel();
     try {
       await session.submit((identity) => ungradedAttempt(exerciseId, identity, { [itemId]: answerRef.current }));
-      setNotice({ text: t("Response saved. This exercise is ungraded."), failed: false });
+      setNotice({ text: t("Response saved. This exercise is not graded."), failed: false });
     } catch {
-      setNotice({ text: t("Your response could not be saved. Keep a copy and check browser storage."), failed: true });
+      setNotice({ text: t("Your response could not be saved. Keep a copy, then check that this browser can save site data."), failed: true });
     }
   }
   return (
@@ -62,7 +62,7 @@ function ResponseForm({ exerciseId, session }: { exerciseId: string; session: Ex
         label={t("Your response to this exercise")}
         htmlFor={`response-${exerciseId}`}
         helpId={`response-help-${exerciseId}`}
-        help="You can number your answers to match the source questions. No source answer key is provided; responses are saved as personal practice, without a correctness score."
+        help={t("Number your answers to match the questions. This exercise has no answer key, so your response is saved but not scored.")}
       >
         <Textarea
           id={`response-${exerciseId}`}

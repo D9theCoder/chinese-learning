@@ -27,7 +27,7 @@ const lessonMapPreviewClass =
   "min-h-14 mt-3.5 mb-2.5 mx-0 rounded-(--radius) border border-border bg-background/60 p-2.5 text-(length:--type-label) leading-[1.5]";
 
 const lessonMapToggleClass =
-  "fixed right-[max(18px,_env(safe-area-inset-right))] bottom-[calc(5.5rem_+_env(safe-area-inset-bottom))] z-[21] w-13 h-13 p-0 rounded-(--radius-control) data-[state=open]:bg-primary-hover md:bottom-6 min-[1100px]:hidden";
+  "fixed right-[max(18px,_env(safe-area-inset-right))] bottom-[calc(var(--chrome-nav,77px)_+_9px)] z-[21] w-[52px] h-[52px] p-0 rounded-(--radius-control) data-[state=open]:bg-primary-hover md:bottom-[calc(env(safe-area-inset-bottom)_+_9px)] min-[1100px]:hidden";
 
 export type MinimapSection = {
   id: string;
@@ -122,7 +122,7 @@ export function LessonMinimap({
             {visible.map((section) => (
               <li key={section.id}>
                 <a
-                  className={`relative grid place-items-center w-11 h-11 border border-border dark:border-control-border rounded-(--radius-control) bg-card text-muted-foreground no-underline data-[state=perfect]:bg-success data-[state=perfect]:text-success-text hover:border-primary aria-[current]:[outline:2px_solid_var(--primary)] aria-[current]:[outline-offset:-2px] aria-[current]:text-primary focus-visible:[outline:3px_solid_var(--focus)] focus-visible:[outline-offset:1px] [transition:background-color_var(--motion-feedback)_var(--motion-ease-out),_border-color_var(--motion-feedback)_var(--motion-ease-out),_color_var(--motion-feedback)_var(--motion-ease-out),_opacity_var(--motion-feedback)_var(--motion-ease-out)] [transition-property:background-color,_border-color,_color,_opacity,_transform] lesson-map-link${section.flagged ? " study-flagged" : ""}`}
+                  className={`relative grid place-items-center w-11 h-11 border border-border dark:border-control-border rounded-(--radius-control) bg-card text-muted-foreground no-underline data-[state=perfect]:bg-(--here) data-[state=perfect]:text-foreground hover:border-primary aria-[current]:[outline:2px_solid_var(--foreground)] aria-[current]:[outline-offset:2px] aria-[current]:font-bold focus-visible:[outline:3px_solid_var(--focus)] focus-visible:[outline-offset:1px] [transition:background-color_var(--motion-feedback)_var(--motion-ease-out),_border-color_var(--motion-feedback)_var(--motion-ease-out),_color_var(--motion-feedback)_var(--motion-ease-out),_opacity_var(--motion-feedback)_var(--motion-ease-out)] [transition-property:background-color,_border-color,_color,_opacity,_transform] lesson-map-link${section.flagged ? " study-flagged" : ""}`}
                   data-state={loading ? "loading" : section.studied ? "perfect" : "neutral"}
                   aria-current={selectedId === section.id ? "location" : undefined}
                   aria-label={`${section.order}. ${section.title} · ${status(section)}`}

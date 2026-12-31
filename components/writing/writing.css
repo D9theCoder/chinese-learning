@@ -21,6 +21,11 @@
   max-width: min(360px, max(210px, calc(100dvh - var(--chrome-top, 76px) - var(--chrome-nav, 69px) - 440px - var(--writing-return-space, 0px))));
   margin-block: 8px;
 }
+@media (max-width: 759px) {
+  .writing-page h1 { font-size: var(--type-title); margin-bottom: 0; }
+  /* The stroke marks appear once practice starts; the square leaves room for them. */
+  .writing-page .writing-canvas { max-width: min(360px, max(210px, calc(100dvh - var(--chrome-top, 76px) - var(--chrome-nav, 69px) - 474px - var(--writing-return-space, 0px)))); }
+}
 .writing-page .practice-feedback { min-height: 2em; font-size: var(--type-label); margin-bottom: 4px; }
 .writing-page .practice-controls { grid-template-columns: repeat(auto-fit, minmax(90px, 1fr)); gap: 6px; margin-bottom: 0; }
 .writing-page .practice-controls [data-slot="button"] { padding-inline: 8px; }
@@ -65,12 +70,12 @@
 .stroke-pips li[data-state="clean"] {
   background: var(--gold);
   border-color: var(--gold-deep);
-  animation: pip-pop 420ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  animation: pip-pop 420ms var(--motion-ease-out);
 }
 .stroke-pips li[data-state="retry"] {
   background: var(--warning-background);
   border-color: var(--warning-text);
-  animation: pip-pop 420ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  animation: pip-pop 420ms var(--motion-ease-out);
 }
 @keyframes pip-pop {
   from { transform: rotate(45deg) scale(0.3); }
@@ -97,3 +102,10 @@
   pointer-events: none;
 }
 .confetti-canvas[data-tier="pop"] { z-index: 60; }
+
+/* Outline is a switch, not the next step: on is a tint, so Practice writing stays the one dark button. */
+:root:not([data-world]) .writing-page [data-slot="button"][data-variant="secondary"][aria-pressed="true"] {
+  border-color: var(--control-border);
+  background: var(--band);
+  color: var(--band-foreground);
+}

@@ -18,7 +18,7 @@ test("B4: at 200% text the tab bar keeps one row and the header title clears its
   const boxes = await page.evaluate(() => {
     const rect = (selector: string) => document.querySelector(selector)?.getBoundingClientRect();
     return {
-      wordmark: rect("header .brand-wordmark"),
+      wordmark: rect("header .brand"),
       search: rect("header .header-search-link"),
       scrollWidth: document.documentElement.scrollWidth,
     };
@@ -27,7 +27,7 @@ test("B4: at 200% text the tab bar keeps one row and the header title clears its
   expect(boxes.scrollWidth).toBeLessThanOrEqual(390);
 });
 
-test("B2: the vocabulary sheet fits a short phone without scrolling and has 16px top corners", async ({ page }) => {
+test("B2: the vocabulary sheet fits a short phone without scrolling and has soft corners", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 667 });
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/vocabulary?q=工作&kind=vocabulary&language=hanzi");
@@ -91,4 +91,25 @@ test("B1: Ge-chan rests as a one-line peek and docks in the rail on desktop", as
   expect(box!.height).toBeLessThanOrEqual(64);
   expect(box!.x + box!.width).toBeLessThanOrEqual(205);
   expect(await note.evaluate((node) => getComputedStyle(node).boxShadow)).toBe("none");
+});
+
+test("Home on a phone: Ge-chan's note never covers the copybook", async ({ page }) => {
+  await page.goto("/");
+  const note = page.locator(".fun-fact-note");
+  await expect(note).toBeAttached({ timeout: 8000 });
+  const [noteTop, copybookEnd] = await page.evaluate(() => [
+    document.querySelector(".fun-fact-float")!.getBoundingClientRect().top,
+    document.querySelector(".copybook")!.getBoundingClientRect().bottom,
+  ]);
+  expect(noteTop).toBeGreaterThanOrEqual(copybookEnd);
+});
+
+test("Home on a phone: Ge-chan's note keeps its size when focused", async ({ page }) => {
+  await page.goto("/");
+  const note = page.locator(".fun-fact-float");
+  await expect(note).toBeAttached({ timeout: 8000 });
+  const height = () => note.evaluate((node) => (node as HTMLElement).offsetHeight);
+  const resting = await height();
+  await note.locator(".fun-fact-toggle").focus();
+  expect(await height()).toBe(resting);
 });

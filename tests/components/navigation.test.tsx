@@ -18,7 +18,7 @@ describe("grouped mobile navigation", () => {
   it.each([
     ["/", "Home"], ["/learn", null], ["/lessons/4", "Lessons"],
     ["/appendices/dc2-ec1-app-lp01", "Lessons"],
-    ["/express/words/dc2-ec1/4", "Express"],
+    ["/express/words/dc2-ec1/4", "World"],
     ["/practice", "Practice"], ["/writing", "Practice"],
     ["/quiz", "Practice"], ["/quiz/play", "Practice"],
     ["/review", "Review"], ["/vocabulary", null],
@@ -26,14 +26,13 @@ describe("grouped mobile navigation", () => {
     route.pathname = pathname;
     render(<AppShell><h1>Study</h1></AppShell>);
     const nav = within(screen.getByRole("navigation", { name: "Mobile navigation" }));
-    expect(nav.getAllByRole("link").map((link) => link.textContent)).toEqual(["Home", "Lessons", "Express", "Practice", "Review"]);
+    expect(nav.getAllByRole("link").map((link) => link.textContent)).toEqual(["Home", "Lessons", "World", "Practice", "Review"]);
     expect(nav.queryAllByRole("link", { current: "page" }).map((link) => link.textContent)).toEqual(label ? [label] : []);
     const desktop = within(screen.getByRole("navigation", { name: "Main navigation" }));
-    expect(desktop.queryAllByRole("link", { current: "page" })).toHaveLength(["/learn", "/practice"].includes(pathname) ? 0 : 1);
+    expect(desktop.queryAllByRole("link", { current: "page" })).toHaveLength(pathname === "/learn" ? 0 : 1);
     expect(desktop.getAllByRole("link").map((link) => [link.textContent, link.getAttribute("href")])).toEqual([
-      ["Home", "/"], ["Lessons", "/lessons"], ["Express Learn", "/express"],
-      ["Writing", "/writing"], ["Review", "/review"], ["Vocabulary", "/vocabulary"],
-      ["Quiz", "/quiz"], ["Settings", "/settings"],
+      ["Home", "/"], ["Lessons", "/lessons"], ["World", "/express"], ["Practice", "/practice"], ["Review", "/review"],
+      ["Vocabulary", "/vocabulary"], ["Settings", "/settings"],
     ]);
   });
 

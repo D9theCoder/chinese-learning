@@ -17,7 +17,9 @@
   background: var(--night);
   color: var(--on-night);
 }
-.tutor-launcher[data-slot="button"]:hover { background: var(--night-deep); }
+@media (hover: hover) {
+  .tutor-launcher[data-slot="button"]:hover { background: var(--night-deep); }
+}
 .tutor-launcher[data-slot="button"]:focus-visible { outline-color: var(--focus); }
 .tutor-launcher-seal {
   display: grid;
@@ -88,7 +90,9 @@
   line-height: 1;
 }
 .tutor-head-button[data-slot="button"] { color: var(--on-night); }
-.tutor-head-button[data-slot="button"]:hover { background: rgb(255 255 255 / 0.12); }
+@media (hover: hover) {
+  .tutor-head-button[data-slot="button"]:hover { background: rgb(255 255 255 / 0.12); }
+}
 .tutor-head-button[data-slot="button"]:disabled { opacity: 0.45; }
 .tutor-head :focus-visible { outline-color: var(--glow); }
 .tutor-resize[data-slot="button"] {
@@ -105,7 +109,9 @@
   cursor: nwse-resize;
   touch-action: none;
 }
-.tutor-resize[data-slot="button"]:hover { background: rgb(255 255 255 / 0.12); color: var(--on-night); }
+@media (hover: hover) {
+  .tutor-resize[data-slot="button"]:hover { background: rgb(255 255 255 / 0.12); color: var(--on-night); }
+}
 .tutor-resize[data-slot="button"] svg { width: 14px; height: 14px; transform: rotate(-45deg); }
 
 .tutor-scroll { scrollbar-width: thin; scrollbar-color: var(--scrollbar-thumb) transparent; }
@@ -149,7 +155,9 @@
 }
 .tutor-tool[data-slot="button"] { color: var(--muted-foreground); }
 .tutor-tool[data-slot="button"] svg { width: 19px; height: 19px; }
-.tutor-tool[data-slot="button"]:hover { color: var(--primary); }
+@media (hover: hover) {
+  .tutor-tool[data-slot="button"]:hover { color: var(--primary); }
+}
 
 .tutor-suggestion[data-slot="button"] {
   width: 100%;

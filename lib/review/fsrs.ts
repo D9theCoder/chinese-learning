@@ -100,7 +100,7 @@ export async function rateCard(id: string, rating: Grade, session?: ReviewSessio
       const storedSession = await db.reviewSessions.get("current");
       const expected = session.updatedAt ? session : expectedSession;
       if (JSON.stringify(storedSession ?? null) !== JSON.stringify(expected ?? null))
-        throw new UserFacingError("The review session changed in another tab. Reload and retry.");
+        throw new UserFacingError("This round changed in another tab. Reload and retry.");
     }
     const latest = await db.reviewLogs.orderBy("reviewedAt").last();
     const now = new Date(Math.max(Date.now(), latest ? Date.parse(latest.reviewedAt) + 1 : 0));
@@ -124,7 +124,7 @@ export async function rateCard(id: string, rating: Grade, session?: ReviewSessio
       nextCard,
     });
     if (session) {
-      if (!session.cardIds.includes(id) || session.completedIds.includes(id)) throw new UserFacingError("The review session changed. Reload and retry.");
+      if (!session.cardIds.includes(id) || session.completedIds.includes(id)) throw new UserFacingError("This round changed. Reload and retry.");
       await db.reviewSessions.put({ ...session, completedIds: [...session.completedIds, id], updatedAt: now.toISOString() });
     }
     return now.getTime();
@@ -167,7 +167,7 @@ export async function undoLastRating() {
     const latest = await db.reviewLogs.orderBy("reviewedAt").last();
     if (!latest?.previousCard || !latest.nextCard) throw new UserFacingError("No rating can be undone.");
     const current = await db.reviewCards.get(latest.cardId);
-    if (!current || cardIdentity(current) !== cardIdentity(latest.nextCard)) throw new UserFacingError("This card changed after its rating. Undo is unavailable.");
+    if (!current || cardIdentity(current) !== cardIdentity(latest.nextCard)) throw new UserFacingError("This card changed after its rating, so the rating cannot be undone.");
     await db.reviewCards.put(latest.previousCard);
     await db.reviewLogs.delete(latest.id);
     const session = await db.reviewSessions.get("current");

@@ -10,100 +10,146 @@
   font-display: swap;
   unicode-range: U+3000-303F, U+3400-4DBF, U+4E00-9FFF, U+FF00-FFEF;
 }
+/* Andika is a literacy face: single-storey a and g, and every pinyin tone vowel
+   drawn, so printed pinyin reads the way it is taught. */
+@font-face {
+  font-family: "Andika";
+  src: url("/fonts/andika-400-latin-ext.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0300-0303, U+0305-0307, U+0309-0328, U+032A-036F, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Andika";
+  src: url("/fonts/andika-400-latin.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Andika";
+  src: url("/fonts/andika-700-latin-ext.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0300-0303, U+0305-0307, U+0309-0328, U+032A-036F, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Andika";
+  src: url("/fonts/andika-700-latin.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* Prices, dates and seat numbers on lesson props only. */
+@font-face {
+  font-family: "Ticket Digits";
+  src: url("/fonts/ticket-digits.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
 :root {
-  --background: #f4f4f0;
-  --foreground: #1f2a44;
-  --surface: #ffffff;
-  --primary: #1f2a44;
-  --primary-hover: #2d3c5e;
-  --action: #1a686d;
-  --action-hover: #217a80;
-  --action-edge: #12494e;
-  --primary-edge: #141c2e;
-  --primary-foreground: #ffffff;
-  --muted: #eaeae5;
-  --muted-foreground: #5c5850;
-  --border: #cfcfc8;
-  --accent: #cfe9da;
-  --accent-edge: #3f8f6b;
-  --pinyin-ink: #62517d;
+  --background: #f8f8f5;
+  --foreground: #2b2520;
+  --surface: #fefefd;
+  --primary: #2b2520;
+  --primary-hover: #463c35;
+  --action: #2b2520;
+  --action-hover: #463c35;
+  --action-edge: #2b2520;
+  --primary-edge: #2b2520;
+  --primary-foreground: #fefefd;
+  --muted: #f0f0ec;
+  --muted-foreground: #5f5b56;
+  --border: #dedfd9;
+  --accent: #f7e3a0;
+  --accent-edge: #85807a;
+  --pinyin-ink: #5f5b56;
   --tone-1: #9a3546;
   --tone-2: #315e91;
   --tone-3: #726018;
   --tone-4: #754b8b;
-  --info-background: #e3ecf8;
-  --info-text: #274a7c;
-  --control-border: #807b72;
-  --control-edge: #68635a;
-  --scrollbar-thumb: #aca89e;
-  --destructive: #a72d33;
-  --danger-background: #fff0ef;
-  --danger-edge: #c96a6e;
-  --error-text: #862c31;
-  --warning-background: #f9edcc;
-  --warning-text: #715019;
-  --success-background: #e1f2e6;
-  --success-edge: #3f8f6b;
-  --success-text: #235639;
-  --selected-border: #3f8f6b;
-  --vocabulary-hover: #efefeb;
-  --vocabulary-border: #dcdcd6;
-  --dialogue-border: #e2e2dc;
-  --table-head: #ecece7;
-  --skeleton: #dadad4;
-  --header-muted: #cfd6e6;
-  --writing-border: #807b72;
-  --writing-guide: #dcdcd6;
-  --writing-ink: #1f2a44;
-  --writing-outline: #d2d2cc;
-  --writing-highlight: #3f8f6b;
-  --sheet-overlay: #141c2e70;
-  /* Copybook geometry rounded by role: artefacts (cells, seals, rules) stay
-     square (0px); surfaces take 16px; pressable controls take 12px. Small
-     shapes nested inside a control (switch track, segment thumb, key hint)
-     take 8px so they sit concentric with their 12px parent. */
+  --info-background: #eef1f6;
+  --info-text: #2b3f63;
+  --control-border: #87837c;
+  --control-edge: #87837c;
+  --scrollbar-thumb: #bcbbb5;
+  --destructive: #8e1b4f;
+  --danger-background: #fbecf3;
+  --danger-edge: #8e1b4f;
+  --error-text: #7a1543;
+  --warning-background: #fff3c2;
+  --warning-text: #664a00;
+  --success-background: #e9f3ea;
+  --success-edge: #2c6b41;
+  --success-text: #1f5633;
+  --selected-border: #2b2520;
+  --vocabulary-hover: #f0f0ec;
+  --vocabulary-border: #e4e5df;
+  --dialogue-border: #e4e5df;
+  --table-head: #f0f0ec;
+  --skeleton: #e7e7e2;
+  --header-muted: #5f5b56;
+  --writing-border: #87837c;
+  --writing-guide: #ecd8d1;
+  --writing-ink: #2b2520;
+  --writing-outline: #e9b8aa;
+  --writing-highlight: #c0402d;
+  --sheet-overlay: #2b252066;
   --radius: 16px;
-  --radius-control: 12px;
+  --radius-control: 10px;
   --radius-inner: 8px;
-  --radius-cell: 0px;
-  /* The copybook's printed grid: surface rules and practice-cell lines. */
-  --rule: #8fc0a6;
-  --rule-guide: #c4dfd0;
-  --focus: #326fe4;
-  /* The header is night in both themes, so its grid green stays the light rule. */
-  --header-grid: #8fc0a6;
+  --radius-cell: 6px;
+  /* How far a key stands off the page: flat on paper, raised in the World. */
+  --key-edge: 1px;
+  --segment-track: var(--here);
+  --segment-thumb: var(--surface);
+  --segment-bar: 0px;
+  --rule: #e2c9c1;
+  --rule-guide: #f0e0db;
+  --focus: #2a6df0;
+  --header-grid: #2b2520;
+  /* Ink fields: the black bands behind the one next step. */
+  --night: #2b2520;
+  --night-deep: #1c1814;
+  --on-night: #fefefd;
+  --on-night-muted: #cdc3bc;
+  --on-night-edge: #ffffff;
+  --gold: #f3cb52;
+  --gold-deep: #8a6a00;
+  --glow: #f8dc85;
+  --cinnabar: #c0402d;
 
-  /* Night palette: indigo cover ink and lantern gold, shared so tabs,
-     hero panels and primary calls to action read as one bold system. */
-  --night: #1f2a44;
-  --night-deep: #141c2e;
-  --on-night: #f4f4f0;
-  --on-night-muted: #b8b4ab;
-  --on-night-edge: #b8b4ab;
-  --gold: #e3b54f;
-  --gold-deep: #b4872a;
-  --glow: #ffd27a;
-  --cinnabar: #c8423b;
+  /* The page you are on, and the one next step. Neither shouts in the dark. */
+  --here: #eaebe6;
+  --band: #f5e3dc;
+  --band-hover: #f0d7cd;
+  --band-foreground: #2b2520;
+  /* Pale prints behind a lesson's text. */
+  --ground: #f5e5df;
+  --ground-line: #e9c9be;
+  --ground-yellow: #f8ebc0;
 
-  /* Area accents & paper surface detail for interactive cards. */
-  --area-lessons: #3f8f6b;
-  --area-lessons-edge: #2a6148;
-  --area-lessons-tint: rgb(63 143 107 / 0.08);
-  --area-review: #c8423b;
-  --area-review-tint: rgb(200 66 59 / 0.08);
-  --area-quiz: #1f2a44;
-  --area-quiz-tint: rgb(31 42 68 / 0.06);
-  --area-writing: #1f2a44;
-  --area-writing-tint: rgb(31 42 68 / 0.06);
-  --area-saved: #9a6e18;
-  --area-saved-tint: rgb(154 110 24 / 0.08);
+  /* Ink: how far a word has gone from red (to trace) to black (remembered).
+     Steps 1 and 2 mix the two; --ink-later is a lesson not opened yet. */
+  --ink-later: #8f8b85;
+  --ink-0: #c0402d;
+  --ink-1: #93382a;
+  --ink-2: #5f2f26;
+  --ink-3: #2b2520;
+  /* Lesson props: market yellow and printing red are the same in both themes. */
+  --prop-red: #c8432f;
+  --prop-yellow: #f3cb52;
+  --prop-ink: #2b2520;
+  --prop-paper: #fefefd;
+  --prop-edge: #a08c7c;
 
   /* Typography: one Chinese-capable UI stack and the semantic roles in
      DESIGN.md. Values stay in rem so browser text scaling and the saved
      font-large preference keep working. */
-  --font-ui: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+  --font-ui: "Andika", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
     "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif;
   --font-hanzi-stack: "Hanzi Kai", var(--font-ui);
+  --font-ticket: "Ticket Digits", "Arial Narrow", sans-serif;
   --type-headline: 1.875rem;
   --type-title: 1.375rem;
   --type-title-compact: 1.25rem;
@@ -132,88 +178,89 @@
   --motion-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --motion-ease-in: cubic-bezier(0.4, 0, 1, 1);
   /* Selection glide: indicators travel between options, panels rise in. */
-  --motion-glide: 420ms;
+  --motion-glide: 200ms;
   --motion-rise: 300ms;
   --motion-ease-glide: cubic-bezier(0.22, 1, 0.36, 1);
 }
-/* Dark theme: night study. Warm paper charcoal grounds, lifted study surfaces,
-   off-white ink for body text and primary actions, indigo-tinted cover cloth,
-   and dark copybook grid green. Dark pressable edges are lighter tones of their
-   control's own colour (at least 1.5:1 against the face), because a darker edge
-   cannot show on near-black faces (DESIGN.md "Dark pressable edges"). Every text pair keeps the light theme's
-   contrast floor (4.5:1, tone colors included on dark-green selection).
+/* Dark theme: night paper. The learned state is always the strongest ink, so
+   on a dark ground remembered characters are light and words to trace stay red.
+   Every text pair keeps the light theme's contrast floor (4.5:1).
    The resolved theme is written to <html data-theme> before first paint by
    the inline script in app/layout.tsx. */
 :root[data-theme="dark"]:not([data-world]) {
   color-scheme: dark;
-  --background: #141311;
-  --foreground: #e8e5df;
-  --surface: #1d1c19;
-  --primary: #e8e5df;
-  --primary-hover: #ffffff;
-  --action: #e8e5df;
-  --action-hover: #ffffff;
-  --action-edge: #a8a399;
-  --primary-edge: #a8a399;
-  --primary-foreground: #141311;
-  --muted: #26241f;
-  --muted-foreground: #aca89e;
-  --border: #35322c;
-  --accent: #1a3d2c;
-  --accent-edge: #3d7a5f;
-  --pinyin-ink: #c1b1dc;
+  --background: #1d1916;
+  --foreground: #e9e0d6;
+  --surface: #241f1b;
+  --primary: #e9e0d6;
+  --primary-hover: #fbf5ee;
+  --action: #e9e0d6;
+  --action-hover: #fbf5ee;
+  --action-edge: #e9e0d6;
+  --primary-edge: #e9e0d6;
+  --primary-foreground: #1d1916;
+  --muted: #2c2621;
+  --muted-foreground: #b3a79c;
+  --border: #40362f;
+  --accent: #524615;
+  --accent-edge: #dcb94a;
+  --pinyin-ink: #c3b7ac;
   --tone-1: #f39aa8;
   --tone-2: #97bdf0;
   --tone-3: #dcc45f;
   --tone-4: #d0a7e6;
-  --info-background: #18304a;
-  --info-text: #aecbf3;
-  --control-border: #888378;
-  --control-edge: #5a564e;
-  --scrollbar-thumb: #454139;
-  --destructive: #f0868a;
-  --danger-background: #3b1e21;
-  --danger-edge: #8c4a50;
-  --error-text: #f6a9ac;
-  --warning-background: #382f14;
-  --warning-text: #ecd28d;
-  --success-background: #16352a;
-  --success-edge: #2f7a5a;
-  --success-text: #a3dcb8;
-  --selected-border: #5fb58c;
-  --vocabulary-hover: #25231f;
-  --vocabulary-border: #322f2a;
-  --dialogue-border: #322f2a;
-  --table-head: #26241f;
-  --skeleton: #2d2b26;
-  --header-muted: #c9cfde;
-  --writing-border: #888378;
-  --writing-guide: #322f2a;
-  --writing-ink: #e8e5df;
-  --writing-outline: #3c3932;
-  --writing-highlight: #5fb58c;
-  --sheet-overlay: #0a0c14b3;
-  --focus: #7aa5ff;
-  --rule: #2f5a47;
-  --rule-guide: #234536;
-  --night: #1e2538;
-  --night-deep: #101521;
-  --on-night: #f4f4f0;
-  --on-night-muted: #b8b4ab;
-  --on-night-edge: #b8b4ab;
-  --night-edge: rgb(255 255 255 / 0.28);
-  --cinnabar: #e2665e;
-  --area-lessons: #5fb58c;
-  --area-lessons-edge: #3d7a5f;
-  --area-lessons-tint: rgb(95 181 140 / 0.10);
-  --area-review: #e2665e;
-  --area-review-tint: rgb(226 102 94 / 0.11);
-  --area-quiz: #e8e5df;
-  --area-quiz-tint: rgb(232 229 223 / 0.08);
-  --area-writing: #e8e5df;
-  --area-writing-tint: rgb(232 229 223 / 0.08);
-  --area-saved: #e3b54f;
-  --area-saved-tint: rgb(227 181 79 / 0.10);
+  --info-background: #1c2636;
+  --info-text: #b5c9ec;
+  --control-border: #85786d;
+  --control-edge: #85786d;
+  --scrollbar-thumb: #4d423b;
+  --destructive: #ff9cc6;
+  --danger-background: #381426;
+  --danger-edge: #b65583;
+  --error-text: #ffb3d3;
+  --warning-background: #372c05;
+  --warning-text: #ffe07a;
+  --success-background: #15301f;
+  --success-edge: #5aa877;
+  --success-text: #a5dfba;
+  --selected-border: #e9e0d6;
+  --vocabulary-hover: #2c2621;
+  --vocabulary-border: #3a312b;
+  --dialogue-border: #3a312b;
+  --table-head: #2c2621;
+  --skeleton: #332c27;
+  --header-muted: #b3a79c;
+  --writing-border: #85786d;
+  --writing-guide: #453831;
+  --writing-ink: #e9e0d6;
+  --writing-outline: #70463b;
+  --writing-highlight: #f0836e;
+  --sheet-overlay: #000000b3;
+  --focus: #86adff;
+  --rule: #574239;
+  --rule-guide: #40332c;
+  --night: #28221d;
+  --night-deep: #171310;
+  --on-night: #e9e0d6;
+  --on-night-muted: #cabeb6;
+  --on-night-edge: #e9e0d6;
+  --night-edge: rgb(255 255 255 / 0.4);
+  --cinnabar: #f0836e;
+  --gold-deep: #dcb94a;
+  --header-grid: #e9e0d6;
+  --segment-thumb: #594c42;
+  --here: #332c26;
+  --band: #3a322b;
+  --band-hover: #473d35;
+  --band-foreground: #f3ebe2;
+  --ground: #33231d;
+  --ground-line: #54352b;
+  --ground-yellow: #3a3118;
+  --ink-later: #857a72;
+  --ink-0: #f0836e;
+  --ink-1: #f3a898;
+  --ink-2: #f0cdc2;
+  --ink-3: #e9e0d6;
 }
 @layer components {
 * {
@@ -313,7 +360,12 @@ h3 {
 }
 p {
   margin: 0 0 16px;
-  max-width: 72ch;
+  max-width: 62ch;
+}
+p,
+li,
+dd {
+  text-wrap: pretty;
 }
 }
 .muted {
@@ -427,37 +479,6 @@ p {
 .express-grammar-examples h2 {
   margin: 24px 0 12px;
 }
-.bottom-nav a {
-  flex: 1 0 4em;
-  min-width: min-content;
-  min-height: 48px;
-  padding: 3px 4px;
-  display: flex;
-  align-items: center;
-  flex-direction: column;
-  gap: 3px;
-  text-decoration: none;
-  color: var(--muted-foreground);
-  font-size: var(--type-micro);
-  font-weight: 600;
-  line-height: 1.3;
-  text-align: center;
-}
-.bottom-nav a span { white-space: nowrap; }
-.bottom-nav a[aria-current] {
-  color: var(--primary);
-}
-.bottom-nav a[aria-current] svg {
-  box-sizing: content-box;
-  padding: 3px 12px;
-  margin-top: -3px;
-  margin-bottom: -3px;
-}
-.bottom-nav > .slide-indicator {
-  width: 46px;
-  height: 28px;
-  transform: translate(calc(var(--slide-x, 0px) + (var(--slide-w, 0px) - 46px) / 2), var(--slide-y, 0px));
-}
 .page-intro p {
   color: var(--muted-foreground);
 }
@@ -523,14 +544,15 @@ p {
     border-color var(--motion-feedback) var(--motion-ease-out),
     color var(--motion-feedback) var(--motion-ease-out);
 }
-[data-slot="button"]:is([data-variant="default"], [data-variant="secondary"], [data-variant="outline"], [data-variant="destructive"], [data-tone="gold"]) {
+/* Buttons on paper are flat. The World keeps its raised key edge. */
+:where(:root[data-world]) [data-slot="button"]:is([data-variant="default"], [data-variant="secondary"], [data-variant="outline"], [data-variant="destructive"], [data-tone="gold"]) {
   --btn-pb: 9px;
   border-bottom-width: 3px;
 }
 @media (prefers-reduced-motion: no-preference) {
-  [data-slot="button"]:is([data-variant="default"], [data-variant="secondary"], [data-variant="outline"], [data-variant="destructive"], [data-tone="gold"]):not(:disabled):active {
+  :where(:root[data-world]) [data-slot="button"]:is([data-variant="default"], [data-variant="secondary"], [data-variant="outline"], [data-variant="destructive"], [data-tone="gold"]):not(:disabled):active {
     border-bottom-width: 1px;
-    padding-top: calc(var(--btn-pt) + 2px);
+    padding-top: calc(var(--btn-pt) + var(--key-edge) - 1px);
   }
 }
 [data-slot="button"][data-variant="default"] {
@@ -539,12 +561,14 @@ p {
   border-bottom-color: var(--action-edge);
   color: var(--primary-foreground);
 }
-[data-slot="button"][data-variant="default"]:hover {
-  background: var(--action-hover);
+@media (hover: hover) {
+  [data-slot="button"][data-variant="default"]:hover {
+    background: var(--action-hover);
+  }
 }
 [data-slot="button"][data-variant="secondary"],
 [data-slot="button"][data-variant="outline"] {
-  border-color: var(--border);
+  border-color: var(--control-border);
   border-bottom-color: var(--control-edge);
   background: var(--surface);
   color: var(--primary);
@@ -562,10 +586,12 @@ p {
   border-color: var(--control-border);
   border-bottom-color: var(--control-edge);
 }
-[data-slot="button"][data-variant="secondary"]:hover,
-[data-slot="button"][data-variant="outline"]:hover,
-[data-slot="button"][data-variant="ghost"]:hover {
-  background: var(--muted);
+@media (hover: hover) {
+  [data-slot="button"][data-variant="secondary"]:hover,
+  [data-slot="button"][data-variant="outline"]:hover,
+  [data-slot="button"][data-variant="ghost"]:hover {
+    background: var(--muted);
+  }
 }
 [data-slot="button"][data-variant="ghost"],
 [data-slot="button"][data-variant="link"] {
@@ -1154,9 +1180,11 @@ p {
   border-color: var(--selected-border);
   border-bottom-color: var(--success-edge);
 }
-[data-study-action="studied"][aria-pressed="true"]:hover:not(:disabled) {
-  border-color: var(--success-text);
-  border-bottom-color: var(--success-edge);
+@media (hover: hover) {
+  [data-study-action="studied"][aria-pressed="true"]:hover:not(:disabled) {
+    border-color: var(--success-text);
+    border-bottom-color: var(--success-edge);
+  }
 }
 [data-study-action="studied"][aria-pressed="true"]:disabled {
   opacity: 1;
@@ -1190,21 +1218,9 @@ p {
 .reader-section-title h2 { flex: 1 1 200px; }
 .reader-layout > .reader { min-width: 0; }
 .lesson-map-heading h2 { font-size: var(--type-subheading); margin: 0; }
-/* Raised edge only (Stage A10): the 3px bottom edge of a pressable control,
-   collapsing while pressed; the cell keeps its flat fill. */
-.lesson-map-link { border-bottom: 3px solid var(--control-edge); }
 /* The base focus offset (4px) would put the ring outside the 4px padding of the
    scrolling grid and clip it; 3px plus a 1px offset fits exactly. */
 .lesson-map-link:focus-visible { outline: 3px solid var(--focus); outline-offset: 1px; }
-.lesson-map-link[data-state="perfect"] { border-bottom-color: var(--success-edge); }
-@media (prefers-reduced-motion: no-preference) {
-  .lesson-map-link:active { border-bottom-width: 1px; }
-}
-.lesson-map-link.study-flagged { background: var(--surface); color: var(--foreground); }
-.lesson-map-link.study-flagged[data-state="perfect"] {
-  background: var(--success-background);
-  color: var(--success-text);
-}
 .lesson-map-preview > span:first-child {
   display: -webkit-box;
   -webkit-box-orient: vertical;
@@ -1216,7 +1232,6 @@ p {
 .lesson-map-legend > span { display: inline-flex; align-items: center; gap: 6px; }
 .lesson-map-legend svg { width: 13px; height: 13px; }
 .lesson-map-legend > span:first-child svg { color: var(--primary); stroke-width: 3; }
-.lesson-map-legend > span:nth-child(2) svg { color: var(--success-text); }
 .lesson-map-legend > span:nth-child(3) svg { color: var(--destructive); }
 .lesson-map-toggle svg { width: 22px; height: 22px; }
 @media (max-width: 759px) {
@@ -1243,17 +1258,25 @@ p {
 .rating-guide strong {
   color: var(--foreground);
 }
-.rating-buttons [data-rating="again"]:hover:not(:disabled) {
-  border-color: var(--destructive);
+@media (hover: hover) {
+  .rating-buttons [data-rating="again"]:hover:not(:disabled) {
+    border-color: var(--destructive);
+  }
 }
-.rating-buttons [data-rating="hard"]:hover:not(:disabled) {
-  border-color: var(--warning-text);
+@media (hover: hover) {
+  .rating-buttons [data-rating="hard"]:hover:not(:disabled) {
+    border-color: var(--warning-text);
+  }
 }
-.rating-buttons [data-rating="good"]:hover:not(:disabled) {
-  border-color: var(--primary);
+@media (hover: hover) {
+  .rating-buttons [data-rating="good"]:hover:not(:disabled) {
+    border-color: var(--primary);
+  }
 }
-.rating-buttons [data-rating="easy"]:hover:not(:disabled) {
-  border-color: var(--selected-border);
+@media (hover: hover) {
+  .rating-buttons [data-rating="easy"]:hover:not(:disabled) {
+    border-color: var(--selected-border);
+  }
 }
 .rating-buttons [data-slot="button"][data-rating]:disabled {
   opacity: 1;
@@ -1304,15 +1327,16 @@ p {
 }
 /* ---- Shared interaction feedback ---------------------------------------
    Short color/border/pressed feedback on controls, nav, chips and selected
-   tabs. Color/opacity only: no transforms, no layout shifts, no will-change,
-   no hover lifts. Existing hover/active colors are unchanged; transitions
+   tabs. Colour, plus a small press on paper buttons (ui.css): no layout shifts,
+   no will-change, no hover lifts. Existing hover/active colors are unchanged; transitions
    simply let them arrive together. */
 .bottom-nav a, .desktop-nav a, [data-slot="button"], [data-slot="tabs-trigger"], .reader-view-controls button, [data-slot="select-trigger"], [data-slot="input"], [data-slot="textarea"], [data-slot="checkbox"], summary {
   transition:
     background-color var(--motion-feedback) var(--motion-ease-out),
     border-color var(--motion-feedback) var(--motion-ease-out),
     color var(--motion-feedback) var(--motion-ease-out),
-    opacity var(--motion-feedback) var(--motion-ease-out);
+    opacity var(--motion-feedback) var(--motion-ease-out),
+    scale var(--motion-feedback) var(--motion-ease-out);
 }
 @keyframes disclosure-in {
   from {
@@ -1327,34 +1351,6 @@ p {
    default; only content children after the summary fade in. */
 details[open] > *:not(summary) {
   animation: disclosure-in var(--motion-fast) var(--motion-ease-out);
-}
-@media (min-width: 760px) {
-.desktop-nav a {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 13px 14px;
-    text-decoration: none;
-    font-size: var(--type-label);
-    border-radius: var(--radius-control);
-    color: var(--muted-foreground);
-    overflow-wrap: anywhere;
-  }
-.desktop-nav svg {
-    flex: none;
-  }
-.desktop-nav a:hover {
-    background: var(--muted);
-  }
-.desktop-nav a[aria-current] {
-    background: var(--primary);
-    color: var(--primary-foreground);
-  }
-.desktop-nav p {
-    font-size: var(--type-label);
-    color: var(--muted-foreground);
-    margin: 30px 12px 0;
-  }
 }
 @media (min-width: 1040px) {
 .reader-title-group h1,
@@ -1405,11 +1401,6 @@ details[open] > *:not(summary) {
   .phonetics-content .source-group[data-source-field="pairs"] > .source-group,
   .phonetics-content .source-group[data-source-field="items"] > .source-group {
     margin: 0;
-  }
-}
-@media (max-width: 420px) {
-.header-settings span {
-    display: none;
   }
 }
 @media (prefers-reduced-motion: reduce) {

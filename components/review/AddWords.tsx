@@ -78,10 +78,10 @@ export function AddWords({
       setResult({ ids, chapter: lessonLabel(t, chapter.lessonId) });
       onChange();
       setMessage({
-        text: `Added ${ids.length} ${ids.length === 1 ? "word" : "words"} from ${lessonLabel(t, chapter.lessonId)}. They are ready to review now.`,
+        text: t(ids.length === 1 ? "Added {count} word from {lesson}. It is ready to review." : "Added {count} words from {lesson}. They are ready to review.", { count: ids.length, lesson: lessonLabel(t, chapter.lessonId) }),
       });
     } catch {
-      setMessage({ text: t("The words could not be added. Check browser storage and retry."), failed: true });
+      setMessage({ text: t("The words could not be added. Check that this browser can save site data, then retry."), failed: true });
     } finally {
       setBusy(false);
     }
@@ -92,10 +92,10 @@ export function AddWords({
     try {
       const removed = await withdrawUnrated(result.ids);
       onChange();
-      setMessage({ text: `Took back ${removed} ${removed === 1 ? "word" : "words"} from ${result.chapter}.` });
+      setMessage({ text: t(removed === 1 ? "Removed {count} word from {lesson}." : "Removed {count} words from {lesson}.", { count: removed, lesson: result.chapter }) });
       setResult(null);
     } catch {
-      setMessage({ text: t("The words could not be taken back. Check browser storage and retry."), failed: true });
+      setMessage({ text: t("The words could not be removed. Check that this browser can save site data, then retry."), failed: true });
     } finally {
       setBusy(false);
     }
@@ -104,7 +104,7 @@ export function AddWords({
   return (
     <div className="review-add">
       <p className="mt-0 mb-4 max-w-[60ch] text-muted-foreground">
-        <T>Pick a chapter to put its vocabulary into review. Words already in review keep their schedule; proper names stay out.</T>
+        <T>Choose a chapter to add its words to review. Words already in review keep their schedule. Names are left out.</T>
       </p>
       {overview === null ? (
         <Skeleton className="data-[slot=skeleton]:h-24" />
@@ -175,8 +175,8 @@ export function AddWords({
                 <Button disabled={busy || !fresh.length} onClick={() => void add()}>
                   <PlusIcon aria-hidden="true" />
                   {fresh.length
-                    ? `Add ${fresh.length} ${fresh.length === 1 ? "word" : "words"} from ${lessonLabel(t, chapter.lessonId)}`
-                    : `${lessonLabel(t, chapter.lessonId)} is already in review`}
+                    ? t(fresh.length === 1 ? "Add {count} word from {lesson}" : "Add {count} words from {lesson}", { count: fresh.length, lesson: lessonLabel(t, chapter.lessonId) })
+                    : t("{lesson} is already in review", { lesson: lessonLabel(t, chapter.lessonId) })}
                 </Button>
                 {result ? (
                   <Button variant="ghost" disabled={busy} onClick={() => void undo()}>

@@ -8,6 +8,7 @@ import { useAppPreferences } from "@/lib/storage/preferences";
 import { summarizePractice, xpPerLevel } from "@/lib/writing/practice-stats";
 import { useT } from "@/lib/i18n/LanguageProvider";
 import { T } from "@/components/ui/T";
+import { cn } from "cn";
 
 /** Daily goal, streak and level, derived from saved handwriting attempts. */
 export function PracticeGoal() {
@@ -21,21 +22,22 @@ export function PracticeGoal() {
       return null;
     }
   }, []);
-  if (!all) return null;
-  const summary = summarizePractice(all, new Date(), preferences?.writingGoal);
+  if (all === null) return null;
+  // While the attempts load the panel keeps its place, unseen, so nothing below it moves.
+  const summary = summarizePractice(all ?? [], new Date(), preferences?.writingGoal);
   return (
     <NightPanel
-      className="mb-2.5 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 px-4! py-2.5!"
+      className={cn("mb-2.5 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 px-4! py-2.5!", !all && "invisible")}
       aria-label={t("Today's writing")}
     >
-      <div className="min-w-0 flex-[1_1_220px]">
-        <p className="mb-2 flex items-center gap-1.5 font-[650] text-(length:--type-label)">
+      <div className="min-w-0 flex-[1_1_220px] max-md:flex max-md:flex-wrap max-md:items-center max-md:justify-between max-md:gap-x-3">
+        <p className="m-0 md:mb-2 flex items-center gap-1.5 font-[650] text-(length:--type-label)">
           {summary.goalMet ? <CheckIcon aria-hidden="true" className="size-[18px] text-gold" /> : null}
           {summary.goalMet ? t("Daily goal met") : t("{count} more to reach today's goal", { count: summary.goal - summary.today })}
         </p>
         <Progress
           cells
-          className="[--cell:30px]"
+          className="[--cell:18px] md:[--cell:30px]"
           aria-label={t("Characters finished today")}
           value={summary.today}
           max={summary.goal}

@@ -99,6 +99,7 @@ test("section study and flags survive reload and support quick return", async ({
   await expect(lockedHsk4).toBeVisible();
   await expect(lockedHsk4).not.toHaveAttribute("tabindex", "0");
   await expect(page.getByRole("link", { name: /HSK 4/ })).toHaveCount(0);
+  await page.getByRole("navigation", { name: "HSK levels" }).getByRole("link", { name: "HSK 2" }).click();
   await expect(page.getByRole("heading", { name: "HSK 2", exact: true })).toBeVisible();
   await expect(page.locator('[data-lesson-row][href="/lessons/1"]')).toContainText("1 section studied");
   await expect(page.locator('[data-lesson-row][href="/lessons/1"]')).toContainText("1 flagged");
@@ -109,11 +110,11 @@ test("real strokes synchronize neutral, yellow, and green across all study surfa
   const errors: string[] = [];
   page.on("pageerror", (error) => { if (!isCancelledPrefetch(error.message)) errors.push(error.message); });
   await page.goto("/writing?character=你&source=dc2-ec1-l01-v001");
-  await expect(page.getByRole("button", { name: "Practice writing", exact: true })).toBeEnabled();
+  await expect(page.getByRole("button", { name: "Practise writing", exact: true })).toBeEnabled();
   // Not started is a quiet zero: no mark at all.
   await expect(page.locator(".writing-summary .writing-status")).toHaveCount(0);
   await page.getByRole("button", { name: "Flag 你", exact: true }).click();
-  await page.getByRole("button", { name: "Choose a source character" }).click();
+  await page.getByRole("button", { name: "Choose a character" }).click();
   await page.getByRole("button", { name: "Flagged only", exact: true }).click();
   await expect(page.getByRole("option")).toHaveCount(1);
   await page.getByRole("option", { name: "你", exact: true }).click();
@@ -121,7 +122,7 @@ test("real strokes synchronize neutral, yellow, and green across all study surfa
   await lesson.goto("/lessons/1#dc2-ec1-l01-s03");
   const lessonWord = lesson.getByRole("button", { name: /^你, .*open details$/ });
   await expect(lessonWord.locator(".writing-cue")).toHaveCount(0);
-  await page.getByRole("button", { name: "Practice writing", exact: true }).click();
+  await page.getByRole("button", { name: "Practise writing", exact: true }).click();
   await draw(page, context, "你", true);
   await expect(page.locator(".writing-summary .writing-status")).toHaveAttribute("data-writing", "practiced");
   await expect(lessonWord.locator(".writing-cue")).toHaveAttribute("data-writing", "practiced");
@@ -143,7 +144,7 @@ test("real strokes synchronize neutral, yellow, and green across all study surfa
   await page.reload();
   await expect(page.getByRole("button", { name: "Unflag 你", exact: true })).toHaveAttribute("aria-pressed", "true");
   await page.goto("/writing?character=你&source=dc2-ec1-l01-v001");
-  await page.getByRole("button", { name: "Choose a source character" }).click();
+  await page.getByRole("button", { name: "Choose a character" }).click();
   await expect(page.getByRole("option", { name: "你", exact: true })).toHaveAttribute("data-state", "perfect");
   await mkdir(".impeccable/review/study-progress", { recursive: true });
   await page.screenshot({ path: ".impeccable/review/study-progress/mobile-picker.png" });

@@ -85,14 +85,4 @@ export function BrandMark({ size = 36, ground = "paper", variant = "full", ...pr
   );
 }
 
-/** The live-text wordmark beside the mark: **EZ** heavy in grid green, **Chinese**
- * quieter in the ground's ink. A proper noun, never translated. */
-export function BrandWordmark({ ground = "paper", className }: { ground?: "paper" | "night"; className?: string }) {
-  return (
-    <span data-slot="brand-wordmark" data-ground={ground} className={className ? `brand-wordmark ${className}` : "brand-wordmark"}>
-      <span className="brand-wordmark-ez">EZ</span> <span className="brand-wordmark-name">Chinese</span>
-    </span>
-  );
-}
-
 export const brandName = "EZ Chinese";

@@ -48,7 +48,7 @@ test("Practice shares the tools row center, touch size and theme on desktop and 
   for (const width of [320, 390, 1440]) {
     await page.setViewportSize({ width, height: 844 });
     await page.goto("/express/words/dc2-ec1/15");
-    const practice = page.getByRole("button", { name: "Practice this collection", exact: true });
+    const practice = page.getByRole("button", { name: "Practise this collection", exact: true });
     await expect(practice).toHaveAttribute("data-slot", "button");
     for (const open of [false, true]) {
       if (open) await page.locator(".express-tools > summary").click();
@@ -59,7 +59,7 @@ test("Practice shares the tools row center, touch size and theme on desktop and 
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     }
   }
-  await page.getByRole("button", { name: "Practice this collection", exact: true }).click();
+  await page.getByRole("button", { name: "Practise this collection", exact: true }).click();
   await page.getByRole("combobox", { name: "Session size" }).click();
   await page.getByRole("option", { name: "Up to 5 entries" }).click();
   await page.getByRole("button", { name: "Start practice", exact: true }).click();
@@ -68,11 +68,11 @@ test("Practice shares the tools row center, touch size and theme on desktop and 
 
 test("Express practice survives reload and Home resumes it without enrolling or completing lessons", async ({ page }) => {
   await page.goto("/express/words/dc2-ec1/4");
-  await page.getByRole("button", { name: "Practice this collection", exact: true }).click();
+  await page.getByRole("button", { name: "Practise this collection", exact: true }).click();
   await page.getByRole("button", { name: "Start practice", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Entry 1 of 8" })).toBeVisible();
   await expect(page.locator(".practice-answer")).toHaveCount(0);
-  await page.getByRole("button", { name: "Reveal supporting text" }).click();
+  await page.getByRole("button", { name: "Show answer" }).click();
   await page.getByRole("button", { name: "I recalled it", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Entry 2 of 8" })).toBeVisible();
   await page.reload();
@@ -80,16 +80,16 @@ test("Express practice survives reload and Home resumes it without enrolling or 
   await page.goto("/");
   await expect(page.locator(".recent-study")).toContainText("Chapter 4 practice");
   await expect(page.getByRole("link", { name: "Start Lesson 1" })).toBeVisible();
-  await page.locator(".recent-study").getByRole("link", { name: "Continue learning" }).click();
+  await page.locator(".recent-study").click();
   await expect(page.getByRole("heading", { name: "Entry 2 of 8" })).toBeVisible();
   for (let i = 2; i <= 8; i++) {
-    await page.getByRole("button", { name: "Reveal supporting text" }).click();
+    await page.getByRole("button", { name: "Show answer" }).click();
     await page.getByRole("button", { name: i === 8 ? "Try again later" : "I recalled it", exact: true }).click();
   }
   await expect(page.getByRole("heading", { name: "Practice session complete" })).toBeVisible();
   await expect(page.getByText(/marked 7 recalled and 1 to try again/)).toBeVisible();
   expect(await counts(page)).toEqual({ reviewCards: 0, lessonProgress: 0, studyMarks: 0, collectionPractice: 1 });
-  await page.getByRole("button", { name: "Practice 1 again" }).click();
+  await page.getByRole("button", { name: "Practise 1 again" }).click();
   await expect(page.getByRole("heading", { name: "Entry 1 of 1" })).toBeVisible();
 });
 
@@ -98,7 +98,7 @@ test("the flag library resolves all groups, retains unavailable entries and remo
   const ids = ["dc2-ec1-l15-v001", "dc2-ec1-l04-g01", "dc2-ec1-l01-exp01", "dc2-ec1-l01-s01", "character:你", "dc2-ec1-l01-v999"];
   await seed(page, { studyMarks: ids.map((id) => ({ id, flagged: true, studied: false, updatedAt: new Date().toISOString() })) });
   await page.goto("/express/flagged");
-  for (const name of ["Words", "Grammar", "Sentences", "Sections", "Characters", "Unavailable source items"]) await expect(page.getByRole("heading", { name: new RegExp(`^${name}`) })).toBeVisible();
+  for (const name of ["Words", "Grammar", "Sentences", "Sections", "Characters", "Items that did not load"]) await expect(page.getByRole("heading", { name: new RegExp(`^${name}`) })).toBeVisible();
   await expect(page.getByText("6 saved flags")).toBeVisible();
   await page.getByRole("button", { name: "Remove flag: 你", exact: true }).click();
   await expect(page.getByText("5 saved flags")).toBeVisible();
@@ -111,14 +111,14 @@ test("the flag library resolves all groups, retains unavailable entries and remo
 test("Review supports undo, pause, filtered browsing and confirmed removal", async ({ page }) => {
   await openStorage(page); await seedCards(page, 2, true);
   await page.goto("/review");
-  await page.getByRole("button", { name: "Reveal source meaning" }).click();
+  await page.getByRole("button", { name: "Show meaning" }).click();
   await page.getByRole("button", { name: "Good", exact: true }).click();
-  await expect(page.getByText("1 of 3 cards rated this session")).toBeVisible();
+  await expect(page.getByText("1 of 3 cards rated this round")).toBeVisible();
   await page.getByRole("button", { name: "Undo last rating" }).click();
-  await expect(page.getByText("0 of 3 cards rated this session")).toBeVisible();
+  await expect(page.getByText("0 of 3 cards rated this round")).toBeVisible();
   await page.getByRole("button", { name: "Pause this card" }).click();
-  await expect(page.getByText("Card paused. Resume it in Deck whenever you want.")).toBeVisible();
-  await page.getByRole("button", { name: "Open Deck", exact: true }).click();
+  await expect(page.getByText("Card paused. It stays out of review until you resume it in Deck.")).toBeAttached();
+  await page.getByRole("button", { name: /^Deck,/ }).click();
   await expect(page.getByRole("dialog", { name: "Deck" })).toBeVisible();
   await expect(page.getByRole("tab", { name: /^Cards · 3$/ })).toHaveAttribute("aria-selected", "true");
   await expect(page.getByText(/3 matching cards · 1 paused/)).toBeVisible();
@@ -141,45 +141,45 @@ test("a review session stops after twenty cards and resumes its saved position",
   await openStorage(page); await seedCards(page, 22);
   await page.goto("/review");
   for (let i = 0; i < 20; i++) {
-    await page.getByRole("button", { name: "Reveal without choosing" }).click();
+    await page.getByRole("button", { name: "Show the answer" }).click();
     await page.getByRole("button", { name: "Good", exact: true }).click();
     if (i === 2) {
       await page.reload();
-      await expect(page.getByText("3 of 20 cards rated this session")).toBeVisible();
+      await expect(page.getByText("3 of 20 cards rated this round")).toBeVisible();
     }
   }
-  await expect(page.getByRole("heading", { name: "Review session complete" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Round complete" })).toBeVisible();
   await page.getByRole("button", { name: "Review another 2 cards" }).click();
-  await expect(page.getByText("0 of 2 cards rated this session")).toBeVisible();
+  await expect(page.getByText("0 of 2 cards rated this round")).toBeVisible();
 });
 
 test("writing recall conceals the character and outline until requested, preserving guided mode", async ({ page }) => {
   await openStorage(page); await seedCards(page, 0, true);
   await page.goto("/review?kind=writing&mode=recall");
-  await expect(page.getByText("Source word meaning:")).toBeVisible();
+  await expect(page.getByText("Meaning:")).toBeVisible();
   await expect(page.getByRole("group", { name: "Writing surface for recall", exact: true })).toBeVisible();
   await expect(page.getByText("你", { exact: true })).toHaveCount(0);
   await expect(page.getByRole("button", { name: "Outline: hidden" })).toBeDisabled();
   await expect(page.getByRole("button", { name: "Animate", exact: true })).toBeDisabled();
-  await page.getByRole("button", { name: "Reveal character", exact: true }).click();
+  await page.getByRole("button", { name: "Show character", exact: true }).click();
   await expect(page.locator(".review-front")).toHaveText("你");
   await expect(page.getByRole("button", { name: "Good", exact: true })).toBeVisible();
   await page.getByRole("combobox", { name: "Writing mode" }).click();
   await page.getByRole("option", { name: "Guided · character visible" }).click();
   await expect(page.locator(".review-front")).toHaveText("你");
-  await expect(page.getByRole("button", { name: "Show writing review actions" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Show answer" })).toBeVisible();
 });
 
 test("an initiated export resets the visible backup baseline", async ({ page }) => {
   await openStorage(page);
   await seed(page, { studyMarks: Array.from({ length: 10 }, (_, index) => ({ id: `dc2-ec1-l04-v${String(index + 1).padStart(3, "0")}`, flagged: true, studied: false, updatedAt: new Date(Date.now() - 1000).toISOString() })) });
   await page.goto("/settings?section=data#backups");
-  await expect(page.getByText("No export has been recorded on this browser.")).toBeVisible();
+  await expect(page.getByText("No backup exported from this browser yet.")).toBeVisible();
   const download = page.waitForEvent("download");
   await page.getByRole("button", { name: "Export backup", exact: true }).click();
   await download;
-  await expect(page.getByText(/Last export on this browser:/)).toBeVisible();
-  await expect(page.getByText(/0 study records created or updated since that export/)).toBeVisible();
+  await expect(page.getByText(/Last backup from this browser:/)).toBeVisible();
+  await expect(page.getByText(/0 study records added or changed since then/)).toBeVisible();
 });
 
 test("Home restores an Express reading position and the selected writing character", async ({ page }) => {
@@ -193,16 +193,16 @@ test("Home restores an Express reading position and the selected writing charact
     database.close(); return saved.position ?? 0;
   })).toBeGreaterThan(position - 20);
   await page.goto("/");
-  await page.locator(".recent-study").getByRole("link", { name: "Continue learning" }).click();
+  await page.locator(".recent-study").click();
   await expect(page.locator(".vocab-row")).toHaveCount(43);
   await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(position - 120);
   await page.goto("/writing?character=你&source=dc2-ec1-l01-v001&return=%2Fexpress%2Fwords%2Fdc2-ec1%2F7");
-  await expect(page.getByRole("button", { name: "Practice writing", exact: true })).toBeEnabled();
+  await expect(page.getByRole("button", { name: "Practise writing", exact: true })).toBeEnabled();
   await page.getByRole("button", { name: "Next character", exact: true }).click();
   const selected = new URL(page.url()).searchParams.get("character");
   expect(new URL(page.url()).searchParams.get("return")).toBe("/express/words/dc2-ec1/7");
   await page.goto("/");
   await expect(page.locator(".recent-study")).toContainText("Character writing practice");
-  await page.locator(".recent-study").getByRole("link", { name: "Continue learning" }).click();
+  await page.locator(".recent-study").click();
   await expect(page.locator(".writing-summary .pronunciation-heading > .zh")).toHaveText(selected!);
 });

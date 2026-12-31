@@ -63,7 +63,7 @@ export default function FlaggedMaterial({ embedded = false }: { embedded?: boole
         if (!abort.signal.aborted)
           setResource({
             key,
-            error: tStable("Your flags are saved, but their source material needs a connection. Reconnect and retry."),
+            error: tStable("Your flags are saved. Their text needs a connection. Reconnect and retry."),
           });
       });
     return () => abort.abort();
@@ -88,11 +88,11 @@ export default function FlaggedMaterial({ embedded = false }: { embedded?: boole
         />
       )}
       {removal.status === "failed" ? (
-        <StudyAlert variant="error">{t("The flag could not be removed. Check browser storage and retry.")}</StudyAlert>
+        <StudyAlert variant="error">{t("The flag could not be removed. Check that this browser can save site data, then retry.")}</StudyAlert>
       ) : null}
       {marks === null || current?.error ? (
         <StudyAlert variant="error">
-          <p>{current?.error ?? t("Your saved flags could not be read. Check browser storage and retry.")}</p>
+          <p>{current?.error ?? t("Your saved flags could not be read. Check that this browser allows site data, then retry.")}</p>
           <Button
             variant="secondary"
             onClick={() => {
@@ -132,7 +132,7 @@ export default function FlaggedMaterial({ embedded = false }: { embedded?: boole
             return (
               <section className={embedded ? "my-5" : "my-7"} key={group.kind}>
                 <Heading>
-                  {group.label} <span className="small muted">{entries.length}</span>
+                  {t(group.label)} <span className="small muted">{entries.length}</span>
                 </Heading>
                 <Card className={embedded ? "px-4" : "px-6 max-md:px-[18px]"}>
                   {entries.map((entry) => (
@@ -151,7 +151,7 @@ export default function FlaggedMaterial({ embedded = false }: { embedded?: boole
                           {entry.lessonId
                             ? lessonLabel(t, entry.lessonId)
                             : entry.kind === "unavailable"
-                              ? t("The source item is unavailable. Your flag is retained.")
+                              ? t("This item could not be loaded. Your flag is kept.")
                               : t("Character practice")}
                         </p>
                         {entry.href ? (
@@ -159,7 +159,7 @@ export default function FlaggedMaterial({ embedded = false }: { embedded?: boole
                             <Link prefetch={false} href={entry.href}>
                               {entry.kind === "characters"
                                 ? t("Open writing practice")
-                                : t("Open original context")}
+                                : t("Open in lesson")}
                             </Link>
                           </Button>
                         ) : null}
@@ -169,7 +169,7 @@ export default function FlaggedMaterial({ embedded = false }: { embedded?: boole
                         className="shrink-0"
                         disabled={busy !== null}
                         onClick={() => void unflag(entry.id)}
-                        aria-label={`Remove flag: ${entry.title}`}
+                        aria-label={t("Remove flag: {title}", { title: entry.title })}
                       >
                         <BookmarkIcon size={18} fill="currentColor" aria-hidden="true" />
                         {busy === entry.id ? t("Removing…") : t("Remove flag")}

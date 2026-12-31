@@ -23,12 +23,14 @@ import { sectionAudioOf } from "@/lib/corpus/section-audio";
 import { corpusUrl } from "@/lib/corpus/urls";
 import { useT } from "@/lib/i18n/LanguageProvider";
 import { ExerciseHeading } from "./ExerciseHeading";
+import { InkNote, InkText } from "./InkText";
+import { lessonPropOf, textReceipts, type Receipt } from "@/lib/lessons/props";
+import { lessonIdOf } from "@/lib/corpus/ids";
 import { exerciseBody, LessonExercise, printedExerciseContent } from "./LessonExercise";
 
 export { printedExerciseContent };
 
-const speakerClass =
-  "text-(length:--type-label) text-primary inline-block py-0 px-2.5 rounded-(--radius-inner) bg-accent font-[650] leading-[1.7]";
+const speakerClass = "dialogue-speaker";
 
 function collectPrintedHanzi(value: unknown, seen = new Set<string>(), out: string[] = []): string[] {
   if (typeof value === "string") {
@@ -198,7 +200,7 @@ function VocabularySection({ section, revision, referenceEntries, learning, retu
       />
       {learning && referenceEntries?.length ? (
         <details className="my-6 mx-0 optional-practice source-reference">
-          <summary><T params={{ count: referenceEntries.length }}>{"Names in the source ({count})"}</T></summary>
+          <summary><T params={{ count: referenceEntries.length }}>{"Names in this lesson ({count})"}</T></summary>
           <VocabularyList
             pronunciation
             layout="columns"
@@ -212,10 +214,27 @@ function VocabularySection({ section, revision, referenceEntries, learning, retu
   );
 }
 
-function TextSection({ section, translations, learning }: Props) {
+/** The sum a shopping text arrives at, printed the way its till would. */
+function ReceiptTotal({ receipt }: { receipt: Receipt }) {
+  const t = useT();
   return (
-    <>
-      {records(section.content.lines).map((line, index) => {
+    <div className="receipt-total" role="group" aria-label={t("The sum in this text")}>
+      {receipt.items.map(({ hanzi, price, count }) => (
+        <p key={hanzi}>
+          <span lang="zh-Hans">{hanzi}</span> {price.toFixed(2)} × {count}
+          <span className="ticket-figure">{(price * count).toFixed(2)}</span>
+        </p>
+      ))}
+      <p className="receipt-sum">
+        <span lang="zh-Hans">一共</span>
+        <span className="ticket-figure">{receipt.total.toFixed(2)}</span>
+      </p>
+    </div>
+  );
+}
+
+function DialogueLines({ section, lines, translations }: Pick<Props, "section" | "translations"> & { lines: SourceObject[] }) {
+  return lines.map((line, index) => {
         const hasSpeaker = Boolean(text(line.speaker));
         const hanzi = text(line.hanzi);
         const suppliedTranslation = text(line.translation) ?? text(line.english);
@@ -223,7 +242,7 @@ function TextSection({ section, translations, learning }: Props) {
           !suppliedTranslation && hanzi ? text(translations?.[hanzi]) : undefined;
         return (
           <div
-            className={`py-3.5 px-3 border-b-0 rounded-(--radius-control) dialogue-line${hasSpeaker ? " has-speaker" : ""}`}
+            className={`dialogue-line${hasSpeaker ? " has-speaker" : ""}`}
             key={text(line.id) ?? index}
             id={text(line.id) ? `source-${line.id}` : undefined}
           >
@@ -235,7 +254,7 @@ function TextSection({ section, translations, learning }: Props) {
             <div className="min-w-0 dialogue-content">
               <div className="flex items-center gap-2 min-w-0 pronunciation-heading">
                 <div className="zh" lang="zh-Hans">
-                  {hanzi}
+                  {hanzi ? <InkText>{hanzi}</InkText> : null}
                 </div>
                 {hanzi && (
                   <SoundButton
@@ -259,7 +278,25 @@ function TextSection({ section, translations, learning }: Props) {
             </div>
           </div>
         );
-      })}
+      });
+}
+
+function TextSection({ section, translations, learning }: Props) {
+  const lines = records(section.content.lines);
+  const receipt = textReceipts[section.id];
+  return (
+    <>
+      {lines.length ? (
+        <>
+          <div className="lesson-ground" data-paper={lessonPropOf(lessonIdOf(section.id) ?? "").paper}>
+            <div className="lesson-paper">
+              <DialogueLines section={section} lines={lines} translations={translations} />
+              {receipt && lines.at(-1)?.id === receipt.after ? <ReceiptTotal receipt={receipt} /> : null}
+            </div>
+          </div>
+          <InkNote />
+        </>
+      ) : null}
       {records(section.content.comprehension_questions).length ? (
         <>
           <h3><T>Comprehension questions</T></h3>
@@ -341,7 +378,7 @@ function CharacterWritingSection({ section, translations, learning, returnTo }: 
       ) : null}
       {practiceChars.length ? (
         <>
-          <h3><T>Practice characters</T></h3>
+          <h3><T>Practise characters</T></h3>
           <CharacterPracticeLinks
             word={practiceChars.map((entry) => text(entry.character) ?? "").join("")}
             sourceId={section.id}

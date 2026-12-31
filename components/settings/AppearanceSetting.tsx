@@ -12,12 +12,12 @@ const options: { value: ThemePreference; label: string }[] = [
   { value: "dark", label: "Dark" },
 ];
 
-/** Light, dark, or following the device; the header's sky switch sets the same preference. */
+/** Light, dark, or following the device. */
 export function AppearanceSetting() {
   const t = useT();
   const preference = useSyncExternalStore(subscribeTheme, readPreference, () => "system" as const);
   return (
-    <SettingRow label={t("Theme")} hint={t("The header's sky switch sets the same choice.")} labelId="appearance-title">
+    <SettingRow label={t("Theme")} labelId="appearance-title">
       <SlidingGroup segmented data-size="sm" role="group" aria-labelledby="appearance-title">
         {options.map((option) => (
           <Button key={option.value} variant="secondary" aria-pressed={preference === option.value}

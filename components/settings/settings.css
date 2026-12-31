@@ -99,7 +99,9 @@
 .settings-toast[data-failed] { background: var(--destructive); color: var(--primary-foreground); }
 .settings-toast[data-failed] { padding: 6px 6px 6px 16px; }
 .settings-toast [data-slot="button"] { color: inherit; }
-.settings-toast [data-slot="button"]:hover { background: rgb(255 255 255 / 0.16); color: inherit; }
+@media (hover: hover) {
+  .settings-toast [data-slot="button"]:hover { background: rgb(255 255 255 / 0.16); color: inherit; }
+}
 @media (min-width: 760px) {
   .settings-toast { bottom: 24px; }
 }

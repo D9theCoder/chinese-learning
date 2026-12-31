@@ -1,1568 +1,393 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-27T12:00:00Z",
-  "title": "Design System: Chinese learning",
+  "generatedAt": "2026-12-30T00:00:00Z",
+  "title": "Design System: EZ Chinese",
   "extensions": {
     "colorMeta": {
-      "primary": {
-        "role": "primary",
-        "displayName": "Indigo Ink",
-        "canonical": "#1f2a44",
-        "tonalRamp": [
-          "oklch(15% 0.00840 265.90)",
-          "oklch(27% 0.02852 265.90)",
-          "oklch(38% 0.04693 265.90)",
-          "oklch(49% 0.05030 265.90)",
-          "oklch(61% 0.05030 265.90)",
-          "oklch(72% 0.05030 265.90)",
-          "oklch(84% 0.03219 265.90)",
-          "oklch(95% 0.01006 265.90)"
-        ]
-      },
-      "primary-hover": {
-        "role": "primary",
-        "displayName": "Indigo Ink Hover",
-        "canonical": "#2d3c5e",
-        "tonalRamp": [
-          "oklch(15% 0.01044 265.29)",
-          "oklch(27% 0.03543 265.29)",
-          "oklch(38% 0.05830 265.29)",
-          "oklch(49% 0.06249 265.29)",
-          "oklch(61% 0.06249 265.29)",
-          "oklch(72% 0.06249 265.29)",
-          "oklch(84% 0.03999 265.29)",
-          "oklch(95% 0.01250 265.29)"
-        ]
-      },
-      "primary-foreground": {
-        "role": "neutral",
-        "displayName": "White on Ink",
-        "canonical": "#ffffff",
-        "tonalRamp": [
-          "oklch(15% 0.00000 89.88)",
-          "oklch(27% 0.00000 89.88)",
-          "oklch(38% 0.00000 89.88)",
-          "oklch(49% 0.00000 89.88)",
-          "oklch(61% 0.00000 89.88)",
-          "oklch(72% 0.00000 89.88)",
-          "oklch(84% 0.00000 89.88)",
-          "oklch(95% 0.00000 89.88)"
-        ]
-      },
-      "accent": {
-        "role": "primary",
-        "displayName": "Grid Green Selection",
-        "canonical": "#cfe9da",
-        "tonalRamp": [
-          "oklch(15% 0.00569 160.40)",
-          "oklch(27% 0.01932 160.40)",
-          "oklch(38% 0.03179 160.40)",
-          "oklch(49% 0.03408 160.40)",
-          "oklch(61% 0.03408 160.40)",
-          "oklch(72% 0.03408 160.40)",
-          "oklch(84% 0.02181 160.40)",
-          "oklch(95% 0.00682 160.40)"
-        ]
-      },
       "background": {
-        "role": "neutral",
-        "displayName": "Cool Paper",
-        "canonical": "#f4f4f0",
-        "tonalRamp": [
-          "oklch(15% 0.00088 106.50)",
-          "oklch(27% 0.00300 106.50)",
-          "oklch(38% 0.00494 106.50)",
-          "oklch(49% 0.00530 106.50)",
-          "oklch(61% 0.00530 106.50)",
-          "oklch(72% 0.00530 106.50)",
-          "oklch(84% 0.00339 106.50)",
-          "oklch(95% 0.00106 106.50)"
-        ]
+        "role": "background",
+        "displayName": "Background",
+        "canonical": "#f8f8f5"
       },
       "foreground": {
-        "role": "neutral",
-        "displayName": "Indigo Ink Text",
-        "canonical": "#1f2a44",
-        "tonalRamp": [
-          "oklch(15% 0.00840 265.90)",
-          "oklch(27% 0.02852 265.90)",
-          "oklch(38% 0.04693 265.90)",
-          "oklch(49% 0.05030 265.90)",
-          "oklch(61% 0.05030 265.90)",
-          "oklch(72% 0.05030 265.90)",
-          "oklch(84% 0.03219 265.90)",
-          "oklch(95% 0.01006 265.90)"
-        ]
+        "role": "foreground",
+        "displayName": "Foreground",
+        "canonical": "#2b2520"
       },
       "surface": {
-        "role": "neutral",
-        "displayName": "White Reading Surface",
-        "canonical": "#ffffff",
-        "tonalRamp": [
-          "oklch(15% 0.00000 89.88)",
-          "oklch(27% 0.00000 89.88)",
-          "oklch(38% 0.00000 89.88)",
-          "oklch(49% 0.00000 89.88)",
-          "oklch(61% 0.00000 89.88)",
-          "oklch(72% 0.00000 89.88)",
-          "oklch(84% 0.00000 89.88)",
-          "oklch(95% 0.00000 89.88)"
-        ]
+        "role": "surface",
+        "displayName": "Surface",
+        "canonical": "#fefefd"
       },
-      "muted": {
-        "role": "neutral",
-        "displayName": "Soft Grey",
-        "canonical": "#eaeae5",
-        "tonalRamp": [
-          "oklch(15% 0.00111 106.53)",
-          "oklch(27% 0.00378 106.53)",
-          "oklch(38% 0.00622 106.53)",
-          "oklch(49% 0.00667 106.53)",
-          "oklch(61% 0.00667 106.53)",
-          "oklch(72% 0.00667 106.53)",
-          "oklch(84% 0.00427 106.53)",
-          "oklch(95% 0.00133 106.53)"
-        ]
-      },
-      "muted-foreground": {
-        "role": "neutral",
-        "displayName": "Quiet Grey Ink",
-        "canonical": "#5c5850",
-        "tonalRamp": [
-          "oklch(15% 0.00228 84.59)",
-          "oklch(27% 0.00775 84.59)",
-          "oklch(38% 0.01276 84.59)",
-          "oklch(49% 0.01367 84.59)",
-          "oklch(61% 0.01367 84.59)",
-          "oklch(72% 0.01367 84.59)",
-          "oklch(84% 0.00875 84.59)",
-          "oklch(95% 0.00273 84.59)"
-        ]
-      },
-      "border": {
-        "role": "neutral",
-        "displayName": "Quiet Divider",
-        "canonical": "#cfcfc8",
-        "tonalRamp": [
-          "oklch(15% 0.00159 106.60)",
-          "oklch(27% 0.00541 106.60)",
-          "oklch(38% 0.00890 106.60)",
-          "oklch(49% 0.00954 106.60)",
-          "oklch(61% 0.00954 106.60)",
-          "oklch(72% 0.00954 106.60)",
-          "oklch(84% 0.00611 106.60)",
-          "oklch(95% 0.00191 106.60)"
-        ]
-      },
-      "pinyin-ink": {
-        "role": "neutral",
-        "displayName": "Pinyin Ink",
-        "canonical": "#62517d",
-        "tonalRamp": [
-          "oklch(15% 0.01207 301.44)",
-          "oklch(27% 0.04097 301.44)",
-          "oklch(38% 0.06742 301.44)",
-          "oklch(49% 0.07226 301.44)",
-          "oklch(61% 0.07226 301.44)",
-          "oklch(72% 0.07226 301.44)",
-          "oklch(84% 0.04625 301.44)",
-          "oklch(95% 0.01445 301.44)"
-        ]
-      },
-      "tone-1": {
-        "role": "neutral",
-        "displayName": "First Tone Red",
-        "canonical": "#9a3546",
-        "tonalRamp": [
-          "oklch(15% 0.02249 13.80)",
-          "oklch(27% 0.07637 13.80)",
-          "oklch(38% 0.12567 13.80)",
-          "oklch(49% 0.13469 13.80)",
-          "oklch(61% 0.13469 13.80)",
-          "oklch(72% 0.13469 13.80)",
-          "oklch(84% 0.08620 13.80)",
-          "oklch(95% 0.02694 13.80)"
-        ]
-      },
-      "tone-2": {
-        "role": "neutral",
-        "displayName": "Second Tone Blue",
-        "canonical": "#315e91",
-        "tonalRamp": [
-          "oklch(15% 0.01617 253.05)",
-          "oklch(27% 0.05490 253.05)",
-          "oklch(38% 0.09033 253.05)",
-          "oklch(49% 0.09682 253.05)",
-          "oklch(61% 0.09682 253.05)",
-          "oklch(72% 0.09682 253.05)",
-          "oklch(84% 0.06197 253.05)",
-          "oklch(95% 0.01936 253.05)"
-        ]
-      },
-      "tone-3": {
-        "role": "neutral",
-        "displayName": "Third Tone Ochre",
-        "canonical": "#726018",
-        "tonalRamp": [
-          "oklch(15% 0.01514 94.35)",
-          "oklch(27% 0.05141 94.35)",
-          "oklch(38% 0.08460 94.35)",
-          "oklch(49% 0.09067 94.35)",
-          "oklch(61% 0.09067 94.35)",
-          "oklch(72% 0.09067 94.35)",
-          "oklch(84% 0.05803 94.35)",
-          "oklch(95% 0.01813 94.35)"
-        ]
-      },
-      "tone-4": {
-        "role": "neutral",
-        "displayName": "Fourth Tone Violet",
-        "canonical": "#754b8b",
-        "tonalRamp": [
-          "oklch(15% 0.01826 313.15)",
-          "oklch(27% 0.06198 313.15)",
-          "oklch(38% 0.10199 313.15)",
-          "oklch(49% 0.10932 313.15)",
-          "oklch(61% 0.10932 313.15)",
-          "oklch(72% 0.10932 313.15)",
-          "oklch(84% 0.06996 313.15)",
-          "oklch(95% 0.02186 313.15)"
-        ]
-      },
-      "info-background": {
-        "role": "neutral",
-        "displayName": "Informational Blue Ground",
-        "canonical": "#e3ecf8",
-        "tonalRamp": [
-          "oklch(15% 0.00315 255.54)",
-          "oklch(27% 0.01071 255.54)",
-          "oklch(38% 0.01762 255.54)",
-          "oklch(49% 0.01889 255.54)",
-          "oklch(61% 0.01889 255.54)",
-          "oklch(72% 0.01889 255.54)",
-          "oklch(84% 0.01209 255.54)",
-          "oklch(95% 0.00378 255.54)"
-        ]
-      },
-      "info-text": {
-        "role": "neutral",
-        "displayName": "Informational Blue Text",
-        "canonical": "#274a7c",
-        "tonalRamp": [
-          "oklch(15% 0.01564 257.51)",
-          "oklch(27% 0.05311 257.51)",
-          "oklch(38% 0.08739 257.51)",
-          "oklch(49% 0.09366 257.51)",
-          "oklch(61% 0.09366 257.51)",
-          "oklch(72% 0.09366 257.51)",
-          "oklch(84% 0.05994 257.51)",
-          "oklch(95% 0.01873 257.51)"
-        ]
-      },
-      "control-border": {
-        "role": "neutral",
-        "displayName": "Control Boundary",
-        "canonical": "#807b72",
-        "tonalRamp": [
-          "oklch(15% 0.00247 82.39)",
-          "oklch(27% 0.00838 82.39)",
-          "oklch(38% 0.01379 82.39)",
-          "oklch(49% 0.01478 82.39)",
-          "oklch(61% 0.01478 82.39)",
-          "oklch(72% 0.01478 82.39)",
-          "oklch(84% 0.00946 82.39)",
-          "oklch(95% 0.00296 82.39)"
-        ]
-      },
-      "scrollbar-thumb": {
-        "role": "neutral",
-        "displayName": "Scrollbar Thumb",
-        "canonical": "#aca89e",
-        "tonalRamp": [
-          "oklch(15% 0.00248 88.71)",
-          "oklch(27% 0.00844 88.71)",
-          "oklch(38% 0.01388 88.71)",
-          "oklch(49% 0.01488 88.71)",
-          "oklch(61% 0.01488 88.71)",
-          "oklch(72% 0.01488 88.71)",
-          "oklch(84% 0.00952 88.71)",
-          "oklch(95% 0.00298 88.71)"
-        ]
-      },
-      "focus": {
-        "role": "neutral",
-        "displayName": "Focus Blue",
-        "canonical": "#326fe4",
-        "tonalRamp": [
-          "oklch(15% 0.03159 261.75)",
-          "oklch(27% 0.10724 261.75)",
-          "oklch(38% 0.17647 261.75)",
-          "oklch(49% 0.18914 261.75)",
-          "oklch(61% 0.18914 261.75)",
-          "oklch(72% 0.18914 261.75)",
-          "oklch(84% 0.12105 261.75)",
-          "oklch(95% 0.03783 261.75)"
-        ]
-      },
-      "destructive": {
-        "role": "neutral",
-        "displayName": "Error Red",
-        "canonical": "#a72d33",
-        "tonalRamp": [
-          "oklch(15% 0.02638 22.74)",
-          "oklch(27% 0.08958 22.74)",
-          "oklch(38% 0.14740 22.74)",
-          "oklch(49% 0.15798 22.74)",
-          "oklch(61% 0.15798 22.74)",
-          "oklch(72% 0.15798 22.74)",
-          "oklch(84% 0.10111 22.74)",
-          "oklch(95% 0.03160 22.74)"
-        ]
-      },
-      "danger-background": {
-        "role": "neutral",
-        "displayName": "Error Ground",
-        "canonical": "#fff0ef",
-        "tonalRamp": [
-          "oklch(15% 0.00272 22.08)",
-          "oklch(27% 0.00925 22.08)",
-          "oklch(38% 0.01522 22.08)",
-          "oklch(49% 0.01632 22.08)",
-          "oklch(61% 0.01632 22.08)",
-          "oklch(72% 0.01632 22.08)",
-          "oklch(84% 0.01044 22.08)",
-          "oklch(95% 0.00326 22.08)"
-        ]
-      },
-      "error-text": {
-        "role": "neutral",
-        "displayName": "Error Text",
-        "canonical": "#862c31",
-        "tonalRamp": [
-          "oklch(15% 0.02055 20.82)",
-          "oklch(27% 0.06978 20.82)",
-          "oklch(38% 0.11482 20.82)",
-          "oklch(49% 0.12307 20.82)",
-          "oklch(61% 0.12307 20.82)",
-          "oklch(72% 0.12307 20.82)",
-          "oklch(84% 0.07876 20.82)",
-          "oklch(95% 0.02461 20.82)"
-        ]
-      },
-      "warning-background": {
-        "role": "neutral",
-        "displayName": "Warning Gold Ground",
-        "canonical": "#f9edcc",
-        "tonalRamp": [
-          "oklch(15% 0.00752 90.39)",
-          "oklch(27% 0.02554 90.39)",
-          "oklch(38% 0.04202 90.39)",
-          "oklch(49% 0.04504 90.39)",
-          "oklch(61% 0.04504 90.39)",
-          "oklch(72% 0.04504 90.39)",
-          "oklch(84% 0.02882 90.39)",
-          "oklch(95% 0.00901 90.39)"
-        ]
-      },
-      "warning-text": {
-        "role": "neutral",
-        "displayName": "Warning Gold Text",
-        "canonical": "#715019",
-        "tonalRamp": [
-          "oklch(15% 0.01377 76.25)",
-          "oklch(27% 0.04677 76.25)",
-          "oklch(38% 0.07695 76.25)",
-          "oklch(49% 0.08248 76.25)",
-          "oklch(61% 0.08248 76.25)",
-          "oklch(72% 0.08248 76.25)",
-          "oklch(84% 0.05279 76.25)",
-          "oklch(95% 0.01650 76.25)"
-        ]
-      },
-      "success-background": {
-        "role": "neutral",
-        "displayName": "Success Green Ground",
-        "canonical": "#e1f2e6",
-        "tonalRamp": [
-          "oklch(15% 0.00401 155.14)",
-          "oklch(27% 0.01361 155.14)",
-          "oklch(38% 0.02240 155.14)",
-          "oklch(49% 0.02401 155.14)",
-          "oklch(61% 0.02401 155.14)",
-          "oklch(72% 0.02401 155.14)",
-          "oklch(84% 0.01537 155.14)",
-          "oklch(95% 0.00480 155.14)"
-        ]
-      },
-      "success-text": {
-        "role": "neutral",
-        "displayName": "Success Green Text",
-        "canonical": "#235639",
-        "tonalRamp": [
-          "oklch(15% 0.01234 156.04)",
-          "oklch(27% 0.04188 156.04)",
-          "oklch(38% 0.06892 156.04)",
-          "oklch(49% 0.07387 156.04)",
-          "oklch(61% 0.07387 156.04)",
-          "oklch(72% 0.07387 156.04)",
-          "oklch(84% 0.04728 156.04)",
-          "oklch(95% 0.01477 156.04)"
-        ]
-      },
-      "character-selected-border": {
+      "primary": {
         "role": "primary",
-        "displayName": "Selected Chip Border",
-        "canonical": "#629d87",
-        "tonalRamp": [
-          "oklch(15% 0.01175 168.49)",
-          "oklch(27% 0.03994 168.49)",
-          "oklch(38% 0.06578 168.49)",
-          "oklch(49% 0.07048 168.49)",
-          "oklch(61% 0.07048 168.49)",
-          "oklch(72% 0.07048 168.49)",
-          "oklch(84% 0.04511 168.49)",
-          "oklch(95% 0.01410 168.49)"
-        ]
+        "displayName": "Primary",
+        "canonical": "#2b2520"
       },
-      "vocabulary-hover": {
-        "role": "neutral",
-        "displayName": "Vocabulary Hover",
-        "canonical": "#efefeb",
-        "tonalRamp": [
-          "oklch(15% 0.00089 106.50)",
-          "oklch(27% 0.00301 106.50)",
-          "oklch(38% 0.00496 106.50)",
-          "oklch(49% 0.00532 106.50)",
-          "oklch(61% 0.00532 106.50)",
-          "oklch(72% 0.00532 106.50)",
-          "oklch(84% 0.00340 106.50)",
-          "oklch(95% 0.00106 106.50)"
-        ]
+      "primary-hover": {
+        "role": "primary-hover",
+        "displayName": "Primary Hover",
+        "canonical": "#463c35"
       },
-      "vocabulary-border": {
-        "role": "neutral",
-        "displayName": "Vocabulary Divider",
-        "canonical": "#dcdcd6",
-        "tonalRamp": [
-          "oklch(15% 0.00135 106.56)",
-          "oklch(27% 0.00459 106.56)",
-          "oklch(38% 0.00755 106.56)",
-          "oklch(49% 0.00809 106.56)",
-          "oklch(61% 0.00809 106.56)",
-          "oklch(72% 0.00809 106.56)",
-          "oklch(84% 0.00518 106.56)",
-          "oklch(95% 0.00162 106.56)"
-        ]
+      "action": {
+        "role": "action",
+        "displayName": "Action",
+        "canonical": "#2b2520"
       },
-      "writing-border": {
-        "role": "neutral",
-        "displayName": "Writing Frame",
-        "canonical": "#807b72",
-        "tonalRamp": [
-          "oklch(15% 0.00247 82.39)",
-          "oklch(27% 0.00838 82.39)",
-          "oklch(38% 0.01379 82.39)",
-          "oklch(49% 0.01478 82.39)",
-          "oklch(61% 0.01478 82.39)",
-          "oklch(72% 0.01478 82.39)",
-          "oklch(84% 0.00946 82.39)",
-          "oklch(95% 0.00296 82.39)"
-        ]
+      "action-hover": {
+        "role": "action-hover",
+        "displayName": "Action Hover",
+        "canonical": "#463c35"
       },
-      "writing-guide": {
-        "role": "neutral",
-        "displayName": "Writing Guide",
-        "canonical": "#dcdcd6",
-        "tonalRamp": [
-          "oklch(15% 0.00135 106.56)",
-          "oklch(27% 0.00459 106.56)",
-          "oklch(38% 0.00755 106.56)",
-          "oklch(49% 0.00809 106.56)",
-          "oklch(61% 0.00809 106.56)",
-          "oklch(72% 0.00809 106.56)",
-          "oklch(84% 0.00518 106.56)",
-          "oklch(95% 0.00162 106.56)"
-        ]
-      },
-      "writing-ink": {
-        "role": "primary",
-        "displayName": "Drawing Ink",
-        "canonical": "#1f2a44",
-        "tonalRamp": [
-          "oklch(15% 0.00840 265.90)",
-          "oklch(27% 0.02852 265.90)",
-          "oklch(38% 0.04693 265.90)",
-          "oklch(49% 0.05030 265.90)",
-          "oklch(61% 0.05030 265.90)",
-          "oklch(72% 0.05030 265.90)",
-          "oklch(84% 0.03219 265.90)",
-          "oklch(95% 0.01006 265.90)"
-        ]
-      },
-      "writing-outline": {
-        "role": "neutral",
-        "displayName": "Writing Outline",
-        "canonical": "#d2d2cc",
-        "tonalRamp": [
-          "oklch(15% 0.00136 106.57)",
-          "oklch(27% 0.00463 106.57)",
-          "oklch(38% 0.00762 106.57)",
-          "oklch(49% 0.00816 106.57)",
-          "oklch(61% 0.00816 106.57)",
-          "oklch(72% 0.00816 106.57)",
-          "oklch(84% 0.00522 106.57)",
-          "oklch(95% 0.00163 106.57)"
-        ]
-      },
-      "writing-highlight": {
-        "role": "primary",
-        "displayName": "Writing Highlight",
-        "canonical": "#3f8f6b",
-        "tonalRamp": [
-          "oklch(15% 0.01620 161.75)",
-          "oklch(27% 0.05501 161.75)",
-          "oklch(38% 0.09052 161.75)",
-          "oklch(49% 0.09702 161.75)",
-          "oklch(61% 0.09702 161.75)",
-          "oklch(72% 0.09702 161.75)",
-          "oklch(84% 0.06209 161.75)",
-          "oklch(95% 0.01940 161.75)"
-        ]
-      },
-      "sheet-overlay": {
-        "role": "neutral",
-        "displayName": "Translucent Ink Overlay",
-        "canonical": "#141c2e70",
-        "tonalRamp": [
-          "oklch(15% 0.00620 265.31)",
-          "oklch(27% 0.02105 265.31)",
-          "oklch(38% 0.03463 265.31)",
-          "oklch(49% 0.03712 265.31)",
-          "oklch(61% 0.03712 265.31)",
-          "oklch(72% 0.03712 265.31)",
-          "oklch(84% 0.02376 265.31)",
-          "oklch(95% 0.00742 265.31)"
-        ]
-      },
-      "dialogue-border": {
-        "role": "neutral",
-        "displayName": "Dialogue Divider",
-        "canonical": "#e2e2dc",
-        "tonalRamp": [
-          "oklch(15% 0.00134 106.56)",
-          "oklch(27% 0.00457 106.56)",
-          "oklch(38% 0.00751 106.56)",
-          "oklch(49% 0.00805 106.56)",
-          "oklch(61% 0.00805 106.56)",
-          "oklch(72% 0.00805 106.56)",
-          "oklch(84% 0.00515 106.56)",
-          "oklch(95% 0.00161 106.56)"
-        ]
-      },
-      "table-head": {
-        "role": "neutral",
-        "displayName": "Table Heading Ground",
-        "canonical": "#ecece7",
-        "tonalRamp": [
-          "oklch(15% 0.00111 106.53)",
-          "oklch(27% 0.00378 106.53)",
-          "oklch(38% 0.00621 106.53)",
-          "oklch(49% 0.00666 106.53)",
-          "oklch(61% 0.00666 106.53)",
-          "oklch(72% 0.00666 106.53)",
-          "oklch(84% 0.00426 106.53)",
-          "oklch(95% 0.00133 106.53)"
-        ]
-      },
-      "skeleton": {
-        "role": "neutral",
-        "displayName": "Loading Placeholder",
-        "canonical": "#dadad4",
-        "tonalRamp": [
-          "oklch(15% 0.00135 106.56)",
-          "oklch(27% 0.00460 106.56)",
-          "oklch(38% 0.00756 106.56)",
-          "oklch(49% 0.00811 106.56)",
-          "oklch(61% 0.00811 106.56)",
-          "oklch(72% 0.00811 106.56)",
-          "oklch(84% 0.00519 106.56)",
-          "oklch(95% 0.00162 106.56)"
-        ]
-      },
-      "brand-border": {
-        "role": "neutral",
-        "displayName": "Monogram Outline",
-        "canonical": "#6f7c99",
-        "tonalRamp": [
-          "oklch(15% 0.00789 266.02)",
-          "oklch(27% 0.02678 266.02)",
-          "oklch(38% 0.04407 266.02)",
-          "oklch(49% 0.04723 266.02)",
-          "oklch(61% 0.04723 266.02)",
-          "oklch(72% 0.04723 266.02)",
-          "oklch(84% 0.03023 266.02)",
-          "oklch(95% 0.00945 266.02)"
-        ]
-      },
-      "header-muted": {
-        "role": "neutral",
-        "displayName": "Quiet Header Text",
-        "canonical": "#cfd6e6",
-        "tonalRamp": [
-          "oklch(15% 0.00389 266.89)",
-          "oklch(27% 0.01322 266.89)",
-          "oklch(38% 0.02176 266.89)",
-          "oklch(49% 0.02332 266.89)",
-          "oklch(61% 0.02332 266.89)",
-          "oklch(72% 0.02332 266.89)",
-          "oklch(84% 0.01492 266.89)",
-          "oklch(95% 0.00466 266.89)"
-        ]
-      },
-      "quiz-night-deep": {
-        "role": "tertiary",
-        "displayName": "Deep Night Indigo",
-        "canonical": "#141c2e",
-        "tonalRamp": [
-          "oklch(15% 0.00620 265.31)",
-          "oklch(27% 0.02105 265.31)",
-          "oklch(38% 0.03463 265.31)",
-          "oklch(49% 0.03712 265.31)",
-          "oklch(61% 0.03712 265.31)",
-          "oklch(72% 0.03712 265.31)",
-          "oklch(84% 0.02376 265.31)",
-          "oklch(95% 0.00742 265.31)"
-        ]
-      },
-      "quiz-on-night": {
-        "role": "tertiary",
-        "displayName": "Moonlit Text",
-        "canonical": "#f4f4f0",
-        "tonalRamp": [
-          "oklch(15% 0.00088 106.50)",
-          "oklch(27% 0.00300 106.50)",
-          "oklch(38% 0.00494 106.50)",
-          "oklch(49% 0.00530 106.50)",
-          "oklch(61% 0.00530 106.50)",
-          "oklch(72% 0.00530 106.50)",
-          "oklch(84% 0.00339 106.50)",
-          "oklch(95% 0.00106 106.50)"
-        ]
-      },
-      "quiz-on-night-muted": {
-        "role": "tertiary",
-        "displayName": "Moonlit Muted Text",
-        "canonical": "#b8b4ab",
-        "tonalRamp": [
-          "oklch(15% 0.00224 86.84)",
-          "oklch(27% 0.00759 86.84)",
-          "oklch(38% 0.01249 86.84)",
-          "oklch(49% 0.01339 86.84)",
-          "oklch(61% 0.01339 86.84)",
-          "oklch(72% 0.01339 86.84)",
-          "oklch(84% 0.00857 86.84)",
-          "oklch(95% 0.00268 86.84)"
-        ]
-      },
-      "quiz-cinnabar": {
-        "role": "tertiary",
-        "displayName": "Lantern Cinnabar",
-        "canonical": "#c8423b",
-        "tonalRamp": [
-          "oklch(15% 0.02857 26.99)",
-          "oklch(27% 0.09713 26.99)",
-          "oklch(38% 0.15998 26.99)",
-          "oklch(49% 0.17141 26.99)",
-          "oklch(61% 0.17141 26.99)",
-          "oklch(72% 0.17141 26.99)",
-          "oklch(84% 0.10970 26.99)",
-          "oklch(95% 0.03428 26.99)"
-        ]
-      },
-      "quiz-cinnabar-deep": {
-        "role": "tertiary",
-        "displayName": "Lantern Rib Cinnabar",
-        "canonical": "#8f2a27",
-        "tonalRamp": [
-          "oklch(15% 0.02277 26.17)",
-          "oklch(27% 0.07742 26.17)",
-          "oklch(38% 0.12751 26.17)",
-          "oklch(49% 0.13662 26.17)",
-          "oklch(61% 0.13662 26.17)",
-          "oklch(72% 0.13662 26.17)",
-          "oklch(84% 0.08744 26.17)",
-          "oklch(95% 0.02732 26.17)"
-        ]
-      },
-      "quiz-gold": {
-        "role": "secondary",
-        "displayName": "Lantern Gold",
-        "canonical": "#e3b54f",
-        "tonalRamp": [
-          "oklch(15% 0.02163 84.53)",
-          "oklch(27% 0.07355 84.53)",
-          "oklch(38% 0.12114 84.53)",
-          "oklch(49% 0.12979 84.53)",
-          "oklch(61% 0.12979 84.53)",
-          "oklch(72% 0.12979 84.53)",
-          "oklch(84% 0.08307 84.53)",
-          "oklch(95% 0.02596 84.53)"
-        ]
-      },
-      "quiz-gold-deep": {
-        "role": "secondary",
-        "displayName": "Lantern String Gold",
-        "canonical": "#b4872a",
-        "tonalRamp": [
-          "oklch(15% 0.01983 81.35)",
-          "oklch(27% 0.06741 81.35)",
-          "oklch(38% 0.11103 81.35)",
-          "oklch(49% 0.11896 81.35)",
-          "oklch(61% 0.11896 81.35)",
-          "oklch(72% 0.11896 81.35)",
-          "oklch(84% 0.07614 81.35)",
-          "oklch(95% 0.02379 81.35)"
-        ]
-      },
-      "quiz-glow": {
-        "role": "secondary",
-        "displayName": "Lantern Glow",
-        "canonical": "#ffd27a",
-        "tonalRamp": [
-          "oklch(15% 0.01967 82.93)",
-          "oklch(27% 0.06687 82.93)",
-          "oklch(38% 0.11014 82.93)",
-          "oklch(49% 0.11801 82.93)",
-          "oklch(61% 0.11801 82.93)",
-          "oklch(72% 0.11801 82.93)",
-          "oklch(84% 0.07552 82.93)",
-          "oklch(95% 0.02360 82.93)"
-        ]
-      },
-      "quiz-paper": {
-        "role": "tertiary",
-        "displayName": "Quiz Card Paper",
-        "canonical": "#fbfaf5",
-        "tonalRamp": [
-          "oklch(15% 0.00111 97.35)",
-          "oklch(27% 0.00379 97.35)",
-          "oklch(38% 0.00624 97.35)",
-          "oklch(49% 0.00668 97.35)",
-          "oklch(61% 0.00668 97.35)",
-          "oklch(72% 0.00668 97.35)",
-          "oklch(84% 0.00428 97.35)",
-          "oklch(95% 0.00134 97.35)"
-        ]
-      },
-      "quiz-correct-border": {
-        "role": "tertiary",
-        "displayName": "Correct Answer Green",
-        "canonical": "#3f8a6f",
-        "tonalRamp": [
-          "oklch(15% 0.01440 167.20)",
-          "oklch(27% 0.04896 167.20)",
-          "oklch(38% 0.08064 167.20)",
-          "oklch(49% 0.08640 167.20)",
-          "oklch(61% 0.08640 167.20)",
-          "oklch(72% 0.08640 167.20)",
-          "oklch(84% 0.05530 167.20)",
-          "oklch(95% 0.01728 167.20)"
-        ]
-      },
-      "quiz-wrong-bg": {
-        "role": "tertiary",
-        "displayName": "Missed Answer Ground",
-        "canonical": "#fbe5e1",
-        "tonalRamp": [
-          "oklch(15% 0.00414 29.93)",
-          "oklch(27% 0.01406 29.93)",
-          "oklch(38% 0.02316 29.93)",
-          "oklch(49% 0.02481 29.93)",
-          "oklch(61% 0.02481 29.93)",
-          "oklch(72% 0.02481 29.93)",
-          "oklch(84% 0.01588 29.93)",
-          "oklch(95% 0.00496 29.93)"
-        ]
-      },
-      "quiz-wrong-text": {
-        "role": "tertiary",
-        "displayName": "Missed Answer Text",
-        "canonical": "#7d211d",
-        "tonalRamp": [
-          "oklch(15% 0.02119 27.15)",
-          "oklch(27% 0.07204 27.15)",
-          "oklch(38% 0.11866 27.15)",
-          "oklch(49% 0.12714 27.15)",
-          "oklch(61% 0.12714 27.15)",
-          "oklch(72% 0.12714 27.15)",
-          "oklch(84% 0.08137 27.15)",
-          "oklch(95% 0.02543 27.15)"
-        ]
+      "action-edge": {
+        "role": "action-edge",
+        "displayName": "Action Edge",
+        "canonical": "#2b2520"
       },
       "primary-edge": {
         "role": "primary-edge",
         "displayName": "Primary Edge",
-        "canonical": "#141c2e",
-        "tonalRamp": [
-          "oklch(15% 0.00620 265.31)",
-          "oklch(27% 0.02105 265.31)",
-          "oklch(38% 0.03463 265.31)",
-          "oklch(49% 0.03712 265.31)",
-          "oklch(61% 0.03712 265.31)",
-          "oklch(72% 0.03712 265.31)",
-          "oklch(84% 0.02376 265.31)",
-          "oklch(95% 0.00742 265.31)"
-        ]
+        "canonical": "#2b2520"
       },
-      "control-edge": {
-        "role": "control-edge",
-        "displayName": "Control Edge",
-        "canonical": "#68635a",
-        "tonalRamp": [
-          "oklch(15% 0.00256 82.38)",
-          "oklch(27% 0.00869 82.38)",
-          "oklch(38% 0.01429 82.38)",
-          "oklch(49% 0.01532 82.38)",
-          "oklch(61% 0.01532 82.38)",
-          "oklch(72% 0.01532 82.38)",
-          "oklch(84% 0.00981 82.38)",
-          "oklch(95% 0.00306 82.38)"
-        ]
+      "primary-foreground": {
+        "role": "primary-foreground",
+        "displayName": "Primary Foreground",
+        "canonical": "#fefefd"
+      },
+      "muted": {
+        "role": "muted",
+        "displayName": "Muted",
+        "canonical": "#f0f0ec"
+      },
+      "muted-foreground": {
+        "role": "muted-foreground",
+        "displayName": "Muted Foreground",
+        "canonical": "#5f5b56"
+      },
+      "border": {
+        "role": "border",
+        "displayName": "Border",
+        "canonical": "#dedfd9"
+      },
+      "accent": {
+        "role": "accent",
+        "displayName": "Accent",
+        "canonical": "#f7e3a0"
       },
       "accent-edge": {
         "role": "accent-edge",
         "displayName": "Accent Edge",
-        "canonical": "#3f8f6b",
-        "tonalRamp": [
-          "oklch(15% 0.01620 161.75)",
-          "oklch(27% 0.05501 161.75)",
-          "oklch(38% 0.09052 161.75)",
-          "oklch(49% 0.09702 161.75)",
-          "oklch(61% 0.09702 161.75)",
-          "oklch(72% 0.09702 161.75)",
-          "oklch(84% 0.06209 161.75)",
-          "oklch(95% 0.01940 161.75)"
-        ]
+        "canonical": "#85807a"
       },
-      "success-edge": {
-        "role": "success-edge",
-        "displayName": "Success Edge",
-        "canonical": "#3f8f6b",
-        "tonalRamp": [
-          "oklch(15% 0.01620 161.75)",
-          "oklch(27% 0.05501 161.75)",
-          "oklch(38% 0.09052 161.75)",
-          "oklch(49% 0.09702 161.75)",
-          "oklch(61% 0.09702 161.75)",
-          "oklch(72% 0.09702 161.75)",
-          "oklch(84% 0.06209 161.75)",
-          "oklch(95% 0.01940 161.75)"
-        ]
+      "pinyin-ink": {
+        "role": "pinyin-ink",
+        "displayName": "Pinyin Ink",
+        "canonical": "#5f5b56"
+      },
+      "tone-1": {
+        "role": "tone-1",
+        "displayName": "Tone 1",
+        "canonical": "#9a3546"
+      },
+      "tone-2": {
+        "role": "tone-2",
+        "displayName": "Tone 2",
+        "canonical": "#315e91"
+      },
+      "tone-3": {
+        "role": "tone-3",
+        "displayName": "Tone 3",
+        "canonical": "#726018"
+      },
+      "tone-4": {
+        "role": "tone-4",
+        "displayName": "Tone 4",
+        "canonical": "#754b8b"
+      },
+      "info-background": {
+        "role": "info-background",
+        "displayName": "Info Background",
+        "canonical": "#eef1f6"
+      },
+      "info-text": {
+        "role": "info-text",
+        "displayName": "Info Text",
+        "canonical": "#2b3f63"
+      },
+      "control-border": {
+        "role": "control-border",
+        "displayName": "Control Border",
+        "canonical": "#87837c"
+      },
+      "control-edge": {
+        "role": "control-edge",
+        "displayName": "Control Edge",
+        "canonical": "#87837c"
+      },
+      "scrollbar-thumb": {
+        "role": "scrollbar-thumb",
+        "displayName": "Scrollbar Thumb",
+        "canonical": "#bcbbb5"
+      },
+      "destructive": {
+        "role": "destructive",
+        "displayName": "Destructive",
+        "canonical": "#8e1b4f"
+      },
+      "danger-background": {
+        "role": "danger-background",
+        "displayName": "Danger Background",
+        "canonical": "#fbecf3"
       },
       "danger-edge": {
         "role": "danger-edge",
         "displayName": "Danger Edge",
-        "canonical": "#c96a6e",
-        "tonalRamp": [
-          "oklch(15% 0.02013 18.43)",
-          "oklch(27% 0.06834 18.43)",
-          "oklch(38% 0.11245 18.43)",
-          "oklch(49% 0.12053 18.43)",
-          "oklch(61% 0.12053 18.43)",
-          "oklch(72% 0.12053 18.43)",
-          "oklch(84% 0.07714 18.43)",
-          "oklch(95% 0.02411 18.43)"
-        ]
+        "canonical": "#8e1b4f"
+      },
+      "error-text": {
+        "role": "error-text",
+        "displayName": "Error Text",
+        "canonical": "#7a1543"
+      },
+      "warning-background": {
+        "role": "warning-background",
+        "displayName": "Warning Background",
+        "canonical": "#fff3c2"
+      },
+      "warning-text": {
+        "role": "warning-text",
+        "displayName": "Warning Text",
+        "canonical": "#664a00"
+      },
+      "success-background": {
+        "role": "success-background",
+        "displayName": "Success Background",
+        "canonical": "#e9f3ea"
+      },
+      "success-edge": {
+        "role": "success-edge",
+        "displayName": "Success Edge",
+        "canonical": "#2c6b41"
+      },
+      "success-text": {
+        "role": "success-text",
+        "displayName": "Success Text",
+        "canonical": "#1f5633"
+      },
+      "selected-border": {
+        "role": "selected-border",
+        "displayName": "Selected Border",
+        "canonical": "#2b2520"
+      },
+      "vocabulary-hover": {
+        "role": "vocabulary-hover",
+        "displayName": "Vocabulary Hover",
+        "canonical": "#f0f0ec"
+      },
+      "vocabulary-border": {
+        "role": "vocabulary-border",
+        "displayName": "Vocabulary Border",
+        "canonical": "#e4e5df"
+      },
+      "dialogue-border": {
+        "role": "dialogue-border",
+        "displayName": "Dialogue Border",
+        "canonical": "#e4e5df"
+      },
+      "table-head": {
+        "role": "table-head",
+        "displayName": "Table Head",
+        "canonical": "#f0f0ec"
+      },
+      "skeleton": {
+        "role": "skeleton",
+        "displayName": "Skeleton",
+        "canonical": "#e7e7e2"
+      },
+      "header-muted": {
+        "role": "header-muted",
+        "displayName": "Header Muted",
+        "canonical": "#5f5b56"
+      },
+      "writing-border": {
+        "role": "writing-border",
+        "displayName": "Writing Border",
+        "canonical": "#87837c"
+      },
+      "writing-guide": {
+        "role": "writing-guide",
+        "displayName": "Writing Guide",
+        "canonical": "#ecd8d1"
+      },
+      "writing-ink": {
+        "role": "writing-ink",
+        "displayName": "Writing Ink",
+        "canonical": "#2b2520"
+      },
+      "writing-outline": {
+        "role": "writing-outline",
+        "displayName": "Writing Outline",
+        "canonical": "#e9b8aa"
+      },
+      "writing-highlight": {
+        "role": "writing-highlight",
+        "displayName": "Writing Highlight",
+        "canonical": "#c0402d"
+      },
+      "sheet-overlay": {
+        "role": "sheet-overlay",
+        "displayName": "Sheet Overlay",
+        "canonical": "#2b252066"
+      },
+      "rule": {
+        "role": "rule",
+        "displayName": "Rule",
+        "canonical": "#e2c9c1"
+      },
+      "rule-guide": {
+        "role": "rule-guide",
+        "displayName": "Rule Guide",
+        "canonical": "#f0e0db"
+      },
+      "focus": {
+        "role": "focus",
+        "displayName": "Focus",
+        "canonical": "#2a6df0"
+      },
+      "header-grid": {
+        "role": "header-grid",
+        "displayName": "Header Grid",
+        "canonical": "#2b2520"
+      },
+      "night": {
+        "role": "night",
+        "displayName": "Night",
+        "canonical": "#2b2520"
+      },
+      "night-deep": {
+        "role": "night-deep",
+        "displayName": "Night Deep",
+        "canonical": "#1c1814"
+      },
+      "on-night": {
+        "role": "on-night",
+        "displayName": "On Night",
+        "canonical": "#fefefd"
+      },
+      "on-night-muted": {
+        "role": "on-night-muted",
+        "displayName": "On Night Muted",
+        "canonical": "#cdc3bc"
       },
       "on-night-edge": {
         "role": "on-night-edge",
         "displayName": "On Night Edge",
-        "canonical": "#b8b4ab",
-        "tonalRamp": [
-          "oklch(15% 0.00224 86.84)",
-          "oklch(27% 0.00759 86.84)",
-          "oklch(38% 0.01249 86.84)",
-          "oklch(49% 0.01339 86.84)",
-          "oklch(61% 0.01339 86.84)",
-          "oklch(72% 0.01339 86.84)",
-          "oklch(84% 0.00857 86.84)",
-          "oklch(95% 0.00268 86.84)"
-        ]
+        "canonical": "#ffffff"
+      },
+      "gold": {
+        "role": "gold",
+        "displayName": "Gold",
+        "canonical": "#f3cb52"
+      },
+      "gold-deep": {
+        "role": "gold-deep",
+        "displayName": "Gold Deep",
+        "canonical": "#8a6a00"
+      },
+      "glow": {
+        "role": "glow",
+        "displayName": "Glow",
+        "canonical": "#f8dc85"
       },
       "cinnabar": {
         "role": "cinnabar",
         "displayName": "Cinnabar",
-        "canonical": "#c8423b",
-        "tonalRamp": [
-          "oklch(15% 0.02863 26.99)",
-          "oklch(27% 0.09719 26.99)",
-          "oklch(38% 0.15993 26.99)",
-          "oklch(49% 0.17141 26.99)",
-          "oklch(61% 0.17141 26.99)",
-          "oklch(72% 0.17141 26.99)",
-          "oklch(84% 0.10970 26.99)",
-          "oklch(95% 0.03428 26.99)"
-        ]
+        "canonical": "#c0402d"
       },
-      "rule": {
-        "role": "rule",
-        "displayName": "Printed Grid Green",
-        "canonical": "#8fc0a6",
-        "tonalRamp": [
-          "oklch(15% 0.01065 161.26)",
-          "oklch(27% 0.03614 161.26)",
-          "oklch(38% 0.05947 161.26)",
-          "oklch(49% 0.06374 161.26)",
-          "oklch(61% 0.06374 161.26)",
-          "oklch(72% 0.06374 161.26)",
-          "oklch(84% 0.04080 161.26)",
-          "oklch(95% 0.01275 161.26)"
-        ]
+      "here": {
+        "role": "here",
+        "displayName": "Here",
+        "canonical": "#eaebe6"
       },
-      "night": {
-        "role": "night",
-        "displayName": "Cover Indigo",
-        "canonical": "#1f2a44",
-        "tonalRamp": [
-          "oklch(15% 0.00840 265.90)",
-          "oklch(27% 0.02852 265.90)",
-          "oklch(38% 0.04693 265.90)",
-          "oklch(49% 0.05030 265.90)",
-          "oklch(61% 0.05030 265.90)",
-          "oklch(72% 0.05030 265.90)",
-          "oklch(84% 0.03219 265.90)",
-          "oklch(95% 0.01006 265.90)"
-        ]
+      "band": {
+        "role": "band",
+        "displayName": "Band",
+        "canonical": "#f5e3dc"
       },
-      "selected-border": {
-        "role": "neutral",
-        "displayName": "Selected Border",
-        "canonical": "#3f8f6b",
-        "tonalRamp": [
-          "oklch(15% 0.01620 161.75)",
-          "oklch(27% 0.05501 161.75)",
-          "oklch(38% 0.09052 161.75)",
-          "oklch(49% 0.09702 161.75)",
-          "oklch(61% 0.09702 161.75)",
-          "oklch(72% 0.09702 161.75)",
-          "oklch(84% 0.06209 161.75)",
-          "oklch(95% 0.01940 161.75)"
-        ]
+      "band-hover": {
+        "role": "band-hover",
+        "displayName": "Band Hover",
+        "canonical": "#f0d7cd"
       },
-      "rule-guide": {
-        "role": "neutral",
-        "displayName": "Rule Guide",
-        "canonical": "#c4dfd0",
-        "tonalRamp": [
-          "oklch(15% 0.00588 161.33)",
-          "oklch(27% 0.01996 161.33)",
-          "oklch(38% 0.03284 161.33)",
-          "oklch(49% 0.03520 161.33)",
-          "oklch(61% 0.03520 161.33)",
-          "oklch(72% 0.03520 161.33)",
-          "oklch(84% 0.02253 161.33)",
-          "oklch(95% 0.00704 161.33)"
-        ]
+      "band-foreground": {
+        "role": "band-foreground",
+        "displayName": "Band Foreground",
+        "canonical": "#2b2520"
       },
-      "area-lessons": {
-        "role": "area-accent",
-        "displayName": "Area Lessons",
-        "canonical": "#3f8f6b",
-        "tonalRamp": [
-          "oklch(15% 0.01620 161.75)",
-          "oklch(27% 0.05501 161.75)",
-          "oklch(38% 0.09052 161.75)",
-          "oklch(49% 0.09702 161.75)",
-          "oklch(61% 0.09702 161.75)",
-          "oklch(72% 0.09702 161.75)",
-          "oklch(84% 0.06209 161.75)",
-          "oklch(95% 0.01940 161.75)"
-        ]
+      "ground": {
+        "role": "ground",
+        "displayName": "Ground",
+        "canonical": "#f5e5df"
       },
-      "area-lessons-edge": {
-        "role": "area-accent",
-        "displayName": "Area Lessons Edge",
-        "canonical": "#2a6148",
-        "tonalRamp": [
-          "oklch(15% 0.01204 161.72)",
-          "oklch(27% 0.04088 161.72)",
-          "oklch(38% 0.06726 161.72)",
-          "oklch(49% 0.07209 161.72)",
-          "oklch(61% 0.07209 161.72)",
-          "oklch(72% 0.07209 161.72)",
-          "oklch(84% 0.04614 161.72)",
-          "oklch(95% 0.01442 161.72)"
-        ]
+      "ground-line": {
+        "role": "ground-line",
+        "displayName": "Ground Line",
+        "canonical": "#e9c9be"
       },
-      "area-review": {
-        "role": "area-accent",
-        "displayName": "Area Review",
-        "canonical": "#c8423b",
-        "tonalRamp": [
-          "oklch(15% 0.02863 26.99)",
-          "oklch(27% 0.09720 26.99)",
-          "oklch(38% 0.15994 26.99)",
-          "oklch(49% 0.17142 26.99)",
-          "oklch(61% 0.17142 26.99)",
-          "oklch(72% 0.17142 26.99)",
-          "oklch(84% 0.10970 26.99)",
-          "oklch(95% 0.03428 26.99)"
-        ]
+      "ground-yellow": {
+        "role": "ground-yellow",
+        "displayName": "Ground Yellow",
+        "canonical": "#f8ebc0"
       },
-      "area-quiz": {
-        "role": "area-accent",
-        "displayName": "Area Quiz",
-        "canonical": "#1f2a44",
-        "tonalRamp": [
-          "oklch(15% 0.00840 265.90)",
-          "oklch(27% 0.02852 265.90)",
-          "oklch(38% 0.04693 265.90)",
-          "oklch(49% 0.05030 265.90)",
-          "oklch(61% 0.05030 265.90)",
-          "oklch(72% 0.05030 265.90)",
-          "oklch(84% 0.03219 265.90)",
-          "oklch(95% 0.01006 265.90)"
-        ]
+      "ink-later": {
+        "role": "ink-later",
+        "displayName": "Ink Later",
+        "canonical": "#8f8b85"
       },
-      "area-writing": {
-        "role": "area-accent",
-        "displayName": "Area Writing",
-        "canonical": "#1f2a44",
-        "tonalRamp": [
-          "oklch(15% 0.00840 265.90)",
-          "oklch(27% 0.02852 265.90)",
-          "oklch(38% 0.04693 265.90)",
-          "oklch(49% 0.05030 265.90)",
-          "oklch(61% 0.05030 265.90)",
-          "oklch(72% 0.05030 265.90)",
-          "oklch(84% 0.03219 265.90)",
-          "oklch(95% 0.01006 265.90)"
-        ]
+      "ink-0": {
+        "role": "ink-0",
+        "displayName": "Ink 0",
+        "canonical": "#c0402d"
       },
-      "area-saved": {
-        "role": "area-accent",
-        "displayName": "Area Saved",
-        "canonical": "#9a6e18",
-        "tonalRamp": [
-          "oklch(15% 0.01842 78.53)",
-          "oklch(27% 0.06253 78.53)",
-          "oklch(38% 0.10289 78.53)",
-          "oklch(49% 0.11028 78.53)",
-          "oklch(61% 0.11028 78.53)",
-          "oklch(72% 0.11028 78.53)",
-          "oklch(84% 0.07057 78.53)",
-          "oklch(95% 0.02206 78.53)"
-        ]
+      "ink-1": {
+        "role": "ink-1",
+        "displayName": "Ink 1",
+        "canonical": "#93382a"
       },
-      "quiz-paper-hover": {
-        "role": "quiz",
-        "displayName": "Quiz Paper Hover",
-        "canonical": "#ffffff",
-        "tonalRamp": [
-          "oklch(15% 0.00000 89.88)",
-          "oklch(27% 0.00000 89.88)",
-          "oklch(38% 0.00000 89.88)",
-          "oklch(49% 0.00000 89.88)",
-          "oklch(61% 0.00000 89.88)",
-          "oklch(72% 0.00000 89.88)",
-          "oklch(84% 0.00000 89.88)",
-          "oklch(95% 0.00000 89.88)"
-        ]
+      "ink-2": {
+        "role": "ink-2",
+        "displayName": "Ink 2",
+        "canonical": "#5f2f26"
       },
-      "quiz-missed-hover": {
-        "role": "quiz",
-        "displayName": "Quiz Missed Hover",
-        "canonical": "#f6d3cd",
-        "tonalRamp": [
-          "oklch(15% 0.00673 29.37)",
-          "oklch(27% 0.02284 29.37)",
-          "oklch(38% 0.03759 29.37)",
-          "oklch(49% 0.04029 29.37)",
-          "oklch(61% 0.04029 29.37)",
-          "oklch(72% 0.04029 29.37)",
-          "oklch(84% 0.02578 29.37)",
-          "oklch(95% 0.00806 29.37)"
-        ]
+      "ink-3": {
+        "role": "ink-3",
+        "displayName": "Ink 3",
+        "canonical": "#2b2520"
       },
-      "quiz-knew-hover": {
-        "role": "quiz",
-        "displayName": "Quiz Knew Hover",
-        "canonical": "#a3dbc6",
-        "tonalRamp": [
-          "oklch(15% 0.01080 169.64)",
-          "oklch(27% 0.03667 169.64)",
-          "oklch(38% 0.06033 169.64)",
-          "oklch(49% 0.06467 169.64)",
-          "oklch(61% 0.06467 169.64)",
-          "oklch(72% 0.06467 169.64)",
-          "oklch(84% 0.04138 169.64)",
-          "oklch(95% 0.01293 169.64)"
-        ]
+      "prop-red": {
+        "role": "prop-red",
+        "displayName": "Prop Red",
+        "canonical": "#c8432f"
       },
-      "quiz-lantern-unlit": {
-        "role": "quiz",
-        "displayName": "Quiz Lantern Unlit",
-        "canonical": "#3d5a5c",
-        "tonalRamp": [
-          "oklch(15% 0.00576 201.41)",
-          "oklch(27% 0.01955 201.41)",
-          "oklch(38% 0.03217 201.41)",
-          "oklch(49% 0.03448 201.41)",
-          "oklch(61% 0.03448 201.41)",
-          "oklch(72% 0.03448 201.41)",
-          "oklch(84% 0.02207 201.41)",
-          "oklch(95% 0.00690 201.41)"
-        ]
+      "prop-yellow": {
+        "role": "prop-yellow",
+        "displayName": "Prop Yellow",
+        "canonical": "#f3cb52"
       },
-      "quiz-flame-hot": {
-        "role": "quiz",
-        "displayName": "Quiz Flame Hot",
-        "canonical": "#e0603a",
-        "tonalRamp": [
-          "oklch(15% 0.02819 37.06)",
-          "oklch(27% 0.09570 37.06)",
-          "oklch(38% 0.15748 37.06)",
-          "oklch(49% 0.16879 37.06)",
-          "oklch(61% 0.16879 37.06)",
-          "oklch(72% 0.16879 37.06)",
-          "oklch(84% 0.10802 37.06)",
-          "oklch(95% 0.03376 37.06)"
-        ]
+      "prop-ink": {
+        "role": "prop-ink",
+        "displayName": "Prop Ink",
+        "canonical": "#2b2520"
       },
-      "quiz-flame-ember": {
-        "role": "quiz",
-        "displayName": "Quiz Flame Ember",
-        "canonical": "#6f8584",
-        "tonalRamp": [
-          "oklch(15% 0.00425 193.11)",
-          "oklch(27% 0.01444 193.11)",
-          "oklch(38% 0.02375 193.11)",
-          "oklch(49% 0.02546 193.11)",
-          "oklch(61% 0.02546 193.11)",
-          "oklch(72% 0.02546 193.11)",
-          "oklch(84% 0.01629 193.11)",
-          "oklch(95% 0.00509 193.11)"
-        ]
+      "prop-paper": {
+        "role": "prop-paper",
+        "displayName": "Prop Paper",
+        "canonical": "#fefefd"
       },
-      "quiz-flame-ember-core": {
-        "role": "quiz",
-        "displayName": "Quiz Flame Ember Core",
-        "canonical": "#a9c6c1",
-        "tonalRamp": [
-          "oklch(15% 0.00535 183.97)",
-          "oklch(27% 0.01816 183.97)",
-          "oklch(38% 0.02989 183.97)",
-          "oklch(49% 0.03203 183.97)",
-          "oklch(61% 0.03203 183.97)",
-          "oklch(72% 0.03203 183.97)",
-          "oklch(84% 0.02050 183.97)",
-          "oklch(95% 0.00641 183.97)"
-        ]
-      },
-      "quiz-fuse-cord": {
-        "role": "quiz",
-        "displayName": "Quiz Fuse Cord",
-        "canonical": "#c9b98f",
-        "tonalRamp": [
-          "oklch(15% 0.00988 89.64)",
-          "oklch(27% 0.03356 89.64)",
-          "oklch(38% 0.05522 89.64)",
-          "oklch(49% 0.05919 89.64)",
-          "oklch(61% 0.05919 89.64)",
-          "oklch(72% 0.05919 89.64)",
-          "oklch(84% 0.03788 89.64)",
-          "oklch(95% 0.01184 89.64)"
-        ]
-      },
-      "quiz-spark": {
-        "role": "quiz",
-        "displayName": "Quiz Spark",
-        "canonical": "#fff3c4",
-        "tonalRamp": [
-          "oklch(15% 0.01033 95.40)",
-          "oklch(27% 0.03508 95.40)",
-          "oklch(38% 0.05773 95.40)",
-          "oklch(49% 0.06187 95.40)",
-          "oklch(61% 0.06187 95.40)",
-          "oklch(72% 0.06187 95.40)",
-          "oklch(84% 0.03960 95.40)",
-          "oklch(95% 0.01237 95.40)"
-        ]
-      },
-      "quiz-burst-cinnabar": {
-        "role": "quiz",
-        "displayName": "Quiz Burst Cinnabar",
-        "canonical": "#e36a5c",
-        "tonalRamp": [
-          "oklch(15% 0.02565 28.55)",
-          "oklch(27% 0.08710 28.55)",
-          "oklch(38% 0.14332 28.55)",
-          "oklch(49% 0.15362 28.55)",
-          "oklch(61% 0.15362 28.55)",
-          "oklch(72% 0.15362 28.55)",
-          "oklch(84% 0.09831 28.55)",
-          "oklch(95% 0.03072 28.55)"
-        ]
-      },
-      "sky-day-top": {
-        "role": "illustration",
-        "displayName": "Sky Day Top",
-        "canonical": "#8fd0dc",
-        "tonalRamp": [
-          "oklch(15% 0.01132 210.32)",
-          "oklch(27% 0.03844 210.32)",
-          "oklch(38% 0.06325 210.32)",
-          "oklch(49% 0.06779 210.32)",
-          "oklch(61% 0.06779 210.32)",
-          "oklch(72% 0.06779 210.32)",
-          "oklch(84% 0.04338 210.32)",
-          "oklch(95% 0.01356 210.32)"
-        ]
-      },
-      "sky-day-bottom": {
-        "role": "illustration",
-        "displayName": "Sky Day Bottom",
-        "canonical": "#dcf2ee",
-        "tonalRamp": [
-          "oklch(15% 0.00396 183.73)",
-          "oklch(27% 0.01345 183.73)",
-          "oklch(38% 0.02213 183.73)",
-          "oklch(49% 0.02372 183.73)",
-          "oklch(61% 0.02372 183.73)",
-          "oklch(72% 0.02372 183.73)",
-          "oklch(84% 0.01518 183.73)",
-          "oklch(95% 0.00474 183.73)"
-        ]
-      },
-      "sky-night-top": {
-        "role": "illustration",
-        "displayName": "Sky Night Top",
-        "canonical": "#051a21",
-        "tonalRamp": [
-          "oklch(15% 0.00510 222.44)",
-          "oklch(27% 0.01733 222.44)",
-          "oklch(38% 0.02851 222.44)",
-          "oklch(49% 0.03056 222.44)",
-          "oklch(61% 0.03056 222.44)",
-          "oklch(72% 0.03056 222.44)",
-          "oklch(84% 0.01955 222.44)",
-          "oklch(95% 0.00611 222.44)"
-        ]
-      },
-      "sky-night-bottom": {
-        "role": "illustration",
-        "displayName": "Sky Night Bottom",
-        "canonical": "#174d55",
-        "tonalRamp": [
-          "oklch(15% 0.00946 209.01)",
-          "oklch(27% 0.03211 209.01)",
-          "oklch(38% 0.05283 209.01)",
-          "oklch(49% 0.05663 209.01)",
-          "oklch(61% 0.05663 209.01)",
-          "oklch(72% 0.05663 209.01)",
-          "oklch(84% 0.03624 209.01)",
-          "oklch(95% 0.01133 209.01)"
-        ]
-      },
-      "sky-sun-core": {
-        "role": "illustration",
-        "displayName": "Sky Sun Core",
-        "canonical": "#ffe28a",
-        "tonalRamp": [
-          "oklch(15% 0.01876 91.78)",
-          "oklch(27% 0.06370 91.78)",
-          "oklch(38% 0.10482 91.78)",
-          "oklch(49% 0.11235 91.78)",
-          "oklch(61% 0.11235 91.78)",
-          "oklch(72% 0.11235 91.78)",
-          "oklch(84% 0.07190 91.78)",
-          "oklch(95% 0.02247 91.78)"
-        ]
-      },
-      "sky-sun-edge": {
-        "role": "illustration",
-        "displayName": "Sky Sun Edge",
-        "canonical": "#ffc04a",
-        "tonalRamp": [
-          "oklch(15% 0.02479 79.65)",
-          "oklch(27% 0.08418 79.65)",
-          "oklch(38% 0.13852 79.65)",
-          "oklch(49% 0.14847 79.65)",
-          "oklch(61% 0.14847 79.65)",
-          "oklch(72% 0.14847 79.65)",
-          "oklch(84% 0.09501 79.65)",
-          "oklch(95% 0.02969 79.65)"
-        ]
-      },
-      "sky-sun-halo": {
-        "role": "illustration",
-        "displayName": "Sky Sun Halo",
-        "canonical": "#ffe9a8",
-        "tonalRamp": [
-          "oklch(15% 0.01431 91.56)",
-          "oklch(27% 0.04857 91.56)",
-          "oklch(38% 0.07993 91.56)",
-          "oklch(49% 0.08567 91.56)",
-          "oklch(61% 0.08567 91.56)",
-          "oklch(72% 0.08567 91.56)",
-          "oklch(84% 0.05482 91.56)",
-          "oklch(95% 0.01713 91.56)"
-        ]
-      },
-      "sky-sun-rays": {
-        "role": "illustration",
-        "displayName": "Sky Sun Rays",
-        "canonical": "#ffd979",
-        "tonalRamp": [
-          "oklch(15% 0.02049 88.27)",
-          "oklch(27% 0.06958 88.27)",
-          "oklch(38% 0.11450 88.27)",
-          "oklch(49% 0.12272 88.27)",
-          "oklch(61% 0.12272 88.27)",
-          "oklch(72% 0.12272 88.27)",
-          "oklch(84% 0.07853 88.27)",
-          "oklch(95% 0.02454 88.27)"
-        ]
-      },
-      "sky-glow": {
-        "role": "illustration",
-        "displayName": "Sky Glow",
-        "canonical": "#fff4c9",
-        "tonalRamp": [
-          "oklch(15% 0.00948 95.34)",
-          "oklch(27% 0.03219 95.34)",
-          "oklch(38% 0.05297 95.34)",
-          "oklch(49% 0.05677 95.34)",
-          "oklch(61% 0.05677 95.34)",
-          "oklch(72% 0.05677 95.34)",
-          "oklch(84% 0.03633 95.34)",
-          "oklch(95% 0.01135 95.34)"
-        ]
-      },
-      "sky-warmth": {
-        "role": "illustration",
-        "displayName": "Sky Warmth",
-        "canonical": "#fff1bf",
-        "tonalRamp": [
-          "oklch(15% 0.01102 94.27)",
-          "oklch(27% 0.03741 94.27)",
-          "oklch(38% 0.06156 94.27)",
-          "oklch(49% 0.06598 94.27)",
-          "oklch(61% 0.06598 94.27)",
-          "oklch(72% 0.06598 94.27)",
-          "oklch(84% 0.04222 94.27)",
-          "oklch(95% 0.01320 94.27)"
-        ]
-      },
-      "sky-warmth-edge": {
-        "role": "illustration",
-        "displayName": "Sky Warmth Edge",
-        "canonical": "#ffeab0",
-        "tonalRamp": [
-          "oklch(15% 0.01293 90.49)",
-          "oklch(27% 0.04389 90.49)",
-          "oklch(38% 0.07222 90.49)",
-          "oklch(49% 0.07741 90.49)",
-          "oklch(61% 0.07741 90.49)",
-          "oklch(72% 0.07741 90.49)",
-          "oklch(84% 0.04954 90.49)",
-          "oklch(95% 0.01548 90.49)"
-        ]
-      },
-      "sky-sparkle": {
-        "role": "illustration",
-        "displayName": "Sky Sparkle",
-        "canonical": "#fff7d6",
-        "tonalRamp": [
-          "oklch(15% 0.00730 95.85)",
-          "oklch(27% 0.02480 95.85)",
-          "oklch(38% 0.04081 95.85)",
-          "oklch(49% 0.04374 95.85)",
-          "oklch(61% 0.04374 95.85)",
-          "oklch(72% 0.04374 95.85)",
-          "oklch(84% 0.02799 95.85)",
-          "oklch(95% 0.00875 95.85)"
-        ]
-      },
-      "sky-dust": {
-        "role": "illustration",
-        "displayName": "Sky Dust",
-        "canonical": "#dfeee9",
-        "tonalRamp": [
-          "oklch(15% 0.00288 174.04)",
-          "oklch(27% 0.00977 174.04)",
-          "oklch(38% 0.01608 174.04)",
-          "oklch(49% 0.01723 174.04)",
-          "oklch(61% 0.01723 174.04)",
-          "oklch(72% 0.01723 174.04)",
-          "oklch(84% 0.01103 174.04)",
-          "oklch(95% 0.00345 174.04)"
-        ]
-      },
-      "sky-moon": {
-        "role": "illustration",
-        "displayName": "Sky Moon",
-        "canonical": "#eef6f3",
-        "tonalRamp": [
-          "oklch(15% 0.00156 171.80)",
-          "oklch(27% 0.00530 171.80)",
-          "oklch(38% 0.00871 171.80)",
-          "oklch(49% 0.00934 171.80)",
-          "oklch(61% 0.00934 171.80)",
-          "oklch(72% 0.00934 171.80)",
-          "oklch(84% 0.00598 171.80)",
-          "oklch(95% 0.00187 171.80)"
-        ]
-      },
-      "sky-moon-crater": {
-        "role": "illustration",
-        "displayName": "Sky Moon Crater",
-        "canonical": "#d3e3df",
-        "tonalRamp": [
-          "oklch(15% 0.00299 179.29)",
-          "oklch(27% 0.01015 179.29)",
-          "oklch(38% 0.01671 179.29)",
-          "oklch(49% 0.01791 179.29)",
-          "oklch(61% 0.01791 179.29)",
-          "oklch(72% 0.01791 179.29)",
-          "oklch(84% 0.01146 179.29)",
-          "oklch(95% 0.00358 179.29)"
-        ]
-      },
-      "sky-bird": {
-        "role": "illustration",
-        "displayName": "Sky Bird",
-        "canonical": "#2f6670",
-        "tonalRamp": [
-          "oklch(15% 0.01000 211.01)",
-          "oklch(27% 0.03395 211.01)",
-          "oklch(38% 0.05586 211.01)",
-          "oklch(49% 0.05988 211.01)",
-          "oklch(61% 0.05988 211.01)",
-          "oklch(72% 0.05988 211.01)",
-          "oklch(84% 0.03832 211.01)",
-          "oklch(95% 0.01198 211.01)"
-        ]
-      },
-      "sky-cloud-back": {
-        "role": "illustration",
-        "displayName": "Sky Cloud Back",
-        "canonical": "#e9f7f4",
-        "tonalRamp": [
-          "oklch(15% 0.00255 181.78)",
-          "oklch(27% 0.00866 181.78)",
-          "oklch(38% 0.01425 181.78)",
-          "oklch(49% 0.01527 181.78)",
-          "oklch(61% 0.01527 181.78)",
-          "oklch(72% 0.01527 181.78)",
-          "oklch(84% 0.00977 181.78)",
-          "oklch(95% 0.00305 181.78)"
-        ]
-      },
-      "sky-cloud-front": {
-        "role": "illustration",
-        "displayName": "Sky Cloud Front",
-        "canonical": "#ffffff",
-        "tonalRamp": [
-          "oklch(15% 0.00000 89.88)",
-          "oklch(27% 0.00000 89.88)",
-          "oklch(38% 0.00000 89.88)",
-          "oklch(49% 0.00000 89.88)",
-          "oklch(61% 0.00000 89.88)",
-          "oklch(72% 0.00000 89.88)",
-          "oklch(84% 0.00000 89.88)",
-          "oklch(95% 0.00000 89.88)"
-        ]
-      },
-      "sky-cloud-back-night": {
-        "role": "illustration",
-        "displayName": "Sky Cloud Back Night",
-        "canonical": "#1d4c54",
-        "tonalRamp": [
-          "oklch(15% 0.00870 210.38)",
-          "oklch(27% 0.02955 210.38)",
-          "oklch(38% 0.04863 210.38)",
-          "oklch(49% 0.05212 210.38)",
-          "oklch(61% 0.05212 210.38)",
-          "oklch(72% 0.05212 210.38)",
-          "oklch(84% 0.03336 210.38)",
-          "oklch(95% 0.01042 210.38)"
-        ]
-      },
-      "sky-cloud-front-night": {
-        "role": "illustration",
-        "displayName": "Sky Cloud Front Night",
-        "canonical": "#2b5d65",
-        "tonalRamp": [
-          "oklch(15% 0.00920 209.16)",
-          "oklch(27% 0.03124 209.16)",
-          "oklch(38% 0.05141 209.16)",
-          "oklch(49% 0.05510 209.16)",
-          "oklch(61% 0.05510 209.16)",
-          "oklch(72% 0.05510 209.16)",
-          "oklch(84% 0.03526 209.16)",
-          "oklch(95% 0.01102 209.16)"
-        ]
-      },
-      "night-control-edge": {
-        "role": "neutral",
-        "displayName": "Night Control Edge",
-        "canonical": "#425078",
-        "tonalRamp": [
-          "oklch(15% 0.01147 268.75)",
-          "oklch(27% 0.03895 268.75)",
-          "oklch(38% 0.06410 268.75)",
-          "oklch(49% 0.06870 268.75)",
-          "oklch(61% 0.06870 268.75)",
-          "oklch(72% 0.06870 268.75)",
-          "oklch(84% 0.04397 268.75)",
-          "oklch(95% 0.01374 268.75)"
-        ]
-      },
-      "night-hairline": {
-        "role": "neutral",
-        "displayName": "Night Hairline",
-        "canonical": "#26304a",
-        "tonalRamp": [
-          "oklch(15% 0.00817 267.49)",
-          "oklch(27% 0.02774 267.49)",
-          "oklch(38% 0.04564 267.49)",
-          "oklch(49% 0.04892 267.49)",
-          "oklch(61% 0.04892 267.49)",
-          "oklch(72% 0.04892 267.49)",
-          "oklch(84% 0.03131 267.49)",
-          "oklch(95% 0.00978 267.49)"
-        ]
-      },
-      "star-dim": {
-        "role": "neutral",
-        "displayName": "Star Dim",
-        "canonical": "#4a5470",
-        "tonalRamp": [
-          "oklch(15% 0.00799 269.20)",
-          "oklch(27% 0.02713 269.20)",
-          "oklch(38% 0.04464 269.20)",
-          "oklch(49% 0.04784 269.20)",
-          "oklch(61% 0.04784 269.20)",
-          "oklch(72% 0.04784 269.20)",
-          "oklch(84% 0.03062 269.20)",
-          "oklch(95% 0.00957 269.20)"
-        ]
-      },
-      "boss-ground": {
-        "role": "neutral",
-        "displayName": "Boss Ground",
-        "canonical": "#2a1416",
-        "tonalRamp": [
-          "oklch(15% 0.00605 14.59)",
-          "oklch(27% 0.02054 14.59)",
-          "oklch(38% 0.03381 14.59)",
-          "oklch(49% 0.03623 14.59)",
-          "oklch(61% 0.03623 14.59)",
-          "oklch(72% 0.03623 14.59)",
-          "oklch(84% 0.02319 14.59)",
-          "oklch(95% 0.00725 14.59)"
-        ]
+      "prop-edge": {
+        "role": "prop-edge",
+        "displayName": "Prop Edge",
+        "canonical": "#a08c7c"
       }
     },
     "typographyMeta": {
@@ -1638,9 +463,9 @@
         "purpose": "Hanzi Writer stroke fade; zero under reduced motion."
       },
       {
-        "name": "quiz-ease-spring",
-        "value": "cubic-bezier(0.34, 1.56, 0.64, 1)",
-        "purpose": "Quiz only: blank drops, correct picks, and mode-art tiles overshoot slightly."
+        "name": "quiz-ease",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Quiz and Writing: drops, correct picks and stroke marks grow to their size and stop. Only the World bounces."
       },
       {
         "name": "quiz-response",
@@ -1681,89 +506,33 @@
       "name": "Primary button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "Shared source button variant. Destructive hover retains its source color; preview has no action handler. Pressable: a solid 3px bottom edge that collapses while pressed.",
-      "html": "<button type=\"button\" class=\"ds-button-primary\">Start Lesson 1</button>",
-      "css": ".ds-button-primary{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:11px 18px;border-radius:12px;font-family:system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"Noto Sans CJK SC\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif;font-size:.9rem;font-weight:600;line-height:1.4;text-decoration:none;cursor:pointer;transition:background-color 130ms cubic-bezier(0.16,1,0.3,1),border-color 130ms cubic-bezier(0.16,1,0.3,1),color 130ms cubic-bezier(0.16,1,0.3,1);border:1px solid transparent;background:var(--primary, #1f2a44);color:var(--primary-foreground, #ffffff);}.ds-button-primary:hover{background:#2d3c5e;}.ds-button-primary:focus-visible{outline:3px solid var(--focus, #326fe4);outline-offset:4px;}.ds-button-primary:disabled{opacity:.55;cursor:default;}@media(prefers-reduced-motion:reduce){.ds-button-primary{transition:none;}}.ds-button-primary{border-bottom:3px solid var(--primary-edge, #141c2e);padding-bottom:9px}@media (prefers-reduced-motion:no-preference){.ds-button-primary:active{border-bottom-width:1px;padding-top:13px}}"
+      "description": "Flat ink button with 10px corners.",
+      "html": "<button type=\"button\" class=\"ds-p\">Start the round</button>",
+      "css": ".ds-p{font-family:Andika,system-ui,sans-serif;min-height:44px;padding:11px 18px;border:0;border-radius:10px;background:#2b2520;color:#fefefd;font-weight:700}"
     },
     {
       "name": "Secondary button",
       "kind": "button",
       "refersTo": "button-secondary",
-      "description": "Shared source button variant. Destructive hover retains its source color; preview has no action handler. Pressable: a solid 3px bottom edge that collapses while pressed.",
-      "html": "<button type=\"button\" class=\"ds-button-secondary\">Mark studied</button>",
-      "css": ".ds-button-secondary{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:11px 18px;border-radius:12px;font-family:system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"Noto Sans CJK SC\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif;font-size:.9rem;font-weight:600;line-height:1.4;text-decoration:none;cursor:pointer;transition:background-color 130ms cubic-bezier(0.16,1,0.3,1),border-color 130ms cubic-bezier(0.16,1,0.3,1),color 130ms cubic-bezier(0.16,1,0.3,1);border:1px solid var(--border, #cfcfc8);background:var(--surface, #ffffff);color:var(--primary, #1f2a44);}.ds-button-secondary:hover{background:var(--muted, #eaeae5);}.ds-button-secondary:focus-visible{outline:3px solid var(--focus, #326fe4);outline-offset:4px;}.ds-button-secondary:disabled{opacity:.55;cursor:default;}@media(prefers-reduced-motion:reduce){.ds-button-secondary{transition:none;}}.ds-button-secondary{border-bottom:3px solid var(--control-edge, #68635a);padding-bottom:9px}@media (prefers-reduced-motion:no-preference){.ds-button-secondary:active{border-bottom-width:1px;padding-top:13px}}"
+      "description": "Paper button with a soft outline.",
+      "html": "<button type=\"button\" class=\"ds-s\">Skip</button>",
+      "css": ".ds-s{font-family:Andika,system-ui,sans-serif;min-height:44px;padding:11px 18px;border:1px solid #87837c;border-radius:10px;background:#fefefd;color:#2b2520;font-weight:700}"
     },
     {
-      "name": "Ghost button",
-      "kind": "button",
-      "refersTo": "button-ghost",
-      "description": "Shared source button variant. Destructive hover retains its source color; preview has no action handler.",
-      "html": "<button type=\"button\" class=\"ds-button-ghost\">Back to lessons</button>",
-      "css": ".ds-button-ghost{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:11px 18px;border-radius:12px;font-family:system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"Noto Sans CJK SC\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif;font-size:.9rem;font-weight:600;line-height:1.4;text-decoration:none;cursor:pointer;transition:background-color 130ms cubic-bezier(0.16,1,0.3,1),border-color 130ms cubic-bezier(0.16,1,0.3,1),color 130ms cubic-bezier(0.16,1,0.3,1);border:1px solid transparent;background:transparent;color:var(--primary, #1f2a44);}.ds-button-ghost:hover{background:var(--muted, #eaeae5);}.ds-button-ghost:focus-visible{outline:3px solid var(--focus, #326fe4);outline-offset:4px;}.ds-button-ghost:disabled{opacity:.55;cursor:default;}@media(prefers-reduced-motion:reduce){.ds-button-ghost{transition:none;}}"
+      "name": "Band",
+      "kind": "link",
+      "refersTo": "band",
+      "description": "The one next step on a screen.",
+      "html": "<a class=\"ds-b\" href=\"#\">Continue lesson 6</a>",
+      "css": ".ds-b{font-family:Andika,system-ui,sans-serif;display:block;padding:14px 20px;border-radius:16px;background:#f5e3dc;color:#2b2520;font-weight:700;text-decoration:none}"
     },
     {
-      "name": "Danger button",
-      "kind": "button",
-      "refersTo": "button-danger",
-      "description": "Shared source button variant. Destructive hover retains its source color; preview has no action handler. Pressable: a solid 3px bottom edge that collapses while pressed.",
-      "html": "<button type=\"button\" class=\"ds-button-danger\">Delete saved records</button>",
-      "css": ".ds-button-danger{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:11px 18px;border-radius:12px;font-family:system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"Noto Sans CJK SC\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif;font-size:.9rem;font-weight:600;line-height:1.4;text-decoration:none;cursor:pointer;transition:background-color 130ms cubic-bezier(0.16,1,0.3,1),border-color 130ms cubic-bezier(0.16,1,0.3,1),color 130ms cubic-bezier(0.16,1,0.3,1);border:1px solid transparent;background:#fff0ef;color:var(--destructive, #a72d33);}.ds-button-danger:hover{background:#fff0ef;}.ds-button-danger:focus-visible{outline:3px solid var(--focus, #326fe4);outline-offset:4px;}.ds-button-danger:disabled{opacity:.55;cursor:default;}@media(prefers-reduced-motion:reduce){.ds-button-danger{transition:none;}}.ds-button-danger{border-bottom:3px solid var(--danger-edge, #c96a6e);padding-bottom:9px}@media (prefers-reduced-motion:no-preference){.ds-button-danger:active{border-bottom-width:1px;padding-top:13px}}"
-    },
-    {
-      "name": "Labeled text field",
-      "kind": "input",
-      "refersTo": "input",
-      "description": "Visible English label with the shared Chinese-capable text field and focus treatment.",
-      "html": "<label for=\"ds-search\" class=\"ds-field-label\">Search the source</label><input id=\"ds-search\" class=\"ds-field\" placeholder=\"Chinese, pinyin, or a source term\"/>",
-      "css": ".ds-field-label{display:block;font-family:system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"Noto Sans CJK SC\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif;font-size:.875rem;font-weight:600;line-height:1.6;margin-bottom:7px;color:var(--foreground, #1f2a44);}.ds-field{width:100%;min-height:44px;border:1px solid var(--control-border, #807b72);background:var(--surface, #ffffff);border-radius:7px;padding:10px 12px;color:var(--foreground, #1f2a44);caret-color:var(--primary, #1f2a44);font-family:system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"Noto Sans CJK SC\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif;font-size:16px;line-height:1.6;}.ds-field:focus-visible{outline:3px solid var(--focus, #326fe4);outline-offset:4px;}"
-    },
-    {
-      "name": "Desktop navigation link",
-      "kind": "nav",
-      "refersTo": "navigation-item",
-      "description": "The shipped rail active, inactive, hover and focus treatments.",
-      "html": "<nav class=\"ds-nav\" aria-label=\"Study navigation\"><a href=\"#lessons\" class=\"ds-nav-link\" aria-current=\"page\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 5v16M3 4c4-1 7-1 9 1 2-2 5-2 9-1v15c-4-1-7-1-9 2-2-3-5-3-9-2Z\"/></svg>Lessons</a><a href=\"#writing\" class=\"ds-nav-link\">Writing</a></nav>",
-      "css": ".ds-nav{display:flex;flex-direction:column;gap:5px;}.ds-nav-link{display:flex;align-items:center;gap:12px;padding:13px 14px;text-decoration:none;font-family:system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"Noto Sans CJK SC\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif;font-size:.9rem;line-height:1.6;border-radius:8px;color:var(--muted-foreground, #5c5850);}.ds-nav-link:hover{background:var(--muted, #eaeae5);}.ds-nav-link[aria-current]{background:var(--primary, #1f2a44);color:var(--primary-foreground, #ffffff);}.ds-nav-link:focus-visible{outline:3px solid var(--focus, #326fe4);outline-offset:4px;}"
-    },
-    {
-      "name": "Character chips",
-      "kind": "chip",
-      "refersTo": "character-chip",
-      "description": "One-character targets with the actual mint pressed state.",
-      "html": "<div class=\"ds-chips\"><button type=\"button\" class=\"ds-character-chip\" lang=\"zh-Hans\" aria-label=\"Practice writing 你\" aria-pressed=\"true\">你</button><button type=\"button\" class=\"ds-character-chip\" lang=\"zh-Hans\" aria-label=\"Practice writing 好\" aria-pressed=\"false\">好</button></div>",
-      "css": ".ds-chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;}.ds-character-chip{min-width:52px;min-height:52px;padding:6px 12px;font-family:system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"Noto Sans CJK SC\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif;font-size:1.5rem;line-height:1.6;border:1px solid var(--border, #cfcfc8);background:var(--surface, #ffffff);border-radius:7px;color:var(--foreground, #1f2a44);text-align:center;cursor:pointer;}.ds-character-chip[aria-pressed=\"true\"]{background:var(--accent, #cfe9da);border-color:#3f8f6b;}.ds-character-chip:focus-visible{outline:3px solid var(--focus, #326fe4);outline-offset:4px;}"
-    },
-    {
-      "name": "Reading panel",
-      "kind": "card",
-      "refersTo": "panel",
-      "description": "Flat white study container with generous Hanzi and original printed pinyin.",
-      "html": "<section class=\"ds-panel\"><h2 class=\"ds-panel-title\">Lesson 1</h2><p class=\"ds-panel-hanzi\" lang=\"zh-Hans\">你好</p><p class=\"ds-panel-pinyin\">Nǐ hǎo</p><p class=\"ds-panel-body\">Hello</p></section>",
-      "css": ".ds-panel{background:var(--surface, #ffffff);border-radius:var(--radius,8px);padding:24px;margin-bottom:26px;color:var(--foreground, #1f2a44);font-family:system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"Noto Sans CJK SC\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif;font-size:16px;line-height:1.6;}.ds-panel-title{font-size:1.375rem;font-weight:650;line-height:1.35;letter-spacing:-.025em;text-wrap:balance;margin:0 0 12px;}.ds-panel-hanzi{font-size:1.5rem;line-height:1.7;letter-spacing:.025em;font-weight:450;margin:0 0 16px;}.ds-panel-pinyin{font-size:.95rem;line-height:1.7;color:var(--muted-foreground, #5c5850);margin:0 0 16px;}.ds-panel-body{margin:0 0 16px;max-width:72ch;}"
-    },
-    {
-      "name": "Bilingual vocabulary row",
-      "kind": "custom",
-      "refersTo": "vocabulary-row",
-      "description": "Aligned source Hanzi and printed pinyin with the meaning beneath. Preview is a styled trigger without dialog behavior.",
-      "html": "<button type=\"button\" class=\"ds-vocab-row\" aria-label=\"Explore 你\"><span class=\"ds-vocab-hanzi\" lang=\"zh-Hans\">你</span><span class=\"ds-vocab-pinyin\">nǐ</span><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 12h16m-6-6 6 6-6 6\"/></svg><span class=\"ds-vocab-meaning\">you</span></button>",
-      "css": ".ds-vocab-row{display:grid;grid-template-columns:minmax(100px,1fr) minmax(80px,1fr) auto;gap:10px;align-items:center;width:100%;text-align:left;padding:14px 0;border:0;border-bottom:1px solid #dcdcd6;background:transparent;color:var(--foreground, #1f2a44);font-family:system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"Noto Sans CJK SC\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif;font-size:16px;line-height:1.6;cursor:pointer;}.ds-vocab-row:hover{background:#efefeb;}.ds-vocab-row:focus-visible{outline:3px solid var(--focus, #326fe4);outline-offset:4px;}.ds-vocab-hanzi{font-size:1.5rem;line-height:1.7;letter-spacing:.025em;font-weight:450;}.ds-vocab-pinyin{font-size:.95rem;line-height:1.7;color:var(--muted-foreground, #5c5850);}.ds-vocab-meaning{grid-column:1/3;font-size:.85rem;color:var(--muted-foreground, #5c5850);}.ds-vocab-row svg{grid-column:3;grid-row:1/3;}"
-    },
-    {
-      "name": "Writing action and canvas frame",
-      "kind": "custom",
-      "refersTo": "writing-canvas",
-      "description": "Full-width primary action above the square frame. Preview includes no textbook diagram, stroke geometry, or handwriting runtime.",
-      "html": "<section class=\"ds-writing-region\"><button class=\"ds-writing-action\" type=\"button\">Practice writing</button><div class=\"ds-writing-canvas\" role=\"img\" aria-label=\"Writing frame with centered guides\"></div></section>",
-      "css": ".ds-writing-region{max-width:580px;}.ds-writing-action{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:11px 18px;border-radius:12px;font-family:system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"Noto Sans CJK SC\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif;font-size:.9rem;font-weight:600;line-height:1.4;text-decoration:none;cursor:pointer;transition:background-color 130ms cubic-bezier(0.16,1,0.3,1),border-color 130ms cubic-bezier(0.16,1,0.3,1),color 130ms cubic-bezier(0.16,1,0.3,1);width:100%;border:1px solid transparent;background:var(--primary, #1f2a44);color:var(--primary-foreground, #ffffff);}.ds-writing-action:hover{background:#2d3c5e;}.ds-writing-action:focus-visible{outline:3px solid var(--focus, #326fe4);outline-offset:4px;}.ds-writing-canvas{width:100%;max-width:360px;aspect-ratio:1;margin:24px auto;border:1px solid #807b72;background:var(--surface, #ffffff);position:relative;touch-action:none;border-radius:3px;}.ds-writing-canvas:before,.ds-writing-canvas:after{content:\"\";position:absolute;pointer-events:none;background:#dcdcd6;}.ds-writing-canvas:before{height:1px;width:100%;top:50%;}.ds-writing-canvas:after{width:1px;height:100%;left:50%;}@media(prefers-reduced-motion:reduce){.ds-writing-action{transition:none;}}"
-    },
-    {
-      "name": "Quiz answer choices",
-      "kind": "custom",
-      "refersTo": "quiz-choice",
-      "description": "Paper answer buttons on the night stage with a numbered key; correct turns grid green, a miss turns pale red with cinnabar.",
-      "html": "<div class=\"ds-quiz-stage\"><div class=\"ds-quiz-choices\" lang=\"zh-Hans\"><button type=\"button\" class=\"ds-quiz-choice\"><span class=\"ds-quiz-key\">1</span>个</button><button type=\"button\" class=\"ds-quiz-choice\" data-result=\"correct\"><span class=\"ds-quiz-key\">2</span>位</button><button type=\"button\" class=\"ds-quiz-choice\" data-result=\"wrong\"><span class=\"ds-quiz-key\">3</span>本</button><button type=\"button\" class=\"ds-quiz-choice\"><span class=\"ds-quiz-key\">4</span>张</button></div></div>",
-      "css": ".ds-quiz-stage{background:radial-gradient(120% 60% at 50% -10%,rgb(255 210 122 / .16),transparent 60%),#1f2a44;color:#f4f4f0;padding:22px;border-radius:12px;font-family:system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"Noto Sans CJK SC\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif;}.ds-quiz-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}.ds-quiz-choice{display:flex;align-items:center;gap:12px;min-height:58px;padding:10px 14px 10px 10px;border:1.5px solid transparent;border-radius:12px;background:rgb(251 250 245 / .96);color:#1f2a44;font:inherit;font-size:1.35rem;font-weight:450;letter-spacing:.03em;text-align:left;cursor:pointer;transition:transform 160ms cubic-bezier(0.16,1,0.3,1),background-color 130ms cubic-bezier(0.16,1,0.3,1),border-color 130ms cubic-bezier(0.16,1,0.3,1);}.ds-quiz-choice:hover{background:#fff;border-color:#e3b54f;}.ds-quiz-choice:active{transform:scale(.98);}.ds-quiz-choice:focus-visible{outline:3px solid #ffd27a;outline-offset:4px;}.ds-quiz-key{display:inline-grid;place-items:center;width:28px;height:28px;flex:none;border-radius:7px;background:#eaeae5;color:#5c5850;font-size:.875rem;font-weight:700;letter-spacing:0;font-variant-numeric:tabular-nums;}.ds-quiz-choice[data-result=correct]{background:#cfe9da;border-color:#3f8a6f;color:#1f2a44;}.ds-quiz-choice[data-result=correct] .ds-quiz-key{background:#3f8a6f;color:#fff;}.ds-quiz-choice[data-result=wrong]{background:#fbe5e1;border-color:#c8423b;color:#7d211d;}.ds-quiz-choice[data-result=wrong] .ds-quiz-key{background:#c8423b;color:#fff;}@media(prefers-reduced-motion:reduce){.ds-quiz-choice{transition:none;}}"
+      "name": "Ink steps",
+      "kind": "text",
+      "refersTo": "chinese",
+      "description": "One character from to trace to remembered. Steps 1 and 2 carry a bar.",
+      "html": "<p class=\"ds-i\" lang=\"zh-Hans\"><i>水</i><i>水</i><i>水</i><i>水</i></p>",
+      "css": ".ds-i{font-size:40px;font-family:\"Hanzi Kai\",serif}.ds-i i{font-style:normal;margin-right:10px}.ds-i i:nth-child(1){color:#c0402d}.ds-i i:nth-child(2){color:#93382a;border-bottom:2px solid #93382a}.ds-i i:nth-child(3){color:#5f2f26;border-bottom:2px solid #5f2f26}.ds-i i:nth-child(4){color:#2b2520}"
     },
     {
       "name": "Quiz primary action",
@@ -1780,22 +549,6 @@
       "description": "Signature quiz illustration: each lit paper lantern is one life; a spent one darkens. State is always also given in text.",
       "html": "<div class=\"ds-lanterns\" role=\"img\" aria-label=\"2 of 3 lanterns lit\"><svg class=\"ds-lantern\" data-lit=\"true\" viewBox=\"0 0 40 60\" aria-hidden=\"true\"><line x1=\"20\" y1=\"0\" x2=\"20\" y2=\"7\" class=\"ds-l-string\"/><rect x=\"13\" y=\"6\" width=\"14\" height=\"4\" rx=\"1.2\" class=\"ds-l-cap\"/><ellipse cx=\"20\" cy=\"26\" rx=\"15\" ry=\"16\" class=\"ds-l-paper\"/><ellipse cx=\"20\" cy=\"26\" rx=\"8.5\" ry=\"11.5\" class=\"ds-l-glow\"/><ellipse cx=\"20\" cy=\"26\" rx=\"9.5\" ry=\"16\" class=\"ds-l-rib\"/><ellipse cx=\"20\" cy=\"26\" rx=\"3.5\" ry=\"16\" class=\"ds-l-rib\"/><rect x=\"14\" y=\"41\" width=\"12\" height=\"3.5\" rx=\"1.2\" class=\"ds-l-cap\"/><path d=\"M20 44.5v10M17.5 45.5l-1 8.5M22.5 45.5l1 8.5\" class=\"ds-l-tassel\"/></svg><svg class=\"ds-lantern\" data-lit=\"true\" viewBox=\"0 0 40 60\" aria-hidden=\"true\"><line x1=\"20\" y1=\"0\" x2=\"20\" y2=\"7\" class=\"ds-l-string\"/><rect x=\"13\" y=\"6\" width=\"14\" height=\"4\" rx=\"1.2\" class=\"ds-l-cap\"/><ellipse cx=\"20\" cy=\"26\" rx=\"15\" ry=\"16\" class=\"ds-l-paper\"/><ellipse cx=\"20\" cy=\"26\" rx=\"8.5\" ry=\"11.5\" class=\"ds-l-glow\"/><ellipse cx=\"20\" cy=\"26\" rx=\"9.5\" ry=\"16\" class=\"ds-l-rib\"/><ellipse cx=\"20\" cy=\"26\" rx=\"3.5\" ry=\"16\" class=\"ds-l-rib\"/><rect x=\"14\" y=\"41\" width=\"12\" height=\"3.5\" rx=\"1.2\" class=\"ds-l-cap\"/><path d=\"M20 44.5v10M17.5 45.5l-1 8.5M22.5 45.5l1 8.5\" class=\"ds-l-tassel\"/></svg><svg class=\"ds-lantern\" data-lit=\"false\" viewBox=\"0 0 40 60\" aria-hidden=\"true\"><line x1=\"20\" y1=\"0\" x2=\"20\" y2=\"7\" class=\"ds-l-string\"/><rect x=\"13\" y=\"6\" width=\"14\" height=\"4\" rx=\"1.2\" class=\"ds-l-cap\"/><ellipse cx=\"20\" cy=\"26\" rx=\"15\" ry=\"16\" class=\"ds-l-paper\"/><ellipse cx=\"20\" cy=\"26\" rx=\"8.5\" ry=\"11.5\" class=\"ds-l-glow\"/><ellipse cx=\"20\" cy=\"26\" rx=\"9.5\" ry=\"16\" class=\"ds-l-rib\"/><ellipse cx=\"20\" cy=\"26\" rx=\"3.5\" ry=\"16\" class=\"ds-l-rib\"/><rect x=\"14\" y=\"41\" width=\"12\" height=\"3.5\" rx=\"1.2\" class=\"ds-l-cap\"/><path d=\"M20 44.5v10M17.5 45.5l-1 8.5M22.5 45.5l1 8.5\" class=\"ds-l-tassel\"/></svg></div>",
       "css": ".ds-lanterns{display:flex;gap:4px;padding:14px 18px;background:#1f2a44;border-radius:8px;width:max-content;}.ds-lantern{width:34px;height:51px;overflow:visible;transform-origin:50% 0;animation:ds-sway 3.2s ease-in-out infinite alternate;}.ds-lantern:nth-child(2){animation-delay:-.45s;}.ds-l-string{stroke:#b4872a;stroke-width:1.4;}.ds-l-cap{fill:#e3b54f;}.ds-l-paper{fill:#c8423b;}.ds-l-rib{fill:none;stroke:#8f2a27;stroke-width:1;opacity:.7;}.ds-l-glow{fill:#ffd27a;opacity:.55;mix-blend-mode:screen;animation:ds-flicker 2.6s ease-in-out infinite;}.ds-l-tassel{fill:none;stroke:#e3b54f;stroke-width:1.4;stroke-linecap:round;}.ds-lantern[data-lit=false]{animation:none;transform:translateY(2px) rotate(-2deg);}.ds-lantern[data-lit=false] .ds-l-paper{fill:#3d5a5c;}.ds-lantern[data-lit=false] .ds-l-cap{fill:#6f8584;}.ds-lantern[data-lit=false] .ds-l-tassel{stroke:#6f8584;}.ds-lantern[data-lit=false] .ds-l-rib{stroke:#2b4446;}.ds-lantern[data-lit=false] .ds-l-glow{opacity:0;animation:none;}@keyframes ds-sway{from{transform:rotate(-3deg);}to{transform:rotate(3deg);}}@keyframes ds-flicker{0%,100%{opacity:.55;}40%{opacity:.75;}60%{opacity:.45;}}@media(prefers-reduced-motion:reduce){.ds-lantern,.ds-l-glow{animation:none;}}"
-    },
-    {
-      "name": "Mobile navigation",
-      "kind": "nav",
-      "refersTo": "navigation-item-active",
-      "description": "The five phone destinations: Learn groups Lessons and Express; Practice groups Writing and Quiz. Desktop navigation remains unchanged. This preview shows Learn selected.",
-      "html": "<nav class=\"ds-mobile-nav\" aria-label=\"Mobile study navigation preview\"><a href=\"#home\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-house lucide-home\" aria-hidden=\"true\"><path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\"></path><path d=\"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"></path></svg><span>Home</span></a><a href=\"#learn\" aria-current=\"page\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-book-open\" aria-hidden=\"true\"><path d=\"M12 5v16\"></path><path d=\"M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z\"></path></svg><span>Learn</span></a><a href=\"#practice\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-pencil-line\" aria-hidden=\"true\"><path d=\"M13 21h8\"></path><path d=\"m15 5 4 4\"></path><path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\"></path></svg><span>Practice</span></a><a href=\"#review\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-rotate-ccw-clock lucide-history\" aria-hidden=\"true\"><path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"></path><path d=\"M3 3v5h5\"></path><path d=\"M12 7v5l4 2\"></path></svg><span>Review</span></a><a href=\"#search\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-search\" aria-hidden=\"true\"><path d=\"m21 21-4.34-4.34\"></path><circle cx=\"11\" cy=\"11\" r=\"8\"></circle></svg><span>Search</span></a></nav>",
-      "css": ".ds-mobile-nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-around;padding:8px 0 12px;background:var(--surface, #ffffff);border-top:1px solid var(--border, #cfcfc8);}.ds-mobile-nav a{flex:1 0 4em;min-width:min-content;min-height:48px;padding:3px 4px;display:flex;align-items:center;flex-direction:column;gap:3px;text-decoration:none;color:var(--muted-foreground, #5c5850);font-family:system-ui,sans-serif;font-size:.75rem;font-weight:600;line-height:1.3;text-align:center;}.ds-mobile-nav span{white-space:nowrap;}.ds-mobile-nav a[aria-current]{color:var(--primary, #1f2a44);}.ds-mobile-nav a[aria-current] svg{background:var(--accent, #cfe9da);border-radius:6px;box-sizing:content-box;padding:3px 12px;margin-top:-3px;margin-bottom:-3px;}.ds-mobile-nav a:focus-visible{outline:3px solid var(--focus, #326fe4);outline-offset:4px;}"
-    },
-    {
-      "name": "Switch field",
-      "kind": "toggle",
-      "refersTo": "switch",
-      "description": "On/off control for one display preference. The whole 44px row is the tap target; the thumb is a small rounded square, never a circle.",
-      "html": "<label class=\"ds-switch-row\"><span class=\"ds-switch\" role=\"switch\" aria-checked=\"true\"><span class=\"ds-switch-thumb\"></span></span><span>Pinyin</span></label>",
-      "css": ".ds-switch-row{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer;font-family:system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif;font-size:.875rem;font-weight:600;color:var(--foreground, #1f2a44);}.ds-switch{display:inline-flex;align-items:center;flex:none;width:42px;height:24px;padding:3px;box-sizing:border-box;border:1px solid var(--primary, #1f2a44);border-bottom:2px solid var(--primary-edge, #141c2e);border-radius:8px;background:var(--primary, #1f2a44);}.ds-switch-thumb{display:block;width:16px;height:16px;border-radius:4px;background:var(--primary-foreground, #ffffff);transform:translateX(18px);}"
     },
     {
       "name": "World back control",
@@ -1844,72 +597,44 @@
       "description": "Express living worlds boss fight (3D, components/express/world/stage/boss-fx3d.ts). One cream paper talisman card per question, each with a cinnabar seal stamp and brush marks (ink-violet in a shadow duel), in a slowly turning ring tilted so the front cards pass under the boss's face. They form card by card in the arena-first intro; leaving a question forward burns its card from the bottom up with an ember edge and rising sparks, identical for right and wrong answers. The boss health bar is square, #2a1416 with a #8f2a27 border, draining in cinnabar to empty exactly at the pass mark. This preview is a flat sketch of the 3D ring with three cards burned.",
       "html": "<div class=\"ds-w-stage\"><svg aria-hidden=\"true\" width=\"120\" height=\"120\" viewBox=\"0 0 120 120\"><circle cx=\"60\" cy=\"56\" r=\"24\" fill=\"#c8423b\" stroke=\"#8f2a27\" stroke-width=\"2\"/><g transform=\"translate(103.7 59.1)\"><rect x=\"-1.8\" y=\"-9\" width=\"3.5\" height=\"18\" fill=\"#f4e6c8\" stroke=\"#7a4a2a\" stroke-width=\".8\"/><circle cx=\"0\" cy=\"-4.5\" r=\"1.2\" fill=\"#c83b2e\"/></g><g transform=\"translate(87.0 51.1)\"><rect x=\"-4.0\" y=\"-9\" width=\"8.1\" height=\"18\" fill=\"#f4e6c8\" stroke=\"#7a4a2a\" stroke-width=\".8\"/><circle cx=\"0\" cy=\"-4.5\" r=\"2.2\" fill=\"#c83b2e\"/></g><g transform=\"translate(60.0 48.0)\"><rect x=\"-5.0\" y=\"-9\" width=\"10.0\" height=\"18\" fill=\"#f4e6c8\" stroke=\"#7a4a2a\" stroke-width=\".8\"/><circle cx=\"0\" cy=\"-4.5\" r=\"2.2\" fill=\"#c83b2e\"/></g><g transform=\"translate(33.0 51.1)\"><rect x=\"-4.0\" y=\"-9\" width=\"8.1\" height=\"18\" fill=\"#f4e6c8\" stroke=\"#7a4a2a\" stroke-width=\".8\"/><circle cx=\"0\" cy=\"-4.5\" r=\"2.2\" fill=\"#c83b2e\"/></g><g transform=\"translate(16.3 59.1)\"><rect x=\"-1.8\" y=\"-9\" width=\"3.5\" height=\"18\" fill=\"#f4e6c8\" stroke=\"#7a4a2a\" stroke-width=\".8\"/><circle cx=\"0\" cy=\"-4.5\" r=\"1.2\" fill=\"#c83b2e\"/></g><g transform=\"translate(16.3 68.9)\"><rect x=\"-1.8\" y=\"-9\" width=\"3.5\" height=\"18\" fill=\"#f4e6c8\" stroke=\"#7a4a2a\" stroke-width=\".8\"/><circle cx=\"0\" cy=\"-4.5\" r=\"1.2\" fill=\"#c83b2e\"/></g><g transform=\"translate(33.0 76.9)\"><rect x=\"-4.0\" y=\"-9\" width=\"8.1\" height=\"18\" fill=\"#f4e6c8\" stroke=\"#7a4a2a\" stroke-width=\".8\"/><circle cx=\"0\" cy=\"-4.5\" r=\"2.2\" fill=\"#c83b2e\"/></g></svg><div class=\"ds-w-health\" role=\"img\" aria-label=\"Boss health 60%\"><span></span></div></div>",
       "css": ".ds-w-stage{display:grid;justify-items:center;gap:12px;padding:16px;background:#141c2e;font-family:system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"Noto Sans CJK SC\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif;}.ds-w-health{width:160px;height:12px;background:#2a1416;border:2px solid #8f2a27;}.ds-w-health span{display:block;width:60%;height:100%;background:#c8423b;}"
-    },
-    {
-      "name": "Search result card",
-      "kind": "card",
-      "refersTo": "search-result",
-      "description": "Stage A10. A grammar or sentence search result is one press target: 1px control border, 3px control-edge bottom edge that collapses on press, 16px radius, a faint ruled lower-right corner with the Lessons tint, no drop shadow. The section map cells take the 3px edge only.",
-      "html": "<article class=\"ds-result\"><h3>S+V+O</h3><p>The word order of a sentence with a verbal predicate.</p></article>",
-      "css": ".ds-result{padding:16px 20px;border:1px solid #bdb8ac;border-bottom:3px solid #68635a;border-radius:16px;background:#fff linear-gradient(135deg,transparent 70%,rgba(63,143,107,.08));font-family:system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"Noto Sans CJK SC\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif;color:#1a2233;}.ds-result h3{margin:0 0 4px;font-size:1.0625rem;}.ds-result p{margin:0;font-size:.9375rem;color:#4a4a44;}@media (prefers-reduced-motion:no-preference){.ds-result:active{border-bottom-width:1px;padding-top:18px;}}"
     }
   ],
   "narrative": {
-    "northStar": "The copybook",
-    "overview": "The interface is a practice copybook the learner fills in. Hanzi are set in a regular-script (Kai) face, the model a learner copies, and titles sit one character per ruled practice cell with dashed centre guides. Static paper panels remain flat rounded sheets (`16px`) with no outline, while clickable cards adopt the tactile V2 language (`control-border`, 3px darker bottom edge, an area-coloured icon in a square practice cell, and a faint copybook grid faded into the lower-right corner), practice cells and seals stay square (`0px`), and pressable controls use `12px` corners with a 3px bottom edge. Finished work is stamped with a cinnabar seal. The world lends type, palette, density and that one signature move; layout, navigation and controls stay standard so the app remains a working tool.\n\nThe spirit of the platform (owner, 2026-11-15): mobile first for a thumb on a phone (desktop is the adaptation); not imposing (one small thing to do at a time, no walls of fields or pages of blanks); and fun like a game rather than a digital book on interactive surfaces. Tapping, choosing and instant feedback beat typing into boxes and scrolling long pages. The system gives the current study task one clear primary action and uses explicit text for availability and partial content.",
+    "northStar": "A copybook you ink",
+    "overview": "Characters are soft red while they are to trace and turn dark as they are remembered. Near-neutral rice paper, warm ink, rounded flat sheets, tinted bands. The World keeps its own painted night look.",
     "keyCharacteristics": [
-      "Kai-script Hanzi with aligned, source-supplied pinyin; titles in ruled practice cells.",
-      "Three-step radius scale by role: copybook artefacts at `0px`, surfaces at `16px`, pressable controls at `12px` (shapes nested inside a control at `8px`).",
-      "Indigo ink (`#1f2a44`) as cover cloth and ink, printed grid green rules (`rule`), light grid-green selection (`accent`), cinnabar for seals.",
-      "English controls with visible source and availability labels.",
-      "Flat static paper panels without outlines, alongside raised 3px-edge clickable cards (with subtle area accents and corner copybook grids), pressable controls with a 3px darker bottom edge, compact lesson rows, and touch-sized actions.",
-      "Brief state changes (press-down on tap, seal stamp, step slide) that respect reduced motion."
+      "One ink rule for every word, from its saved memory",
+      "Red only for characters to learn and lesson objects",
+      "Lesson objects and papers taken from the lesson's own text",
+      "Five tabs, the same on phone and desktop",
+      "Soft and flat: rounded sheets, thin warm lines, no black slabs"
     ],
     "rules": [
       {
-        "name": "The Selection Rule",
-        "body": "Use grid-green `accent` (with `selected-border`) for selection and indigo `primary` for the task's primary action; retain text labels and icons for status and availability. Navigation and quiz modes and chapters are the one sanctioned exception: they use a filled `primary` indicator (see Selection under Quiz), and segmented controls use a raised thumb with a `primary` label. In every theme the selected option is the highest-emphasis state in its group: its face is at least 1.5:1 against the idle face or track, and in the dark theme it is never darker than the idle option (a `surface`-coloured thumb or chip on a darker or equal track fails this). In the dark theme the selected thumb or chip lifts its face by mixing 30% `primary` into `surface` (`color-mix(in srgb, var(--surface) 70%, var(--primary))`); no new token is added. In the light theme the segmented thumb is `surface` on the `muted` track (about 1.2:1), so the 1.5:1 face rule is waived there and the selection is carried by the raised thumb, its 3px edge and the `primary` label instead.",
+        "name": "The Ink Rule",
+        "body": "Take a word's colour from lib/review/ink.ts: stability under 7 days, under 21 days, then full ink; a due word drops one step.",
+        "section": "colors"
+      },
+      {
+        "name": "The Red Rule",
+        "body": "Red never marks an action, a heading or an error.",
         "section": "colors"
       },
       {
         "name": "The Bilingual Label Rule",
-        "body": "Keep Chinese and its printed pinyin close and preserve their separate size and color roles; mark Chinese content with its language.",
+        "body": "Keep Chinese and its printed pinyin close, in separate sizes, and mark Chinese with its language.",
         "section": "typography"
-      },
-      {
-        "name": "The Flat Surface Rule",
-        "body": "Static paper panels and reading sections remain flat and unbordered, separated by tone, spacing, and printed rules with zero drop shadows. Clickable cards adopt the tactile V2 3px pressable edge, an area-coloured icon in a square practice cell, and a faint lower-right copybook grid.",
-        "section": "elevation"
       }
     ],
     "dos": [
-      "**Do** build Express world screens edge to edge on `night-deep` with our palette, one job per screen, status as shape or light plus one plain line, and only the main navigation, exactly as the approved comp shows.",
-      "**Do** keep generous Hanzi and original printed pinyin visually adjacent.",
-      "**Do** use indigo ink (`primary`) for the current task's primary action and grid-green (`accent`) for selection.",
-      "**Do** retain English controls, Chinese language attributes, and explicit availability labels.",
-      "**Do** preserve visible focus, 44px touch targets, and reduced motion behavior.",
-      "**Do** use flat paper surfaces with `16px` corners and no outline for static panels, raised 3px-edge pressable surfaces with `16px` corners for clickable cards, pressable controls with `12px` corners and a 3px darker bottom edge, and square (`0px`) copybook cells and seals.",
-      "**Do** set Hanzi titles in `HanziCells` and mark finished work with a `Seal` beside its words.",
-      "**Do** keep writing touch handling confined to the canvas and leave ordinary scrolling available.",
-      "**Do** use themed shadcn primitives and shared UI components (`ChoiceTile`, `ResultBand`, `Bubble`) for shared patterns and the owned icon set in `components/icons/` for interface icons.",
-      "**Do** keep interactive steps one small task at a time on mobile, with tap/choose controls and thumb-reach feedback (`ResultBand`).",
-      "**Do** style feature code with Tailwind utilities, named constants or shared components, following the Tailwind v4 implementation rules above."
+      "Give a screen one band at most.",
+      "Repeat colour with a bar, an underline or words.",
+      "Check phone, desktop, light, dark and 200% text."
     ],
     "donts": [
-      "**Don't** build an Express world screen from memory of the removed v1: build it from the approved comp and the \"Express world v2\" section. No blue or purple backgrounds or button fills, meaning the saturated blue-to-purple AI-gradient look (the planet illustrations are the exception; blue and purple text such as pinyin and tone colours is allowed), gradient washes on UI, outlined card grids, cards around content that is not one press target, tags or status pills, uppercase eyebrows, jargon (\"Command Deck\", \"Route nodes\", \"Region 1\", \"L1\"), a rounded panel framing the world, or the app header, tutor launcher or floating note on world screens.",
-      "**Don't** merge a world screen on green CI alone; compare its 390px and 1280px renders with the comp first.",
-      "**Don't** make a modal, sheet or dialog scroll. Its content must fit the viewport in every state: compact the layout, size media to the height left over (for example `max-width: calc(85dvh - …)`), and hide secondary content while a task is in progress. Scrolling inside a dialog is a layout defect, not a fallback.",
-      "**Don't** fabricate pinyin, meanings, textbook illustrations, or completed progress to fill a layout.",
-      "**Don't** present extraction status as learner progress or independent transcription verification.",
-      "**Don't** replace the source-backed study task with a gamified metric grid or leave interactive exercises as multi-field paper worksheets.",
-      "**Don't** add decorative drop shadows or saturated full-card fills to cards, or use pill shapes on pressable buttons or tiles.",
-      "**Don't** exceed the radius scale (`0px` cells/seals, `16px` surfaces, `12px` controls, `8px` nested inside controls), outline a container in `rule` green, write a literal pixel radius, use cinnabar for errors (cinnabar is reserved for seals, `area-review` and the Express world's boss), or add gold outside scoring, saved-area accent, hub marks and the Express world's linework.",
-      "**Don't** put running text or pinyin in practice cells, and don't let a seal stand in for a status that is not also written in words.",
-      "**Don't** treat writing geometry as a reproduction of the textbook's printed diagrams.",
-      "**Don't** recreate standard controls per feature or draw interface icons outside `components/icons/`; the quiz's lantern, seal, fuse, flame, and scene drawings are illustrations, not icons.",
-      "**Don't** use the quiz's paper, correct/wrong tokens or spring motion outside `/quiz`, `/writing`'s reward moments, and the pip/confetti celebrations documented above. The shared night and gold tokens are not restricted.",
-      "**Don't** mark a component migration complete while its layout and interaction findings remain unresolved.",
-      "**Don't** write `text-(--var)` for sizes, arbitrary `text-[..]` sizes, `m--N` negative margins, `[&_x]:` child selectors in feature code, literal pixel radii, or long repeated class strings; and don't trust a utility that unlayered CSS also styles without checking the computed result."
+      "Do not put text on a patterned ground.",
+      "No neo-brutalism: no black slabs, thick outlines, hard square blocks or corner brackets. No shadows or gradients.",
+      "Do not change textbook content to fit a layout."
     ]
   }
 }

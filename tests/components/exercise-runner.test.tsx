@@ -287,7 +287,7 @@ describe("scored exercise runner", () => {
     fireEvent.click(screen.getByRole("button", { name: "Finish" }));
     await screen.findByText("Score 100 / 100");
 
-    fireEvent.click(screen.getByRole("button", { name: "Practice again" }));
+    fireEvent.click(screen.getByRole("button", { name: "Practise again" }));
     await waitFor(() => expect(screen.queryByText("Score 100 / 100")).toBeNull());
     expect(await screen.findByText("Question 1 of 2")).toBeTruthy();
     expect(screen.getByRole("radio", { name: "呢" }).getAttribute("aria-checked")).toBe("false");
@@ -314,7 +314,7 @@ describe("scored exercise runner", () => {
     expect(field.value).toBe("八点");
     fireEvent.change(field, { target: { value: "八点钟" } });
     fireEvent.click(screen.getByRole("button", { name: "Save response" }));
-    await screen.findByText("Response saved. This exercise is ungraded.");
+    await screen.findByText("Response saved. This exercise is not graded.");
     const attempts = await db.exerciseAttempts.where("exerciseId").equals(ungraded.id as string).toArray();
     expect(attempts.find((attempt) => attempt.id === "old-response")?.answer).toBe("八点");
     expect(attempts.find((attempt) => attempt.id !== "old-response")).toMatchObject({ answer: "八点钟", completed: true, grading: "ungraded" });
@@ -332,7 +332,7 @@ describe("self-rated and speaking exercises", () => {
     );
 
     expect(
-      await screen.findByText(/Saved as self-rated practice/),
+      await screen.findByText(/Saved with your self-rating/),
     ).toBeTruthy();
     // Leaving the field after saving must not turn the saved attempt back
     // into an ungraded draft.
@@ -362,7 +362,7 @@ describe("self-rated and speaking exercises", () => {
       screen.getByRole("button", { name: "Save self-rated practice" }),
     );
 
-    expect(await screen.findByText(/Saved as self-rated practice/)).toBeTruthy();
+    expect(await screen.findByText(/Saved with your self-rating/)).toBeTruthy();
     const attempts = await db.exerciseAttempts.toArray();
     expect(attempts[0]).toMatchObject({
       grading: "self_rated",

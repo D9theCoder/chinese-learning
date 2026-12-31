@@ -12,5 +12,5 @@ export type FlaggedEntry = {
 export const flagGroups: { kind: FlaggedEntry["kind"]; label: string }[] = [
   { kind: "words", label: "Words" }, { kind: "grammar", label: "Grammar" },
   { kind: "sentences", label: "Sentences" }, { kind: "sections", label: "Sections" },
-  { kind: "characters", label: "Characters" }, { kind: "unavailable", label: "Unavailable source items" },
+  { kind: "characters", label: "Characters" }, { kind: "unavailable", label: "Items that did not load" },
 ];

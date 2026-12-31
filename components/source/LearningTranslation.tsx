@@ -8,7 +8,7 @@ export function LearningTranslation({ as: Tag = "span", className, ...props }: L
     <Tag
       data-learning-translation=""
       className={cn(
-        "block mt-1 text-(length:--type-label) leading-[1.5] text-muted-foreground max-w-[72ch] [overflow-wrap:anywhere]",
+        "block mt-1 text-(length:--type-label) leading-[1.5] text-muted-foreground max-w-[62ch] [overflow-wrap:anywhere]",
         "meaning",
         className,
       )}

@@ -1,30 +1,52 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useMemo, useState } from "react";
 import { useLiveQuery } from "dexie-react-hooks";
 import { db } from "@/lib/storage/db.client";
 import type { LessonSummary } from "@/lib/corpus/repository";
-import { LessonCatalog } from "@/components/lessons/LessonCatalog";
-import { HubTile, InkLayers, useInkParts } from "@/components/ui/hub-tile";
-import { useInkCarve } from "@/components/ui/ink-carve";
-import { reviewMark, quizMark, savedMark, studyMark } from "@/components/ui/hub-glyphs.generated";
-import { NightPanel } from "@/components/ui/night-panel";
-import { HanziCells } from "@/components/ui/hanzi-cells";
-import { Button } from "@/components/ui/button";
-import { StudyAlert } from "@/components/ui/study-alert";
-import { Icon } from "@/components/layout/Icon";
-import { PinyinText } from "@/components/ui/pinyin-text";
-import { exploreWindow } from "@/lib/learning/explore";
-import { summarizeReviewCards } from "@/lib/review/summary";
-import { isRemovedStudyPath, isStudyPath, resumeStudyHref } from "@/lib/navigation/study-destination";
-import { useT } from "@/lib/i18n/LanguageProvider";
-import { StudyEmpty } from "@/components/ui/StudyEmpty";
-import { FloatingFunFact } from "@/components/express/FloatingFunFact";
-import { PageHeading } from "@/components/navigation/PageHeading";
+import type { CopybookLevel, OpeningWord } from "@/lib/corpus/copybook";
 import { lessonPath } from "@/lib/corpus/ids";
-import { lessonLabel } from "@/lib/lessons/books";
+import { hskLevelOf, lessonLabel } from "@/lib/lessons/books";
+import { studiedSectionCount } from "@/lib/lessons/hidden-sections";
+import { isRemovedStudyPath, isStudyPath, resumeStudyHref } from "@/lib/navigation/study-destination";
+import { inkByWord, inkOf } from "@/lib/review/ink";
+import { summarizeReviewCards, type ReviewSummary } from "@/lib/review/summary";
+import { useNow, useReviewCards } from "@/lib/review/use-ink";
+import { FloatingFunFact } from "@/components/express/FloatingFunFact";
+import { LessonCover } from "@/components/lessons/LessonCover";
+import { StudyAlert } from "@/components/ui/study-alert";
+import { StudyEmpty } from "@/components/ui/StudyEmpty";
+import { useT } from "@/lib/i18n/LanguageProvider";
+import { Copybook } from "./Copybook";
+import { WordToInk, type HomeWord } from "./WordToInk";
 
-export function StudyHome({ lessons }: { lessons: LessonSummary[] }) {
+/** Words longer than this do not fit the sheet at a size worth tracing. */
+const LONGEST_WORD = 4;
+
+/** The due vocabulary words, the one that has waited longest first. */
+function dueWords(review: ReviewSummary | null, now: number): HomeWord[] {
+  return (review?.due ?? [])
+    .filter(({ id, kind, front }) => kind === "recognition" && id.startsWith("vocab:") && Array.from(front).length <= LONGEST_WORD)
+    .map((card) => {
+      const [pinyin, ...meaning] = card.back.split("\n");
+      return {
+        hanzi: card.front,
+        pinyin: meaning.length ? pinyin : null,
+        meaning: meaning.length ? meaning.join("\n") : card.back,
+        fadingSince: inkOf(card, now).fading ? card.due : null,
+      };
+    });
+}
+
+/** What Home offers to ink, each word once: the due words, then the first words of the open lesson. */
+function wordsToInk(due: readonly HomeWord[], openings: readonly OpeningWord[]): HomeWord[] {
+  const words = new Map<string, HomeWord>();
+  for (const word of [...due, ...openings.map((opening) => ({ ...opening, fadingSince: null }))])
+    if (!words.has(word.hanzi)) words.set(word.hanzi, word);
+  return [...words.values()];
+}
+
+export function StudyHome({ lessons, copybook }: { lessons: LessonSummary[]; copybook: CopybookLevel[] }) {
   const t = useT();
   const recent = useLiveQuery(async () => {
     try {
@@ -37,29 +59,33 @@ export function StudyHome({ lessons }: { lessons: LessonSummary[] }) {
       return "unavailable" as const;
     }
   }, []);
-  const otherActivity = recent && recent !== "unavailable" && recent.id !== "lesson" ? recent : null;
-  const { parts: heroInk, setSurface: setHeroSurface, bind: heroBind } = useInkParts();
-  const heroHandlers = useInkCarve(heroInk);
-  const progress = useLiveQuery(() => db.lessonProgress.orderBy("updatedAt").last());
-  const [now, setNow] = useState(() => Date.now());
-  useEffect(() => {
-    const timer = setInterval(() => setNow(Date.now()), 60000);
-    return () => clearInterval(timer);
-  }, []);
-  const reviewCards = useLiveQuery(async () => {
+  const flagged = useLiveQuery(async () => {
     try {
-      return await db.reviewCards.toArray();
+      return await db.studyMarks.filter((mark) => mark.flagged).count();
     } catch {
       return null;
     }
   }, []);
-  const review = reviewCards ? summarizeReviewCards(reviewCards, now) : null;
+  const lessonProgress = useLiveQuery(() => db.lessonProgress.orderBy("updatedAt").toArray(), []);
+  const progress = lessonProgress?.at(-1);
+  const now = useNow();
+  const cards = useReviewCards();
+  const review = useMemo(() => (cards ? summarizeReviewCards(cards, now) : null), [cards, now]);
+  const [chosenWord, setChosenWord] = useState<string>();
+  const words = useMemo(() => inkByWord(cards ?? [], now), [cards, now]);
+
+  const recentEntry = recent && recent !== "unavailable" ? recent : null;
+  const recentLesson = recentEntry?.id === "lesson" ? recentEntry : null;
+  const otherActivity = recentEntry && !recentLesson ? recentEntry : null;
   const current =
-    (recent && recent !== "unavailable" && recent.id === "lesson"
-      ? lessons.find((lesson) => recent.href.split("?")[0] === lessonPath(lesson.id))
-      : undefined) ??
+    (recentLesson ? lessons.find((lesson) => recentLesson.href.split("?")[0] === lessonPath(lesson.id)) : undefined) ??
     lessons.find((lesson) => lesson.id === progress?.lessonId) ??
     lessons[0];
+  const startedLessonIds = useMemo(
+    () => new Set([...(lessonProgress ?? []).map(({ lessonId }) => lessonId), ...(current ? [current.id] : [])]),
+    [lessonProgress, current],
+  );
+  const titles = useMemo(() => new Map(lessons.map((lesson) => [lesson.id, lesson.title.zh])), [lessons]);
   if (!current)
     return (
       <StudyEmpty>
@@ -67,118 +93,77 @@ export function StudyHome({ lessons }: { lessons: LessonSummary[] }) {
         <p>{t("Your lessons could not be loaded right now. Check your connection and try reloading.")}</p>
       </StudyEmpty>
     );
+
+  const openings = copybook.flatMap((level) => level.lessons).find(({ id }) => id === current.id)?.openings ?? [];
+  // Undefined while the records load, so the sheet does not show one word and then swap it.
+  const offered = cards === undefined ? [] : wordsToInk(dueWords(review, now), openings);
+  const place = Math.max(0, offered.findIndex(({ hanzi }) => hanzi === chosenWord));
+  const word = offered[place];
+  const studied = studiedSectionCount(current.id, lessonProgress?.find(({ lessonId }) => lessonId === current.id)?.completedSectionIds);
+  const due = review?.due.length ?? 0;
   return (
-    <>
-      <PageHeading title={t("Your study space")} />
-      <div className="mb-7 lg:grid lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:gap-9 lg:items-stretch">
-        <NightPanel
-          ref={setHeroSurface}
-          className="study-hero relative isolate flex flex-col justify-end gap-6 overflow-hidden p-7 pt-40 md:pt-44 mb-7 lg:mb-0 lg:p-9 lg:pt-24"
-          {...heroHandlers}
-        >
-          <InkLayers glyph={studyMark} bind={heroBind} />
-          <span
-            className="study-hero-reading text-(length:--type-label) tracking-[0.08em] text-(color:--on-night-muted) pointer-events-none"
-            aria-hidden="true"
-          >
-            xuéxí
-          </span>
+    <div className="home-page">
+      <h1 className="sr-only">{t("Your study space")}</h1>
+      <div className="home-top">
+        {word ? (
+          <WordToInk
+            word={word}
+            now={now}
+            onNext={offered.length > 1 ? () => setChosenWord(offered[(place + 1) % offered.length].hanzi) : undefined}
+          />
+        ) : <div className="word-to-ink" aria-hidden="true" />}
+        <div className="home-rows">
+          {due ? (
+            <Link href="/review" className="home-row">
+              <strong>{t(due === 1 ? "Review the {count} that is due" : "Review the {count} that are due", { count: due })}</strong>
+              <strong>{t("Start")}</strong>
+            </Link>
+          ) : (
+            <Link href="/review" className="home-row">
+              <span>{t("Nothing is due for review.")}</span>
+              <strong>{t("Review")}</strong>
+            </Link>
+          )}
           {otherActivity ? (
-            <div className="recent-study pb-6 mb-6 border-b border-(color:--border) [.night-panel_&]:border-b-[rgb(255_255_255/0.18)]">
-              <h2>{t(otherActivity.label)}</h2>
-              <p className="text-(length:--type-label) text-on-night-muted">
-                {t("Your latest study activity. Return to your saved place.")}
-              </p>
-              <Button asChild data-tone="gold" className="mt-5 w-full justify-between!">
-                <Link href={resumeStudyHref(otherActivity.href)}>
-                  {t("Continue learning")}
-                  <Icon name="arrow" />
-                </Link>
-              </Button>
-            </div>
+            <Link href={resumeStudyHref(otherActivity.href)} className="home-row recent-study">
+              <span>{t(otherActivity.label)}</span>
+              <strong>{t("Continue learning")}</strong>
+            </Link>
           ) : null}
-          <div className="grid gap-1.5">
-            <h2
-              className="m-0 mb-2 text-[clamp(2.5rem,9vw,4.25rem)] font-medium text-on-night"
-            >
-              <HanziCells text={current.title.zh} />
-            </h2>
-            {current.title.pinyin ? (
-              <p className="pinyin m-0 text-(length:--type-title-compact)!">
-                <PinyinText>{current.title.pinyin}</PinyinText>
-              </p>
-            ) : null}
-            <p className="m-0 text-(length:--type-title) text-on-night">{current.title.en}</p>
-            <p className="mt-1 mb-0 text-(length:--type-label) text-on-night-muted">
-              {lessonLabel(t, current.id)}
-            </p>
-            <Button
-              asChild
-              variant={otherActivity ? "secondary" : "default"}
-              data-tone={otherActivity ? undefined : "gold"}
-              className="mt-5 w-full justify-between!"
-            >
-              <Link
-                prefetch
-                href={
-                  recent && recent !== "unavailable" && recent.id === "lesson"
-                    ? resumeStudyHref(recent.href)
-                    : `${lessonPath(current.id)}${progress ? "?resume=1" : ""}`
-                }
-              >
+          <Link
+            prefetch
+            href={recentLesson ? resumeStudyHref(recentLesson.href) : `${lessonPath(current.id)}${progress ? "?resume=1" : ""}`}
+            className="home-row home-continue"
+          >
+            <LessonCover lessonId={current.id} className="home-continue-cover" />
+            <span className="home-continue-text">
+              <strong>
                 {progress
                   ? otherActivity
                     ? t("Continue textbook lesson")
                     : t("Continue learning")
                   : t("Start Lesson {number}", { number: current.lesson_number })}
-                <Icon name="arrow" />
-              </Link>
-            </Button>
-          </div>
-        </NightPanel>
-        <section>
-          <div className="flex flex-wrap items-center justify-between gap-3 mt-0 mb-1.5">
-            <h2 className="m-0">{t("Explore lessons")}</h2>
-            <Button asChild variant="ghost">
-              <Link href="/lessons">{t("View all")}</Link>
-            </Button>
-          </div>
-          <LessonCatalog lessons={exploreWindow(lessons, lessons.indexOf(current))} />
-          <Button asChild variant="ghost">
-            <Link href="/vocabulary">
-              <Icon name="search" />
-              {t("Explore vocabulary")}
-            </Link>
-          </Button>
-        </section>
+              </strong>
+              <span lang="zh-Hans">{current.title.zh}</span>
+              <span className="home-continue-place">
+                {lessonLabel(t, current.id)}
+                {studied ? ` · ${t("{count} of {total} sections studied", { count: studied, total: current.sectionCount })}` : null}
+              </span>
+            </span>
+          </Link>
+          <Link href="/express/flagged" className="home-row">
+            <span>{t("Flagged material")}</span>
+            <span className="tabular-nums">{flagged ?? null}</span>
+          </Link>
+        </div>
       </div>
       {recent === "unavailable" ? (
         <StudyAlert variant="error">
-          {t("Your latest study activity could not be read. Check browser storage.")}
+          {t("Your latest study activity could not be read. Check that this browser allows site data.")}
         </StudyAlert>
       ) : null}
-      <div className="grid gap-3.5 mt-2 mb-7 md:grid-cols-3">
-        <HubTile
-          area="review"
-          href="/review"
-          title={t("Review")}
-          glyph={reviewMark}
-          attention={Boolean(review?.due.length)}
-        />
-        <HubTile
-          area="quiz"
-          href="/quiz"
-          title={t("Quiz")}
-          glyph={quizMark}
-        />
-        <HubTile
-          area="saved"
-          href="/express/flagged"
-          title={t("Flagged material")}
-          glyph={savedMark}
-        />
-      </div>
+      <Copybook levels={copybook} openLevel={hskLevelOf(current.id) ?? 0} startedLessonIds={startedLessonIds} words={words} titles={titles} />
       <FloatingFunFact />
-    </>
+    </div>
   );
 }

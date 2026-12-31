@@ -50,7 +50,7 @@ export function useResumeStudyPlace({
           }
         }
       } catch {
-        if (active) setMessage(tStable("Your saved place could not be read. Check browser storage."));
+        if (active) setMessage(tStable("Your saved place could not be read. Check that this browser allows site data."));
       } finally {
         if (active) setNavigationReady(true);
       }
@@ -101,7 +101,7 @@ export function useResumeProgress({
         setResumeTarget(id);
       })
       .catch(() => {
-        if (!cancelled) setMessage(tStable("Progress could not be read. Check browser storage."));
+        if (!cancelled) setMessage(tStable("Progress could not be read. Check that this browser allows site data."));
       });
     return () => {
       cancelled = true;

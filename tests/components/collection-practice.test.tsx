@@ -16,13 +16,13 @@ afterEach(() => { cleanup(); vi.restoreAllMocks(); });
 describe("explicit collection practice", () => {
   it("starts only explicitly, hides answers, persists reveal and ratings, and leaves other progress alone", async () => {
     const view = render(<CollectionPractice {...props} />);
-    fireEvent.click(await screen.findByRole("button", { name: "Practice this collection" }));
+    fireEvent.click(await screen.findByRole("button", { name: "Practise this collection" }));
     fireEvent.click(screen.getByRole("button", { name: "Start practice" }));
     await waitFor(async () => expect(await db.collectionPractice.count()).toBe(1));
     view.rerender(<CollectionPractice {...props} active />);
     expect(await screen.findByText("学习")).toBeTruthy();
     expect(screen.queryByText("study")).toBeNull();
-    fireEvent.click(screen.getByRole("button", { name: "Reveal supporting text" }));
+    fireEvent.click(screen.getByRole("button", { name: "Show answer" }));
     expect(await screen.findByText("study")).toBeTruthy();
     expect((await db.collectionPractice.get(route))?.revealed).toBe(true);
     view.unmount();
@@ -48,7 +48,7 @@ describe("explicit collection practice", () => {
     expect(await screen.findByText("Added to vocabulary review.")).toBeTruthy();
     enrollVocabulary.mockRejectedValueOnce(new Error("storage"));
     fireEvent.click(screen.getByRole("button", { name: "Add to vocabulary review" }));
-    expect(await screen.findByText(/Review enrollment could not be saved/)).toBeTruthy();
+    expect(await screen.findByText(/This could not be added to review/)).toBeTruthy();
     expect(screen.queryByText("Added to vocabulary review.")).toBeNull();
   });
 });

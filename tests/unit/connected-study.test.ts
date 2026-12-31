@@ -21,7 +21,7 @@ describe("review management and atomic history", () => {
     await enrollVocabulary(source, revision);
     const saved: ReviewSession = { id: "current", cardIds: ["another-card"], completedIds: [], kind: "all", updatedAt: new Date().toISOString() };
     await db.reviewSessions.put(saved);
-    await expect(rateCard(cardId, Rating.Good, { ...saved, cardIds: [cardId], updatedAt: "" })).rejects.toThrow(/session changed/);
+    await expect(rateCard(cardId, Rating.Good, { ...saved, cardIds: [cardId], updatedAt: "" })).rejects.toThrow(/round changed/);
     expect(await db.reviewSessions.get("current")).toEqual(saved);
     expect(await db.reviewLogs.count()).toBe(0);
     expect((await db.reviewCards.get(cardId))?.card.reps).toBe(0);
@@ -63,7 +63,7 @@ describe("review management and atomic history", () => {
     await expect(rateCard(cardId, Rating.Easy, undefined, oldCard)).rejects.toThrow(/changed/);
     expect(await db.reviewLogs.count()).toBe(1);
     const stale: ReviewSession = { id: "current", cardIds: [cardId], completedIds: [], kind: "all", updatedAt: new Date(0).toISOString() };
-    await expect(rateCard(cardId, Rating.Easy, stale)).rejects.toThrow(/session changed/);
+    await expect(rateCard(cardId, Rating.Easy, stale)).rejects.toThrow(/round changed/);
     expect(await db.reviewLogs.count()).toBe(1);
   });
   it("refuses undo after pause or removal and retains history", async () => {

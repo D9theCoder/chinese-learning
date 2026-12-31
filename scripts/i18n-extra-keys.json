@@ -3,9 +3,12 @@
  "+1 Shield",
  "+1 Skip",
  "Home",
+ "Items that did not load",
  "Lessons",
  "Listen",
  "Pinyin match",
+ "Practice",
+ "Review",
  "Tone",
  "What does this word mean?",
  "Which tone do you hear?",
@@ -14,5 +17,6 @@
  "Which word has this printed pinyin?",
  "Word match",
  "Word meaning",
+ "World",
  "a lantern relit"
 ]

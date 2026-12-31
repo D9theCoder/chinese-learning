@@ -84,7 +84,10 @@
   gap: 4px;
   animation: fun-fact-bob 3.6s ease-in-out infinite alternate;
 }
-.fun-fact-float:is(:hover, :focus-within, [data-open]) .fun-fact-bob { animation-play-state: paused; }
+.fun-fact-float:is(:focus-within, [data-open]) .fun-fact-bob { animation-play-state: paused; }
+@media (hover: hover) {
+  .fun-fact-float:hover .fun-fact-bob { animation-play-state: paused; }
+}
 @keyframes fun-fact-bob {
   from { transform: translateY(-2px); }
   to { transform: translateY(2px); }

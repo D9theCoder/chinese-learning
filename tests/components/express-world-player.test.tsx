@@ -472,7 +472,7 @@ describe("WorldPlayerRoute offline fallback", () => {
     );
 
     await waitFor(() => {
-      expect(screen.getByText(/This region has not been cached on this device yet/)).toBeTruthy();
+      expect(screen.getByText(/This region is not saved on this device yet/)).toBeTruthy();
     });
     unmount();
 

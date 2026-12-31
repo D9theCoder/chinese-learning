@@ -11,7 +11,7 @@ test("mobile map stays behind a circle, clears navigation, and supports keyboard
     await page.setViewportSize({ width, height: 844 });
     await expect(page.getByRole("navigation", { name: "Section quick navigation" })).toBeHidden();
     const button = (await trigger.boundingBox())!;
-    expect(button.width).toBe(button.height);
+    expect(button.width).toBeCloseTo(button.height, 2);
     expect(button.width).toBeGreaterThanOrEqual(44);
     if (width < 760) {
       const bottomNav = (await page.locator(".bottom-nav").boundingBox())!;

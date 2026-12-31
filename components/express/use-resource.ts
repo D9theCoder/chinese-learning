@@ -33,7 +33,7 @@ export function useResource<T>(url: string | null) {
               url,
               error:
                 response.status === 503
-                  ? "The private source is unavailable. Check your connection and source mount, then retry."
+                  ? "The textbook material could not be loaded. Check your connection, then retry."
                   : (value.error ?? "This material is unavailable."),
               status: response.status,
             });
@@ -46,7 +46,7 @@ export function useResource<T>(url: string | null) {
         if (!controller.signal.aborted)
           setResource({
             url,
-            error: "Express Learn needs a connection to your private source. Reconnect and retry.",
+            error: "Express Learn needs a connection. Reconnect and retry.",
           });
       });
     return () => controller.abort();

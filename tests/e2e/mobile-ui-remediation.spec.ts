@@ -23,7 +23,7 @@ for (const phone of [false, true]) {
       await expect(detail).toBeVisible();
       await expect(page).toHaveURL(/item=/);
       const searchURL = page.url();
-      await detail.getByRole("button", { name: /^Practice writing/ }).first().click();
+      await detail.getByRole("button", { name: /^Practise writing/ }).first().click();
       // Practice opens inside the detail: no navigation, and the writer mounts without hydration errors.
       await expect(page.getByRole("button", { name: "Back to word" })).toBeVisible();
       await expect(page.locator(".writer-target svg")).toBeVisible();
@@ -133,7 +133,7 @@ test("long search restores scroll and lesson/Express practice retains context", 
   const searchURL = page.url();
   const position = await page.evaluate(() => scrollY);
   expect(position).toBeGreaterThan(500);
-  await page.getByRole("dialog").getByRole("button", { name: /^Practice writing/ }).first().click();
+  await page.getByRole("dialog").getByRole("button", { name: /^Practise writing/ }).first().click();
   await expect(page.getByRole("button", { name: "Back to word" })).toBeVisible();
   await expect(page).toHaveURL(searchURL);
   await page.getByRole("button", { name: "Back to word" }).click();
@@ -144,7 +144,7 @@ test("long search restores scroll and lesson/Express practice retains context", 
 
   await page.goto("/express/words/dc2-ec1/4?q=xuexi");
   await page.getByRole("button", { name: /^学习, .*open details$/ }).click();
-  await page.getByRole("dialog").getByRole("button", { name: "Practice writing 学" }).click();
+  await page.getByRole("dialog").getByRole("button", { name: "Practise writing 学" }).click();
   await expect(page.getByRole("button", { name: "Back to word" })).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
@@ -160,9 +160,9 @@ test("long search restores scroll and lesson/Express practice retains context", 
   await setReaderLayout(page, "Full page");
   const row = page.locator(".vocab-row").first();
   await row.click();
-  await page.getByRole("dialog").getByRole("button", { name: /^Practice writing/ }).first().click();
+  await page.getByRole("dialog").getByRole("button", { name: /^Practise writing/ }).first().click();
   await expect(page.getByRole("button", { name: "Back to word" })).toBeVisible();
   await expect(page).toHaveURL(/\/lessons\/4\?view=source/);
   await page.getByRole("button", { name: "Back to word" }).click();
-  await expect(page.getByRole("dialog").getByRole("button", { name: /^Practice writing/ }).first()).toBeVisible();
+  await expect(page.getByRole("dialog").getByRole("button", { name: /^Practise writing/ }).first()).toBeVisible();
 });

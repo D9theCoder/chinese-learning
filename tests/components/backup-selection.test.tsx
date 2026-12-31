@@ -29,10 +29,10 @@ describe("backup selection safety", () => {
     render(<SettingsPage />);
     choose("slow.json", () => new Promise((resolve) => { finish = resolve; }));
     choose("invalid.json", async () => "invalid");
-    expect(await screen.findByText(/Its format or records failed validation/)).toBeTruthy();
+    expect(await screen.findByText(/This file is not a valid backup/)).toBeTruthy();
     await act(async () => finish("{}"));
     expect(screen.queryByText("slow.json")).toBeNull();
-    expect(screen.queryByRole("button", { name: "Restore selected backup" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "Restore this backup" })).toBeNull();
   });
 
   it("does not resurrect a cancelled pending preview", async () => {
@@ -40,10 +40,10 @@ describe("backup selection safety", () => {
     vi.mocked(previewBackup).mockReturnValue(new Promise((resolve) => { finish = resolve; }));
     render(<SettingsPage />);
     choose("pending.json", async () => "{}");
-    expect(await screen.findByText("Reading the backup preview...")).toBeTruthy();
+    expect(await screen.findByText("Reading the backup…")).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: "Cancel restore" }));
     await act(async () => finish(preview));
-    expect(screen.queryByRole("button", { name: "Restore selected backup" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "Restore this backup" })).toBeNull();
     expect(screen.queryByText("pending.json")).toBeNull();
   });
 });

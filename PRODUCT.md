@@ -282,7 +282,7 @@ for older exports.
 
 ## Mobile navigation
 
-On desktop (from 760px) the header is a study bar: global search, a Today strip (reviews due, today's writing goal, continue the lesson being read) and Settings, beside the brand. Navigation stays in the rail. Each Today counter reads existing records and stays hidden until it has something to say.
+Since 2026-12-30 (red-to-ink redesign) phone and desktop share the same five tabs: Home, Lessons, World, Practice and Review. On desktop (from 760px) there is no header: a full-height rail holds the tabs with the count of due reviews, Vocabulary, Settings and the search field. On phones the header holds Search and Settings. The theme is changed in Settings.
 
 Owner-authorized on 2026-11-03. The five phone tabs are Home, Lessons, Express,
 Practice and Review (owner change 2026-11-19: Search left the bar because the
@@ -290,10 +290,9 @@ header carries it; Learn is no longer a tab). Practice groups Handwriting and
 Quiz. Search opens the existing source vocabulary lookup from the header.
 The hubs preserve direct activity entry and offer continuation from the existing
 saved study-position records. The Quiz setup retains its unfinished-run resume.
-Home keeps its current continuation and Quiz shortcut. Grouping entry points
+Home keeps its current continuation and opens on the word that has waited longest. Grouping entry points
 never combines completion, review enrollment, handwriting status, or quiz results.
-Existing URLs and records remain valid. Desktop navigation retains its original
-links, labels, icons, order, and placement; only phone navigation is regrouped.
+Existing URLs and records remain valid.
 
 ## Quiz
 
@@ -468,6 +467,15 @@ unavailable or failed. Recording notices render only for playback errors.
   `#f4f4f0`, grid green, cinnabar seal) and role-based corners (`0px` cells and
   seals, `8px` surfaces, `12px` pressable controls with a collapsing 3px bottom
   edge); see DESIGN.md.
+
+## Owner-directed redesign, 2026-12-30: red to ink
+
+Supersedes the visual direction above for the study app. A character is red while
+it is to trace and turns black as it is remembered, by the stability of its saved
+review card. Home shows the whole open book as one page of characters. Lessons are
+objects from their own texts, and texts are printed on matching papers. Opening a
+lesson, inking on Home or winning in the World never counts as remembering a word.
+The Express World keeps its painted look. See DESIGN.md.
 
 ## Owner-directed removals, 2026-11-17
 

@@ -96,6 +96,13 @@ describe.each(Object.entries(forms))("saving a %s exercise", (name, { ui, save }
         vi.restoreAllMocks();
         vi.useRealTimers();
       }
-    }), { numRuns: 150 });
+    }), {
+      numRuns: 150,
+      // Saved again while the first save was still failing: the late failure reopened the finished attempt.
+      examples: [[[
+        { kind: "type", text: "a" }, { kind: "storage", delay: 50, full: true }, { kind: "save" },
+        { kind: "storage", delay: 700, full: false }, { kind: "save" }, { kind: "wait", ms: 100 }, { kind: "type", text: "ab" },
+      ]]],
+    });
   }, 60_000);
 });

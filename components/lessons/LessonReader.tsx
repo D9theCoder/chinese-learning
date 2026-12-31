@@ -29,6 +29,8 @@ import { T } from "@/components/ui/T";
 import { LessonSection } from "./LessonSection";
 import { LessonReaderHeader } from "./LessonReaderHeader";
 import { LessonBody } from "./LessonBody";
+import { LessonInkProvider } from "./InkText";
+import { lessonWords } from "@/lib/corpus/copybook";
 import {
   buildLessonSlides,
   findSlideForSection,
@@ -50,8 +52,34 @@ import { lessonIdFor, lessonPath } from "@/lib/corpus/ids";
 const readerLayoutClass =
   "min-w-0 min-[1100px]:grid min-[1100px]:[grid-template-columns:minmax(0,_1fr)_248px] min-[1100px]:gap-7 min-[1100px]:items-start";
 
-const readerPagerClass =
-  "mt-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-2 bg-background pb-3 max-[1099px]:pr-18 sticky z-10 bottom-(--chrome-nav,0px) md:bottom-0";
+/** Its container is measured in rem, so at a large text size the count takes its own line
+ * above the buttons and is never squeezed into a column of letters. */
+const readerPagerRowClass =
+  "flex max-w-225 items-center @max-[20rem]:flex-wrap justify-between gap-x-3 gap-y-2 max-[1099px]:pr-[72px]";
+
+/** The last slide's longer label takes two lines on a phone rather than a taller dock. */
+const readerPagerEndClass =
+  "flex-none max-md:max-w-28 max-md:whitespace-normal max-md:text-center max-md:text-(length:--type-label) max-md:leading-tight";
+
+/** Publishes the fixed pager's height as --reader-dock, so the page's end, keyboard
+ * focus and the checked-answer band stay clear of it at any text size. */
+function useDockHeight(shown: boolean) {
+  const pager = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const node = pager.current;
+    if (!shown || !node) return;
+    const root = document.documentElement;
+    const measure = () => root.style.setProperty("--reader-dock", `${node.offsetHeight}px`);
+    measure();
+    const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(measure);
+    observer?.observe(node);
+    return () => {
+      observer?.disconnect();
+      root.style.removeProperty("--reader-dock");
+    };
+  }, [shown]);
+  return pager;
+}
 
 function containsTranslation(
   value: unknown,
@@ -139,6 +167,7 @@ function LessonReaderContent({
   });
 
   const reader = useRef<HTMLElement>(null);
+  const pager = useDockHeight(layout === "paged" && slides.length > 0);
 
   useFragmentNavigation({
     lessonId: lesson.id,
@@ -208,7 +237,7 @@ function LessonReaderContent({
     try {
       await writeProgress(id, complete);
     } catch {
-      setMessage(t("Progress could not be saved. Check browser storage and retry."));
+      setMessage(t("Progress could not be saved. Check that this browser can save site data, then retry."));
     }
   }
 
@@ -260,7 +289,7 @@ function LessonReaderContent({
     try {
       await toggleStudyMark(id, "flagged");
     } catch {
-      setMessage(t("Section flag could not be saved. Check browser storage and retry."));
+      setMessage(t("Section flag could not be saved. Check that this browser can save site data, then retry."));
     } finally {
       setPendingFlagId(null);
     }
@@ -334,6 +363,8 @@ function LessonReaderContent({
   const sectionIsFlagged = (id: string) => marks[id]?.flagged ?? false;
   const progressLoading = progressRecordLoading || marksLoading;
 
+  const words = useMemo(() => lessonWords(lesson), [lesson]);
+
   const renderSlide = (slide: LessonSlide, hidden: boolean) => (
     <LessonSection
       key={`paged:${slide.id}`}
@@ -393,6 +424,7 @@ function LessonReaderContent({
             pinyin={pinyin}
             meanings={meanings}
             onTogglePreference={saveToggle}
+            pastStart={layout === "paged" && currentSlideIndex > 0}
           />
           {message ? <Alert variant="error">{message}</Alert> : null}
           {destinationError ? <Alert variant="error">{t(destinationError)}</Alert> : null}
@@ -407,10 +439,13 @@ function LessonReaderContent({
           {absentProgress ? (
             <Alert variant="warning" role="status">
               <T params={{ count: absentProgress }}>
-                {"Saved progress refers to {count} sections absent from this source revision. Those records are retained."}
+                {absentProgress === 1
+                  ? "{count} section you studied is no longer in this lesson. Your progress on it is kept."
+                  : "{count} sections you studied are no longer in this lesson. Your progress on them is kept."}
               </T>
             </Alert>
           ) : null}
+          <LessonInkProvider words={words}>
           <LessonBody
             lesson={lesson}
             layout={layout}
@@ -419,53 +454,55 @@ function LessonReaderContent({
             renderSlide={renderSlide}
             renderFullSection={renderFullSection}
           />
+          </LessonInkProvider>
           {layout === "paged" && slides.length > 0 ? (
-            <nav className={cn(readerPagerClass, "reader-pager")} aria-label={t("Slide navigation")}>
+            <nav ref={pager} className="reader-pager" aria-label={t("Slide navigation")}>
               <Progress
-                className="order-first mb-1 basis-full max-[1099px]:-mr-18 max-[1099px]:basis-[calc(100%+4.5rem)]"
                 aria-label={t("Position in this lesson")}
                 value={currentSlideIndex + 1}
                 max={slides.length}
               />
-              <Button
-                type="button"
-                variant="secondary"
-                className="max-md:flex-auto"
-                disabled={currentSlideIndex <= 0}
-                onClick={() => turnToSlide(slides[currentSlideIndex - 1])}
-              >
-                <Icon name="previous" />
-                <T>Previous</T>
-              </Button>
-              <p className="m-0 text-(length:--type-label) text-muted-foreground tabular-nums max-md:order-first max-md:basis-full md:min-w-0 md:flex-1 md:basis-0 md:text-center" aria-live="polite">
-                <T params={{ current: currentSlideIndex + 1, total: slides.length }}>
-                  {"Slide {current} of {total}"}
-                </T>
-                {/* The minimap states progress on wide screens; phones read it here. */}
-                <span className="min-[1100px]:hidden md:block">
-                  {" · "}
-                  <T params={{ done: studiedCount, total: lesson.sections.length }}>{"{done}/{total} studied"}</T>
-                </span>
-              </p>
-              {lastSlide && hasNextLesson ? (
-                <Button asChild className="max-md:flex-auto">
-                  <Link href={nextLessonHref}>
-                    <T>Next lesson</T>
+              <div className="@container"><div className={readerPagerRowClass}>
+                <Button
+                  type="button"
+                  variant="secondary"
+                  className="max-md:w-[44px] max-md:px-0"
+                  disabled={currentSlideIndex <= 0}
+                  onClick={() => turnToSlide(slides[currentSlideIndex - 1])}
+                >
+                  <Icon name="previous" />
+                  <span className="max-md:sr-only"><T>Previous</T></span>
+                </Button>
+                <p className="m-0 text-(length:--type-label) text-muted-foreground tabular-nums @max-[20rem]:order-first @max-[20rem]:basis-full min-w-0 flex-1 max-md:text-(length:--type-micro) md:min-w-0 md:flex-1 md:basis-0 md:text-center" aria-live="polite">
+                  <T params={{ current: currentSlideIndex + 1, total: slides.length }}>
+                    {"Slide {current} of {total}"}
+                  </T>
+                  {/* The minimap states progress on wide screens; phones read it here. */}
+                  <span className="min-[1100px]:hidden block">
+                    <span className="md:hidden sr-only">{" · "}</span>
+                    <T params={{ done: studiedCount, total: lesson.sections.length }}>{"{done}/{total} studied"}</T>
+                  </span>
+                </p>
+                {lastSlide && hasNextLesson ? (
+                  <Button asChild className={readerPagerEndClass}>
+                    <Link href={nextLessonHref}>
+                      <T>Next lesson</T>
+                      <span className="max-md:hidden"><Icon name="next" /></span>
+                    </Link>
+                  </Button>
+                ) : lastSlide ? (
+                  <Button asChild variant="secondary" className={readerPagerEndClass}>
+                    <Link href="/lessons">
+                      <T>Back to lessons</T>
+                    </Link>
+                  </Button>
+                ) : (
+                  <Button type="button" className="flex-none" onClick={() => turnToSlide(slides[currentSlideIndex + 1])}>
+                    <T>Next</T>
                     <Icon name="next" />
-                  </Link>
-                </Button>
-              ) : lastSlide ? (
-                <Button asChild variant="secondary" className="max-md:flex-auto">
-                  <Link href="/lessons">
-                    <T>Back to lessons</T>
-                  </Link>
-                </Button>
-              ) : (
-                <Button type="button" className="max-md:flex-auto" onClick={() => turnToSlide(slides[currentSlideIndex + 1])}>
-                  <T>Next</T>
-                  <Icon name="next" />
-                </Button>
-              )}
+                  </Button>
+                )}
+              </div></div>
             </nav>
           ) : null}
         </article>

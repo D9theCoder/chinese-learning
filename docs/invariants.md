@@ -94,11 +94,15 @@ Refuted and left as they are:
 | A translation never changes Chinese or pinyin | Proved (all lessons) |
 | Search on the device gives the same results as the server, in the same order | Tested, random searches in both languages |
 | Paging mounts only opened slides, shows one, and keeps what was typed | Tested |
+| Home's copybook prints every taught character once, in the lesson that teaches it first | Proved (all books) |
+| Every lesson has an object, and the words on it come from that lesson | Proved (all lessons) |
+| Colouring the words of a text keeps the printed line exactly | Tested, random lines |
 
 ### Learner records and time
 
 | Invariant | Check |
 | --- | --- |
+| A word's ink follows how long its memory lasts; a due word fades one step and never returns to red | Tested |
 | A finished attempt is never rewritten, and the last text typed is kept while storage works | Tested, with slow storage |
 | Import does exactly what its preview says, twice is the same as once, and a bad file changes nothing | Tested |
 | Streaks and forecasts count calendar days | Proved (all days of 2026 in 7 time zones) |
@@ -215,6 +219,27 @@ automatic check exists.
 | a8889a3 | PixiJS calls left three.js drawing from old state | C: `mobile-express-handoff` |
 | a8889a3 | Face off centre in the chat avatar | C: none (CSS) |
 | 2026-12-29 | A late address change replaced letters typed after it | C: `url-draft` tests, random typing |
+| 2026-12-30 | Ge-chan's note covered the copybook on phones | C: `mobile-ui-audit-s2`, "never covers the copybook" |
+| 2026-12-30 | Focusing Ge-chan's note on phones made it grow and moved the page | C: `mobile-ui-audit-s2`, "keeps its size when focused" |
+| 2026-12-30 | Pair lanterns and Sentence scramble showed the question card twice after a redraw (two siblings shared one React key) | C: `mobile-fit`, "one question card that holds all its text" |
+| 2026-12-30 | A quiz question spilled out of its card on phones | C: `mobile-fit`, "one question card that holds all its text" |
+| 2026-12-30 | Pinyin in Pair lanterns had 1.7:1 contrast | C: `mobile-fit`, "print pinyin that can be read" |
+| 2026-12-30 | The lesson pager moved up and down with the length of the slide | C: `mobile-fit`, "the lesson pager stays in one place" |
+| 2026-12-31 | The first rating squeezed the Review title to one letter a line and pushed the card off a phone screen | C: `mobile-fit`, "rating a card moves nothing" |
+| 2026-12-31 | The rating buttons pictured an ink the word would not get | P ink: "pictures on each answer the ink that answer leaves" |
+| 2026-12-31 | Home counted a fading character as in ink in one place and not in another | P ink: "counts a page as the sum of its lessons" |
+| 2026-12-31 | A theme chosen in the app left the browser bar in the device's colour | C: `mobile-fit`, "the browser bar follows the chosen theme" |
+| 2026-12-31 | At 200% text, Search covered the app name and headings broke inside words | C: `mobile-fit`, "large text" |
+| 2026-12-31 | At 150% text the lesson bar grew over most of the phone screen | C: `mobile-fit`, "keeps the lesson bar short" |
+| 2026-12-31 | A tap during the theme cross-fade was lost | C: `mobile-fit`, "a second theme choice" |
+| 2026-12-31 | "Next word" on Home lost the keyboard focus while the strokes loaded | C: `mobile-fit`, "inking a word on Home" |
+| 2026-12-31 | Pausing a card pushed the next card down 131px | C: `mobile-fit`, "pausing a card moves nothing" |
+| 2026-12-31 | Every answer and rating in Review sent the keyboard back to the top of the page | C: `mobile-fit`, "review keeps the keyboard focus" |
+| 2026-12-31 | The chosen quiz game could be off screen on a phone | C: `mobile-fit`, "the chosen quiz game is in view" |
+| 2026-12-31 | The writing goal arrived late and pushed Writing down | C: `mobile-fit`, "the writing goal keeps its place" |
+| 2026-12-31 | Hover styles stayed on a phone after a tap | C: `interface-guards`, "applies hover styles only" |
+| 2026-12-31 | Messages built from template literals stayed English in Indonesian | C: `interface-guards`, "translates every message" |
+| 2026-12-31 | A failed save that ended after a second save reopened the finished attempt, and the next edit replaced it | P drafts: "never rewrites a finished attempt" |
 
 ## Adding to this
 

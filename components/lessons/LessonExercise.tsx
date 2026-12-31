@@ -120,7 +120,7 @@ export function LessonExercise({
   const heading =
     exercise.number !== undefined
       ? t("Exercise {number}", { number: String(exercise.number) })
-      : t("Source exercise");
+      : t("Exercise");
   const contextLabel = `${sectionContext} · ${exercise.number !== undefined ? heading : `${heading} ${index + 1}`}`;
   const promptZh = text(exercise.prompt_zh);
   const hasPracticeBody = Object.keys(practiceBody).length > 0;
@@ -206,7 +206,7 @@ export function LessonExercise({
 
       {!exerciseId ? (
         <Alert variant="info" className="mt-3">
-          <T>This exercise has no canonical ID.</T>
+          <T>Answers to this exercise cannot be saved.</T>
         </Alert>
       ) : null}
     </div>

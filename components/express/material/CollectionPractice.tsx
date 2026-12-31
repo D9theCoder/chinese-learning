@@ -84,7 +84,7 @@ export default function CollectionPractice({
     } catch (reason) {
       setSave({
         status: "failed",
-        text: t(userMessage(reason) ?? "Practice could not be saved. Check browser storage and retry."),
+        text: t(userMessage(reason) ?? "Practice could not be saved. Check that this browser can save site data, then retry."),
       });
     }
   }
@@ -114,7 +114,7 @@ export default function CollectionPractice({
   if (saved === "unavailable")
     return (
       <StudyAlert variant="error">
-        <T>Saved practice could not be read. Check browser storage, then reload this collection.</T>
+        <T>Saved practice could not be read. Check that this browser allows site data, then reload this collection.</T>
       </StudyAlert>
     );
   if (saved === undefined)
@@ -130,7 +130,7 @@ export default function CollectionPractice({
       <div className="absolute top-[5px] right-0 h-11 flex items-center collection-practice-start">
         <Popover>
           <PopoverTrigger asChild>
-            <Button data-slot="button" variant="secondary" aria-label={t("Practice this collection")}>
+            <Button data-slot="button" variant="secondary" aria-label={t("Practise this collection")}>
               <T>Practice</T>
             </Button>
           </PopoverTrigger>
@@ -138,9 +138,9 @@ export default function CollectionPractice({
             align="end"
             className="w-[min(340px,_calc(100vw_-_36px))] p-4.5 collection-practice-options"
           >
-            <strong><T>Practice this collection</T></strong>
+            <strong><T>Practise this collection</T></strong>
             <p className="small muted">
-              <T>Recall a small set, then reveal the supporting text. Lesson completion and review enrollment stay separate.</T>
+              <T>Recall a few entries, then show the answer. This does not mark lessons studied or add review cards.</T>
             </p>
             {session && resolved && index < session.entryIds.length ? (
               <Button onClick={() => onActiveChange(true)}>
@@ -178,7 +178,7 @@ export default function CollectionPractice({
         <h2><T>Start a fresh practice session</T></h2>
         <p>
           {session
-            ? t("The source or collection changed, or a saved entry is no longer in this selection. Your previous answers are retained until you start again.")
+            ? t("This collection changed since you started. Your answers are kept until you start again.")
             : t("Choose a small set from this collection to begin.")}
         </p>
         <div className="flex flex-wrap items-center gap-2.5 study-inline-actions">
@@ -201,13 +201,13 @@ export default function CollectionPractice({
           <T>Practice session complete</T>
         </h2>
         <p>
-          <T params={{ count: session.entryIds.length, recalled: session.entryIds.length - again, again }}>{"{count} entries practiced. You marked {recalled} recalled and {again} to try again."}</T>
+          <T params={{ count: session.entryIds.length, recalled: session.entryIds.length - again, again }}>{"{count} entries practised. You marked {recalled} recalled and {again} to try again."}</T>
         </p>
         <p className="small muted"><T>These are your recall ratings, without a correctness score.</T></p>
         <div className="flex flex-wrap items-center gap-2.5 study-inline-actions">
           {again ? (
             <Button disabled={busy} onClick={() => start(true)}>
-              <T params={{ count: again }}>{"Practice {count} again"}</T>
+              <T params={{ count: again }}>{"Practise {count} again"}</T>
             </Button>
           ) : null}
           <Button variant="secondary" onClick={() => onActiveChange(false)}>
@@ -234,7 +234,7 @@ export default function CollectionPractice({
         {hanzi}
       </p>
       <p>
-        <T>{current.locator.kind === "grammar" ? t("Recall how this pattern is used before revealing.") : t("Recall the pronunciation and meaning before revealing.")}</T>
+        <T>{current.locator.kind === "grammar" ? t("Recall how this pattern is used, then show the answer.") : t("Recall the pronunciation and meaning, then show the answer.")}</T>
       </p>
       {session.revealed ? (
         <div className="pt-4 border-t border-t-border practice-answer">
@@ -243,9 +243,9 @@ export default function CollectionPractice({
           ) : (
             <>
               <p className="text-pinyin">
-                <PinyinText>{text(current.record.pinyin) ?? t("Pinyin not supplied")}</PinyinText>
+                <PinyinText>{text(current.record.pinyin) ?? t("No pinyin given")}</PinyinText>
               </p>
-              <p>{current.english.text ?? t("Meaning not supplied")}</p>
+              <p>{current.english.text ?? t("No meaning given")}</p>
             </>
           )}
           <div className="flex flex-wrap items-center gap-2.5 study-inline-actions">
@@ -290,7 +290,7 @@ export default function CollectionPractice({
                   } catch {
                     setSave({
                       status: "failed",
-                      text: t("Review enrollment could not be saved. Check browser storage and retry."),
+                      text: t("This could not be added to review. Check that this browser can save site data, then retry."),
                     });
                   }
                 }}
@@ -302,7 +302,7 @@ export default function CollectionPractice({
         </div>
       ) : (
         <Button disabled={busy} onClick={() => void write({ ...session, revealed: true })}>
-          <T>Reveal supporting text</T>
+          <T>Show answer</T>
         </Button>
       )}
       {feedback}

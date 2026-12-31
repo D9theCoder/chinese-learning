@@ -47,7 +47,7 @@ describe("printed exercise shapes", () => {
   it("shows questions without printed pinyin as cards and keeps the table when pinyin is printed", () => {
     show([{ id: "q1", number: 1, question_zh: "你好吗？", question_pinyin: null, source: {} }], "comprehension_questions");
     expect(screen.getByText("你好吗？").closest("#source-q1")).toBeTruthy();
-    expect(screen.queryByText("Not supplied")).toBeNull();
+    expect(screen.queryByText("Not in the textbook")).toBeNull();
     cleanup();
     show([1, 2].map((number) => ({ id: `q${number}`, number, question_zh: "你好吗？", question_pinyin: "Nǐ hǎo ma?" })), "comprehension_questions");
     expect(screen.getByRole("table")).toBeTruthy();

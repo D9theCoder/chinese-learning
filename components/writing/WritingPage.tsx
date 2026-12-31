@@ -75,7 +75,7 @@ function WritingPractice() {
   // The server snapshot also governs the first hydration render.
   const returnTo = useSyncExternalStore(subscribeToLocation, currentReturnPath, () => null);
   const [notice, setNotice] = useState<{ text: string; tone: "info" | "warning" | "error" }>(() => ({
-    text: tStable("Loading characters from your source vocabulary…"),
+    text: tStable("Loading characters…"),
     tone: "info",
   }));
   const destinationError = useStudyDestination(
@@ -162,7 +162,7 @@ function WritingPractice() {
       if (abort.signal.aborted) return;
       if (!response?.ok) {
         if (active) {
-          setNotice({ text: tStable("Source characters need a connection. Reconnect and try again."), tone: "error" });
+          setNotice({ text: tStable("Characters need a connection. Reconnect and retry."), tone: "error" });
         }
         return;
       }
@@ -202,11 +202,11 @@ function WritingPractice() {
       if (active) {
         setChoices(eligible);
         if (!character && eligible[0]) setSelected(eligible[0]);
-        setNotice({ text: eligible.length ? "" : tStable("No source characters are available."), tone: "warning" });
+        setNotice({ text: eligible.length ? "" : tStable("No characters to practise."), tone: "warning" });
       }
     })().catch(() => {
       if (active) {
-        setNotice({ text: tStable("Source characters need a connection. Reconnect and try again."), tone: "error" });
+        setNotice({ text: tStable("Characters need a connection. Reconnect and retry."), tone: "error" });
       }
     });
     return () => {

@@ -28,7 +28,6 @@
     "corpus:types": "bun scripts/generate-corpus-types.mjs",
     "hanzi:prepare": "bun scripts/prepare-hanzi-data.mjs",
     "assets:icons": "bun scripts/prepare-icons.mjs",
-    "assets:hub-glyphs": "bun scripts/generate-hub-glyphs.mjs",
     "quiz:context": "bun scripts/quiz-context.mjs",
     "quiz:merge": "bun scripts/merge-quiz-bank.mjs",
     "perf:measure": "bun scripts/measure-performance.mjs"

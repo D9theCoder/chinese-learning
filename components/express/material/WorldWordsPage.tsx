@@ -163,7 +163,7 @@ export function ExpressWorldWords() {
       try {
         await toggleStudyMark(id, "flagged");
       } catch {
-        setFlagSaveError(t("Could not save flag. Check browser storage and retry."));
+        setFlagSaveError(t("Could not save flag. Check that this browser can save site data, then retry."));
       } finally {
         setSavingFlagId(null);
       }
@@ -292,7 +292,7 @@ export function ExpressWorldWords() {
             {filter === "flagged" ? (
               <T>You have not flagged any words matching this filter yet.</T>
             ) : filter === "cleared" ? (
-              <T>Clear a region boss trial to unlock its cleared-region filter, or switch back to all words.</T>
+              <T>{"Beat a region's boss to see its words here, or show all words."}</T>
             ) : (
               <T>Try a different Hanzi, pinyin, or English search term.</T>
             )}

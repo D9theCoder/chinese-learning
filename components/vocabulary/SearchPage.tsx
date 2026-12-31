@@ -209,6 +209,9 @@ type Settled = {
   alternative: number;
 };
 
+/** Results of each kind a phone lists under All (vocabulary.css hides the rest); the kind's own tab has every one. */
+const PHONE_PREVIEW = 5;
+
 export function SearchPage() {
   return (
     <PronunciationProvider>
@@ -475,7 +478,7 @@ function SearchSurface() {
             <SearchFilters language={languageOverride ?? "auto"} match={match} onChoose={chooseFilter} />
           </div>
           {busy || busyList ? (
-            <div role="status" aria-label={t("Searching the source")} className="grid gap-3 mt-4">
+            <div role="status" aria-label={t("Searching the textbook")} className="grid gap-3 mt-4">
               <Skeleton className="h-16" />
               <Skeleton className="h-16" />
             </div>
@@ -515,7 +518,7 @@ function SearchSurface() {
                   const entries = groups[kind];
                   if (!entries.length) return null;
                   return (
-                    <section className="search-group" key={kind} data-group={kind}>
+                    <section className="search-group" key={kind} data-group={kind} data-preview={shownTab === "all" ? "" : undefined}>
                       {shownTab === "all" ? (
                         <h2 className="search-group-title">
                           <T>{groupLabels[kind]}</T>
@@ -537,7 +540,7 @@ function SearchSurface() {
                           </WordListCard>
                         </div>
                       ) : (
-                        <div className="grid gap-3">
+                        <div className="search-group-results grid gap-3">
                           {entries.map((entry) =>
                             kind === "grammar" ? (
                               <GrammarResult key={String(entry.id)} entry={entry} term={term} />
@@ -547,6 +550,11 @@ function SearchSurface() {
                           )}
                         </div>
                       )}
+                      {shownTab === "all" && entries.length > PHONE_PREVIEW ? (
+                        <Button type="button" variant="secondary" className="search-group-more" onClick={() => chooseTab(kind)}>
+                          {t("Show all {count}", { count: entries.length })}
+                        </Button>
+                      ) : null}
                     </section>
                   );
                 })}

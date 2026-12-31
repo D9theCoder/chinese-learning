@@ -11,6 +11,7 @@
 @import "tw-animate-css";
 @import "./styles/tokens.css";
 @import "./styles/base.css";
+@import "./styles/world-tokens.css";
 @import "../components/lessons/lessons.css";
 @import "../components/source/source.css";
 @import "../components/express/express.css";
@@ -29,7 +30,6 @@
 @import "./styles/ui.css";
 @import "./styles/reader.css";
 @import "./styles/tutor.css";
-@import "./styles/theme.css";
 @import "../components/quiz/quiz.css";
 @import "../components/express/world/world-chrome.css";
 @import "../components/express/world/stage/world-transitions.css";

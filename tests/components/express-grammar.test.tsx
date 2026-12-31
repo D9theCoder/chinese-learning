@@ -303,7 +303,7 @@ describe("Express Learn grammar index and detail", () => {
 
     render(<ExpressPage path={["grammar", "sentence", "dc2-ec1-l04-g01"]} />);
 
-    expect(await screen.findByRole("heading", { name: "Source examples" })).toBeTruthy();
+    expect(await screen.findByRole("heading", { name: "Textbook examples" })).toBeTruthy();
     expect(screen.getByRole("heading", { name: "Build the sentence" })).toBeTruthy();
     expect(screen.getAllByRole("link", { name: "See in lesson" })[0].getAttribute("href")).toBe(
       "/lessons/4?view=source#dc2-ec1-l04-s03",

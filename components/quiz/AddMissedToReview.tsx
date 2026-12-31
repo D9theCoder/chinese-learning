@@ -49,7 +49,7 @@ export function AddMissedToReview({ words }: { words: QuizWord[] }) {
       </Button>
       {state.status === "failed" ? (
         <p className="m-0 text-(length:--type-label)" role="alert">
-          <T>The words could not be added. Check your connection and browser storage, then retry.</T>
+          <T>The words could not be added. Check your connection and that this browser can save site data, then retry.</T>
         </p>
       ) : null}
     </div>

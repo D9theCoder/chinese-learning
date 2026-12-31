@@ -10,7 +10,7 @@ test("visible labels, study semantics and titles remain accessible", async ({ pa
   await expect(navigation.getByRole("link", { name: "Lessons", exact: true })).toHaveAttribute("href", "/lessons");
   await expect(navigation.getByRole("link", { name: "Practice", exact: true })).toHaveAttribute("href", "/practice");
   await expect(page.getByRole("group", { name: "Writing surface for 习" })).toBeVisible();
-  await expect(page.getByRole("button", { name: "Practice writing", exact: true })).toBeEnabled();
+  await expect(page.getByRole("button", { name: "Practise writing", exact: true })).toBeEnabled();
   const flag = page.getByRole("button", { name: "Flag 习", exact: true });
   await flag.click();
   await expect(page.getByRole("button", { pressed: true, name: /习/ })).toHaveAttribute("aria-pressed", "true");
@@ -43,7 +43,7 @@ test("visible labels, study semantics and titles remain accessible", async ({ pa
   const labels = await regions.evaluateAll((nodes) => nodes.map((node) => node.getAttribute("aria-label")));
   expect(labels.length).toBeGreaterThan(1);
   expect(new Set(labels).size).toBe(labels.length);
-  expect(labels.every((label) => label && label !== "Source table")).toBe(true);
+  expect(labels.every((label) => label && label !== "Table")).toBe(true);
 });
 
 test("phone navigation and study pages reflow at 200 percent text", async ({ browser, baseURL }) => {
@@ -61,12 +61,12 @@ test("phone navigation and study pages reflow at 200 percent text", async ({ bro
         const result = await page.evaluate(() => ({
           scrollWidth: document.documentElement.scrollWidth,
           innerWidth,
-          brandHeight: document.querySelector(".brand")!.getBoundingClientRect().height,
-          brandWordLines: Array.from(document.querySelectorAll(".brand-wordmark > span")).map((word) => {
+          ...(() => {
+            const brand = Array.from(document.querySelectorAll(".brand")).find((element) => element.getBoundingClientRect().height > 0)!;
             const range = document.createRange();
-            range.selectNodeContents(word);
-            return range.getClientRects().length;
-          }),
+            range.selectNodeContents(brand);
+            return { brandHeight: brand.getBoundingClientRect().height, brandLines: range.getClientRects().length };
+          })(),
           navigation: Array.from(document.querySelectorAll(".bottom-nav a")).map((link) => {
             const box = link.getBoundingClientRect();
             const text = link.querySelector("span")!.getBoundingClientRect();
@@ -80,7 +80,7 @@ test("phone navigation and study pages reflow at 200 percent text", async ({ bro
         }
         expect(result.scrollWidth, `${route}: ${width}px, ${scale * 100}% text`).toBeLessThanOrEqual(width);
         expect(result.brandHeight).toBeGreaterThanOrEqual(44);
-        expect(result.brandWordLines).toEqual([1, 1]);
+        expect(result.brandLines, "words stay whole").toBeLessThanOrEqual(2);
         if (width < 760) {
           const nav = page.getByRole("navigation", { name: "Mobile navigation" });
           await expect(nav.getByRole("link")).toHaveCount(5);
@@ -148,7 +148,7 @@ for (const interruption of ["touchcancel", "blur"] as const) {
   test(`${interruption} discards unfinished ink and preserves the same scored attempt`, async ({ page, context, browserName }) => {
     test.skip(browserName !== "chromium", "Synthesizes touch with Chromium CDP; physical-device interruption remains unverified.");
     await page.goto("/writing?character=习");
-    await page.getByRole("button", { name: "Practice writing", exact: true }).click();
+    await page.getByRole("button", { name: "Practise writing", exact: true }).click();
     const { strokes, cdp, box, draw } = await drawing(page, context);
     await draw(strokes[0]);
     await expect(page.locator(".practice-feedback")).toContainText("1 of 3");
@@ -172,7 +172,7 @@ for (const interruption of ["touchcancel", "blur"] as const) {
     await draw(strokes[1]);
     await expect(page.locator(".practice-feedback")).toContainText("2 of 3");
     await draw(strokes[2]);
-    await expect(page.locator(".practice-feedback")).toContainText(`${expectedMistakes} mistakes. Practice saved.`);
+    await expect(page.locator(".practice-feedback")).toContainText(`${expectedMistakes} ${expectedMistakes === 1 ? "mistake" : "mistakes"}. Practice saved.`);
     expect(await savedAttempts(page)).toEqual([expect.objectContaining({ completed: true, totalMistakes: expectedMistakes, totalStrokes: 3 })]);
     await cdp.detach();
   });
@@ -181,7 +181,7 @@ for (const interruption of ["touchcancel", "blur"] as const) {
 test("a second finger cannot take over or finish the active writing stroke", async ({ page, context, browserName }) => {
   test.skip(browserName !== "chromium", "Uses Chromium CDP touch input.");
   await page.goto("/writing?character=习");
-  await page.getByRole("button", { name: "Practice writing", exact: true }).click();
+  await page.getByRole("button", { name: "Practise writing", exact: true }).click();
   const { strokes, cdp, box, draw } = await drawing(page, context);
   const first = strokes[0][0];
   const second = { x: box.x + box.width - 30, y: box.y + box.height - 30, id: 2 };

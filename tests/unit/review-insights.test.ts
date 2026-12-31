@@ -3,7 +3,7 @@ import { createEmptyCard, FSRSVersion, Rating, State } from "ts-fsrs";
 import {
   dueForecast,
   formatInterval,
-  intervalPreview,
+  ratingPreview,
   memoryStages,
   reviewStreak,
   slippingCards,
@@ -74,8 +74,8 @@ describe("review insights", () => {
     expect(formatInterval(3 * day)).toBe("3d");
     expect(formatInterval(21 * day)).toBe("3w");
     expect(formatInterval(90 * day)).toBe("3mo");
-    const preview = intervalPreview(card("new", now), now);
+    const preview = ratingPreview(card("new", now), now);
     expect(Object.keys(preview).map(Number).sort()).toEqual([Rating.Again, Rating.Hard, Rating.Good, Rating.Easy]);
-    expect(Object.values(preview)).toSatisfy((labels: string[]) => labels.every((label) => /^\d+(m|h|d|w|mo)$/.test(label)));
+    for (const { interval } of Object.values(preview)) expect(interval).toMatch(/^\d+(m|h|d|w|mo)$/);
   });
 });

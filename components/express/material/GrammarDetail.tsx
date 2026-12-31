@@ -86,7 +86,7 @@ export function GrammarDetail({ entry }: { entry: LearningEntry }) {
           translations={entry.aids}
         />
         {!entry.english.text && (
-          <p className="meaning muted m-0"><T>English explanation not supplied.</T></p>
+          <p className="meaning muted m-0"><T>No English explanation given.</T></p>
         )}
 
         <StudyAidBubbles
@@ -105,7 +105,7 @@ export function GrammarDetail({ entry }: { entry: LearningEntry }) {
 
         <div className={expressEntryFooterClass}>
           <span className="small muted">
-            <T params={{ number: entry.locator.lessonNumber }}>{"Chapter {number} · App-classified grammar"}</T>
+            <T params={{ number: entry.locator.lessonNumber }}>{"Chapter {number} · Grouped by the app, not the textbook"}</T>
           </span>
           {entry.sourceHref && (
             <Button asChild variant="link">
@@ -128,7 +128,7 @@ export function GrammarDetail({ entry }: { entry: LearningEntry }) {
 
       {examples.length > 0 ? (
         <section className="grid gap-3 express-grammar-examples">
-          <h2 className="m-0 text-(length:--type-title)"><T>Source examples</T></h2>
+          <h2 className="m-0 text-(length:--type-title)"><T>Textbook examples</T></h2>
           {examples.some((ex) => isSpeakableHanzi(ex.hanzi)) ? <PronunciationNotice /> : null}
           <StepEngine
             steps={examples}
@@ -141,7 +141,7 @@ export function GrammarDetail({ entry }: { entry: LearningEntry }) {
             getSourceHref={() => entry.sourceHref}
             recap={{
               title: t("Examples complete"),
-              summary: t("Explored {count} source examples for {pattern}.", {
+              summary: t("You went through {count} examples of {pattern}.", {
                 count: examples.length,
                 pattern,
               }),
@@ -161,10 +161,10 @@ export function GrammarDetail({ entry }: { entry: LearningEntry }) {
                   ) : null}
                 </div>
                 <p className="m-0 pinyin">
-                  <PinyinText>{ex.pinyin ?? t("Pinyin not supplied")}</PinyinText>
+                  <PinyinText>{ex.pinyin ?? t("No pinyin given")}</PinyinText>
                 </p>
                 <p className="m-0 meaning">
-                  {ex.translation ?? t("Meaning not supplied")}
+                  {ex.translation ?? t("No meaning given")}
                   {ex.isAid ? (
                     <span className="ml-2 small muted">· <T>English learning aid</T></span>
                   ) : null}
@@ -188,7 +188,7 @@ export function GrammarDetail({ entry }: { entry: LearningEntry }) {
         </section>
       ) : hasNonStandardExamples ? (
         <section className="express-grammar-examples">
-          <h2><T>Source examples</T></h2>
+          <h2><T>Textbook examples</T></h2>
           <SourceContent
             context={pattern}
             value={entry.record.examples}
@@ -213,7 +213,7 @@ export function GrammarDetail({ entry }: { entry: LearningEntry }) {
               ) : null}
             </div>
             <p className="m-0 small muted">
-              <T>Arrange the source words in order to match the pattern example.</T>
+              <T>Put the words in order to match the example.</T>
             </p>
             {challenge.translation ? (
               <p className="m-0 meaning">

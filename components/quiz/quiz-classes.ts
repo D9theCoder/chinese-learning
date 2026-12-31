@@ -23,7 +23,7 @@ export const quizCardMetaClass =
 
 export const quizCardPaperClass = (reduced = false) =>
   cn(
-    "bg-(color:--quiz-paper) text-foreground rounded-(--radius) relative pt-5.5 pb-6 px-5 flex-[1_1_auto] min-h-37.5 flex flex-col justify-center md:min-h-45 md:pt-6 md:pb-6.5 md:px-7 [@media_(max-height:_760px)]:min-h-30 [@media_(max-height:_760px)]:py-3.5",
+    "bg-(color:--quiz-paper) text-foreground rounded-(--radius) relative pt-7 pb-6 px-5 flex-[1_0_auto] min-h-37.5 flex flex-col justify-center md:min-h-45 md:pt-6 md:pb-6.5 md:px-7 [@media_(max-height:_760px)]:min-h-30 [@media_(max-height:_760px)]:pt-7 [@media_(max-height:_760px)]:pb-3.5",
     !reduced && "[animation:card-enter_360ms_var(--motion-ease-out)] data-[result=wrong]:[animation:card-shake_420ms_ease-in-out]",
   );
 
@@ -31,7 +31,7 @@ export const quizChoiceKeyClass =
   "grid place-items-center flex-none w-7 h-7 rounded-(--radius-inner) bg-muted text-muted-foreground text-(length:--type-label) font-bold tabular-nums";
 
 export const quizChoicesClass =
-  "grid [grid-template-columns:1fr] gap-2.5 data-[lang=zh]:[grid-template-columns:repeat(2,_minmax(0,_1fr))] md:data-[lang=en]:[grid-template-columns:repeat(2,_minmax(0,_1fr))]";
+  "grid [grid-template-columns:1fr] gap-2.5 data-[lang=zh]:[grid-template-columns:repeat(2,_minmax(0,_1fr))] data-[short]:[grid-template-columns:repeat(2,_minmax(0,_1fr))] md:data-[lang=en]:[grid-template-columns:repeat(2,_minmax(0,_1fr))]";
 
 export const quizComboValueClass = "text-(length:--type-label) font-semibold text-(color:--quiz-on-night-muted)";
 
@@ -112,7 +112,7 @@ export const quizShieldArcClass =
 
 /** The quiz-only palette and spring, declared once for the setup page and the stage. */
 export const quizTokensClass =
-  "[--quiz-night:var(--night)] [--quiz-night-deep:var(--night-deep)] [--quiz-on-night:var(--on-night)] [--quiz-on-night-muted:var(--on-night-muted)] [--quiz-cinnabar:var(--cinnabar)] [--quiz-cinnabar-deep:#8f2a27] [--quiz-gold:var(--gold)] [--quiz-gold-deep:var(--gold-deep)] [--quiz-glow:var(--glow)] [--quiz-paper:#fbfaf5] [--quiz-correct-border:#3f8a6f] [--quiz-wrong-bg:#fbe5e1] [--quiz-wrong-text:#7d211d] [--quiz-paper-hover:#ffffff] [--quiz-missed-hover:#f6d3cd] [--quiz-knew-hover:#a3dbc6] [--quiz-type-flash-hanzi:clamp(3rem,_15vw,_4.6rem)] [--quiz-ease-spring:cubic-bezier(0.34,_1.56,_0.64,_1)] [--quiz-lantern-unlit:#3d5a5c] [--quiz-flame-hot:#e0603a] [--quiz-flame-ember:#6f8584] [--quiz-flame-ember-core:#a9c6c1] [--quiz-fuse-cord:#c9b98f] [--quiz-spark:#fff3c4] [--quiz-burst-cinnabar:#e36a5c] [--quiz-shield-glow:rgb(185_230_213_/_0.8)]";
+  "[--quiz-night:var(--night)] [--quiz-night-deep:var(--night-deep)] [--quiz-on-night:var(--on-night)] [--quiz-on-night-muted:var(--on-night-muted)] [--quiz-cinnabar:var(--cinnabar)] [--quiz-cinnabar-deep:#8f2a27] [--quiz-gold:var(--gold)] [--quiz-gold-deep:var(--gold-deep)] [--quiz-glow:var(--glow)] [--quiz-paper:#fbfaf5] [--quiz-correct-border:#3f8a6f] [--quiz-wrong-bg:#fbe5e1] [--quiz-wrong-text:#7d211d] [--quiz-paper-hover:#ffffff] [--quiz-missed-hover:#f6d3cd] [--quiz-knew-hover:#a3dbc6] [--quiz-type-flash-hanzi:clamp(3rem,_15vw,_4.6rem)] [--quiz-lantern-unlit:#3d5a5c] [--quiz-flame-hot:#e0603a] [--quiz-flame-ember:#6f8584] [--quiz-flame-ember-core:#a9c6c1] [--quiz-fuse-cord:#c9b98f] [--quiz-spark:#fff3c4] [--quiz-burst-cinnabar:#e36a5c] [--quiz-shield-glow:rgb(185_230_213_/_0.8)]";
 
 export const quizStageClass = cn(
   quizTokensClass,

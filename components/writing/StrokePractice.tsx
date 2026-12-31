@@ -23,7 +23,7 @@ const strokePipsClass =
   "flex items-center justify-center flex-wrap gap-y-1.5 gap-x-3.5 min-h-5.5 mt-0.5 mb-1.5 mx-0";
 
 const strokeStreakClass =
-  "inline-flex items-center gap-1 text-(length:--type-label) font-[650] text-cinnabar [animation:streak-in_360ms_cubic-bezier(0.34,_1.56,_0.64,_1)]";
+  "inline-flex items-center gap-1 text-(length:--type-label) font-[650] text-cinnabar [animation:streak-in_360ms_var(--motion-ease-out)]";
 
 const writingCanvasClass =
   "w-full max-w-[min(360px,_calc(100dvh_-_180px))] [aspect-ratio:1] mt-4 mb-3 mx-auto [scroll-margin-top:12px] border border-writing-border bg-card relative [touch-action:none] rounded-(--radius-cell) [&:before]:[content:''] [&:before]:absolute [&:before]:pointer-events-none [&:before]:bg-writing-guide [&:after]:[content:''] [&:after]:absolute [&:after]:pointer-events-none [&:after]:bg-writing-guide [&:before]:h-px [&:before]:w-full [&:before]:top-[50%] [&:after]:w-px [&:after]:h-full [&:after]:left-[50%]";
@@ -63,7 +63,7 @@ export default function StrokePractice({
   const generation = useRef(0);
   const geometry = useRef<{ total: number; revision: string } | null>(null);
   const [{ text: feedback, kind: feedbackKind }, setFeedbackState] = useState<{ text: string; kind: FeedbackKind }>({
-    text: "Loading local stroke geometry…",
+    text: "Loading strokes…",
     kind: "neutral",
   });
   const failed = feedbackKind === "error";
@@ -94,7 +94,7 @@ export default function StrokePractice({
     setLoad("loading");
     // A failure message must not outlive its character; ordinary switches keep
     // the previous line until the next one loads, so nothing flickers.
-    if (failed) setFeedback(t("Loading local stroke geometry…"));
+    if (failed) setFeedback(t("Loading strokes…"));
     setStarted(false);
     setPips([]);
     setCleanRun(0);
@@ -145,8 +145,8 @@ export default function StrokePractice({
               setStrokeTotal(loaded.data.strokes.length);
               setFeedback(
                 blind
-                  ? tStable("Write from the source-word cue, or reveal the character when needed.")
-                  : `${loaded.data.strokes.length} strokes.`,
+                  ? tStable("Write the character from memory, or reveal it.")
+                  : tStable(loaded.data.strokes.length === 1 ? "{count} stroke." : "{count} strokes.", { count: loaded.data.strokes.length }),
               );
             }
           },
@@ -194,12 +194,12 @@ export default function StrokePractice({
       const added = await enrollWriting(character, sourceItemId, revision);
       setFeedback(
         added
-          ? t("Added to your separate writing review.")
-          : t("This character is already enrolled in writing review."),
+          ? t("Added to writing review.")
+          : t("This character is already in writing review."),
         "saved",
       );
     } catch {
-      setFeedback(t("Writing review could not be saved. Check browser storage."), "error");
+      setFeedback(t("Writing review could not be saved. Check that this browser can save site data."), "error");
     }
   }
   function practice() {
@@ -242,7 +242,7 @@ export default function StrokePractice({
           strokeMistaken = false;
           setPips((current) => [...current.slice(0, stroke.strokeNum), clean ? "clean" : "retry"]);
           setCleanRun((run) => (clean ? run + 1 : 0));
-          setFeedback(`${attempt.completedStrokes} of ${data.total} strokes complete.`, "correct");
+          setFeedback(tStable("{done} of {total} strokes complete.", { done: attempt.completedStrokes, total: data.total }), "correct");
         },
         onMistake: (stroke) => {
           if (generation.current === activeGeneration && session.current === attempt) {
@@ -251,7 +251,7 @@ export default function StrokePractice({
             strokeMistaken = true;
             setCleanRun(0);
             setFeedback(
-              `Try that stroke again. ${mistakes} ${mistakes === 1 ? "mistake" : "mistakes"} so far.`,
+              tStable(mistakes === 1 ? "Try that stroke again. {count} mistake so far." : "Try that stroke again. {count} mistakes so far.", { count: mistakes }),
               "retry",
             );
           }
@@ -285,7 +285,7 @@ export default function StrokePractice({
                     tier: goalReached ? "cannons" : "pop",
                   });
                   setFeedback(
-                    `Character complete. ${record.totalMistakes} mistakes. Practice saved.`,
+                    tStable(record.totalMistakes === 1 ? "Character complete. {count} mistake. Practice saved." : "Character complete. {count} mistakes. Practice saved.", { count: record.totalMistakes }),
                     record.totalMistakes === 0 ? "complete-clean" : "complete-retry",
                   );
                 }
@@ -293,7 +293,7 @@ export default function StrokePractice({
               .catch(() => {
                 if (generation.current === activeGeneration)
                   setFeedback(
-                    t("Character complete, but this device could not save the attempt. Check browser storage."),
+                    t("Character complete, but this device could not save the attempt. Check that this browser can save site data."),
                     "error",
                   );
               });
@@ -316,7 +316,7 @@ export default function StrokePractice({
   return (
     <>
       <Button className="w-full button-block" disabled={!ready} onClick={practice}>
-        {started ? t("Restart practice") : t("Practice writing")}
+        {started ? t("Restart practice") : t("Practise writing")}
       </Button>
       <div
         ref={frame}
@@ -408,7 +408,7 @@ export default function StrokePractice({
             variant="secondary"
             className="primary-practice"
             onClick={() => {
-              setFeedback(t("Loading local stroke geometry…"));
+              setFeedback(t("Loading strokes…"));
               setRetry((value) => value + 1);
             }}
           >

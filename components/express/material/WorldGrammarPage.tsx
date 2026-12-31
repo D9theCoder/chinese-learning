@@ -43,7 +43,7 @@ export function ExpressWorldGrammar() {
     try {
       await toggleStudyMark(pointId, "studied");
     } catch {
-      setSaveError(t("Could not save progress. Check browser storage and retry."));
+      setSaveError(t("Could not save progress. Check that this browser can save site data, then retry."));
     } finally {
       setSavingId(null);
     }
@@ -209,7 +209,7 @@ export function ExpressWorldGrammar() {
           {data.unclassified > 0 ? (
             <p className="m-0 text-(length:--type-label) text-muted-foreground">
               <T params={{ count: data.unclassified }}>
-                {"{count} further points await classification and remain in the source reader."}
+                {"{count} more grammar points are not listed here yet. Find them in the textbook lessons."}
               </T>
             </p>
           ) : null}

@@ -1,0 +1,74 @@
+/* The Express world keeps the palette and rounded corners it was painted for,
+   whatever the paper app around it does. Imported after base.css; the same
+   values in both app themes (the dark block skips [data-world]). */
+:root[data-world] {
+  --background: #f4f4f0;
+  --foreground: #1f2a44;
+  --surface: #ffffff;
+  --primary: #1f2a44;
+  --primary-hover: #2d3c5e;
+  --action: #1a686d;
+  --action-hover: #217a80;
+  --action-edge: #12494e;
+  --primary-edge: #141c2e;
+  --primary-foreground: #ffffff;
+  --muted: #eaeae5;
+  --muted-foreground: #5c5850;
+  --border: #cfcfc8;
+  --accent: #cfe9da;
+  --accent-edge: #3f8f6b;
+  --pinyin-ink: #62517d;
+  --tone-1: #9a3546;
+  --tone-2: #315e91;
+  --tone-3: #726018;
+  --tone-4: #754b8b;
+  --info-background: #e3ecf8;
+  --info-text: #274a7c;
+  --control-border: #807b72;
+  --control-edge: #68635a;
+  --scrollbar-thumb: #aca89e;
+  --destructive: #a72d33;
+  --danger-background: #fff0ef;
+  --danger-edge: #c96a6e;
+  --error-text: #862c31;
+  --warning-background: #f9edcc;
+  --warning-text: #715019;
+  --success-background: #e1f2e6;
+  --success-edge: #3f8f6b;
+  --success-text: #235639;
+  --selected-border: #3f8f6b;
+  --vocabulary-hover: #efefeb;
+  --vocabulary-border: #dcdcd6;
+  --dialogue-border: #e2e2dc;
+  --table-head: #ecece7;
+  --skeleton: #dadad4;
+  --header-muted: #cfd6e6;
+  --writing-border: #807b72;
+  --writing-guide: #dcdcd6;
+  --writing-ink: #1f2a44;
+  --writing-outline: #d2d2cc;
+  --writing-highlight: #3f8f6b;
+  --sheet-overlay: #141c2e70;
+  --key-edge: 3px;
+  --segment-track: var(--muted);
+  --segment-thumb: var(--surface);
+  --segment-bar: 2px;
+  --radius: 16px;
+  --radius-control: 12px;
+  --radius-inner: 8px;
+  --radius-cell: 0px;
+  --rule: #8fc0a6;
+  --rule-guide: #c4dfd0;
+  --header-grid: #8fc0a6;
+  --night: #1f2a44;
+  --night-deep: #141c2e;
+  --on-night: #f4f4f0;
+  --on-night-muted: #b8b4ab;
+  --on-night-edge: #b8b4ab;
+  --gold: #e3b54f;
+  --gold-deep: #b4872a;
+  --glow: #ffd27a;
+  --cinnabar: #c8423b;
+  --font-ui: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+}

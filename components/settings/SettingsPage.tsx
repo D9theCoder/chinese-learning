@@ -200,13 +200,13 @@ export function SettingsPage() {
       try {
         const { recordExportInitiated } = await import("@/lib/backup/status");
         await recordExportInitiated(exportedAt);
-        setMessage("Export download requested. Keep the file outside browser storage.", false);
+        setMessage("Backup download started. Keep the file somewhere safe.", false);
       } catch {
-        setMessage("Export download requested, but its date could not be saved. Check that you received the file.",
+        setMessage("Backup download started, but its date could not be saved. Check that you have the file.",
         );
       }
     } catch {
-      setMessage("Export failed. Check browser storage and retry.");
+      setMessage("Export failed. Check that this browser can save site data, then retry.");
     } finally {
       setBusy(false);
     }
@@ -219,15 +219,15 @@ export function SettingsPage() {
       backup = await loadBackup();
       const count = await backup.importData(selection.file, db, selection.preview.fingerprint);
       setSelection(null);
-      setMessage("Restored {count} records. Existing records with the same IDs were replaced.", false, { count });
+      setMessage("Restored {count} records. Matching records on this device were replaced.", false, { count });
     } catch (error) {
       if (backup && error instanceof backup.BackupError && error.reason === "stale-preview") {
         // Local overlap changed since the preview: refresh it and require a
         // fresh confirmation before applying a changed replacement set.
         await previewSelection(selection.file, selection.name);
-        setMessage("The backup preview is out of date. Review the updated preview and restore again.");
+        setMessage("Your data changed after this preview, so nothing was restored. Check the new preview, then restore again.");
       } else {
-        setMessage("This backup could not be restored. Its format or records failed validation; existing data was retained.",
+        setMessage("This backup could not be restored. The data on this device is unchanged.",
         );
       }
     } finally {
@@ -252,7 +252,7 @@ export function SettingsPage() {
         error:
           backup && error instanceof backup.BackupError && error.reason === "too-large"
             ? "Choose a backup smaller than 50 MB."
-            : "This backup could not be read. Its format or records failed validation.",
+            : "This file is not a valid backup.",
       });
     }
   }
@@ -262,7 +262,7 @@ export function SettingsPage() {
         <strong>{selection.name}</strong>
       </p>
       <p className="my-1 text-(length:--type-label) text-muted-foreground">
-        {t("Exported {date} · schema version {version}", {
+        {t("Exported {date} · format {version}", {
           date: new Intl.DateTimeFormat(language, { dateStyle: "medium", timeStyle: "short" }).format(
             new Date(selection.preview.exportedAt),
           ),
@@ -273,10 +273,10 @@ export function SettingsPage() {
         <thead>
           <tr>
             <th scope="col" className={headCellClass}>{t("Records")}</th>
-            <th scope="col" className={headCellClass}>{t("Incoming")}</th>
-            <th scope="col" className={headCellClass}>{t("Additions")}</th>
-            <th scope="col" className={headCellClass}>{t("Replacements")}</th>
-            <th scope="col" className={headCellClass}>{t("Duplicate IDs")}</th>
+            <th scope="col" className={headCellClass}>{t("In backup")}</th>
+            <th scope="col" className={headCellClass}>{t("New")}</th>
+            <th scope="col" className={headCellClass}>{t("Replaced")}</th>
+            <th scope="col" className={headCellClass}>{t("Repeated")}</th>
           </tr>
         </thead>
         <tbody>
@@ -294,7 +294,7 @@ export function SettingsPage() {
         </tbody>
       </table>
       <p className="my-1 text-(length:--type-label) text-muted-foreground">
-        {t("{count} records will be added or replaced in total. Duplicate incoming IDs keep their last value.", { count: selection.preview.restored })}
+        {t("{count} records will be added or replaced. If a record is repeated in the backup, the last copy is used.", { count: selection.preview.restored })}
       </p>
     </div>
   ) : null;
@@ -356,7 +356,7 @@ export function SettingsPage() {
           </SettingGroup>
 
           <SettingGroup id="study" title={t("Study")}>
-            <SettingRow label={t("Review fills itself")} hint={t("Quiz misses, flags and writing mistakes join review.")} labelId="setting-queue" htmlFor="setting-queue-control">
+            <SettingRow label={t("Add words to review automatically")} hint={t("From quiz and exercise mistakes, flags, handwriting mistakes and lessons you study.")} labelId="setting-queue" htmlFor="setting-queue-control">
               <Switch
                 id="setting-queue-control"
                 checked={autoQueue}
@@ -386,7 +386,7 @@ export function SettingsPage() {
             <SettingRow label={t("Play a word when its sheet opens")} hint={t("Uses the device voice above.")} labelId="setting-autoplay" htmlFor="setting-autoplay-control">
               <Switch id="setting-autoplay-control" checked={preferences?.autoPlayWord === true} onCheckedChange={(checked) => save("autoPlayWord", checked)} />
             </SettingRow>
-            <SettingRow label={t("Sound effects")} hint={t("Synthesised chimes and cues in Express Learn.")} labelId="setting-sound-effects" htmlFor="setting-sound-effects-control">
+            <SettingRow label={t("Sound effects")} hint={t("Chimes and cues in Express Learn.")} labelId="setting-sound-effects" htmlFor="setting-sound-effects-control">
               <Switch id="setting-sound-effects-control" checked={preferences?.soundEffects !== false} onCheckedChange={(checked) => save("soundEffects", checked)} />
             </SettingRow>
             <AudioCredits />
@@ -410,20 +410,20 @@ export function SettingsPage() {
           <SettingGroup id="data" title={t("Data")}>
             <InstallApp variant="row" />
             <SettingRow
-              label={t("Cached study content")}
-              hint={t("Up to 100 responses or 10 MiB for seven days. Clearing it keeps progress, preferences and backups.")}
+              label={t("Saved for offline")}
+              hint={t("Search and Express pages you opened, kept for up to seven days for offline use. Clearing them keeps your progress and settings.")}
             >
               <Button
                 variant="secondary"
                 disabled={busy}
-                aria-label={t("Clear cached study content")}
+                aria-label={t("Clear pages saved for offline")}
                 onClick={async () => {
                   setBusy(true);
                   try {
                     await clearSourceCache();
-                    setMessage("Cached study content cleared. Your learning records were kept.", false);
+                    setMessage("Offline pages cleared. Your learning records were kept.", false);
                   } catch {
-                    setMessage("Cached content could not be cleared. Check browser storage and retry.");
+                    setMessage("Offline pages could not be cleared. Check that this browser can save site data, then retry.");
                   } finally {
                     setBusy(false);
                   }
@@ -435,7 +435,7 @@ export function SettingsPage() {
             <div id="backups" className="settings-backup">
               <SettingRow
                 label={t("Backup")}
-                hint={t("Browser storage can be evicted. A backup includes your learning records; keep it private.")}
+                hint={t("Your browser can delete this data. A backup holds your learning records, so keep the file private.")}
               >
                 <Button variant="secondary" onClick={() => void exportBackup()} disabled={busy} aria-label={t("Export backup")}>
                   {t("Export")}
@@ -486,14 +486,14 @@ export function SettingsPage() {
           <DialogHeader>
             <DialogTitle>{t("Restore a backup")}</DialogTitle>
             <DialogDescription>
-              {t("Restore will merge records by ID and replace matching local records. Export your current data first if you want to retain a separate copy.")}
+              {t("Restoring adds the backup's records to this device and replaces the ones that match. Export first if you want to keep a copy of what is here now.")}
             </DialogDescription>
           </DialogHeader>
           {selection?.error ? (
             <Alert variant="error">{t(selection.error)}</Alert>
           ) : previewTable ?? (
             <p className="text-(length:--type-label) text-muted-foreground" role="status">
-              {t("Reading the backup preview...")}
+              {t("Reading the backup…")}
             </p>
           )}
           <DialogFooter>
@@ -509,7 +509,7 @@ export function SettingsPage() {
             </Button>
             {selection?.error ? null : (
               <Button onClick={() => void restore()} disabled={busy || !selection?.preview}>
-                {t("Restore selected backup")}
+                {t("Restore this backup")}
               </Button>
             )}
           </DialogFooter>

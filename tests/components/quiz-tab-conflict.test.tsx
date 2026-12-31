@@ -99,7 +99,7 @@ describe("Quiz multi-tab conflict guard", () => {
     otherTab.postMessage({ type: "claim", ownerId: "other-tab-id" });
 
     expect(
-      await screen.findByText(/Another tab opened or updated this quiz\. Saving is paused here/),
+      await screen.findByText(/This quiz is open in another tab\. Saving is paused here/),
     ).toBeTruthy();
 
     // Answering in the conflicted tab must not overwrite the second tab's saved run.
@@ -107,12 +107,12 @@ describe("Quiz multi-tab conflict guard", () => {
     await screen.findByRole("heading", { name: /Correct/ });
     expect((await db.quizSessions.get("current"))?.ownerId).toBe("other-tab-id");
 
-    // Clicking "Take over here" restores ownership to the first tab.
-    fireEvent.click(screen.getByRole("button", { name: "Take over here" }));
+    // Clicking "Continue in this tab" restores ownership to the first tab.
+    fireEvent.click(screen.getByRole("button", { name: "Continue in this tab" }));
     await waitFor(async () => {
       expect((await db.quizSessions.get("current"))?.ownerId).toBe(firstOwner);
     });
-    expect(screen.queryByText(/Another tab opened or updated this quiz/)).toBeNull();
+    expect(screen.queryByText(/This quiz is open in another tab/)).toBeNull();
     otherTab.close();
   });
 
@@ -134,7 +134,7 @@ describe("Quiz multi-tab conflict guard", () => {
 
     fireEvent.click(screen.getByRole("button", { name: /water/ }));
     expect(
-      await screen.findByText(/Another tab opened or updated this quiz\. Saving is paused here/),
+      await screen.findByText(/This quiz is open in another tab\. Saving is paused here/),
     ).toBeTruthy();
     expect((await db.quizSessions.get("current"))?.ownerId).toBe("silent-other-tab");
   });

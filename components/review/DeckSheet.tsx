@@ -69,10 +69,10 @@ export function DeckSheet({
           </TabsContent>
           <TabsContent value="add" className="deck-sheet-panel">
             <p className="deck-sheet-note">
-              <T>Review already fills itself from your study, so adding by hand is optional.</T>{" "}
+              <T>Review can add words from your study automatically, so adding a chapter is optional.</T>{" "}
               <Button asChild variant="link" className="deck-sheet-link">
                 <Link href="/settings?section=study">
-                  <T>Smart queue setting</T>
+                  <T>Change automatic adding</T>
                 </Link>
               </Button>
             </p>

@@ -13,7 +13,7 @@ test("late fragment resolution highlights exact words and sentences and reveals 
       await expect(target).toBeVisible();
       await expect.poll(() => target.evaluate((node) => node.getBoundingClientRect().top)).toBeGreaterThanOrEqual(0);
       await expect.poll(() => target.evaluate((node) => node.getBoundingClientRect().top)).toBeLessThan(250);
-      await expect(target.locator(".zh").first()).toHaveCSS("background-color", "rgb(207, 233, 218)");
+      await expect(target.locator(".zh").first()).toHaveCSS("background-color", "rgb(247, 227, 160)");
     }
   }
   await page.goto("/lessons/7#dc2-ec1-l07-s10");

@@ -7,7 +7,6 @@ import { stableJson } from "@/lib/corpus/stable-json";
 import type { LessonCorpus, Section } from "@/lib/corpus/lesson.generated";
 import { applyOverlay } from "@/lib/corpus/localize";
 import { createRepository } from "@/lib/corpus/repository";
-import { exploreWindow } from "@/lib/learning/explore";
 import { HIDDEN_ACTIVITIES, HIDDEN_EXERCISES, withoutHiddenContent } from "@/lib/lessons/hidden-sections";
 
 const lessons = readdirSync("books/dc2-ec1/lessons").sort()
@@ -195,22 +194,4 @@ describe("search", () => {
       await expect(repository.search("all", query, undefined, 5, "all", whole)).resolves.toBeDefined();
     }), { numRuns: 60 });
   }, 60_000);
-});
-
-describe("lessons to explore on Home", () => {
-  it("are the nearest others, in order, without the current one", () => {
-    for (let count = 0; count <= 20; count++) {
-      const list = Array.from({ length: count }, (_, index) => index);
-      for (let current = -1; current <= count; current++) {
-        for (let size = 0; size <= 5; size++) {
-          const shown = exploreWindow(list, current, size);
-          const valid = current >= 0 && current < count && size >= 1;
-          expect(shown.length).toBe(valid ? Math.min(size, count - 1) : 0);
-          expect(shown).not.toContain(current);
-          expect(shown).toEqual([...new Set(shown)].sort((a, b) => a - b));
-          if (valid) for (let ahead = 1; ahead <= size && current + ahead < count; ahead++) expect(shown).toContain(current + ahead);
-        }
-      }
-    }
-  });
 });

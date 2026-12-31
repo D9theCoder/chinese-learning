@@ -100,10 +100,11 @@ function buildPrompts(definition: ExerciseDefinition): PromptEntry[] {
 }
 
 function ItemPrompt({ item }: { item: ExerciseItem }) {
+  const t = useT();
   return (
     <span className="block m-0">
       {item.promptZh && item.number !== undefined ? `${item.number}. ` : null}
-      {item.promptZh ?? `Item ${item.number ?? ""}`}
+      {item.promptZh ?? t("Item {number}", { number: item.number ?? "" }).trim()}
       {item.promptPinyin ? (
         <>
           {" "}
@@ -119,7 +120,7 @@ function ItemPrompt({ item }: { item: ExerciseItem }) {
   );
 }
 
-function promptLabelText(prompt: PromptEntry, definition: ExerciseDefinition): string {
+function promptLabelText(prompt: PromptEntry, definition: ExerciseDefinition, t: ReturnType<typeof useT>): string {
   if (prompt.kind === "item") {
     const prefix = prompt.item.number !== undefined ? `${prompt.item.number}. ` : "";
     return `${prefix}${prompt.item.promptZh ?? prompt.item.promptEn ?? prompt.item.id}`;
@@ -129,7 +130,8 @@ function promptLabelText(prompt: PromptEntry, definition: ExerciseDefinition): s
     .map((col) => prompt.row.values[col.key])
     .filter(Boolean)
     .join(" · ");
-  return given ? `Row ${prompt.row.index + 1}: ${given}` : `Row ${prompt.row.index + 1}`;
+  const row = t("Row {number}", { number: prompt.row.index + 1 });
+  return given ? `${row}: ${given}` : row;
 }
 
 function acceptedTextForPrompt(prompt: PromptEntry, definition: ExerciseDefinition): string {
@@ -171,7 +173,7 @@ export function ScoredExercise({
     <AttemptGate
       exerciseId={definition.id}
       loading={<T>Loading saved responses…</T>}
-      failed={<T>Saved responses could not be read. Check browser storage.</T>}
+      failed={<T>Saved responses could not be read. Check that this browser allows site data.</T>}
     >
       {(session) => <ScoredForm definition={definition} revision={revision} session={session} />}
     </AttemptGate>
@@ -245,7 +247,7 @@ function ScoredForm({
     if (!currentPrompt) return;
     const full = scoreExercise(definition, responsesRef.current);
     if (!full) {
-      setNotice({ text: t("This exercise has no supplied answer key, so it cannot be checked."), failed: true });
+      setNotice({ text: t("This exercise has no answer key, so it cannot be checked."), failed: true });
       return;
     }
     const keys =
@@ -266,7 +268,7 @@ function ScoredForm({
   function openRecap() {
     const full = scoreExercise(definition, responsesRef.current);
     if (!full) {
-      setNotice({ text: t("This exercise has no supplied answer key, so it cannot be checked."), failed: true });
+      setNotice({ text: t("This exercise has no answer key, so it cannot be checked."), failed: true });
       return;
     }
     setActiveCheckPromptId(null);
@@ -284,11 +286,11 @@ function ScoredForm({
       await storeAttempt((open) => scoredAttempt(definition.id, open, responsesRef.current, targetScore, revision));
       recordExerciseMisses(definition.id, missedAnswerTexts(definition, targetScore));
       setNotice({
-        text: `Attempt saved: ${targetScore.earnedPoints} of ${targetScore.maxPoints} points.`,
+        text: t("Attempt saved: {earned} of {max} points.", { earned: targetScore.earnedPoints, max: targetScore.maxPoints }),
         failed: false,
       });
     } catch {
-      setNotice({ text: t("Your attempt could not be saved. Keep a copy and check browser storage."), failed: true });
+      setNotice({ text: t("Your attempt could not be saved. Keep a copy, then check that this browser can save site data."), failed: true });
     }
   }
 
@@ -322,7 +324,7 @@ function ScoredForm({
   if (!totalPrompts) {
     return (
       <Alert variant="info">
-        <T>This exercise has no supplied answer key, so it cannot be checked.</T>
+        <T>This exercise has no answer key, so it cannot be checked.</T>
       </Alert>
     );
   }
@@ -389,12 +391,12 @@ function ScoredForm({
           </div>
           <p className="text-(length:--type-label) m-0">
             <T params={{ earned: recapScore.earnedPoints, max: recapScore.maxPoints }}>
-              {"{earned} of {max} points. This is personal practice feedback, not a textbook grade, and it does not mark the section studied."}
+              {"{earned} of {max} points. This does not mark the section studied."}
             </T>
           </p>
           {staleScore ? (
             <p className="text-(length:--type-label) mt-2 mb-0">
-              <T>Saved from an earlier version of this exercise. Check the current text to review per-item feedback.</T>
+              <T>This attempt is from an earlier version of the exercise. Answer the current version to see feedback for each item.</T>
             </p>
           ) : null}
         </Alert>
@@ -409,7 +411,7 @@ function ScoredForm({
                 const attempted = responseHasPromptValue(prompt, responses);
                 return (
                   <li key={prompt.id}>
-                    <span className="font-semibold text-primary">{promptLabelText(prompt, definition)}</span>
+                    <span className="font-semibold text-primary">{promptLabelText(prompt, definition, t)}</span>
                     {" — "}
                     {attempted ? (
                       <span className="text-error-text">
@@ -445,7 +447,7 @@ function ScoredForm({
           </Button>
           <Button type="button" variant="ghost" onClick={retake}>
             <RestartIcon aria-hidden="true" />
-            <T>Practice again</T>
+            <T>Practise again</T>
           </Button>
         </div>
 
@@ -775,7 +777,7 @@ function ScoredForm({
                 <p className="m-0 text-(length:--type-body) font-semibold text-primary">
                   <ItemPrompt item={currentPrompt.item} />
                 </p>
-                <div className="grid gap-2 sm:grid-cols-2" role="radiogroup" aria-label={promptLabelText(currentPrompt, definition)}>
+                <div className="grid gap-2 sm:grid-cols-2" role="radiogroup" aria-label={promptLabelText(currentPrompt, definition, t)}>
                   {choicePool.map((option, optIdx) => {
                     const currentVal =
                       typeof responses[currentPrompt.item.id] === "string"

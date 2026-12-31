@@ -14,8 +14,8 @@ test("cached search survives reload and clearing it preserves learner preference
   await page.getByRole("switch", { name: "Show pinyin", exact: true }).click();
   await expect(page.getByRole("switch", { name: "Show pinyin", exact: true })).not.toBeChecked();
   await page.goto("/settings?section=data");
-  await page.getByRole("button", { name: "Clear cached study content", exact: true }).click();
-  await expect(page.getByText("Cached study content cleared. Your learning records were kept.")).toBeVisible();
+  await page.getByRole("button", { name: "Clear pages saved for offline", exact: true }).click();
+  await expect(page.getByText("Offline pages cleared. Your learning records were kept.")).toBeVisible();
   await page.goto("/settings?section=reading");
   await expect(page.getByRole("switch", { name: "Show pinyin", exact: true })).not.toBeChecked();
   await page.goto("/vocabulary?kind=vocabulary&q=nimen");

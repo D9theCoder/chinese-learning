@@ -412,7 +412,7 @@ test.describe("Express world player E2E", () => {
 
     await gotoSettled(page, "/express/hsk-1/r02/l1");
     await expectRevealed(page);
-    await expect(page.getByText(/This region has not been cached on this device yet/)).toBeVisible();
+    await expect(page.getByText(/This region is not saved on this device yet/)).toBeVisible();
     await expect(page.getByRole("button", { name: "Retry", exact: true })).toBeVisible();
 
     // 4. Desktop 1280x800 visual check + ResultBand alignment outside .world-plate

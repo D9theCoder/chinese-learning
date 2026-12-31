@@ -119,7 +119,7 @@ test("reader view menu keeps focus and enlarged-text map jumps clear the header"
 test("picker keeps offscreen keyboard focus and reaches the entire source inventory", async ({ page }) => {
   await page.goto("/writing");
   const inventory: { character: string }[] = (await (await page.request.get("/api/corpus/characters")).json()).data;
-  const trigger = page.getByRole("button", { name: "Choose a source character", exact: true });
+  const trigger = page.getByRole("button", { name: "Choose a character", exact: true });
   await expect(trigger).toBeEnabled();
   await trigger.click();
   const search = page.getByRole("searchbox", { name: "Search characters" });
@@ -127,7 +127,7 @@ test("picker keeps offscreen keyboard focus and reaches the entire source invent
   const last = page.getByRole("option", { name: inventory.at(-1)!.character, exact: true });
   await search.press("ArrowDown");
   await expect(first).toBeFocused();
-  await page.getByRole("listbox", { name: "Source characters" }).evaluate((node) => { node.scrollTop = node.scrollHeight; });
+  await page.getByRole("listbox", { name: "Characters" }).evaluate((node) => { node.scrollTop = node.scrollHeight; });
   await expect(last).toBeInViewport();
   await expect(first).toBeFocused();
   await page.keyboard.press("End");

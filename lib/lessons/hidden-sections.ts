@@ -72,6 +72,11 @@ export function isHiddenSectionId(id: string): boolean {
   return Object.hasOwn(HIDDEN_ACTIVITIES, id) && HIDDEN_ACTIVITIES[id].all === true;
 }
 
+/** The sections of a lesson marked as studied, hidden ones left out. */
+export function studiedSectionCount(lessonId: string, completedSectionIds: readonly string[] = []): number {
+  return completedSectionIds.filter((id) => id.startsWith(`${lessonId}-s`) && !isHiddenSectionId(id)).length;
+}
+
 /** Plain-text name for a section type, used only when a section has no title. */
 export function sectionTypeLabel(type: Section["type"]): string {
   return type === "classroom_activity" ? "practice" : type.replaceAll("_", " ");

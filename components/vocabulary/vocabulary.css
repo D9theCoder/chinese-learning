@@ -93,19 +93,16 @@
   gap: 8px;
   padding: 16px 20px;
   border: 1px solid var(--control-border);
-  border-bottom: 3px solid var(--control-edge);
+  border-bottom: var(--key-edge) solid var(--control-edge);
   border-radius: var(--radius);
   background-color: var(--card-surface);
-  background-image:
-    radial-gradient(100% 100% at 100% 100%, var(--area-lessons-tint) 0%, transparent 72%);
-  background-position: right bottom;
-  background-size: 112px 84px;
-  background-repeat: no-repeat;
   transition:
     background-color var(--motion-feedback) var(--motion-ease-out),
     border-color var(--motion-feedback) var(--motion-ease-out);
 }
-.search-result:has(.search-result-main:hover) { --card-surface: var(--vocabulary-hover); }
+@media (hover: hover) {
+  .search-result:has(.search-result-main:hover) { --card-surface: var(--vocabulary-hover); }
+}
 @media (prefers-reduced-motion: no-preference) {
   .search-result:has(.search-result-main:active) {
     border-bottom-width: 1px;
@@ -118,7 +115,9 @@
   color: inherit;
   text-decoration: none;
 }
-.search-result-main:hover .search-result-title { color: var(--writing-ink); }
+@media (hover: hover) {
+  .search-result-main:hover .search-result-title { color: var(--writing-ink); }
+}
 .search-result-title {
   margin: 0;
   font-family: var(--font-hanzi-stack);
@@ -192,4 +191,20 @@ mark.search-hit {
     text-overflow: ellipsis;
     white-space: nowrap;
   }
+}
+
+/* Phones: All previews five results of each kind (PHONE_PREVIEW in SearchPage). */
+.search-group-more[data-slot="button"] { display: none; }
+@media (max-width: 759px) {
+  .search-group-more[data-slot="button"] { display: flex; width: 100%; margin-top: 10px; }
+  .search-group[data-preview] :is(.vocabulary-entry, .search-group-results > *):nth-child(n + 6) { display: none; }
+}
+
+/* Phones: the word and its pinyin share a line, the meaning takes the next one. */
+@media (max-width: 759px) {
+  .search-vocabulary-list .vocabulary-stacked .vocab-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; padding-block: 8px; }
+  .search-vocabulary-list .vocab-row .zh { font-size: var(--type-chinese-compact); }
+  .search-vocabulary-list .vocab-row .vocab-context { flex: 1 0 100%; gap: 0 10px; flex-wrap: nowrap; align-items: baseline; }
+  .search-vocabulary-list .vocab-context .meaning { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .search-vocabulary-list .vocab-context > .small:not(.vocab-row-pos) { display: none; }
 }

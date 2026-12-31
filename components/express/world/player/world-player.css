@@ -257,9 +257,14 @@
    !important from the utilities layer, and for !important an earlier layer
    wins, so the override lives in the components layer. */
 @layer components {
-  .world-player [data-slot="button"][class~="bg-cinnabar!"],
-  .world-player [data-slot="button"][class~="bg-cinnabar!"]:hover {
+  .world-player [data-slot="button"][class~="bg-cinnabar!"] {
     background-color: #c8423b !important;
     color: #ffffff !important;
+  }
+  @media (hover: hover) {
+    .world-player [data-slot="button"][class~="bg-cinnabar!"]:hover {
+      background-color: #c8423b !important;
+      color: #ffffff !important;
+    }
   }
 }

@@ -33,7 +33,7 @@ const finishSwayClass = (reduced: boolean) =>
   );
 
 const flameBodyClass =
-  "[transform-box:fill-box] [transform-origin:50%_100%] [transform:scale(0.55)] [transition:transform_360ms_var(--quiz-ease-spring)]";
+  "[transform-box:fill-box] [transform-origin:50%_100%] [transform:scale(0.55)] [transition:transform_360ms_var(--motion-ease-out)]";
 
 const fuseBurntClass = "[fill:none] [stroke:var(--quiz-night)] [stroke-width:4] [stroke-linecap:round]";
 
