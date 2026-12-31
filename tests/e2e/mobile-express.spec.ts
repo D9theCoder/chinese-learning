@@ -92,7 +92,7 @@ test("Express handles unavailable source, retries, and cancels explicit device s
   });
   await page.route("**/api/corpus/express/words?*", (route) => route.fulfill({ status: 503, contentType: "application/json", body: JSON.stringify({ error: "Unavailable" }) }));
   await page.goto("/express/words/dc2-ec1/4");
-  await expect(page.locator('.study-alert[role="alert"]')).toContainText("source is unavailable");
+  await expect(page.locator('.study-alert[role="alert"]')).toContainText("textbook material could not be loaded");
   await page.unroute("**/api/corpus/express/words?*");
   await page.getByRole("button", { name: "Retry", exact: true }).click();
   const sound = page.getByRole("button", { name: "Device pronunciation: 学习", exact: true });

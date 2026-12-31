@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useLiveQuery } from "dexie-react-hooks";
 import { DiceIcon, PlayIcon, StarIcon } from "@/components/icons";
 import { NightPanel } from "@/components/ui/night-panel";
@@ -192,6 +192,20 @@ export function QuizSetup({ chapters }: { chapters: QuizChapterSummary[] }) {
     );
   }
 
+  // On a phone the games are a row that scrolls sideways; the chosen one must be in it.
+  const modes = useRef<HTMLDivElement>(null);
+  const tapped = useRef(false);
+  useEffect(() => {
+    const row = modes.current;
+    const card = row?.querySelector('[aria-pressed="true"]')?.getBoundingClientRect();
+    if (!row || !card) return;
+    const view = row.getBoundingClientRect();
+    if (card.left < view.left - 1 || card.right > view.right + 1) {
+      const still = !tapped.current || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      row.scrollTo?.({ left: row.scrollLeft + card.left - view.left - (view.width - card.width) / 2, behavior: still ? "auto" : "smooth" });
+    }
+  }, [setup.mode]);
+
   const savedState = session?.state;
   // A run saved in a retired mode (Say it) cannot resume, so it is not offered.
   const rawSavedMode = savedState ? new URLSearchParams(savedState.key.split("?")[1]).get("mode") : null;
@@ -208,7 +222,7 @@ export function QuizSetup({ chapters }: { chapters: QuizChapterSummary[] }) {
                 ? t("{chapters} has no {mode} questions yet.", { chapters: chapterLabel(selected, setup.scope === "all", t), mode: t(modeLabels[setup.mode]) })
                 : available < setup.length
                   ? t("{chapters} has {count} questions for this game, so the quiz will use all {count}.", { chapters: chapterLabel(selected, setup.scope === "all", t), count: available })
-                  : t("{mode} · {chapters} · {length} questions from {count} available", { mode: t(modeLabels[setup.mode]), chapters: chapterLabel(selected, setup.scope === "all", t), length: setup.length, count: available });
+                  : t("{mode} · {chapters} · {length} of {count} questions", { mode: t(modeLabels[setup.mode]), chapters: chapterLabel(selected, setup.scope === "all", t), length: setup.length, count: available });
   const startLabel = starting ? t("Starting…") : t("Start quiz");
   return (
     <div className={cn(quizSetupClass, "quiz-setup")}>
@@ -239,7 +253,7 @@ export function QuizSetup({ chapters }: { chapters: QuizChapterSummary[] }) {
                   variant="ghost"
                   onClick={() => void db.quizSessions.delete("current").catch(() => undefined)}
                 >
-                  <T>Discard</T>
+                  <T>Discard this quiz</T>
                 </Button>
               </div>
             </Card>
@@ -247,7 +261,7 @@ export function QuizSetup({ chapters }: { chapters: QuizChapterSummary[] }) {
 
           <section aria-labelledby="quiz-mode-title" className="quiz-games">
             <h2 id="quiz-mode-title" className="sr-only"><T>Game</T></h2>
-            <div className="quiz-modes" role="group" aria-label={t("Game")}>
+            <div ref={modes} className="quiz-modes" role="group" aria-label={t("Game")}>
               {quizModes.map((mode) => {
                 const warning =
                   needsVoice(mode) && voice === "missing"
@@ -259,7 +273,10 @@ export function QuizSetup({ chapters }: { chapters: QuizChapterSummary[] }) {
                     variant="secondary"
                     className="quiz-mode"
                     aria-pressed={setup.mode === mode}
-                    onClick={() => update({ mode })}
+                    onClick={() => {
+                      tapped.current = true;
+                      update({ mode });
+                    }}
                     title={t(modeDescriptions[mode])}
                   >
                     <span className="quiz-mode-window">
@@ -278,7 +295,7 @@ export function QuizSetup({ chapters }: { chapters: QuizChapterSummary[] }) {
           </section>
 
           {results === null ? (
-            <StudyAlert variant="error"><T>Quiz history could not be read. Check browser storage.</T></StudyAlert>
+            <StudyAlert variant="error"><T>Quiz history could not be read. Check that this browser allows site data.</T></StudyAlert>
           ) : null}
           {results?.length ? (
             <section aria-labelledby="quiz-history-title" className="quiz-history">

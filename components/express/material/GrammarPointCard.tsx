@@ -59,7 +59,7 @@ export function GrammarPointCard({
           {point.gloss ? (
             <p className="m-0 font-medium">{point.gloss}</p>
           ) : (
-            <p className="m-0 text-muted-foreground"><T>English explanation not supplied.</T></p>
+            <p className="m-0 text-muted-foreground"><T>No English explanation given.</T></p>
           )}
           <p className="m-0 text-(length:--type-label) text-muted-foreground">
             <T params={{ number: point.lessonNumber }}>{"Chapter {number}"}</T>

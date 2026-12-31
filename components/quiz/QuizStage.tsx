@@ -98,7 +98,7 @@ export function QuizHud({
           className="relative flex gap-1 pt-0 pb-1 px-1.5 quiz-lanterns"
           data-shield={state.shield}
           role="img"
-          aria-label={`${state.lives} of ${state.maxLives} lanterns lit${state.shield ? ", shield raised" : ""}`}
+          aria-label={t(state.shield ? "{lit} of {total} lanterns lit, shield raised" : "{lit} of {total} lanterns lit", { lit: state.lives, total: state.maxLives })}
         >
           {Array.from({ length: state.maxLives }, (_, index) => (
             <Lantern key={index} index={index} lit={index < state.lives} />
@@ -122,7 +122,7 @@ export function QuizHud({
             </p>
             <p
               className="flex justify-end gap-1 mt-1 quiz-reward-meter"
-              aria-label={`${toReward} more correct for a reward`}
+              aria-label={t("{count} more correct for a reward", { count: toReward })}
             >
               {Array.from({ length: rewardEvery }, (_, index) => (
                 <span key={index} data-filled={index < state.streak % rewardEvery} />
@@ -184,7 +184,7 @@ export function QuizFeedback({
             : feedback.shieldUsed
               ? t("Missed, but your shield held")
               : question.kind === "flash"
-                ? t("Keep practicing this one")
+                ? t("Keep practising this one")
                 : t("Not quite")}
       </h2>
       {feedback.reward ? (

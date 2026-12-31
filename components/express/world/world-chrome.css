@@ -46,9 +46,11 @@
     --slide-fg: var(--on-night);
   }
   :root[data-world] .desktop-nav a { color: var(--on-night-muted); }
-  :root[data-world] .desktop-nav a:hover {
-    background: transparent;
-    color: var(--on-night);
+  @media (hover: hover) {
+    :root[data-world] .desktop-nav a:hover {
+      background: transparent;
+      color: var(--on-night);
+    }
   }
   :root[data-world] .desktop-nav a[aria-current] { color: var(--on-night); }
   :root[data-world] .desktop-nav .nav-separator[data-orientation="horizontal"] { background: var(--color-night-hairline); }

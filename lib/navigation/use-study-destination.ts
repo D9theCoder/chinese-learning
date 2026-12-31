@@ -25,7 +25,7 @@ export function useStudyDestination(destination: Omit<StudyDestination, "positio
         const visible = id === "express" && !itemId ? Array.from(document.querySelectorAll<HTMLElement>("[data-study-item]")).find((node) => node.getBoundingClientRect().bottom > 100)?.dataset.studyItem : undefined;
         await db.studyDestinations.put({ id: id!, href: path, label: label!, itemId: visible ?? itemId, position: Math.max(0, Math.round(window.scrollY)), updatedAt: new Date().toISOString() });
         if (active) setError("");
-      } catch { if (active) setError("Your place could not be saved. Check browser storage."); }
+      } catch { if (active) setError("Your place could not be saved. Check that this browser can save site data."); }
     }
     void (async () => {
       try {
@@ -38,7 +38,7 @@ export function useStudyDestination(destination: Omit<StudyDestination, "positio
         }
         restored = true;
         await save();
-      } catch { if (active) setError("Your saved place could not be read. Check browser storage."); }
+      } catch { if (active) setError("Your saved place could not be read. Check that this browser allows site data."); }
     })();
     function scroll() {
       clearTimeout(timer);

@@ -40,6 +40,30 @@ export function inkByWord(cards: readonly ReviewCard[], now: number): Map<string
   return words;
 }
 
+/**
+ * How much of each lesson is in ink. A fading character is still in ink, so the
+ * total is what the lessons add up to and `fading` is a part of `inked`.
+ */
+export function countInk(lessons: readonly { id: string; characters: string }[], characters: ReadonlyMap<string, Ink>) {
+  const total = { inked: 0, fading: 0, trace: 0 };
+  const byLesson = new Map<string, number>();
+  for (const lesson of lessons) {
+    let inked = 0;
+    for (const character of lesson.characters) {
+      const { step, fading } = characters.get(character) ?? NO_INK;
+      if (step === 0) {
+        total.trace += 1;
+        continue;
+      }
+      inked += 1;
+      if (fading) total.fading += 1;
+    }
+    total.inked += inked;
+    byLesson.set(lesson.id, inked);
+  }
+  return { ...total, byLesson };
+}
+
 /** A character takes the ink of its best-remembered word. */
 export function inkByCharacter(words: ReadonlyMap<string, Ink>): Map<string, Ink> {
   const characters = new Map<string, Ink>();

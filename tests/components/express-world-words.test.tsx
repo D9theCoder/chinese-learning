@@ -247,7 +247,7 @@ describe("ExpressWordWords", () => {
     // Toggle self-check mode: hides meanings until tapped.
     fireEvent.click(screen.getByRole("switch", { name: "Hide meanings" }));
     expect(screen.queryByText("hello")).toBeNull();
-    fireEvent.click(screen.getAllByRole("button", { name: "Reveal meaning" })[0]);
+    fireEvent.click(screen.getAllByRole("button", { name: "Show meaning" })[0]);
     expect(screen.getByText("hello")).toBeTruthy();
 
     // Flag a word and filter by Flagged.

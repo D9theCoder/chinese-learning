@@ -201,7 +201,7 @@ function VocabularyRows({
     const itemRevision = revision;
     if (!/^[a-f0-9]{64}$/.test(itemRevision)) {
       notify(
-        "The source revision is unavailable. Reopen the entry from a lesson or retry while online.",
+        "This word could not be checked against the textbook. Open it again from a lesson, or retry online.",
         true,
       );
       return;
@@ -211,7 +211,7 @@ function VocabularyRows({
       const existing = await db.reviewCards.get(`vocab:${selected.id}:recognition`);
       if (existing && existing.corpusRevision !== itemRevision) {
         notify(
-          "This card was saved from a different corpus revision. Its saved meaning is retained; review it before replacing.",
+          "This word is already in review, saved from another version of the textbook. The card keeps its saved meaning.",
           true,
         );
         return;
@@ -225,9 +225,9 @@ function VocabularyRows({
         },
         itemRevision,
       );
-      notify(added ? t("Added to your vocabulary review.") : t("This entry is already in your review."));
+      notify(added ? t("Added to vocabulary review.") : t("This word is already in review."));
     } catch {
-      notify("This device could not save the review card. Check browser storage and retry.", true);
+      notify("This device could not save the review card. Check that this browser can save site data, then retry.", true);
     }
   }
   const selectedMeasureWords = strings(selected?.measure_words);
@@ -254,7 +254,7 @@ function VocabularyRows({
           {text(selected?.pinyin) ? (
             <PinyinText>{text(selected?.pinyin)}</PinyinText>
           ) : (
-            "Printed pinyin not supplied"
+            "No pinyin given"
           )}
         </DetailDescription>
         {selectedPartsOfSpeech.length || selectedMeasureWords.length ? (
@@ -274,7 +274,7 @@ function VocabularyRows({
       </div>
       {page === "word" ? (
         <p className="meaning m-0">
-          {text(object(selected?.definitions).en) ?? t("Meaning not supplied in the source.")}
+          {text(object(selected?.definitions).en) ?? t("No meaning given")}
         </p>
       ) : null}
       {practiceCharacter ? (
@@ -312,7 +312,7 @@ function VocabularyRows({
           {page === "word" ? (
             <>
               <div className="mt-6 sheet-practice">
-                <h3><T>Practice one character</T></h3>
+                <h3><T>Practise one character</T></h3>
                 <div className="flex items-center flex-wrap gap-y-2 gap-x-3 sheet-practice-row">
                   <WritingBadge status={getWordWritingStatus(text(selected?.hanzi) ?? "", progress)} />
                   <CharacterPracticeLinks
@@ -330,7 +330,7 @@ function VocabularyRows({
                   </Button>
                 ) : (
                   <p className="small muted m-0">
-                    <T>This source entry has no canonical ID; review enrollment is unavailable.</T>
+                    <T>This word cannot be added to review.</T>
                   </p>
                 )}
                 {selectedLessonHref ? (
@@ -417,7 +417,7 @@ function VocabularyRows({
       <div>
         {entries.map((entry, index) => {
           const measureWords = strings(entry.measure_words);
-          const hanziText = text(entry.hanzi) ?? t("Word not supplied");
+          const hanziText = text(entry.hanzi) ?? t("No word given");
           const pinyinText = text(entry.pinyin);
           const rowLabel = pinyinText
             ? `${hanziText}, ${pinyinText} — ${t("open details")}`
@@ -460,7 +460,7 @@ function VocabularyRows({
                     <PinyinText>{text(entry.pinyin)}</PinyinText>
                   </span>
                 ) : (
-                  <span className="small muted"><T>Pinyin not supplied</T></span>
+                  <span className="small muted"><T>No pinyin given</T></span>
                 )}
                 {layout === "stacked" ? null : <Icon name="arrow" />}
                 <span className="vocab-context">
@@ -472,7 +472,7 @@ function VocabularyRows({
                   {text(object(entry.definitions).en) ? (
                     <span className="meaning">{text(object(entry.definitions).en)}</span>
                   ) : pronunciation ? (
-                    <span className="meaning muted"><T>Meaning not supplied</T></span>
+                    <span className="meaning muted"><T>No meaning given</T></span>
                   ) : null}
                   {pronunciation && entry.group === "proper_name" ? (
                     <span className="small muted"><T>Proper name</T></span>
@@ -485,7 +485,7 @@ function VocabularyRows({
                   <WritingCue status={getWordWritingStatus(text(entry.hanzi) ?? "", progress)} />
                   {records(entry.source_occurrences).length > 1 && (
                     <span className="small muted shrink-0 whitespace-nowrap">
-                      <T params={{ count: records(entry.source_occurrences).length }}>{"{count} source occurrences"}</T>
+                      <T params={{ count: records(entry.source_occurrences).length }}>{"Appears {count} times"}</T>
                     </span>
                   )}
                 </span>

@@ -5,7 +5,7 @@ import { useMemo, useState, type MouseEvent } from "react";
 import type { CopybookLevel } from "@/lib/corpus/copybook";
 import { lessonPath } from "@/lib/corpus/ids";
 import { useT } from "@/lib/i18n/LanguageProvider";
-import { inkByCharacter, NO_INK, type Ink } from "@/lib/review/ink";
+import { countInk, inkByCharacter, NO_INK, type Ink } from "@/lib/review/ink";
 import { SlidingGroup } from "@/components/ui/sliding-group";
 import { Button } from "@/components/ui/button";
 
@@ -38,19 +38,10 @@ export function Copybook({ levels, openLevel, startedLessonIds, words, titles }:
   const first = Math.max(0, Math.min(reading - 1, level.lessons.length - NEARBY));
   const isFar = (index: number) => index < first || index >= first + NEARBY;
 
-  const counts = { inked: 0, fading: 0, trace: 0 };
-  const inkedBy = new Map<string, number>();
-  for (const lesson of level.lessons) {
-    let inked = 0;
-    for (const character of lesson.characters) {
-      const ink = characters.get(character) ?? NO_INK;
-      if (ink.step > 0) inked += 1;
-      if (ink.fading) counts.fading += 1;
-      else if (ink.step > 0) counts.inked += 1;
-      else counts.trace += 1;
-    }
-    inkedBy.set(lesson.id, inked);
-  }
+  const counts = countInk(level.lessons, characters);
+  const hasLater = level.lessons.some(
+    (lesson) => !startedLessonIds.has(lesson.id) && Array.from(lesson.characters).some((character) => !characters.get(character)?.step),
+  );
   function lookUp(event: MouseEvent<HTMLElement>) {
     const character = (event.target as HTMLElement).closest<HTMLElement>("[data-character]")?.dataset.character;
     if (character) router.push(`/vocabulary?q=${encodeURIComponent(character)}`);
@@ -78,9 +69,11 @@ export function Copybook({ levels, openLevel, startedLessonIds, words, titles }:
       </div>
       <p className="copybook-counts">
         <strong>{t("{count} in ink", { count: counts.inked })}</strong>
-        <strong data-ink="1">{t("{count} fading", { count: counts.fading })}</strong>
+        <strong data-ink="1">{t("{count} of them fading", { count: counts.fading })}</strong>
         <strong data-ink="0">{t("{count} to trace", { count: counts.trace })}</strong>
-        <span>{t("A short bar is thin ink, a long bar is more. Full ink has no bar.")}</span>
+        <span>{hasLater
+          ? t("Grey: lesson not started. Short bar: faint ink. Long bar: darker ink.")
+          : t("Short bar: faint ink. Long bar: darker ink. No bar: full ink.")}</span>
       </p>
       {/* The pointer shortcut to a character's entry. Search opens the same page from the keyboard. */}
       <ul className="copybook-page" onClick={lookUp}>
@@ -91,14 +84,14 @@ export function Copybook({ levels, openLevel, startedLessonIds, words, titles }:
               className="copybook-lesson"
               aria-label={t("Lesson {number}, {count} of {total} characters in ink", {
                 number: lesson.number,
-                count: inkedBy.get(lesson.id) ?? 0,
+                count: counts.byLesson.get(lesson.id) ?? 0,
                 total: Array.from(lesson.characters).length,
               })}
             >
               <span className="copybook-number">{lesson.number}</span>
               <span className="copybook-title" lang="zh-Hans">{titles.get(lesson.id)}</span>
               <span className="copybook-count">
-                {t("{count} of {total} in ink", { count: inkedBy.get(lesson.id) ?? 0, total: Array.from(lesson.characters).length })}
+                {t("{count} of {total} in ink", { count: counts.byLesson.get(lesson.id) ?? 0, total: Array.from(lesson.characters).length })}
               </span>
             </Link>
             <div className="copybook-characters">

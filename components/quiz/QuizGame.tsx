@@ -212,10 +212,10 @@ function QuizRun({ config, deck, href, chapters, all }: Props) {
 
       {tabConflict ? (
         <StudyAlert variant="warning">
-          <p><T>Another tab opened or updated this quiz. Saving is paused here so progress is not overwritten.</T></p>
+          <p><T>This quiz is open in another tab. Saving is paused here so that progress is not overwritten.</T></p>
           <div className="flex flex-wrap items-center gap-2">
             <Button type="button" size="sm" variant="secondary" onClick={takeOver}>
-              <T>Take over here</T>
+              <T>Continue in this tab</T>
             </Button>
             <Button asChild size="sm" variant="ghost">
               <Link href="/quiz"><T>Change quiz setup</T></Link>

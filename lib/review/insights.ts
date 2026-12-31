@@ -1,6 +1,7 @@
 import { Rating, State, type Grade } from "ts-fsrs";
 import type { ReviewCard, ReviewHistory } from "@/lib/storage/db.client";
 import { scheduler } from "@/lib/review/fsrs";
+import { inkOf, type InkStep } from "@/lib/review/ink";
 
 /** Midnight `offset` calendar days from `time`. Days are counted on the calendar,
  * never as 24 hours: a clock change makes one of them 23 or 25 hours long. */
@@ -67,14 +68,18 @@ export function formatInterval(ms: number) {
   return `${(days / 365).toFixed(1).replace(/\.0$/, "")}y`;
 }
 
-/** What each rating would schedule, so the choice shows its consequence. */
-export function intervalPreview(card: ReviewCard, now: number): Record<Grade, string> {
+/** What each rating would schedule and how dark it would leave the word, so the choice shows its consequence. */
+export function ratingPreview(card: ReviewCard, now: number): Record<Grade, { interval: string; ink: InkStep }> {
   const at = new Date(now);
-  const preview = (rating: Grade) => formatInterval(scheduler.next(card.card, at, rating).card.due.getTime() - now);
+  const preview = (rating: Grade) => {
+    const next = scheduler.next(card.card, at, rating).card;
+    const due = next.due.getTime();
+    return { interval: formatInterval(due - now), ink: inkOf({ card: next, due, suspended: card.suspended }, now).step };
+  };
   return {
     [Rating.Again]: preview(Rating.Again),
     [Rating.Hard]: preview(Rating.Hard),
     [Rating.Good]: preview(Rating.Good),
     [Rating.Easy]: preview(Rating.Easy),
-  } as Record<Grade, string>;
+  } as Record<Grade, { interval: string; ink: InkStep }>;
 }

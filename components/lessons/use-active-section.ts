@@ -48,7 +48,7 @@ export function useActiveSection({
         if (selectedSectionRef.current) return;
         setActiveSectionId(id);
         void writeProgress(id).catch(() =>
-          setMessage(tStable("Progress could not be saved. Check browser storage.")),
+          setMessage(tStable("Progress could not be saved. Check that this browser can save site data.")),
         );
       }, 250);
     };

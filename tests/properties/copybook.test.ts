@@ -25,9 +25,13 @@ describe("copybook", () => {
     }
   });
 
-  it("offers a word to trace from every lesson", async () => {
+  it("offers different short words to trace from every lesson", async () => {
     for (const lessons of await allLessons)
-      for (const lesson of copybookLessons(lessons)) expect(lesson.opening?.hanzi, lesson.id).toMatch(/^\p{Script=Han}{1,2}$/u);
+      for (const { id, openings } of copybookLessons(lessons)) {
+        expect(openings.length, id).toBeGreaterThan(0);
+        expect(new Set(openings.map(({ hanzi }) => hanzi)).size, id).toBe(openings.length);
+        for (const { hanzi } of openings) expect(hanzi, id).toMatch(/^\p{Script=Han}{1,2}$/u);
+      }
   });
 });
 

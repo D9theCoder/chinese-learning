@@ -85,13 +85,13 @@ describe("AppendixReader", () => {
     const heading = screen.getByRole("heading", { level: 1 });
     expect(heading.textContent).toContain("语言点小结");
     expect(heading.textContent).toContain("Summary of Language Points");
-    expect(screen.getByText(/Partial appendix:/)).toBeTruthy();
+    expect(screen.getByText(/Partial appendix\./)).toBeTruthy();
 
     // Subheadings inside SourceContent start at h2 directly under h1 (no skipped h1 -> h3).
     expect(container.querySelector("h3")).toBeNull();
 
     rerender(<AppendixReader appendix={{ ...baseAppendix, completeness: "complete" }} />);
-    expect(screen.queryByText(/Partial appendix:/)).toBeNull();
+    expect(screen.queryByText(/Partial appendix\./)).toBeNull();
     expect(screen.queryByText(/Complete appendix as recorded in the source/)).toBeNull();
   });
 });

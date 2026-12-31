@@ -13,7 +13,6 @@ export function ReviewHero({
   inSession,
   sessionLeft,
   nextDueAt,
-  streak,
   onStart,
   busy,
   deck,
@@ -23,7 +22,6 @@ export function ReviewHero({
   inSession: boolean;
   sessionLeft: number;
   nextDueAt: number | null;
-  streak: number;
   onStart: () => void;
   busy: boolean;
   /** The Deck button: cards, adding a chapter and flagged material live in its sheet. */
@@ -54,31 +52,33 @@ export function ReviewHero({
       <div className="review-hero-actions flex flex-wrap items-center gap-x-5 gap-y-3">
         {state === "due" ? (
           <Button className="review-hero-start" disabled={busy} onClick={onStart}>
-            {inSession ? `Continue · ${sessionLeft} left` : `Start a round of ${round}`}
+            {inSession ? t("Continue · {count} left", { count: sessionLeft }) : t("Start a round of {count}", { count: round })}
           </Button>
         ) : null}
         {deck}
-        {streak ? (
-          <span className="inline-flex items-center gap-1.5 text-(length:--type-label) font-semibold">
-            <FlameIcon aria-hidden="true" size={18} />
-            <T params={{ count: streak }}>{"{count}-day review streak"}</T>
-          </span>
-        ) : null}
       </div>
     </section>
   );
 }
 
 /** How many cards return on each of the next seven days. */
-export function ReviewForecast({ forecast }: { forecast: { start: number; count: number }[] }) {
+export function ReviewForecast({ forecast, streak }: { forecast: { start: number; count: number }[]; streak: number }) {
   const { t, language } = useLanguage();
   const weekday = new Intl.DateTimeFormat(language, { weekday: "short" });
   const peak = Math.max(1, ...forecast.map((entry) => entry.count));
   return (
     <section className="mt-9 min-[1180px]:mt-0">
-          <h2 id="review-forecast-title">
-            <T>Due this week</T>
-          </h2>
+          <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+            <h2 id="review-forecast-title">
+              <T>Due this week</T>
+            </h2>
+            {streak ? (
+              <span className="inline-flex items-center gap-1.5 text-(length:--type-label) font-semibold">
+                <FlameIcon aria-hidden="true" size={18} />
+                <T params={{ count: streak }}>{"{count}-day review streak"}</T>
+              </span>
+            ) : null}
+          </div>
           <ol
             aria-labelledby="review-forecast-title"
             className="m-0 grid h-[88px] list-none grid-cols-7 items-end gap-1.5 p-0 md:h-[112px]"

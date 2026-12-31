@@ -78,7 +78,7 @@ export function MemoryOverview({
                       </span>
                     ) : null}
                     <span className="block truncate text-(length:--type-label) text-muted-foreground">
-                      {card.kind === "writing" ? t("Writing") : meaning.join(" ") || t("Meaning not supplied")}
+                      {card.kind === "writing" ? t("Writing") : meaning.join(" ") || t("No meaning given")}
                     </span>
                   </span>
                   <span className="text-(length:--type-label) font-semibold whitespace-nowrap text-error-text tabular-nums">

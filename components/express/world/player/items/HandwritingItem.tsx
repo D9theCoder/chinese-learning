@@ -285,7 +285,7 @@ export function HandwritingItem({
         <ResultBand
           outcome={completedPayload.mistakes <= 3 ? "correct" : "incorrect"}
           heading={completedPayload.mistakes === 0 ? t("Clean character") : t("Character complete")}
-          message={t("{count} mistakes · {percent}%", {
+          message={t("Mistakes: {count} · {percent}%", {
             count: completedPayload.mistakes,
             percent: Math.round(handwritingMultiplier(completedPayload.mistakes) * 100),
           })}

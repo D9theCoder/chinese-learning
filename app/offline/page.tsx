@@ -7,7 +7,7 @@ export default function Page() {
     <StudyEmpty>
       <h1><T>You are offline</T></h1>
       <p>
-        <T>This page needs a connection. Previously loaded Search and Express responses may still be available in an open app. Your progress, attempts, and review records stay on this device.</T>
+        <T>This page needs a connection. Search results and Express pages you already loaded may still open. Your progress and review cards stay on this device.</T>
       </p>
       <Button asChild>
         <a href={routes.review}><T>Open review</T></a>

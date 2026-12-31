@@ -118,18 +118,18 @@ test("Review smart queue auto-adds cards with reasons and supports undo and disa
   await expect(alert).toContainText("from lessons you studied");
   await expect(page.locator(".review-card")).toBeVisible();
 
-  await alert.getByRole("button", { name: "Take these back", exact: true }).click();
+  await alert.getByRole("button", { name: "Remove these cards", exact: true }).click();
   await expect(alert).toHaveCount(0);
   await expect(page.getByRole("heading", { name: "No review cards yet" })).toBeVisible();
 
   await page.getByRole("button", { name: "Turn off", exact: true }).click();
-  await expect(page.getByText("Automatic cards are off. Only cards you add yourself are reviewed.")).toBeVisible();
+  await expect(page.getByText("Automatic adding is off. Only words you add yourself join review.")).toBeVisible();
   await page.reload();
   await expectRevealed(page);
   await expect(page.getByRole("heading", { name: "No review cards yet" })).toBeVisible();
 });
 
-test("Review meaning check shows four choices before reveal, handles right/wrong feedback, and supports Reveal without choosing", async ({ page }) => {
+test("Review meaning check shows four choices before reveal, handles right/wrong feedback, and supports Show the answer", async ({ page }) => {
   await openStorage(page);
   await seedCards(page, 5);
 
@@ -163,7 +163,7 @@ test("Review meaning check shows four choices before reveal, handles right/wrong
 
   // Third card: reveal without choosing.
   await expect(choicesGroup).toBeVisible();
-  await page.getByRole("button", { name: "Reveal without choosing", exact: true }).click();
+  await page.getByRole("button", { name: "Show the answer", exact: true }).click();
   await expect(page.locator(".rating-buttons button")).toHaveCount(4);
 });
 

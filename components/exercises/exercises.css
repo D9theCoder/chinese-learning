@@ -26,8 +26,10 @@
   width: 30px;
   height: 30px;
 }
-.listening-play[data-slot="button"]:hover:not(:disabled) {
-  background: var(--night-deep);
+@media (hover: hover) {
+  .listening-play[data-slot="button"]:hover:not(:disabled) {
+    background: var(--night-deep);
+  }
 }
 .listening-play[data-slot="button"]:active:not(:disabled) {
   border-bottom-width: 1px;

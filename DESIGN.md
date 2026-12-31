@@ -223,9 +223,10 @@ This is the one signature. It appears on Home (the whole book as one page of cha
 - Darkness follows **stability** (how many days the memory lasts), not the chance of recall today. Reviews arrive at about 90% recall, so a recall scale would always look black.
 - A due word drops one step and never returns to red.
 - Only vocabulary recognition cards count. A character takes the ink of its best-remembered word.
-- Colour is never the only cue: steps 1 and 2 carry a bar under the character, new words in a text carry a dotted underline, and counts are stated in words.
+- Colour is never the only cue: steps 1 and 2 carry a bar under the character (in the copybook, the review strip and the answers), new words in a text carry a dotted underline, and counts are stated in words.
 - World wins put a seal on the lesson. They never darken a word: a game score is not a memory.
-- Inking a character on Home is practice only and records nothing.
+- A fading character is still in ink: counts say how many are in ink and how many "of them" are fading.
+- Inking a character on Home is practice only and records nothing. It says so, and offers the next word: due words first, then the first words of the open lesson.
 
 ## Colour
 
@@ -273,7 +274,7 @@ Soft and flat. Sheets have 16px corners, controls 10px and shapes inside a contr
 
 **Reader.** A text is printed on its lesson's paper: receipt, ticket, menu, calendar, letter or sign (`data-paper`). The print is a narrow, plain pale edge around the sheet, never a checked or striped pattern. The words are always the loudest thing there. The note about red words shows only while the text has some. Words of the lesson take their ink. A sum under a shopping text is authored in `textReceipts` from figures in that text. A new book needs an entry per lesson in `props.ts`; until then it gets a plain book.
 
-**Review.** The round as a strip of words, then one word on a sheet in the ink it has now. From 1180px the note about added cards, the week ahead and the memory overview stand beside it; on phones they follow the card, and the round starts without a button. The four answers show the word in four inks. Each answer says what it means (in the button on desktop, below on phones), and none looks more correct than another.
+**Review.** The round as a strip of words, then one word on a sheet in the ink it has now. From 1180px the note about added cards, the week ahead and the memory overview stand beside it; on phones they follow the card, and the round starts without a button. Each answer shows the word in the ink that answer would really leave (`ratingPreview`), so two answers can look the same and "Again" is never red on a learned word. Undo has a fixed place beside the count. Each answer says what it means (in the button on desktop, below on phones), and none looks more correct than another.
 
 **Practice.** Two entries, each showing the thing you do there.
 
@@ -281,7 +282,15 @@ Soft and flat. Sheets have 16px corners, controls 10px and shapes inside a contr
 
 ## Motion
 
-One authored moment: the brush that inks a stroke on Home. Everything else is short feedback on colour, the gliding tab marker and sheet transitions. No scroll reveals, no hover lifts. Under reduced motion every state change is instant.
+Two authored moments, both ink: the brush that inks a stroke on Home, and the rated word in Review, which stays 240ms while it takes its new ink (200ms). The rating is saved at once, and a rating by key does not wait. Everything else is short feedback on colour, the gliding tab marker (200ms) and sheet transitions.
+
+Every paper control answers a press: a wash of 12% of its own text colour, and `scale: 0.97` on buttons (`app/styles/ui.css`, "Press"). The tap highlight is off, so a new control without this feels dead. A message or a late record never moves what the learner is about to press: reserve its place. No scroll reveals, no hover lifts. Under reduced motion every state change is instant.
+
+- **Hover is for pointers.** Every `:hover` rule in CSS sits in `@media (hover: hover)`, or it stays on a phone after a tap (`tests/unit/interface-guards.test.ts`).
+- **The theme changes in one step** (`lib/ui/theme.ts`). A page-wide cross-fade is a picture over the page, and taps on it are lost.
+- **A quiz game's picture plays once**, when its card is chosen or hovered. It never loops.
+- **Focus follows the work.** When a pressed control leaves the page, focus goes to what replaces it: the answer, the next word, or the end of the round. It never lands on a rating, where a second press would rate the card.
+- Sizes that must fit a row at large text are set in px or by a container query in rem (the lesson bar), not by a viewport breakpoint.
 
 ## Do and don't
 
@@ -293,6 +302,17 @@ One authored moment: the brush that inks a stroke on Home. Everything else is sh
 - **Don't** make it neo-brutalist (owner, 2026-12-30): no black slabs, thick outlines, hard square blocks or corner brackets.
 - **Don't** add shadows, gradients or one-sided colour bars.
 - **Don't** change textbook content, order or pinyin to fit a layout.
+
+## Words on the screen
+
+The rules for interface text (owner, 2026-12-31). The English text is the key in `lib/i18n/messages.id.json`, so a change to one is a change to both.
+
+- **Name the action and its target:** "Discard this quiz", "Remove these cards", "Show meaning". Show and hide, not reveal.
+- **The learner's words, not the data's.** No "source", "canonical", "enrolled", "revision", "geometry" or "cached". Say the textbook, in review, strokes, saved on this device.
+- **State what happened and what is kept,** then the next step: "The data on this device is unchanged."
+- **One fact, one place.** Do not say in a sentence what the page already shows.
+- **One word for one thing.** A run of cards in Review is a round. British spelling: *practise* is the verb, *practice* the noun.
+- **Never build a sentence from a template literal.** Use a key with `{placeholders}`, and one key for one and one for many.
 
 ## The World
 
@@ -799,7 +819,7 @@ writing with one or more mistakes. Soft grey neutrals identify unfinished work.
 Review presents loading, storage failure, no enrollment, cards due, and caught-up
 as distinct states; caught-up names the next scheduled review, and enrollment
 guidance appears only when nothing is enrolled. The restore flow previews
-filename, export time, schema version, and per-store additions/replacements
+filename, export time, format number, and per-store new and replaced records
 before its confirmation is enabled, and a changed local overlap re-opens the
 preview for fresh confirmation.
 These status colors use explicit words and icons; the ink outline identifies

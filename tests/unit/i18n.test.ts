@@ -32,12 +32,11 @@ describe("i18n", () => {
     const keys = [
       "Your quiz progress cannot be saved on this device. You can still play this run.",
       "This result could not be saved to your quiz history.",
-      "Your place could not be saved. Check browser storage.",
-      "Your saved place could not be read. Check browser storage.",
+      "Your place could not be saved. Check that this browser can save site data.",
+      "Your saved place could not be read. Check that this browser allows site data.",
       "Score {score}",
       "{correct} of {answered}",
-      "Partial appendix: the supplied source ends after this page. The remaining summary is not included.",
-      "Complete appendix as recorded in the source.",
+      "Partial appendix. It stops after this page; the rest of the summary is not included.",
     ];
     const catalog = id as Record<string, string>;
     for (const key of keys) {

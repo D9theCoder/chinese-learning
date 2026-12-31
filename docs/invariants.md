@@ -225,6 +225,21 @@ automatic check exists.
 | 2026-12-30 | A quiz question spilled out of its card on phones | C: `mobile-fit`, "one question card that holds all its text" |
 | 2026-12-30 | Pinyin in Pair lanterns had 1.7:1 contrast | C: `mobile-fit`, "print pinyin that can be read" |
 | 2026-12-30 | The lesson pager moved up and down with the length of the slide | C: `mobile-fit`, "the lesson pager stays in one place" |
+| 2026-12-31 | The first rating squeezed the Review title to one letter a line and pushed the card off a phone screen | C: `mobile-fit`, "rating a card moves nothing" |
+| 2026-12-31 | The rating buttons pictured an ink the word would not get | P ink: "pictures on each answer the ink that answer leaves" |
+| 2026-12-31 | Home counted a fading character as in ink in one place and not in another | P ink: "counts a page as the sum of its lessons" |
+| 2026-12-31 | A theme chosen in the app left the browser bar in the device's colour | C: `mobile-fit`, "the browser bar follows the chosen theme" |
+| 2026-12-31 | At 200% text, Search covered the app name and headings broke inside words | C: `mobile-fit`, "large text" |
+| 2026-12-31 | At 150% text the lesson bar grew over most of the phone screen | C: `mobile-fit`, "keeps the lesson bar short" |
+| 2026-12-31 | A tap during the theme cross-fade was lost | C: `mobile-fit`, "a second theme choice" |
+| 2026-12-31 | "Next word" on Home lost the keyboard focus while the strokes loaded | C: `mobile-fit`, "inking a word on Home" |
+| 2026-12-31 | Pausing a card pushed the next card down 131px | C: `mobile-fit`, "pausing a card moves nothing" |
+| 2026-12-31 | Every answer and rating in Review sent the keyboard back to the top of the page | C: `mobile-fit`, "review keeps the keyboard focus" |
+| 2026-12-31 | The chosen quiz game could be off screen on a phone | C: `mobile-fit`, "the chosen quiz game is in view" |
+| 2026-12-31 | The writing goal arrived late and pushed Writing down | C: `mobile-fit`, "the writing goal keeps its place" |
+| 2026-12-31 | Hover styles stayed on a phone after a tap | C: `interface-guards`, "applies hover styles only" |
+| 2026-12-31 | Messages built from template literals stayed English in Indonesian | C: `interface-guards`, "translates every message" |
+| 2026-12-31 | A failed save that ended after a second save reopened the finished attempt, and the next edit replaced it | P drafts: "never rewrites a finished attempt" |
 
 ## Adding to this
 

@@ -2,7 +2,7 @@
 import { Seal } from "@/components/ui/seal";
 import Link from "next/link";
 import dynamic from "next/dynamic";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Rating } from "ts-fsrs";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -11,7 +11,7 @@ import { SessionHeading } from "@/components/ui/SessionHeading";
 import { T } from "@/components/ui/T";
 import { SoundButton } from "@/components/pronunciation/Pronunciation";
 import { isGrammarCard } from "@/lib/review/choices";
-import { intervalPreview } from "@/lib/review/insights";
+import { ratingPreview } from "@/lib/review/insights";
 import { writingHref } from "@/lib/navigation/return-context";
 import { useT } from "@/lib/i18n/LanguageProvider";
 import type { ReviewCard } from "@/lib/storage/db.client";
@@ -26,11 +26,11 @@ const reviewAnswerClass =
 
 const WritingRecall = dynamic(() => import("./WritingRecall"));
 const ratings = [
-  { rating: Rating.Again, label: "Again", ink: 0, recall: "I could not recall it." },
-  { rating: Rating.Hard, label: "Hard", ink: 1, recall: "I recalled it, but only with effort." },
-  { rating: Rating.Good, label: "Good", ink: 2, recall: "I recalled it correctly." },
-  { rating: Rating.Easy, label: "Easy", ink: 3, recall: "I recalled it immediately." },
-] as const satisfies readonly { rating: Rating; label: string; recall: string; ink: InkStep }[];
+  { rating: Rating.Again, label: "Again", recall: "I could not recall it." },
+  { rating: Rating.Hard, label: "Hard", recall: "I recalled it, but only with effort." },
+  { rating: Rating.Good, label: "Good", recall: "I recalled it correctly." },
+  { rating: Rating.Easy, label: "Easy", recall: "I recalled it immediately." },
+] as const satisfies readonly { rating: Rating; label: string; recall: string }[];
 
 const DAY = 86_400_000;
 
@@ -57,26 +57,43 @@ export function ReviewCardPanel({
   /** Meanings to pick from before the answer shows; null falls back to a plain reveal. */
   choices?: { answer: string; options: string[] } | null;
   busy: boolean;
-  onRate: (rating: Rating) => Promise<void>;
+  /** `show` holds the word while its new ink settles. Resolves false when the rating was not saved. */
+  onRate: (rating: Rating, show?: boolean) => Promise<boolean>;
   onPause: () => void;
 }) {
   const t = useT();
   const [revealed, setRevealed] = useState(false);
   const [picked, setPicked] = useState<string | null>(null);
-  const pick = (option: string) => {
-    setPicked(option);
+  // The pressed button goes away with the question. The answer takes the focus, and not a
+  // rating, so a second press of Enter rates nothing.
+  const answer = useRef<HTMLDivElement>(null);
+  const pressed = useRef(false);
+  const reveal = useCallback(() => {
+    pressed.current = document.activeElement instanceof HTMLButtonElement;
     setRevealed(true);
-  };
+  }, []);
+  const pick = useCallback((option: string) => {
+    setPicked(option);
+    reveal();
+  }, [reveal]);
+  useEffect(() => {
+    if (revealed && pressed.current) answer.current?.focus({ preventScroll: true });
+  }, [revealed]);
   const back = card.back.split("\n");
   const recall = card.kind === "writing" && writingMode === "recall";
   const [opened] = useState(() => Date.now());
-  const ink = inkOf(card, opened).step;
+  const [settled, setSettled] = useState<InkStep | null>(null);
+  const ink = settled ?? inkOf(card, opened).step;
   const lastReview = card.card.last_review ? Math.floor((opened - new Date(card.card.last_review).getTime()) / DAY) : null;
-  let intervals: ReturnType<typeof intervalPreview> | null = null;
+  let preview: ReturnType<typeof ratingPreview> | null = null;
   try {
-    intervals = intervalPreview(card, opened);
+    preview = ratingPreview(card, opened);
   } catch {
-    intervals = null;
+    preview = null;
+  }
+  async function press(rating: (typeof ratings)[number]["rating"]) {
+    if (preview) setSettled(preview[rating].ink);
+    if (!(await onRate(rating, true))) setSettled(null);
   }
   // Space or Enter reveals; 1 to 4 rate. Typing in a field or pressing a
   // focused control keeps its own meaning.
@@ -87,12 +104,11 @@ export function ReviewCardPanel({
       if (target?.closest("input, textarea, select, [contenteditable], [role='combobox'], [role='listbox']")) return;
       if (!revealed && !recall && choices && /^[1-4]$/.test(event.key) && choices.options[Number(event.key) - 1]) {
         event.preventDefault();
-        setPicked(choices.options[Number(event.key) - 1]);
-        setRevealed(true);
+        pick(choices.options[Number(event.key) - 1]);
       } else if (!revealed && !recall && (event.key === " " || event.key === "Enter")) {
         if (target?.closest("button, a")) return;
         event.preventDefault();
-        setRevealed(true);
+        reveal();
       } else if (revealed && /^[1-4]$/.test(event.key)) {
         event.preventDefault();
         void onRate(ratings[Number(event.key) - 1].rating);
@@ -100,7 +116,7 @@ export function ReviewCardPanel({
     };
     window.addEventListener("keydown", keys);
     return () => window.removeEventListener("keydown", keys);
-  }, [busy, choices, onRate, recall, revealed]);
+  }, [busy, choices, onRate, pick, recall, reveal, revealed]);
   return (
     <Card
       className="review-card"
@@ -108,7 +124,7 @@ export function ReviewCardPanel({
     >
       <SessionHeading>
         <span className="small muted">
-          <T params={{ count: due, enrolled }}>{due === 1 ? "{count} card due · {enrolled} enrolled ·" : "{count} cards due · {enrolled} enrolled ·"}</T>{" "}
+          <T params={{ count: due, enrolled }}>{enrolled === 1 ? "{count} of {enrolled} card due ·" : "{count} of {enrolled} cards due ·"}</T>{" "}
           {card.kind === "writing" ? <T>Writing</T> : <T>Recognition</T>}
         </span>
         <Button variant="ghost" disabled={busy} onClick={onPause}>
@@ -116,17 +132,17 @@ export function ReviewCardPanel({
         </Button>
       </SessionHeading>
       {recall ? (
-        <WritingRecall card={card} revealed={revealed} onReveal={() => setRevealed(true)} />
+        <WritingRecall card={card} revealed={revealed} onReveal={reveal} />
       ) : (
         <>
           <div className="review-sheet trace-sheet">
-            <div className="review-front" lang="zh-Hans" data-ink={ink} data-long={Array.from(card.front).length > 4 ? "" : undefined}>
+            <div className="review-front" data-review-start tabIndex={-1} lang="zh-Hans" data-ink={ink} data-long={Array.from(card.front).length > 4 ? "" : undefined}>
               {card.front}
             </div>
             <SoundButton id={`review:${card.id}`} hanzi={card.front} />
           </div>
           {revealed ? (
-            <div className={reviewAnswerClass}>
+            <div ref={answer} tabIndex={-1} className={reviewAnswerClass}>
               <div className="review-answer">
                 {!isGrammarCard(card) && back.length > 1 ? (
                   <>
@@ -136,7 +152,7 @@ export function ReviewCardPanel({
                     <div>{back.slice(1).join("\n")}</div>
                   </>
                 ) : (
-                  card.back || t("No additional source text is supplied.")
+                  card.back || t("This card has no meaning saved.")
                 )}
                 {lastReview !== null && lastReview >= 0 ? (
                   <p className="small muted">
@@ -170,13 +186,13 @@ export function ReviewCardPanel({
                   {option}
                 </Button>
               ))}
-              <Button variant="link" data-review-primary onClick={() => setRevealed(true)}>
-                <T>Reveal without choosing</T>
+              <Button variant="link" data-review-primary onClick={reveal}>
+                <T>Show the answer</T>
               </Button>
             </div>
           ) : (
-            <Button className="w-full button-block" data-review-primary onClick={() => setRevealed(true)}>
-              {card.kind === "writing" ? t("Show writing review actions") : t("Reveal source meaning")}
+            <Button className="w-full button-block" data-review-primary onClick={reveal}>
+              {card.kind === "writing" ? t("Show answer") : t("Show meaning")}
             </Button>
           )}
         </>
@@ -211,15 +227,14 @@ export function ReviewCardPanel({
                 data-rating={item.label.toLowerCase()}
                 aria-label={t(item.label)}
                 aria-keyshortcuts={String(index + 1)}
-
-                onClick={() => void onRate(item.rating)}
+                onClick={() => void press(item.rating)}
               >
-                <span className="rating-glyph" lang="zh-Hans" data-ink={item.ink} aria-hidden="true">{ratingGlyph(card.front)}</span>
+                <span className="rating-glyph" lang="zh-Hans" data-ink={preview?.[item.rating].ink} aria-hidden="true">{ratingGlyph(card.front)}</span>
                 <span className="rating-name"><T>{item.label}</T></span>
                 <span className="rating-recall" aria-hidden="true"><T>{item.recall}</T></span>
-                {intervals ? (
+                {preview ? (
                   <span aria-hidden="true" className="rating-interval">
-                    {intervals[item.rating]}
+                    {preview[item.rating].interval}
                   </span>
                 ) : null}
               </Button>
@@ -235,7 +250,7 @@ export function ReviewCardPanel({
         </>
       ) : null}
       <p className="small muted mt-5">
-        <T>Writing mistakes do not determine this rating. Recognition review is separate from writing practice.</T>
+        <T>Your rating sets when this word comes back. Writing practice does not change it.</T>
         <span className="max-md:hidden"> <T>Keys: Space reveals, 1–4 choose or rate.</T></span>
       </p>
     </Card>

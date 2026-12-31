@@ -137,7 +137,7 @@ function ProviderRow({ provider }: { provider: TutorProvider }) {
           </p>
           <p className="m-0 flex items-center gap-1.5 text-(length:--type-label) text-muted-foreground">
             <KeyIcon aria-hidden="true" className="size-3.5" />
-            {t("Encrypted credential {id}, {count} models shown", { id: provider.fingerprint, count: shownModels(provider).length })}
+            {t("Encrypted key {id} · models shown: {count}", { id: provider.fingerprint, count: shownModels(provider).length })}
           </p>
         </div>
         <div className="flex flex-wrap gap-2">

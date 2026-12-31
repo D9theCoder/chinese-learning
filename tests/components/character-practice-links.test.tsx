@@ -6,7 +6,7 @@ import { CharacterPracticeLinks } from "@/components/progress/StudyProgress";
 describe("CharacterPracticeLinks", () => {
   it("links to the writing page by default", () => {
     render(<CharacterPracticeLinks word="学" />);
-    expect(screen.getByRole("link", { name: "Practice writing 学" }).getAttribute("href")).toContain("/writing");
+    expect(screen.getByRole("link", { name: "Practise writing 学" }).getAttribute("href")).toContain("/writing");
     cleanup();
   });
 
@@ -14,7 +14,7 @@ describe("CharacterPracticeLinks", () => {
     const onPractice = vi.fn();
     render(<CharacterPracticeLinks word="学习" onPractice={onPractice} />);
     expect(screen.queryAllByRole("link")).toHaveLength(0);
-    fireEvent.click(screen.getByRole("button", { name: "Practice writing 习" }));
+    fireEvent.click(screen.getByRole("button", { name: "Practise writing 习" }));
     expect(onPractice).toHaveBeenCalledWith("习");
     cleanup();
   });

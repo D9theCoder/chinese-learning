@@ -8,6 +8,7 @@ import { useAppPreferences } from "@/lib/storage/preferences";
 import { summarizePractice, xpPerLevel } from "@/lib/writing/practice-stats";
 import { useT } from "@/lib/i18n/LanguageProvider";
 import { T } from "@/components/ui/T";
+import { cn } from "cn";
 
 /** Daily goal, streak and level, derived from saved handwriting attempts. */
 export function PracticeGoal() {
@@ -21,11 +22,12 @@ export function PracticeGoal() {
       return null;
     }
   }, []);
-  if (!all) return null;
-  const summary = summarizePractice(all, new Date(), preferences?.writingGoal);
+  if (all === null) return null;
+  // While the attempts load the panel keeps its place, unseen, so nothing below it moves.
+  const summary = summarizePractice(all ?? [], new Date(), preferences?.writingGoal);
   return (
     <NightPanel
-      className="mb-2.5 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 px-4! py-2.5!"
+      className={cn("mb-2.5 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 px-4! py-2.5!", !all && "invisible")}
       aria-label={t("Today's writing")}
     >
       <div className="min-w-0 flex-[1_1_220px] max-md:flex max-md:flex-wrap max-md:items-center max-md:justify-between max-md:gap-x-3">

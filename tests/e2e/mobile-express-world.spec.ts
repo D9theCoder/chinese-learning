@@ -103,8 +103,8 @@ test("World map, region path, word list, and grammar screens work interactively"
   await page.getByRole("button", { name: "Filters", exact: true }).click();
   await page.getByRole("switch", { name: "Hide meanings" }).click();
   await page.keyboard.press("Escape");
-  await expect(page.getByRole("button", { name: "Reveal meaning" }).first()).toBeVisible();
-  await page.getByRole("button", { name: "Reveal meaning" }).first().click();
+  await expect(page.getByRole("button", { name: "Show meaning" }).first()).toBeVisible();
+  await page.getByRole("button", { name: "Show meaning" }).first().click();
 
   await page.getByRole("searchbox", { name: "Filter words" }).fill("xuexi");
   await expect(page.getByText(/Showing 2 of 501 words/)).toBeVisible();

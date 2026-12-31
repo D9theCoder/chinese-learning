@@ -233,7 +233,7 @@ const SoundControl = memo(function SoundControl({
       className="express-sound"
       disabled={!available}
       onClick={() => speak?.(id, hanzi)}
-      aria-label={active ? `Stop pronunciation of ${hanzi}` : `Device pronunciation: ${hanzi}`}
+      aria-label={active ? t("Stop pronunciation of {word}", { word: hanzi }) : t("Device pronunciation: {word}", { word: hanzi })}
       aria-pressed={active}
       title={available ? t("Device pronunciation") : t("Pronunciation unavailable")}
     >

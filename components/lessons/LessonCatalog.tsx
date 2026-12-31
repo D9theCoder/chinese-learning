@@ -108,10 +108,10 @@ export function LessonCatalog({ levels }: { levels: LessonLevelGroup[] }) {
                 <PinyinText>{lesson.title.pinyin}</PinyinText>
               </span>
             ) : null}
-            <span className="lesson-card-meaning">{lesson.title.en ?? t("English title not supplied")}</span>
+            <span className="lesson-card-meaning">{lesson.title.en ?? t("No English title")}</span>
             {lesson.extraction.status !== "completed" ? (
               <StatusMark state="partial">
-                {t("Extraction {status}", { status: lesson.extraction.status.replaceAll("_", " ") })}
+                {t("Partial content")}
               </StatusMark>
             ) : null}
           </span>
@@ -152,7 +152,7 @@ export function LessonCatalog({ levels }: { levels: LessonLevelGroup[] }) {
             </Button>
           </Alert>
         ) : marksLoadingState ? (
-          <p className="text-(length:--type-label) text-muted-foreground" role="status">
+          <p className="sr-only" role="status">
             {t("Loading saved study marks…")}
           </p>
         ) : null}
@@ -210,9 +210,9 @@ export function LessonCatalog({ levels }: { levels: LessonLevelGroup[] }) {
                                     <div lang="zh-Hans">{appendix.title}</div>
                                     {appendix.completeness === "partial" ? (
                                       <>
-                                        <StatusMark state="partial">{appendix.completeness}</StatusMark>
+                                        <StatusMark state="partial">{t("Partial content")}</StatusMark>
                                         <p className="text-(length:--type-label) text-muted-foreground">
-                                          {t("The source includes the beginning of this summary.")}
+                                          {t("Only the beginning of this summary is included.")}
                                         </p>
                                       </>
                                     ) : null}

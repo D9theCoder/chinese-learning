@@ -22,13 +22,13 @@ const hubs = {
     entries: [
       {
         title: "Textbook lessons",
-        description: "The canonical textbook to read and look things up, with every section and exercise as printed.",
+        description: "The textbook as printed, with every section and exercise.",
         href: routes.lessons,
         art: "book",
       },
       {
         title: "Express Learn",
-        description: "Interactive step-by-step practice by lesson, grammar pattern, or word list with checks and study tips.",
+        description: "Short steps by lesson, grammar pattern or word list, with checks and study tips.",
         href: routes.express,
         art: "world",
       },
@@ -40,7 +40,7 @@ const hubs = {
     entries: [
       {
         title: "Handwriting",
-        description: "Practice Chinese characters, one stroke at a time.",
+        description: "Practise Chinese characters, one stroke at a time.",
         href: routes.writing,
         art: "trace",
       },

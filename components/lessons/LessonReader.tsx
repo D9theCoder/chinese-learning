@@ -52,8 +52,10 @@ import { lessonIdFor, lessonPath } from "@/lib/corpus/ids";
 const readerLayoutClass =
   "min-w-0 min-[1100px]:grid min-[1100px]:[grid-template-columns:minmax(0,_1fr)_248px] min-[1100px]:gap-7 min-[1100px]:items-start";
 
+/** Its container is measured in rem, so at a large text size the count takes its own line
+ * above the buttons and is never squeezed into a column of letters. */
 const readerPagerRowClass =
-  "flex max-w-225 items-center max-[359px]:flex-wrap justify-between gap-x-3 gap-y-2 max-[1099px]:pr-18";
+  "flex max-w-225 items-center @max-[20rem]:flex-wrap justify-between gap-x-3 gap-y-2 max-[1099px]:pr-[72px]";
 
 /** The last slide's longer label takes two lines on a phone rather than a taller dock. */
 const readerPagerEndClass =
@@ -235,7 +237,7 @@ function LessonReaderContent({
     try {
       await writeProgress(id, complete);
     } catch {
-      setMessage(t("Progress could not be saved. Check browser storage and retry."));
+      setMessage(t("Progress could not be saved. Check that this browser can save site data, then retry."));
     }
   }
 
@@ -287,7 +289,7 @@ function LessonReaderContent({
     try {
       await toggleStudyMark(id, "flagged");
     } catch {
-      setMessage(t("Section flag could not be saved. Check browser storage and retry."));
+      setMessage(t("Section flag could not be saved. Check that this browser can save site data, then retry."));
     } finally {
       setPendingFlagId(null);
     }
@@ -437,7 +439,9 @@ function LessonReaderContent({
           {absentProgress ? (
             <Alert variant="warning" role="status">
               <T params={{ count: absentProgress }}>
-                {"Saved progress refers to {count} sections absent from this source revision. Those records are retained."}
+                {absentProgress === 1
+                  ? "{count} section you studied is no longer in this lesson. Your progress on it is kept."
+                  : "{count} sections you studied are no longer in this lesson. Your progress on them is kept."}
               </T>
             </Alert>
           ) : null}
@@ -458,18 +462,18 @@ function LessonReaderContent({
                 value={currentSlideIndex + 1}
                 max={slides.length}
               />
-              <div className={readerPagerRowClass}>
+              <div className="@container"><div className={readerPagerRowClass}>
                 <Button
                   type="button"
                   variant="secondary"
-                  className="max-md:w-11 max-md:px-0"
+                  className="max-md:w-[44px] max-md:px-0"
                   disabled={currentSlideIndex <= 0}
                   onClick={() => turnToSlide(slides[currentSlideIndex - 1])}
                 >
                   <Icon name="previous" />
                   <span className="max-md:sr-only"><T>Previous</T></span>
                 </Button>
-                <p className="m-0 text-(length:--type-label) text-muted-foreground tabular-nums max-[359px]:order-first max-[359px]:basis-full min-w-0 flex-1 max-md:text-(length:--type-micro) md:min-w-0 md:flex-1 md:basis-0 md:text-center" aria-live="polite">
+                <p className="m-0 text-(length:--type-label) text-muted-foreground tabular-nums @max-[20rem]:order-first @max-[20rem]:basis-full min-w-0 flex-1 max-md:text-(length:--type-micro) md:min-w-0 md:flex-1 md:basis-0 md:text-center" aria-live="polite">
                   <T params={{ current: currentSlideIndex + 1, total: slides.length }}>
                     {"Slide {current} of {total}"}
                   </T>
@@ -498,7 +502,7 @@ function LessonReaderContent({
                     <Icon name="next" />
                   </Button>
                 )}
-              </div>
+              </div></div>
             </nav>
           ) : null}
         </article>

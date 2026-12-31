@@ -134,7 +134,7 @@ export function ScrambleBoard({
               className={cn(quizTileClass, "min-h-12 quiz-choice")}
               data-result={good === undefined ? undefined : good ? "correct" : "wrong"}
               disabled={Boolean(feedback)}
-              aria-label={`${question.tiles[tileIndex].text}, position ${position + 1}. Tap to remove.`}
+              aria-label={t("{word}, position {position}. Tap to remove.", { word: question.tiles[tileIndex].text, position: position + 1 })}
               onClick={() => remove(tileIndex)}
             >
               <span className="quiz-choice-text" lang="zh-Hans">

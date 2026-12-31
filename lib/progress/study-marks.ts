@@ -30,7 +30,7 @@ export function useStudyMarks(ids?: readonly string[]) {
         return {
           records: [] as (StudyMark | undefined)[],
           error:
-            "Saved study marks could not be read. Check browser storage and retry.",
+            "Saved study marks could not be read. Check that this browser allows site data, then retry.",
         };
       }
     },

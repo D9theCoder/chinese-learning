@@ -34,14 +34,14 @@ export default function CardBrowser({ cards }: { cards: ReviewCard[] }) {
       setRemoving(null);
       setSave({ status: "saved", text: success });
     } catch {
-      setSave({ status: "failed", text: t("The card could not be updated. Check browser storage and retry.") });
+      setSave({ status: "failed", text: t("The card could not be updated. Check that this browser can save site data, then retry.") });
     }
   }
   const pausedCount = cards.filter((card) => card.suspended).length;
   return (
     <div className="card-browser">
       <StudyFilterRow>
-        <LabeledField label={t("Find an enrolled card")} htmlFor="card-query">
+        <LabeledField label={t("Find a card")} htmlFor="card-query">
           <Input
             id="card-query"
             value={query}
@@ -98,7 +98,7 @@ export default function CardBrowser({ cards }: { cards: ReviewCard[] }) {
       {!filtered.length ? (
         <StudyEmpty>
           <h2><T>No matching cards</T></h2>
-          <p><T>Change the filters or add vocabulary from its detail sheet.</T></p>
+          <p><T>Change the filters, or add a chapter.</T></p>
         </StudyEmpty>
       ) : (
         <ul className="list-none p-0 card-browser-list">
@@ -122,8 +122,8 @@ export default function CardBrowser({ cards }: { cards: ReviewCard[] }) {
                     void change(
                       () => pauseCard(card.id, !card.suspended),
                       card.suspended
-                        ? t("Card resumed. Its existing schedule is retained.")
-                        : t("Card paused. It will stay out of review until resumed."),
+                        ? t("Card resumed. It keeps its schedule.")
+                        : t("Card paused. It stays out of review until you resume it."),
                     )
                   }
                 >
@@ -132,7 +132,7 @@ export default function CardBrowser({ cards }: { cards: ReviewCard[] }) {
                 {removing === card.id ? (
                   <div className="[flex-basis:100%] remove-card-confirmation">
                     <p>
-                      <T>Remove this card and its schedule? Review history is retained. You can enroll it again later.</T>
+                      <T>Remove this card and its schedule? Your review history stays, and you can add the card again later.</T>
                     </p>
                     <Button
                       variant="destructive"

@@ -152,6 +152,6 @@ export function quietDraftReport(setNotice: Dispatch<SetStateAction<Notice>>, t:
     setNotice((current) =>
       saved
         ? current?.failed ? null : current
-        : { text: t("Your response could not be saved. Keep a copy and check browser storage."), failed: true },
+        : { text: t("Your response could not be saved. Keep a copy, then check that this browser can save site data."), failed: true },
     );
 }

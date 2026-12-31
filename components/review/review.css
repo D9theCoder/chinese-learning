@@ -17,8 +17,10 @@
   font-size: var(--type-title);
   line-height: 1.5;
 }
-.review-strip span { border-radius: var(--radius-inner); flex: none; padding: 2px 6px; border: 2px solid transparent; }
+.review-strip span { transition: color 200ms var(--motion-ease-out); border-radius: var(--radius-inner); flex: none; padding: 2px 6px; border: 2px solid transparent; }
 .review-strip span[data-open] { border-color: var(--rule); background: var(--surface); }
+/* 44px to press inside a line of text height. */
+.review-undo[data-slot="button"] { flex: none; margin-block: -12px; padding-inline: 0; }
 .review-sheet {
   position: relative;
   display: flex;
@@ -31,7 +33,7 @@
   padding: 24px 52px;
 }
 .review-sheet > [data-slot="button"] { position: absolute; right: 8px; bottom: 8px; }
-.review-front { text-align: center; font-size: clamp(4.5rem, 24vw, 7.5rem); line-height: 1.15; overflow-wrap: anywhere; }
+.review-front { transition: color 200ms var(--motion-ease-out); text-align: center; font-size: clamp(4.5rem, 24vw, 7.5rem); line-height: 1.15; overflow-wrap: anywhere; }
 .review-front[data-long] { font-size: clamp(2rem, 9vw, 3.5rem); }
 .review-answer { min-height: 70px; margin-bottom: 18px; text-align: center; white-space: pre-wrap; font-size: var(--type-section); }
 .review-answer .pinyin { font-size: var(--type-lesson-title); line-height: 1.35; }
@@ -46,7 +48,9 @@
   gap: 0;
   border-color: var(--border);
 }
-.rating-buttons [data-slot="button"][data-rating]:hover { border-color: var(--foreground); }
+@media (hover: hover) {
+  .rating-buttons [data-slot="button"][data-rating]:hover { border-color: var(--foreground); }
+}
 .rating-glyph { font-size: clamp(1.75rem, 9.5vw, 2.5rem); font-weight: 400; line-height: 1.25; white-space: nowrap; }
 .rating-recall { display: none; max-width: 20ch; font-size: var(--type-label); font-weight: 400; line-height: 1.35; white-space: normal; color: var(--muted-foreground); }
 @media (min-width: 760px) {
@@ -60,9 +64,9 @@
 /* Phones: the word and its answers fit the first screen. The page says what is
    due once, beside the card, and the round needs no button to reach it. */
 @media (max-width: 759px) {
-  .review-hero[data-state="due"] { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px 12px; margin-bottom: 12px; }
+  .review-hero[data-state="due"] { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: 12px; }
   .review-hero[data-state="due"] :is(.review-hero-status, .review-hero-start) { display: none; }
-  .review-hero[data-state="due"] h1 { font-size: var(--type-title); }
+  .review-hero[data-state="due"] h1 { flex: 1 1 0; max-width: 100%; font-size: var(--type-title); overflow-wrap: break-word; }
   .review-filters { margin-bottom: 10px; }
   .review-card .session-heading { flex-wrap: nowrap; align-items: center; }
   .review-round { margin-block: 0 4px; }

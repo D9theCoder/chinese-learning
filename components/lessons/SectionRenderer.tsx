@@ -200,7 +200,7 @@ function VocabularySection({ section, revision, referenceEntries, learning, retu
       />
       {learning && referenceEntries?.length ? (
         <details className="my-6 mx-0 optional-practice source-reference">
-          <summary><T params={{ count: referenceEntries.length }}>{"Names in the source ({count})"}</T></summary>
+          <summary><T params={{ count: referenceEntries.length }}>{"Names in this lesson ({count})"}</T></summary>
           <VocabularyList
             pronunciation
             layout="columns"
@@ -378,7 +378,7 @@ function CharacterWritingSection({ section, translations, learning, returnTo }: 
       ) : null}
       {practiceChars.length ? (
         <>
-          <h3><T>Practice characters</T></h3>
+          <h3><T>Practise characters</T></h3>
           <CharacterPracticeLinks
             word={practiceChars.map((entry) => text(entry.character) ?? "").join("")}
             sourceId={section.id}

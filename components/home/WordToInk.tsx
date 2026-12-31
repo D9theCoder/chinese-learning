@@ -60,7 +60,7 @@ function TracedCharacter({ geometry, inked }: { geometry: Geometry; inked: numbe
 }
 
 /** The word Home puts forward, to ink stroke by stroke. Inking it is practice only: it records nothing. */
-export function WordToInk({ word, now }: { word: HomeWord; now: number }) {
+export function WordToInk({ word, now, onNext }: { word: HomeWord; now: number; onNext?: () => void }) {
   const t = useT();
   const strokes = useWordStrokes(word.hanzi);
   const [progress, setProgress] = useState({ hanzi: word.hanzi, inked: 0 });
@@ -84,7 +84,7 @@ export function WordToInk({ word, now }: { word: HomeWord; now: number }) {
         data-characters={characters.length}
         disabled={!total}
         onClick={() => setInked(done ? 0 : inked + 1)}
-        aria-label={done ? t("Trace {word} again", { word: word.hanzi }) : t("Ink {word}, stroke {number} of {total}", { word: word.hanzi, number: inked + 1, total })}
+        aria-label={done ? t("Trace {word} again", { word: word.hanzi }) : t("Ink {word}, stroke {number} of {total}", { word: word.hanzi, number: Math.min(inked, total) + 1, total })}
       >
         {strokes
           ? strokes.map((geometry, index) => (
@@ -109,20 +109,30 @@ export function WordToInk({ word, now }: { word: HomeWord; now: number }) {
         ) : (
           <p className="ink-answer-meaning">{t("What does it mean?")}</p>
         )}
-        <p>
-          {fading
-            ? days < 1
-              ? t("Fading since today.")
-              : t(days === 1 ? "Fading for {count} day." : "Fading for {count} days.", { count: days })
-            : t("A word to trace.")}
-        </p>
-        {total && !done ? (
-          <>
-            <p className="ink-answer-hint">{t("Tap the character to ink it.")}</p>
-            <Button type="button" variant="link" onClick={() => setInked(total)}>
-              {t("Ink it all")}
-            </Button>
-          </>
+        {done && strokes && !fading ? null : (
+          <p>
+            {fading
+              ? days < 1
+                ? t("Fading since today.")
+                : t(days === 1 ? "Fading for {count} day." : "Fading for {count} days.", { count: days })
+              : t("A word to trace.")}
+          </p>
+        )}
+        {strokes === null ? null : (
+          <p className="ink-answer-hint">
+            {!done
+              ? t("Tap the character to ink it.")
+              : fading
+                ? t("Inked for practice. Review it to keep it dark.")
+                : t("Inked for practice. Nothing is recorded.")}
+          </p>
+        )}
+        {/* One button for both steps, never disabled, so it keeps the focus when the last stroke
+            lands and while the next word loads. Pressed before the strokes arrive, it inks them then. */}
+        {!done || onNext ? (
+          <Button type="button" variant="link" onClick={() => (done ? onNext?.() : setInked(Infinity))}>
+            {done ? t("Next word") : t("Ink it all")}
+          </Button>
         ) : null}
       </div>
     </section>

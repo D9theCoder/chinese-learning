@@ -188,7 +188,7 @@ export function WorldPlayerRoute({ route }: { route: WorldPlayerTarget }) {
           <StudyAlert variant="error">
             <p className="m-0">
               {offline
-                ? t("This region has not been cached on this device yet. Connect to load it, or open a previously visited region.")
+                ? t("This region is not saved on this device yet. Connect to load it, or open one you visited before.")
                 : t(resource.error)}
             </p>
             <div className="mt-3 flex flex-wrap gap-2">

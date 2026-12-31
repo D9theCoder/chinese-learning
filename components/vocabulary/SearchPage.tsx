@@ -478,7 +478,7 @@ function SearchSurface() {
             <SearchFilters language={languageOverride ?? "auto"} match={match} onChoose={chooseFilter} />
           </div>
           {busy || busyList ? (
-            <div role="status" aria-label={t("Searching the source")} className="grid gap-3 mt-4">
+            <div role="status" aria-label={t("Searching the textbook")} className="grid gap-3 mt-4">
               <Skeleton className="h-16" />
               <Skeleton className="h-16" />
             </div>

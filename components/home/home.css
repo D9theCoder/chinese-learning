@@ -82,12 +82,16 @@
   text-decoration: none;
   border-top: 1px solid var(--border);
 }
-.home-row:hover { background: var(--muted); }
+@media (hover: hover) {
+  .home-row:hover { background: var(--muted); }
+}
 .home-row:focus-visible { outline-offset: -4px; }
 .home-row > :last-child { flex: none; }
 /* The one ink band: dark on paper, light on night paper, like the open tab. */
 .home-row.home-continue { justify-content: flex-start; background: var(--band); color: var(--band-foreground); border-top: 0; }
-.home-row.home-continue:hover { background: var(--band-hover); }
+@media (hover: hover) {
+  .home-row.home-continue:hover { background: var(--band-hover); }
+}
 .home-continue + .home-row { border-top: 0; }
 .home-continue-cover { width: 76px; flex: none; }
 .home-row .home-continue-text { display: grid; flex: 1; min-width: 0; line-height: 1.4; }
@@ -114,7 +118,9 @@
 }
 .copybook-number { font-weight: 700; font-variant-numeric: tabular-nums; }
 .copybook-title { font-size: var(--type-section); line-height: 1.4; }
-.copybook-lesson:hover .copybook-title { text-decoration: underline; text-underline-offset: 5px; }
+@media (hover: hover) {
+  .copybook-lesson:hover .copybook-title { text-decoration: underline; text-underline-offset: 5px; }
+}
 .copybook-count { justify-self: end; font-size: var(--type-micro); font-variant-numeric: tabular-nums; color: var(--muted-foreground); }
 .copybook-characters {
   --cell: 44px;
@@ -130,7 +136,8 @@
   line-height: 1;
   cursor: pointer;
 }
-.copybook-characters [data-ink]:is([data-ink="1"], [data-ink="2"])::after {
+.review-strip [data-ink], .rating-glyph { position: relative; }
+:is(.copybook-characters [data-ink], .review-strip [data-ink], .rating-glyph):is([data-ink="1"], [data-ink="2"])::after {
   content: "";
   position: absolute;
   left: 50%;
@@ -140,7 +147,8 @@
   background: currentColor;
   transform: translateX(-50%);
 }
-.copybook-characters [data-ink="2"]::after { width: 18px; }
+:is(.copybook-characters, .review-strip, .rating-buttons) [data-ink="2"]::after { width: 18px; }
+.rating-buttons .rating-glyph[data-ink]::after { bottom: -2px; }
 @media (hover: hover) {
   .copybook-characters [data-ink]:hover { border-radius: var(--radius-inner); background: var(--accent); color: var(--foreground); }
 }
@@ -150,7 +158,10 @@
 @media (max-width: 759px) {
   [data-slot="button"].ink-sheet { min-height: 168px; padding: 10px; }
   .ink-sheet svg { flex-basis: 140px; }
-  .word-to-ink:has(.ink-sheet[data-characters="1"]) { grid-template-columns: 168px minmax(0, 1fr); align-items: center; column-gap: 16px; }
+  /* The height of one character beside its answer, held while the records load. */
+  .word-to-ink { min-height: 190px; align-content: center; }
+  /* Side by side while the answer has room; at a large text size it goes below. */
+  .word-to-ink:has(.ink-sheet[data-characters="1"]) { grid-template-columns: repeat(auto-fit, minmax(8.25rem, 1fr)); align-items: center; column-gap: 16px; }
   .word-to-ink:has(.ink-sheet[data-characters="1"]) .ink-answer { align-items: flex-start; padding: 0; text-align: left; }
   .copybook { margin-top: 24px; }
   .copybook:not([data-whole]) li[data-far] { display: none; }
@@ -172,7 +183,7 @@
 @media (min-width: 760px) {
   .copybook { margin-top: 44px; }
   .copybook-characters { --cell: 46px; grid-template-columns: repeat(auto-fill, var(--cell)); }
-  .word-to-ink { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
+  .word-to-ink { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; min-height: 260px; }
   .ink-answer { align-items: flex-start; padding: 24px 28px 24px 14px; text-align: left; }
 }
 @media (min-width: 1040px) {

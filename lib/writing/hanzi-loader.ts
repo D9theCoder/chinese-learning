@@ -15,15 +15,15 @@ export async function loadStrokeData(
     );
   const inventory = object(await response.json());
   if (!strings(inventory.supported).includes(character))
-    throw new UserFacingError("No stroke geometry is available for this character.");
+    throw new UserFacingError("This character has no stroke data.");
   const geometry = await fetch(
     `/hanzi-data/${encodeURIComponent(character)}.json`,
     { signal },
   );
   if (!geometry.ok)
-    throw new UserFacingError("Stroke geometry could not be loaded. Retry while online.");
+    throw new UserFacingError("Strokes could not be loaded. Reconnect and retry.");
   const data: unknown = await geometry.json();
   if (!validGeometry(data))
-    throw new UserFacingError("Stroke geometry failed validation.");
+    throw new UserFacingError("The stroke data for this character is damaged.");
   return { data, revision: text(inventory.revision) ?? "unknown" };
 }

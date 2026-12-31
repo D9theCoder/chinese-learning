@@ -30,7 +30,7 @@ export function LessonBody({
   if (!lesson.sections.length) {
     return (
       <Alert variant="warning" role="status">
-        <T>No sections are supplied in this source record.</T>
+        <T>This lesson has no sections.</T>
       </Alert>
     );
   }

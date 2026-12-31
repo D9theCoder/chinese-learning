@@ -61,8 +61,8 @@ describe("PinyinText source fidelity", () => {
 
   it("passes missing and tone-free pinyin through as plain text", () => {
     expect(rendered(render(<PinyinText>{undefined}</PinyinText>).container)).toBe("");
-    const plain = render(<PinyinText>{"Pinyin not supplied"}</PinyinText>).container;
+    const plain = render(<PinyinText>{"No pinyin given"}</PinyinText>).container;
     expect(plain.querySelectorAll("[data-tone]").length).toBe(0);
-    expect(rendered(plain)).toBe("Pinyin not supplied");
+    expect(rendered(plain)).toBe("No pinyin given");
   });
 });

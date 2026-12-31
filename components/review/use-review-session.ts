@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useLiveQuery } from "dexie-react-hooks";
 import { Rating } from "ts-fsrs";
-import { db, type ReviewSession } from "@/lib/storage/db.client";
+import { db, type ReviewCard, type ReviewSession } from "@/lib/storage/db.client";
 import { rateCard } from "@/lib/review/fsrs";
 import { REVIEW_ROUND_CAP } from "@/lib/review/auto-queue";
 import { summarizeReviewCards } from "@/lib/review/summary";
@@ -10,14 +10,19 @@ import { useStudyDestination } from "@/lib/navigation/use-study-destination";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
 import { userMessage } from "@/lib/errors";
 
+/** How long the rated word stays, so its new ink is seen (review.css draws it in 200ms). */
+const INK_HOLD = 240;
+const prefersReducedMotion = () => window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
+
 const reviewHref = (kind: ReviewSession["kind"], mode: string) => `/review?kind=${kind}&mode=${mode}`;
 
 /** Confirmations are named literals so the i18n scanner sees every key; they are translated when shown. */
 export const reviewNotices = {
-  rating: "Rating saved. The next review is scheduled on this device.",
-  started: "A new review session is ready.",
-  undone: "Last rating undone. The previous schedule was restored.",
-  paused: "Card paused. Resume it in Deck whenever you want.",
+  rating: "Rating saved.",
+  started: "New round started.",
+  undone: "Rating undone. The card has its earlier schedule again.",
+  paused: "Card paused. It stays out of review until you resume it in Deck.",
+  resumed: "Card resumed. It keeps its schedule.",
 } as const;
 
 /** Review queue, rating writes, session start/undo and the derived hero state. */
@@ -60,6 +65,7 @@ export function useReviewSession({
   const [kind, setKind] = useState<ReviewSession["kind"] | null>(initialKind ?? null);
   const [writingMode, setWritingMode] = useState<string>(initialWritingMode);
   const [busy, setBusy] = useState(false);
+  const [inking, setInking] = useState<ReviewCard | null>(null);
   const [notice, setNotice] = useState<{ text: string; failed: boolean } | null>(null);
   useEffect(() => {
     const timer = setInterval(() => setNow(Date.now()), 60000);
@@ -80,10 +86,12 @@ export function useReviewSession({
           updatedAt: "",
         };
   const dueById = new Map(summary?.due.map((card) => [card.id, card]));
-  const current = session.cardIds
-    .filter((id) => !session.completedIds.includes(id))
-    .map((id) => dueById.get(id))
-    .find(Boolean);
+  const current =
+    inking ??
+    session.cardIds
+      .filter((id) => !session.completedIds.includes(id))
+      .map((id) => dueById.get(id))
+      .find(Boolean);
   const sessionDone = session.cardIds.length > 0 && !current;
   const reviewRoute = reviewHref(filter, writingMode);
   const destinationError = useStudyDestination(
@@ -107,26 +115,35 @@ export function useReviewSession({
       setNotice({ text: t(success), failed: false });
     } catch (error) {
       setNotice({
-        text: t(userMessage(error) ?? "Your review change could not be saved. Check browser storage and retry."),
+        text: t(userMessage(error) ?? "Your review change could not be saved. Check that this browser can save site data, then retry."),
         failed: true,
       });
     } finally {
       setBusy(false);
     }
   }
-  async function rate(rating: Rating) {
-    if (!current || rating === Rating.Manual) return;
+  /** Saves at once. `show` keeps the word on screen while its ink settles; a key press goes straight on. */
+  async function rate(rating: Rating, show = false) {
+    if (!current || rating === Rating.Manual) return false;
     setBusy(true);
+    const hold = show && !prefersReducedMotion();
+    if (hold) setInking(current);
     try {
-      const at = await rateCard(current.id, rating, session, current, saved);
+      const [at] = await Promise.all([
+        rateCard(current.id, rating, session, current, saved),
+        hold ? new Promise((resolve) => setTimeout(resolve, INK_HOLD)) : null,
+      ]);
       setNow(at);
       setNotice({ text: t(reviewNotices.rating), failed: false });
+      return true;
     } catch (error) {
       setNotice({
-        text: t(userMessage(error) ?? "Rating could not be saved. Check browser storage and retry."),
+        text: t(userMessage(error) ?? "Rating could not be saved. Check that this browser can save site data, then retry."),
         failed: true,
       });
+      return false;
     } finally {
+      setInking(null);
       setBusy(false);
     }
   }
@@ -150,7 +167,7 @@ export function useReviewSession({
         ? "loading"
         : !scoped.length
           ? "empty"
-          : summary?.due.length
+          : summary?.due.length || inking
             ? "due"
             : "caught-up";
   function startRound() {
@@ -159,7 +176,7 @@ export function useReviewSession({
   }
   function goToCard() {
     const panel = sessionRef.current;
-    panel?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+    panel?.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "start" });
     panel?.querySelector<HTMLElement>("[data-review-primary]")?.focus({ preventScroll: true });
   }
   const hasWriting = Boolean(cards?.some((card) => card.kind === "writing"));

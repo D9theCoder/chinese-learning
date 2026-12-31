@@ -103,7 +103,7 @@ export function SourceContent({
   const fieldId = useId();
   const Heading = headingLevel === 2 ? "h2" : "h3";
   const nestedHeadingLevel: 2 | 3 = 3;
-  if (value === null || value === undefined) return <span className="small muted"><T>Not supplied</T></span>;
+  if (value === null || value === undefined) return <span className="small muted"><T>Not in the textbook</T></span>;
   if (typeof value === "string") {
     const sample = pronunciation ? phoneticSample(field, value) : undefined;
     if (sample) return <PhoneticPronunciation printed={value} sample={sample} />;
@@ -194,11 +194,11 @@ export function SourceContent({
         <div
           className={cn(tableScrollClass, "table-scroll")}
           role="region"
-          aria-label={[context, field ? t(label(field)) : t("Source table")].filter(Boolean).join(" · ")}
+          aria-label={[context, field ? t(label(field)) : t("Table")].filter(Boolean).join(" · ")}
           tabIndex={0}
         >
           <table className="source-table">
-            <caption className="sr-only">{field ? t(label(field)) : t("Source table")}</caption>
+            <caption className="sr-only">{field ? t(label(field)) : t("Table")}</caption>
             <thead>
               <tr>
                 {keys.map((key) => (
@@ -258,7 +258,7 @@ export function SourceContent({
   }
   const grid = field === "table" ? readGrid(value) : null;
   if (grid)
-    return <PrintedGrid grid={grid} label={[context, t("Source table")].filter(Boolean).join(" · ")} className={tableScrollClass} />;
+    return <PrintedGrid grid={grid} label={[context, t("Table")].filter(Boolean).join(" · ")} className={tableScrollClass} />;
   const entries = Object.entries(object(value)).filter(
     ([key, entry]) =>
       !omitted.has(key) &&

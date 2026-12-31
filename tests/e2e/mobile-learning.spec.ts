@@ -152,7 +152,7 @@ test("select menus and search tabs preserve preferences, character context, and 
   await page.setViewportSize(phoneViewport);
   await page.goto("/writing?character=习&source=dc2-ec1-l04-v003");
   await expectRevealed(page);
-  const character = page.getByRole("button", { name: "Choose a source character", exact: true });
+  const character = page.getByRole("button", { name: "Choose a character", exact: true });
   await expect(character).toHaveText("习");
   await character.click();
   await expect(page.getByRole("option", { name: "学", exact: true })).toBeVisible();
@@ -236,19 +236,19 @@ test("source order, pinyin preference, vocabulary focus, and persisted review", 
   await vocabulary.click();
   await expect(page.getByRole("dialog")).toBeVisible();
   await expect(
-    page.getByRole("button", { name: "Practice writing 习", exact: true }),
+    page.getByRole("button", { name: "Practise writing 习", exact: true }),
   ).toBeVisible();
   await page
     .getByRole("button", { name: "Add to vocabulary review", exact: true })
     .click();
   await expect(
-    page.getByText("Added to your vocabulary review.", { exact: true }),
+    page.getByText("Added to vocabulary review.", { exact: true }),
   ).toBeVisible();
   await page.getByRole("button", { name: "Close vocabulary" }).click();
   await expect(vocabulary).toBeFocused();
   await page.goto("/review");
   await expectRevealed(page);
-  await page.getByRole("button", { name: "Reveal source meaning" }).click();
+  await page.getByRole("button", { name: "Show meaning" }).click();
   const ratings = page.locator(".rating-buttons button");
   await expect(ratings).toHaveCount(4);
   for (const rating of await ratings.all()) {
@@ -460,10 +460,10 @@ test("touch quiz, separate writing review, rapid switching, and unsupported geom
   await page.goto("/writing?character=习&source=dc2-ec1-l04-s14");
   await expectRevealed(page);
   await expect(
-    page.getByRole("button", { name: "Practice writing", exact: true }),
+    page.getByRole("button", { name: "Practise writing", exact: true }),
   ).toBeEnabled();
   await page
-    .getByRole("button", { name: "Practice writing", exact: true })
+    .getByRole("button", { name: "Practise writing", exact: true })
     .click();
   await drawCharacter(page, context, "习");
   await expect(page.locator(".practice-feedback")).toContainText(
@@ -480,18 +480,18 @@ test("touch quiz, separate writing review, rapid switching, and unsupported geom
   ).toBe(true);
   await page.getByRole("button", { name: "Add to review for this character" }).click();
   await expect(page.locator(".practice-feedback")).toContainText(
-    "separate writing review",
+    "Added to writing review.",
   );
   await page.goto("/writing?character=汉&source=dc2-ec1-l04-v010");
   await expectRevealed(page);
   await expect(
-    page.getByRole("button", { name: "Practice writing", exact: true }),
+    page.getByRole("button", { name: "Practise writing", exact: true }),
   ).toBeEnabled();
   await page
     .getByRole("button", { name: "Next character", exact: true })
     .click();
   await expect(
-    page.getByRole("button", { name: "Practice writing", exact: true }),
+    page.getByRole("button", { name: "Practise writing", exact: true }),
   ).toBeEnabled();
   expect(
     await page
@@ -506,7 +506,7 @@ test("touch quiz, separate writing review, rapid switching, and unsupported geom
   await page.goto("/writing?character=𠮷");
   await expectRevealed(page);
   await expect(page.locator(".practice-feedback")).toContainText(
-    "No stroke geometry",
+    "no stroke data",
   );
   await expect(
     page.getByRole("navigation", { name: "Mobile navigation" }),
@@ -529,7 +529,7 @@ test("backup export and restore keep learner records", async ({ page }) => {
   await page.getByRole("button", { name: /^学习, .*open details$/ }).click();
   await page.getByRole("button", { name: "Add to vocabulary review" }).click();
   await expect(page.getByRole("status")).toContainText(
-    "Added to your vocabulary review.",
+    "Added to vocabulary review.",
   );
   const exported = page.waitForEvent("download");
   await page.goto("/settings?section=data");
@@ -557,7 +557,7 @@ test("backup export and restore keep learner records", async ({ page }) => {
     .poll(async () => (await records(page, "lessonProgress")).length)
     .toBe(0);
   await page.locator("input[type=file]").setInputFiles(path);
-  await page.getByRole("button", { name: "Restore selected backup" }).click();
+  await page.getByRole("button", { name: "Restore this backup" }).click();
   await expect(page.getByRole("status").filter({ hasText: /^Restored/ })).toContainText("Restored");
   expect((await records(page, "lessonProgress")).length).toBe(1);
   expect((await records(page, "reviewCards")).length).toBe(1);
@@ -661,9 +661,9 @@ test("desktop and phone capture in one inspection batch", async ({
   await page.goto("/writing?character=习&source=dc2-ec1-l04-s14");
   await expectRevealed(page);
   await expect(
-    page.getByRole("button", { name: "Practice writing", exact: true }),
+    page.getByRole("button", { name: "Practise writing", exact: true }),
   ).toBeEnabled();
-  await page.getByRole("button", { name: "Practice writing", exact: true }).click();
+  await page.getByRole("button", { name: "Practise writing", exact: true }).click();
   const canvasBox = await page.locator(".writing-canvas").boundingBox();
   const navBox = await page
     .getByRole("navigation", { name: "Mobile navigation" })

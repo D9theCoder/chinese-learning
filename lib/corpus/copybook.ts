@@ -8,8 +8,8 @@ export type CopybookLesson = {
   id: string;
   number: number;
   characters: string;
-  /** The first short word the lesson teaches: what Home offers to trace when no review is due. */
-  opening: OpeningWord | null;
+  /** The first short words the lesson teaches: what Home offers to trace when no review is due. */
+  openings: OpeningWord[];
 };
 export type CopybookLevel = { level: number; lessons: CopybookLesson[] };
 
@@ -23,17 +23,22 @@ export function lessonWords(lesson: Pick<LessonCorpus, "sections">): string[] {
 
 /** Longer words are phrases; two characters are what the Home page can show large. */
 const SHORT = 2;
+/** Enough for a few minutes of tracing; every lesson's words travel with the Home page. */
+const OPENINGS = 5;
 
-function openingWord(lesson: Pick<LessonCorpus, "sections">): OpeningWord | null {
+function openingWords(lesson: Pick<LessonCorpus, "sections">): OpeningWord[] {
+  const words: OpeningWord[] = [];
   for (const section of lesson.sections) {
     if (section.type !== "vocabulary") continue;
     for (const entry of records(section.content.entries)) {
       const hanzi = text(entry.hanzi);
       if (!hanzi || Array.from(hanzi).length > SHORT || !Array.from(hanzi).every((character) => HAN.test(character))) continue;
-      return { hanzi, pinyin: text(entry.pinyin) ?? null, meaning: text(object(entry.definitions).en) ?? null };
+      if (words.some((word) => word.hanzi === hanzi)) continue;
+      words.push({ hanzi, pinyin: text(entry.pinyin) ?? null, meaning: text(object(entry.definitions).en) ?? null });
+      if (words.length === OPENINGS) return words;
     }
   }
-  return null;
+  return words;
 }
 
 /** One book as a page of characters: each appears once, in the lesson that teaches it first. */
@@ -46,6 +51,6 @@ export function copybookLessons(lessons: readonly Pick<LessonCorpus, "id" | "les
       seen.add(character);
       characters += character;
     }
-    return { id: lesson.id, number: lesson.lesson_number, characters, opening: openingWord(lesson) };
+    return { id: lesson.id, number: lesson.lesson_number, characters, openings: openingWords(lesson) };
   });
 }

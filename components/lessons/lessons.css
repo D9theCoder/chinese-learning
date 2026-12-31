@@ -63,7 +63,9 @@ html.reader-smooth-scroll {
   color: var(--band-foreground);
   text-decoration: none;
 }
-.lessons-continue:hover { background: var(--band-hover); }
+@media (hover: hover) {
+  .lessons-continue:hover { background: var(--band-hover); }
+}
 .lessons-continue .lesson-cover { width: 96px; flex: none; }
 .lessons-continue > span { display: grid; min-width: 0; }
 .lessons-continue strong { font-size: var(--type-section); }

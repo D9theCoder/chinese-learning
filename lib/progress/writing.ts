@@ -102,7 +102,7 @@ export function useWritingProgress(chars?: readonly string[]) {
         return {
           attempts: [] as WritingAttempt[],
           error:
-            "Saved writing progress could not be read. Check browser storage and retry.",
+            "Saved writing progress could not be read. Check that this browser allows site data, then retry.",
         };
       }
     },

@@ -7,7 +7,7 @@ import { InstallAppProvider } from "@/components/offline/InstallApp";
 import { LanguageProvider } from "@/lib/i18n/LanguageProvider";
 import { LanguageRefresh } from "@/lib/i18n/LanguageRefresh";
 import { languageScript } from "@/lib/i18n";
-import { themeScript } from "@/lib/ui/theme";
+import { themeColors, themeScript } from "@/lib/ui/theme";
 import { worldScreenScript } from "@/lib/express/routes";
 
 export const metadata: Metadata = {
@@ -25,8 +25,8 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f8f8f5" },
-    { media: "(prefers-color-scheme: dark)", color: "#1d1916" },
+    { media: "(prefers-color-scheme: light)", color: themeColors.light },
+    { media: "(prefers-color-scheme: dark)", color: themeColors.dark },
   ],
 };
 export default function RootLayout({ children }: { children: ReactNode }) {

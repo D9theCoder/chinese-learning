@@ -3,7 +3,7 @@ import { expectRevealed, isCancelledPrefetch } from "./support";
 import { mkdir } from "node:fs/promises";
 
 async function inspectGrid(page: Page) {
-  const grid = page.getByRole("listbox", { name: "Source characters" });
+  const grid = page.getByRole("listbox", { name: "Characters" });
   const boxes = await grid.getByRole("option").evaluateAll((options) =>
     options.slice(0, 8).map((option) => {
       const { x, y, width, height } = option.getBoundingClientRect();
@@ -14,7 +14,7 @@ async function inspectGrid(page: Page) {
   expect(new Set(boxes.slice(0, 4).map((box) => box.y)).size).toBe(1);
   expect(boxes[4].y).toBeGreaterThan(boxes[0].y);
   for (const box of boxes) { expect(box.width).toBeGreaterThanOrEqual(44); expect(box.height).toBeGreaterThanOrEqual(44); }
-  const popup = await page.getByRole("dialog", { name: "Choose a source character" }).boundingBox();
+  const popup = await page.getByRole("dialog", { name: "Choose a character" }).boundingBox();
   expect(popup!.x).toBeGreaterThanOrEqual(0);
   expect(popup!.x + popup!.width).toBeLessThanOrEqual(page.viewportSize()!.width);
   expect(popup!.y).toBeGreaterThanOrEqual(0);
@@ -29,7 +29,7 @@ test("four-column picker searches source words and filters by lesson on phone an
   page.on("pageerror", (error) => { if (!isCancelledPrefetch(error.message)) errors.push(error.message); });
   await page.goto("/writing?character=习&source=dc2-ec1-l04-v003");
   await expectRevealed(page);
-  const trigger = page.getByRole("button", { name: "Choose a source character", exact: true });
+  const trigger = page.getByRole("button", { name: "Choose a character", exact: true });
   await expect(trigger).toHaveText("习");
   const navBoxes = await page.locator(".practice-nav > button, #writing-character").evaluateAll((buttons) =>
     buttons.map((button) => ({
@@ -104,7 +104,7 @@ test("four-column picker searches source words and filters by lesson on phone an
   const desktop = await browser.newPage({ viewport: { width: 1440, height: 1000 }, reducedMotion: "reduce", hasTouch: false, isMobile: false });
   await desktop.goto(`${baseURL}/writing`);
   await expectRevealed(desktop);
-  const desktopTrigger = desktop.getByRole("button", { name: "Choose a source character", exact: true });
+  const desktopTrigger = desktop.getByRole("button", { name: "Choose a character", exact: true });
   await desktopTrigger.click();
   await expect(desktop.getByRole("searchbox", { name: "Search characters" })).toBeFocused();
   await inspectGrid(desktop);

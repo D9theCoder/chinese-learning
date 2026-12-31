@@ -66,7 +66,7 @@ export function AppendixReader({ appendix }: { appendix: AppendixRecord }) {
       />
       {appendix.completeness === "partial" ? (
         <Alert variant="warning">
-          <T>Partial appendix: the supplied source ends after this page. The remaining summary is not included.</T>
+          <T>Partial appendix. It stops after this page; the rest of the summary is not included.</T>
         </Alert>
       ) : null}
       <Card className="block gap-0 p-6 mb-6.5">

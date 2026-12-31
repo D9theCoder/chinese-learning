@@ -19,7 +19,8 @@
   padding: 4px 18px;
   background: var(--background);
 }
-.app-header .brand { flex: 1; }
+/* At a large text size the two words go to a second row instead of over the name. */
+.app-header .brand { flex: 1 0 auto; }
 .header-link {
   display: flex;
   align-items: center;
@@ -157,7 +158,9 @@
   }
 .desktop-nav a[data-glyph] { min-height: 52px; }
 .desktop-nav a::before { font-size: 27px; }
-.desktop-nav a:hover { background: var(--muted); }
+@media (hover: hover) {
+  .desktop-nav a:hover { background: var(--muted); }
+}
 .desktop-nav a[aria-current] { font-weight: 700; }
 .desktop-nav .nav-separator[data-orientation="horizontal"] {
     width: auto;
@@ -192,7 +195,9 @@
   background: var(--surface);
   text-decoration: none;
 }
-.hub-entry:hover { background: var(--muted); }
+@media (hover: hover) {
+  .hub-entry:hover { background: var(--muted); }
+}
 .hub-entry-title { margin-top: 14px; font-size: var(--type-title); font-weight: 700; }
 .hub-entry-note { color: var(--muted-foreground); font-size: var(--type-label); }
 .hub-art { display: flex; align-items: center; justify-content: center; height: 180px; line-height: 1; }

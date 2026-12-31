@@ -104,7 +104,7 @@ export function WordDetailSheet({
     if (!id || !hanzi) return;
     if (!/^[a-f0-9]{64}$/.test(revision)) {
       setEnrollNotice({
-        text: t("The source revision is unavailable. Reopen the entry from a lesson or retry while online."),
+        text: t("This word could not be checked against the textbook. Open it again from a lesson, or retry online."),
         failed: true,
       });
       return;
@@ -114,7 +114,7 @@ export function WordDetailSheet({
       const existing = await db.reviewCards.get(`vocab:${id}:recognition`);
       if (existing && existing.corpusRevision !== revision) {
         setEnrollNotice({
-          text: t("This card was saved from a different corpus revision. Its saved meaning is retained; review it before replacing."),
+          text: t("This word is already in review, saved from another version of the textbook. The card keeps its saved meaning."),
           failed: true,
         });
         return;
@@ -129,12 +129,12 @@ export function WordDetailSheet({
         revision,
       );
       setEnrollNotice({
-        text: added ? t("Added to your vocabulary review.") : t("This entry is already in your review."),
+        text: added ? t("Added to vocabulary review.") : t("This word is already in review."),
         failed: false,
       });
     } catch {
       setEnrollNotice({
-        text: t("This device could not save the review card. Check browser storage and retry."),
+        text: t("This device could not save the review card. Check that this browser can save site data, then retry."),
         failed: true,
       });
     }
@@ -174,7 +174,7 @@ export function WordDetailSheet({
                 {selectedPinyin ? (
                   <PinyinText>{selectedPinyin}</PinyinText>
                 ) : (
-                  t("Printed pinyin not supplied")
+                  t("No pinyin given")
                 )}
               </SheetDescription>
               {selectedPartsOfSpeech.length || selectedMeasureWords.length ? (
@@ -195,7 +195,7 @@ export function WordDetailSheet({
 
             {compactSheet && examplesPage ? null : (
               <p className="meaning m-0">
-                {selectedMeaning ?? t("Meaning not supplied in the source.")}
+                {selectedMeaning ?? t("No meaning given")}
               </p>
             )}
 
@@ -234,7 +234,7 @@ export function WordDetailSheet({
                 {compactSheet && examplesPage ? null : (
                   <>
                     <div className={cn("grid gap-2", compactSheet ? "mt-3" : "mt-6")}>
-                      <h3 className="m-0 text-(length:--type-section)"><T>Practice one character</T></h3>
+                      <h3 className="m-0 text-(length:--type-section)"><T>Practise one character</T></h3>
                       <div className="flex items-center flex-wrap gap-y-2 gap-x-3">
                         <WritingBadge status={getWordWritingStatus(selectedHanzi, writing.progress)} />
                         <CharacterPracticeLinks

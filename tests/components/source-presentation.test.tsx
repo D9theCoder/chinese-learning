@@ -39,7 +39,7 @@ describe("learner-facing source presentation", () => {
     expect(screen.getByText("Title zh")).toBeTruthy();
     expect(screen.getByText("Title en")).toBeTruthy();
     // Only the null title prints a placeholder; an absent table cell stays empty.
-    expect(screen.getAllByText("Not supplied")).toHaveLength(1);
+    expect(screen.getAllByText("Not in the textbook")).toHaveLength(1);
     expect(screen.getByRole("table")).toBeTruthy();
     expect(pinyinText(container, "Nǐ hǎo ma")).toBe(true);
     expect(screen.getByText("partial")).toBeTruthy();
@@ -74,10 +74,10 @@ describe("learner-facing source presentation", () => {
   it("practices a character inside the vocabulary sheet and returns to the word", () => {
     render(<SectionRenderer learning revision={"a".repeat(64)} returnTo="/lessons/4?view=source#dc2-ec1-l04-s02" section={{ id: "dc2-ec1-l04-s02", type: "vocabulary", order: 2, source: { source_id: "fixture", pdf_page: 1 }, verification: { status: "unreviewed", source_origin: "generated" }, content: { entries: [{ id: "dc2-ec1-l04-v003", hanzi: "学" }] } } as Section} />);
     fireEvent.click(screen.getByRole("button", { name: /^学\b|^学 / }));
-    expect(screen.queryByRole("link", { name: "Practice writing 学" })).toBeNull();
-    fireEvent.click(screen.getByRole("button", { name: "Practice writing 学" }));
+    expect(screen.queryByRole("link", { name: "Practise writing 学" })).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Practise writing 学" }));
     fireEvent.click(screen.getByRole("button", { name: "Back to word" }));
-    expect(screen.getByRole("button", { name: "Practice writing 学" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Practise writing 学" })).toBeTruthy();
   });
 
   it("restores focus to a row when a URL-selected sheet closes", async () => {

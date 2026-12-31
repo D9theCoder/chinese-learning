@@ -77,16 +77,16 @@ export function SmartQueue({ onChange, hideIntro = false }: { onChange: () => vo
           </p>
           <Button type="button" variant="secondary" size="sm" disabled={busy} onClick={() => void undo()}>
             <UndoIcon aria-hidden="true" />
-            {t("Take these back")}
+            {t("Remove these cards")}
           </Button>
         </StudyAlert>
       ) : null}
       <p className="m-0 flex flex-wrap items-center gap-x-2 text-(length:--type-label) text-muted-foreground">
         {enabled
           ? hideIntro
-            ? t("Auto-add from study")
-            : t("Review fills itself from quiz misses, flags, handwriting mistakes and lessons you study.")
-          : t("Automatic cards are off. Only cards you add yourself are reviewed.")}
+            ? t("Words from your study are added automatically.")
+            : t("Review adds words from your quiz and exercise mistakes, flags, handwriting mistakes and lessons you study.")
+          : t("Automatic adding is off. Only words you add yourself join review.")}
         <Button type="button" variant="link" aria-pressed={enabled} onClick={toggle}>
           {enabled ? t("Turn off") : t("Turn on")}
         </Button>

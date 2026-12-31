@@ -19,7 +19,7 @@ export function SelfRatedExercise({ definition }: { definition: ExerciseDefiniti
     <AttemptGate
       exerciseId={definition.id}
       loading={<T>Loading saved practice…</T>}
-      failed={<T>Saved practice could not be read. Check browser storage.</T>}
+      failed={<T>Saved practice could not be read. Check that this browser allows site data.</T>}
     >
       {(session) => <SelfRatedForm definition={definition} session={session} />}
     </AttemptGate>
@@ -69,9 +69,9 @@ function SelfRatedForm({
     draft.cancel();
     try {
       await submit((open) => selfRatedAttempt(definition.id, open, answer.trim() ? { [itemId]: answer } : {}, rating));
-      setNotice({ text: t("Saved as self-rated practice. No automatic correctness score was applied."), failed: false });
+      setNotice({ text: t("Saved with your self-rating. This practice is not scored."), failed: false });
     } catch {
-      setNotice({ text: t("Your practice could not be saved. Keep a copy and check browser storage."), failed: true });
+      setNotice({ text: t("Your practice could not be saved. Keep a copy, then check that this browser can save site data."), failed: true });
     }
   }
 
@@ -82,7 +82,7 @@ function SelfRatedForm({
         label={t("Your response")}
         htmlFor={fieldId}
         helpId={`${fieldId}-help`}
-        help="Saved on this device as personal practice. This task has no supplied answer key, so it is never given a correctness score."
+        help={t("Saved on this device as practice. This exercise has no answer key, so it is not scored.")}
       >
         <Textarea
           id={fieldId}
@@ -99,7 +99,7 @@ function SelfRatedForm({
       <SelfRatingSelect
         id={`${fieldId}-rating`}
         label={t("How did it go?")}
-        help="Self-rating is your own judgement. It does not enroll review cards or mark the section studied."
+        help={t("Your self-rating adds no review cards and does not mark the section studied.")}
         value={rating}
         onChange={changeRating}
       />

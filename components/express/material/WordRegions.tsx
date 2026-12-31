@@ -76,11 +76,11 @@ const WordRow = memo(function WordRow({
         </Button>
         {revealed ? (
           <p className="m-0 -mt-1.5 pb-2 text-(length:--type-label)">
-            {meaning ?? <span className="text-muted-foreground"><T>Meaning not supplied</T></span>}
+            {meaning ?? <span className="text-muted-foreground"><T>No meaning given</T></span>}
           </p>
         ) : (
           <Button type="button" variant="link" className="h-auto min-h-11 w-fit p-0!" onClick={() => onReveal(id)}>
-            <T>Reveal meaning</T>
+            <T>Show meaning</T>
           </Button>
         )}
       </div>

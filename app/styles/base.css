@@ -178,7 +178,7 @@
   --motion-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --motion-ease-in: cubic-bezier(0.4, 0, 1, 1);
   /* Selection glide: indicators travel between options, panels rise in. */
-  --motion-glide: 420ms;
+  --motion-glide: 200ms;
   --motion-rise: 300ms;
   --motion-ease-glide: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -561,8 +561,10 @@ dd {
   border-bottom-color: var(--action-edge);
   color: var(--primary-foreground);
 }
-[data-slot="button"][data-variant="default"]:hover {
-  background: var(--action-hover);
+@media (hover: hover) {
+  [data-slot="button"][data-variant="default"]:hover {
+    background: var(--action-hover);
+  }
 }
 [data-slot="button"][data-variant="secondary"],
 [data-slot="button"][data-variant="outline"] {
@@ -584,10 +586,12 @@ dd {
   border-color: var(--control-border);
   border-bottom-color: var(--control-edge);
 }
-[data-slot="button"][data-variant="secondary"]:hover,
-[data-slot="button"][data-variant="outline"]:hover,
-[data-slot="button"][data-variant="ghost"]:hover {
-  background: var(--muted);
+@media (hover: hover) {
+  [data-slot="button"][data-variant="secondary"]:hover,
+  [data-slot="button"][data-variant="outline"]:hover,
+  [data-slot="button"][data-variant="ghost"]:hover {
+    background: var(--muted);
+  }
 }
 [data-slot="button"][data-variant="ghost"],
 [data-slot="button"][data-variant="link"] {
@@ -1176,9 +1180,11 @@ dd {
   border-color: var(--selected-border);
   border-bottom-color: var(--success-edge);
 }
-[data-study-action="studied"][aria-pressed="true"]:hover:not(:disabled) {
-  border-color: var(--success-text);
-  border-bottom-color: var(--success-edge);
+@media (hover: hover) {
+  [data-study-action="studied"][aria-pressed="true"]:hover:not(:disabled) {
+    border-color: var(--success-text);
+    border-bottom-color: var(--success-edge);
+  }
 }
 [data-study-action="studied"][aria-pressed="true"]:disabled {
   opacity: 1;
@@ -1252,17 +1258,25 @@ dd {
 .rating-guide strong {
   color: var(--foreground);
 }
-.rating-buttons [data-rating="again"]:hover:not(:disabled) {
-  border-color: var(--destructive);
+@media (hover: hover) {
+  .rating-buttons [data-rating="again"]:hover:not(:disabled) {
+    border-color: var(--destructive);
+  }
 }
-.rating-buttons [data-rating="hard"]:hover:not(:disabled) {
-  border-color: var(--warning-text);
+@media (hover: hover) {
+  .rating-buttons [data-rating="hard"]:hover:not(:disabled) {
+    border-color: var(--warning-text);
+  }
 }
-.rating-buttons [data-rating="good"]:hover:not(:disabled) {
-  border-color: var(--primary);
+@media (hover: hover) {
+  .rating-buttons [data-rating="good"]:hover:not(:disabled) {
+    border-color: var(--primary);
+  }
 }
-.rating-buttons [data-rating="easy"]:hover:not(:disabled) {
-  border-color: var(--selected-border);
+@media (hover: hover) {
+  .rating-buttons [data-rating="easy"]:hover:not(:disabled) {
+    border-color: var(--selected-border);
+  }
 }
 .rating-buttons [data-slot="button"][data-rating]:disabled {
   opacity: 1;
@@ -1313,15 +1327,16 @@ dd {
 }
 /* ---- Shared interaction feedback ---------------------------------------
    Short color/border/pressed feedback on controls, nav, chips and selected
-   tabs. Color/opacity only: no transforms, no layout shifts, no will-change,
-   no hover lifts. Existing hover/active colors are unchanged; transitions
+   tabs. Colour, plus a small press on paper buttons (ui.css): no layout shifts,
+   no will-change, no hover lifts. Existing hover/active colors are unchanged; transitions
    simply let them arrive together. */
 .bottom-nav a, .desktop-nav a, [data-slot="button"], [data-slot="tabs-trigger"], .reader-view-controls button, [data-slot="select-trigger"], [data-slot="input"], [data-slot="textarea"], [data-slot="checkbox"], summary {
   transition:
     background-color var(--motion-feedback) var(--motion-ease-out),
     border-color var(--motion-feedback) var(--motion-ease-out),
     color var(--motion-feedback) var(--motion-ease-out),
-    opacity var(--motion-feedback) var(--motion-ease-out);
+    opacity var(--motion-feedback) var(--motion-ease-out),
+    scale var(--motion-feedback) var(--motion-ease-out);
 }
 @keyframes disclosure-in {
   from {

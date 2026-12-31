@@ -91,15 +91,19 @@
   border-color: var(--on-night-edge);
   color: var(--night-deep);
 }
-[data-slot="button"][data-tone="gold"]:hover {
-  background: #ffffff;
+@media (hover: hover) {
+  [data-slot="button"][data-tone="gold"]:hover {
+    background: #ffffff;
+  }
 }
 /* Gold stays where it scores: the quiz. */
 :is(.quiz-setup, .quiz-stage) [data-slot="button"][data-tone="gold"] {
   background: var(--gold);
   border-color: var(--gold-deep);
 }
-:is(.quiz-setup, .quiz-stage) [data-slot="button"][data-tone="gold"]:hover { background: var(--glow); }
+@media (hover: hover) {
+  :is(.quiz-setup, .quiz-stage) [data-slot="button"][data-tone="gold"]:hover { background: var(--glow); }
+}
 
 /* Home's current lesson uses the shared night panel. Tone colors in printed
    pinyin are tuned for light grounds, so on night they inherit muted ink. */
@@ -172,8 +176,10 @@
 [data-segmented][data-segmented]:not(.search-filters-dialog [data-segmented]) > :is(button, [role="tab"]):not([aria-pressed="true"], [data-state="active"]) {
   color: var(--muted-foreground);
 }
-[data-segmented][data-segmented]:not(.search-filters-dialog [data-segmented]) > :is(button, [role="tab"]):not([aria-pressed="true"], [data-state="active"]):hover {
-  color: var(--primary);
+@media (hover: hover) {
+  [data-segmented][data-segmented]:not(.search-filters-dialog [data-segmented]) > :is(button, [role="tab"]):not([aria-pressed="true"], [data-state="active"]):hover {
+    color: var(--primary);
+  }
 }
 [data-segmented][data-segmented]:not(.search-filters-dialog [data-segmented]) > :is([aria-pressed="true"], [aria-selected="true"], [data-state="active"]) {
   font-weight: 650;
@@ -183,8 +189,10 @@
 .night-panel [data-segmented][data-segmented]:not(.search-filters-dialog [data-segmented]) > :is(button, [role="tab"]):not([aria-pressed="true"], [data-state="active"]) {
   color: var(--on-night-muted);
 }
-.night-panel [data-segmented][data-segmented]:not(.search-filters-dialog [data-segmented]) > :is(button, [role="tab"]):not([aria-pressed="true"], [data-state="active"]):hover {
-  color: var(--on-night);
+@media (hover: hover) {
+  .night-panel [data-segmented][data-segmented]:not(.search-filters-dialog [data-segmented]) > :is(button, [role="tab"]):not([aria-pressed="true"], [data-state="active"]):hover {
+    color: var(--on-night);
+  }
 }
 /* Default size: 40px options inside the track, with a pseudo hit area that makes
    each tab a 44px target without moving the visuals. The toolbar size below
@@ -220,6 +228,26 @@
   align-items: center;
   gap: 12px;
   margin-bottom: 0;
+}
+
+/* ---- Press ---------------------------------------------------------------
+   The tap highlight is off, so every paper control answers the finger itself: a
+   wash of its own text colour at once (!important: selected and hovered states
+   reset the background), and a small press on buttons. The World
+   and the quiz stage have their own keys. */
+:where(a, button, summary, [role="tab"]) { touch-action: manipulation; }
+:root:not([data-world]) :is(a, button, summary, [data-character]):not(:disabled, [data-lesson-row]):active,
+[data-slot="list-card"]:has([data-lesson-row]:active) {
+  background-image: linear-gradient(color-mix(in srgb, currentColor 12%, transparent) 0 0) !important;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-world]) [data-slot="button"]:not(:disabled, .ink-sheet, [data-variant="link"], [data-segmented] > *):active { scale: 0.97; }
+}
+/* A long press on a control must not select its label. Rows that hold textbook
+   words stay selectable. */
+[data-slot="button"]:not(.vocab-row, .search-result-main), [data-slot="tabs-trigger"], .bottom-nav a, .desktop-nav a {
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 /* ---- Switch: copybook toggle (8px track & thumb, no pill circles) -------- */
@@ -316,7 +344,9 @@
   transition: background-color var(--motion-feedback) var(--motion-ease-out);
 }
 [data-slot="list-card"] > [data-slot="button"] { position: absolute; top: 8px; right: 0; }
-[data-slot="list-card"]:has([data-lesson-row]:hover) { background: var(--muted); }
+@media (hover: hover) {
+  [data-slot="list-card"]:has([data-lesson-row]:hover) { background: var(--muted); }
+}
 @media (min-width: 760px) {
   [data-slot="list-card"] { border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
   [data-slot="list-card"][data-current] { outline: 2px solid var(--foreground); outline-offset: -1px; }
@@ -327,9 +357,15 @@
   transition: transform var(--motion-rise) var(--motion-ease-glide);
 }
 @media (prefers-reduced-motion: no-preference) {
-  :is([data-slot="list-card"] a:is(:hover, :focus-visible), a.express-menu-row:hover, a.express-menu-row:focus-visible) > svg:last-child {
+  :is([data-slot="list-card"] a, a.express-menu-row):focus-visible > svg:last-child {
     transform: translateX(4px);
     color: var(--primary);
+  }
+  @media (hover: hover) {
+    :is([data-slot="list-card"] a, a.express-menu-row):hover > svg:last-child {
+      transform: translateX(4px);
+      color: var(--primary);
+    }
   }
 }
 
@@ -562,8 +598,10 @@
   justify-content: center;
   text-align: center;
 }
-[data-slot="choice-tile"]:not(:disabled):hover {
-  background: var(--muted);
+@media (hover: hover) {
+  [data-slot="choice-tile"]:not(:disabled):hover {
+    background: var(--muted);
+  }
 }
 [data-slot="choice-tile"][data-state="selected"] {
   background: var(--accent);

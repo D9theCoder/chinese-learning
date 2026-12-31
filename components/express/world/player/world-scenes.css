@@ -144,9 +144,13 @@
   color: inherit;
   background: rgb(227 181 79 / 0.16);
 }
-.world-player .world-chat-bubble .world-chat-play:hover,
 .world-player .world-chat-bubble .world-chat-play[aria-pressed="true"] {
   background: rgb(227 181 79 / 0.32);
+}
+@media (hover: hover) {
+  .world-player .world-chat-bubble .world-chat-play:hover {
+    background: rgb(227 181 79 / 0.32);
+  }
 }
 @media (prefers-reduced-motion: no-preference) {
   :root:not([data-celebrations="off"]) .world-chat-line {
@@ -258,9 +262,13 @@
   text-underline-offset: 4px;
   vertical-align: baseline;
 }
-.world-player .world-tip-card .world-tip-word:hover,
 .world-player .world-tip-card .world-tip-word[aria-pressed="true"] {
   background: rgb(227 181 79 / 0.3);
+}
+@media (hover: hover) {
+  .world-player .world-tip-card .world-tip-word:hover {
+    background: rgb(227 181 79 / 0.3);
+  }
 }
 @media (prefers-reduced-motion: no-preference) {
   :root:not([data-celebrations="off"]) .world-tip-card {

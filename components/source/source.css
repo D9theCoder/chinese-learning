@@ -59,9 +59,11 @@
   line-height: 1.6;
   white-space: normal;
 }
-.vocab-row[data-slot="button"]:hover {
-  background: transparent;
-  color: inherit;
+@media (hover: hover) {
+  .vocab-row[data-slot="button"]:hover {
+    background: transparent;
+    color: inherit;
+  }
 }
 .vocab-row .vocab-context {
   grid-column: 1/3;

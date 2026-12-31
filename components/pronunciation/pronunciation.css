@@ -40,8 +40,10 @@
   background: var(--primary);
   color: var(--primary-foreground);
 }
-.express-sound[aria-pressed="true"]:hover {
-  background: var(--primary-hover);
+@media (hover: hover) {
+  .express-sound[aria-pressed="true"]:hover {
+    background: var(--primary-hover);
+  }
 }
 .reader > .express-audio-note {
   margin: 4px 0 10px;

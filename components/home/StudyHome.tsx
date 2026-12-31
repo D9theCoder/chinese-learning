@@ -1,10 +1,10 @@
 "use client";
 import Link from "next/link";
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { useLiveQuery } from "dexie-react-hooks";
 import { db } from "@/lib/storage/db.client";
 import type { LessonSummary } from "@/lib/corpus/repository";
-import type { CopybookLevel } from "@/lib/corpus/copybook";
+import type { CopybookLevel, OpeningWord } from "@/lib/corpus/copybook";
 import { lessonPath } from "@/lib/corpus/ids";
 import { hskLevelOf, lessonLabel } from "@/lib/lessons/books";
 import { studiedSectionCount } from "@/lib/lessons/hidden-sections";
@@ -23,19 +23,27 @@ import { WordToInk, type HomeWord } from "./WordToInk";
 /** Words longer than this do not fit the sheet at a size worth tracing. */
 const LONGEST_WORD = 4;
 
-/** The due word that has waited longest, or null when no vocabulary card is due. */
-function dueWord(review: ReviewSummary | null, now: number): HomeWord | null {
-  const card = review?.due.find(
-    ({ id, kind, front }) => kind === "recognition" && id.startsWith("vocab:") && Array.from(front).length <= LONGEST_WORD,
-  );
-  if (!card) return null;
-  const [pinyin, ...meaning] = card.back.split("\n");
-  return {
-    hanzi: card.front,
-    pinyin: meaning.length ? pinyin : null,
-    meaning: meaning.length ? meaning.join("\n") : card.back,
-    fadingSince: inkOf(card, now).fading ? card.due : null,
-  };
+/** The due vocabulary words, the one that has waited longest first. */
+function dueWords(review: ReviewSummary | null, now: number): HomeWord[] {
+  return (review?.due ?? [])
+    .filter(({ id, kind, front }) => kind === "recognition" && id.startsWith("vocab:") && Array.from(front).length <= LONGEST_WORD)
+    .map((card) => {
+      const [pinyin, ...meaning] = card.back.split("\n");
+      return {
+        hanzi: card.front,
+        pinyin: meaning.length ? pinyin : null,
+        meaning: meaning.length ? meaning.join("\n") : card.back,
+        fadingSince: inkOf(card, now).fading ? card.due : null,
+      };
+    });
+}
+
+/** What Home offers to ink, each word once: the due words, then the first words of the open lesson. */
+function wordsToInk(due: readonly HomeWord[], openings: readonly OpeningWord[]): HomeWord[] {
+  const words = new Map<string, HomeWord>();
+  for (const word of [...due, ...openings.map((opening) => ({ ...opening, fadingSince: null }))])
+    if (!words.has(word.hanzi)) words.set(word.hanzi, word);
+  return [...words.values()];
 }
 
 export function StudyHome({ lessons, copybook }: { lessons: LessonSummary[]; copybook: CopybookLevel[] }) {
@@ -63,6 +71,7 @@ export function StudyHome({ lessons, copybook }: { lessons: LessonSummary[]; cop
   const now = useNow();
   const cards = useReviewCards();
   const review = useMemo(() => (cards ? summarizeReviewCards(cards, now) : null), [cards, now]);
+  const [chosenWord, setChosenWord] = useState<string>();
   const words = useMemo(() => inkByWord(cards ?? [], now), [cards, now]);
 
   const recentEntry = recent && recent !== "unavailable" ? recent : null;
@@ -85,16 +94,24 @@ export function StudyHome({ lessons, copybook }: { lessons: LessonSummary[]; cop
       </StudyEmpty>
     );
 
-  const opening = copybook.flatMap((level) => level.lessons).find(({ id }) => id === current.id)?.opening;
+  const openings = copybook.flatMap((level) => level.lessons).find(({ id }) => id === current.id)?.openings ?? [];
   // Undefined while the records load, so the sheet does not show one word and then swap it.
-  const word = cards === undefined ? undefined : (dueWord(review, now) ?? (opening ? { ...opening, fadingSince: null } : null));
+  const offered = cards === undefined ? [] : wordsToInk(dueWords(review, now), openings);
+  const place = Math.max(0, offered.findIndex(({ hanzi }) => hanzi === chosenWord));
+  const word = offered[place];
   const studied = studiedSectionCount(current.id, lessonProgress?.find(({ lessonId }) => lessonId === current.id)?.completedSectionIds);
   const due = review?.due.length ?? 0;
   return (
     <div className="home-page">
       <h1 className="sr-only">{t("Your study space")}</h1>
       <div className="home-top">
-        {word ? <WordToInk word={word} now={now} /> : <div className="word-to-ink" aria-hidden="true" />}
+        {word ? (
+          <WordToInk
+            word={word}
+            now={now}
+            onNext={offered.length > 1 ? () => setChosenWord(offered[(place + 1) % offered.length].hanzi) : undefined}
+          />
+        ) : <div className="word-to-ink" aria-hidden="true" />}
         <div className="home-rows">
           {due ? (
             <Link href="/review" className="home-row">
@@ -142,7 +159,7 @@ export function StudyHome({ lessons, copybook }: { lessons: LessonSummary[]; cop
       </div>
       {recent === "unavailable" ? (
         <StudyAlert variant="error">
-          {t("Your latest study activity could not be read. Check browser storage.")}
+          {t("Your latest study activity could not be read. Check that this browser allows site data.")}
         </StudyAlert>
       ) : null}
       <Copybook levels={copybook} openLevel={hskLevelOf(current.id) ?? 0} startedLessonIds={startedLessonIds} words={words} titles={titles} />

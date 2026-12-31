@@ -6,9 +6,16 @@ export type Theme = "light" | "dark";
 
 export const themeStorageKey = "theme-preference";
 
+/** The page ground of each theme, for the browser and status bars. Matches --background in base.css. */
+export const themeColors: Record<Theme, string> = { light: "#f8f8f5", dark: "#1d1916" };
+const barColorId = "bar-color";
+
+
 /** Inline, pre-paint: resolves the theme onto <html data-theme> and follows
- * the device setting while the preference is "system". Keep it dependency-free. */
-export const themeScript = `(function(){var d=document.documentElement,q=matchMedia("(prefers-color-scheme: dark)");function a(){var p=null;try{p=localStorage.getItem("${themeStorageKey}")}catch(e){}d.setAttribute("data-theme",p==="dark"||(p!=="light"&&q.matches)?"dark":"light")}a();try{q.addEventListener("change",a)}catch(e){}})()`;
+ * the device setting while the preference is "system". Its own theme-color tag
+ * comes first, so the bars follow the theme chosen here and not the device: the
+ * browser uses the first tag that matches. Keep it dependency-free. */
+export const themeScript = `(function(){var d=document.documentElement,q=matchMedia("(prefers-color-scheme: dark)");function a(){var p=null;try{p=localStorage.getItem("${themeStorageKey}")}catch(e){}var t=p==="dark"||(p!=="light"&&q.matches)?"dark":"light",m=document.getElementById("${barColorId}");d.setAttribute("data-theme",t);if(!m){m=document.createElement("meta");m.id="${barColorId}";m.name="theme-color";document.head.prepend(m)}m.content=t==="dark"?"${themeColors.dark}":"${themeColors.light}"}a();try{q.addEventListener("change",a)}catch(e){}})()`;
 
 export function readPreference(): ThemePreference {
   try {
@@ -36,11 +43,19 @@ export function setPreference(preference: ThemePreference) {
     // Blocked storage: the choice still applies for this page view.
   }
   const theme = resolve(preference);
-  const apply = () => document.documentElement.setAttribute("data-theme", theme);
-  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const apply = () => {
+    document.documentElement.setAttribute("data-theme", theme);
+    document.getElementById(barColorId)?.setAttribute("content", themeColors[theme]);
+  };
+  // The page changes in one step. A cross-fade showed a picture of the page, and a tap on that
+  // picture was lost; colour transitions left on would repaint each control at its own speed.
   if (theme !== currentTheme()) {
-    if (!reduced && typeof document.startViewTransition === "function") document.startViewTransition(apply);
-    else apply();
+    const still = document.createElement("style");
+    still.textContent = "*,*::before,*::after{transition:none!important}";
+    document.head.append(still);
+    apply();
+    void getComputedStyle(document.body).color;
+    requestAnimationFrame(() => still.remove());
   }
   window.dispatchEvent(new Event("themepreferencechange"));
 }

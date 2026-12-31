@@ -137,6 +137,7 @@ export function PowerButton({
   active?: boolean;
   onUse: (kind: PowerUp) => void;
 }) {
+  const t = useT();
   return (
     <Button
       variant="ghost"
@@ -145,7 +146,7 @@ export function PowerButton({
       data-active={active || undefined}
       disabled={disabled || count < 1}
       aria-pressed={active ?? undefined}
-      aria-label={`${label}: ${description}. ${count} left.`}
+      aria-label={t("{label}: {description}. {count} left.", { label, description, count })}
       title={description}
       onClick={() => onUse(kind)}
     >

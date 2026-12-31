@@ -13,10 +13,13 @@ import { T } from "@/components/ui/T";
 
 const StrokePractice = dynamic(() => import("@/components/writing/StrokePractice"), {
   ssr: false,
-  loading: () => (
-    <Skeleton className="data-[slot=skeleton]:h-50" aria-label="Loading recall writing surface" />
-  ),
+  loading: () => <LoadingPractice />,
 });
+
+function LoadingPractice() {
+  const t = useT();
+  return <Skeleton className="data-[slot=skeleton]:h-50" aria-label={t("Loading writing practice…")} />;
+}
 
 export default function WritingRecall({
   card,
@@ -50,21 +53,21 @@ export default function WritingRecall({
             ? { cue }
             : {
                 error:
-                  tStable("This saved card has no sufficient matching source-word cue. Choose Guided mode to practice it."),
+                  tStable("This card has no pinyin or meaning to write from. Switch to Guided to practise it."),
               },
         );
       })
       .catch(() => {
         if (!abort.signal.aborted)
           setResource({
-            error: tStable("The source cue needs a connection. Reconnect and retry, or choose Guided mode."),
+            error: tStable("This word's pinyin and meaning need a connection. Reconnect and retry, or switch to Guided."),
           });
       });
     return () => abort.abort();
   }, [card.sourceItemId, card.front, card.corpusRevision, retry, tStable]);
   if (!resource)
     return (
-      <div role="status" aria-label={t("Loading source-word cue")}>
+      <div role="status" aria-label={t("Loading the word")}>
         <Skeleton />
         <Skeleton />
       </div>
@@ -80,20 +83,20 @@ export default function WritingRecall({
             setRetry((value) => value + 1);
           }}
         >
-          <T>Retry source cue</T>
+          <T>Retry</T>
         </Button>
       </StudyAlert>
     );
   return (
     <div className="my-4.5 writing-recall">
-      <p>
-        <T params={{ position: resource.cue.position, total: resource.cue.length }}>{resource.cue.length === 1 ? t("Write the character in the source word.") : t("Write character {position} of {total} in the source word.")}</T>
+      <p data-review-start tabIndex={-1}>
+        <T params={{ position: resource.cue.position, total: resource.cue.length }}>{resource.cue.length === 1 ? t("Write the character in this word.") : t("Write character {position} of {total} in this word.")}</T>
       </p>
       <p className="text-(length:--type-section)">
-        <strong><T>Source word meaning:</T></strong> {resource.cue.meaning}
+        <strong><T>Meaning:</T></strong> {resource.cue.meaning}
       </p>
       <p>
-        <strong><T>Printed word pinyin:</T></strong> <PinyinText>{resource.cue.pinyin}</PinyinText>
+        <strong><T>Pinyin:</T></strong> <PinyinText>{resource.cue.pinyin}</PinyinText>
       </p>
       {revealed ? (
         <p
@@ -104,7 +107,7 @@ export default function WritingRecall({
         </p>
       ) : (
         <Button variant="secondary" onClick={onReveal}>
-          <T>Reveal character</T>
+          <T>Show character</T>
         </Button>
       )}
       <StrokePractice
@@ -116,7 +119,7 @@ export default function WritingRecall({
         allowEnrollment={false}
       />
       <p className="small muted">
-        <T>Finish or reveal, then rate your own recall. Stroke feedback does not choose your review rating.</T>
+        <T>Finish or show the character, then rate how well you recalled it. Stroke feedback does not change your rating.</T>
       </p>
     </div>
   );

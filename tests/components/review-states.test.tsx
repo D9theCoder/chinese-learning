@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { createEmptyCard, FSRSVersion } from "ts-fsrs";
 import { ReviewPage } from "@/components/review/ReviewPage";
 import { db } from "@/lib/storage/db.client";
@@ -37,7 +37,7 @@ describe("review states", () => {
   it("distinguishes no enrollment from caught up", async () => {
     const { unmount } = render(<ReviewPage />);
     expect(await screen.findByText("No review cards yet")).toBeTruthy();
-    expect(document.body.textContent?.match(/fills itself/gi) ?? []).toHaveLength(1);
+    expect(document.body.textContent?.match(/words join review/gi) ?? []).toHaveLength(1);
     expect(screen.queryByRole("link", { name: "Explore vocabulary" })).toBeNull();
     unmount();
     await db.reviewCards.add(reviewCard("future", NOW + 86_400_000));
@@ -50,11 +50,12 @@ describe("review states", () => {
   it("shows due cards, and after the last rating shows the resulting state", async () => {
     await db.reviewCards.add(reviewCard("due", NOW - 1_000));
     render(<ReviewPage />);
-    expect(await screen.findByRole("button", { name: "Reveal source meaning" })).toBeTruthy();
+    expect(await screen.findByRole("button", { name: "Show meaning" })).toBeTruthy();
     expect(document.querySelector(".review-front")?.textContent).toBe("学");
-    fireEvent.click(screen.getByRole("button", { name: "Reveal source meaning" }));
+    fireEvent.click(screen.getByRole("button", { name: "Show meaning" }));
     fireEvent.click(screen.getByRole("button", { name: "Good" }));
-    await waitFor(() => expect(screen.getByText("All caught up")).toBeTruthy());
+    expect(await screen.findByText("Round complete")).toBeTruthy();
+    expect(screen.getByText(/^All caught up\./)).toBeTruthy();
     expect(screen.queryByText(/Add a source vocabulary entry/)).toBeNull();
   });
 
@@ -69,7 +70,7 @@ describe("review states", () => {
 
   it("does not briefly present loading as no enrollment", () => {
     render(<ReviewPage />);
-    expect(screen.getByText("Checking your cards...")).toBeTruthy();
+    expect(screen.getByText("Checking your cards…")).toBeTruthy();
     expect(screen.queryByText("No review cards yet")).toBeNull();
   });
 });

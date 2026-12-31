@@ -169,7 +169,7 @@ function CharacterGrid({
       id={`${id}-results`}
       className={cn(characterPickerGridClass, "character-picker-grid")}
       role="listbox"
-      aria-label={t("Source characters")}
+      aria-label={t("Characters")}
       onScroll={(event) => setScrollTop(event.currentTarget.scrollTop)}
       onKeyDown={navigate}
       onBlurCapture={(event) => {
@@ -280,7 +280,7 @@ export function CharacterPicker({
   );
 
   return (
-    <Field label={t("Choose a source character")} htmlFor="writing-character">
+    <Field label={t("Choose a character")} htmlFor="writing-character">
       <Popover
         open={open}
         onOpenChange={(value) => {
@@ -304,7 +304,7 @@ export function CharacterPicker({
           align="center"
           sideOffset={8}
           collisionPadding={12}
-          aria-label={t("Choose a source character")}
+          aria-label={t("Choose a character")}
           onOpenAutoFocus={(event) => {
             event.preventDefault();
             // Focusing the search field on open summons the virtual keyboard on

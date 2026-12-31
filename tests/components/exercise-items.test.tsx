@@ -15,7 +15,7 @@ describe("exercise items as exchange cards", () => {
   it("shows a dialogue-completion item as two lines with no table, filler or duplicate prompt", () => {
     const { container } = render(<SourceContent field="items" value={completion} pronunciation />);
     expect(container.querySelector("table")).toBeNull();
-    expect(screen.queryByText("Not supplied")).toBeNull();
+    expect(screen.queryByText("Not in the textbook")).toBeNull();
     expect(container.querySelectorAll("li.exercise-card")).toHaveLength(2);
     expect(container.querySelectorAll("li.exercise-card")[0].querySelectorAll(".exercise-line")).toHaveLength(2);
     expect(container.querySelectorAll(".writing-gap")).toHaveLength(2);
@@ -52,7 +52,7 @@ describe("exercise items as exchange cards", () => {
     );
     expect(screen.getByRole("table")).toBeTruthy();
     expect(container.querySelector("caption")?.className).toContain("sr-only");
-    expect(screen.queryByText("Not supplied")).toBeNull();
+    expect(screen.queryByText("Not in the textbook")).toBeNull();
   });
 });
 

@@ -102,7 +102,7 @@ describe("Express material surface", () => {
       ),
     );
     render(<ExpressPage path={["words", "dc2-ec1", "5"]} />);
-    expect(await screen.findByText(/source is unavailable/)).toBeTruthy();
+    expect(await screen.findByText(/textbook material could not be loaded/)).toBeTruthy();
     vi.stubGlobal(
       "fetch",
       vi.fn(async (input: RequestInfo | URL) =>
