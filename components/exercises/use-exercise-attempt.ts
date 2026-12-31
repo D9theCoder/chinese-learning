@@ -46,11 +46,13 @@ export function useExerciseAttempt(
    * written, so an edit made meanwhile starts a new draft instead of replacing it. */
   async function submit(finished: (identity: AttemptIdentity) => ExerciseAttempt) {
     const open = identity.current;
-    identity.current = { ...open, submitted: true };
+    const sent = { ...open, submitted: true };
+    identity.current = sent;
     try {
       await db.exerciseAttempts.put(finished(open));
     } catch (error) {
-      if (identity.current.id === open.id) identity.current = open;
+      // A second save of the same attempt may have finished it: only the last one may reopen it.
+      if (identity.current === sent) identity.current = open;
       throw error;
     }
   }
